@@ -232,8 +232,8 @@ theorem exists_real_symmetric_gauge {d : ℕ} (J : Jet d)
   dsimp [V]
   linear_combination (hij+hji)/2
 
-/-- Exact uniqueness on nonzero symmetric jets. No response or normalization
-axiom is imposed on nonsymmetric, unrealizable Hessian coordinates. -/
+/-- Exact uniqueness on nonzero symmetric jets. No response or normalization axiom
+is imposed on nonsymmetric, unrealizable Hessian coordinates. -/
 theorem unique_symmetric_nonzero {d : ℕ} (ε : ℝ) (he : 0 < ε) (C : Jet d → ℝ)
     (hrot : ∀ J c s, SymmetricJet J → c^2+s^2=1 → C (rotate c s J)=C J)
     (hg : ∀ J v W, SymmetricJet J → SymmetricPhase W →

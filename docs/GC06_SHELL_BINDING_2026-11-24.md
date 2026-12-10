@@ -181,9 +181,9 @@ The two new candidate Lean modules encode Theorems A and B on the existing Sobol
 ## 10. Virial-ratio extension (new candidate Lean proof)
 
 **Theorem F.** For beta,gamma>0, m>0 and every real k satisfying
-\[
+$$
 k^2m\leq 3\beta/\gamma,
-\]
+$$
 strict binding holds for every interior split; every minimizing sequence is
 subsequentially compact modulo translations and the infimum is attained.
 In particular k=0 has no mass ceiling. For k≠0 this is the closed interval
