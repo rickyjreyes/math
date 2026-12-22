@@ -1,0 +1,382 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.94in,headheight=15pt,headsep=16pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,xcolor,microtype,fancyhdr}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\definecolor{ink}{HTML}{173653}
+\definecolor{sea}{HTML}{007669}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{Richard J. Reyes \quad / \quad Fourth-order wavefields}}
+\fancyhead[R]{\small\textcolor{sea}{Research draft}}
+\fancyfoot[L]{\footnotesize Nonlinear criticality and winding barriers}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}\newcommand{\F}{\mathcal F}
+\newcommand{\Q}{\mathcal Q}\newcommand{\G}{\mathcal G}
+\newcommand{\B}{\mathcal B}\newcommand{\M}{\mathcal M}
+\newcommand{\Ran}{\operatorname{ran}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\sect}[1]{\section{\textcolor{ink}{#1}}}
+\newcommand{\head}[1]{\par\smallskip\textbf{\textcolor{sea}{#1.}}\enspace}
+\newcommand{\fig}[2]{\begin{center}\includegraphics[width=.97\linewidth]{figures/#1.pdf}\end{center}\vspace{-5pt}{\small #2\par}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\raggedbottom
+\hypersetup{pdftitle={Nonlinear Confinement Criticality and Dimension-Dependent Topological Protection in Fourth-Order Wavefields},pdfauthor={Richard J. Reyes}}
+\begin{document}
+\thispagestyle{empty}
+{\sffamily\small\color{sea} WAVE CONFINEMENT THEORY \quad / \quad MATHEMATICAL RESEARCH DRAFT\par}
+\vspace{8pt}
+{\LARGE\bfseries\color{ink} Nonlinear Confinement Criticality and Dimension-Dependent Topological Protection in Fourth-Order Wavefields\par}
+\vspace{6pt}
+{\large Richard J. Reyes}\quad Independent Researcher\\
+\href{https://orcid.org/0009-0005-5975-8718}{ORCID 0009-0005-5975-8718}\quad December 21, 2026
+\par\noindent{\color{sea}\rule{\linewidth}{.7pt}}
+\head{Abstract}
+For a complex variational Swift--Hohenberg field on a fixed flat torus we distinguish the least energy excess for a point zero from the minimax cost of reversing a plane wave. The former is positive exactly in dimensions one through three. The latter is positive in every dimension when distinct minimizing waves exist. Near onset, with a single minimizing pair, the two costs coincide in dimensions at most three. Their common normalized expansion starts at $1/6$ with a negative third-harmonic correction. On one three-dimensional torus we give a rational trigonometric polynomial proving strict separation away from onset. The proof also yields a quantitative low-energy condition for conservation of all torus windings. A separate compression argument resolves a specified second-order link problem. These are results for declared field energies. Their physical interpretation and publication priority remain open.
+
+\sect{Two costs of losing a pattern}
+Write $\Omega=\R^d/\Lambda$ for a fixed flat torus of volume $V$, with reciprocal lattice $\Lambda^*$ including the factor $2\pi$. Let $b,\beta>0$, $k_0\ge0$ and $\mu\in\R$. The equation and real energy are
+\begin{align}
+ A_t&=\mu A-b(\Delta+k_0^2)^2 A-\beta|A|^2 A, \label{eq:flow}\\
+ E(A)&=b\|(\Delta+k_0^2)A\|_2^2-\mu\|A\|_2^2+\tfrac{\beta}{2}\|A\|_4^4. \label{eq:E}
+\end{align}
+Here the norms use Lebesgue measure. Set $X=H^2(\Omega;\C)\cap L^4(\Omega;\C)$ with the sum norm, $e_q(x)=\exp(iq\cdot x)$ and
+\[
+ \mu_c=\min_{q\in\Lambda^*} b(|q|^2-k_0^2)^2,\quad
+ \lambda_q=b(|q|^2-k_0^2)^2-\mu_c,\quad S=\{q:\lambda_q=0\},\quad
+ \delta=\mu-\mu_c.
+\]
+For $\delta>0$ put $\rho=\sqrt{\delta/\beta}$. Define $B$ as the infimum of $E-\min E$ over fields with a point zero, using $H^2$ for $d\le3$ and smooth test fields for $d\ge4$. For $q\in S\setminus\{0\}$ let $C_q$ be the infimum over $X$-continuous paths from $\rho e_q$ to $\rho e_{-q}$ of their maximum excess. A phase slip requires a zero on a loop whose degree changes. A single zero need not produce that change.
+
+The model extends the periodic amplitude and finite-band calculations in Reyes's E13 and E61 \cite{reyes,registry}. The connection to the dimensionality proposal \cite{dim} is through point evaluation. The analysis concerns spatially extended patterns on specified domains.
+\newpage
+\sect{Dissipation, growth and complete ground states}
+\head{Normalization}
+For smooth solutions, periodic integration by parts gives
+\[
+ DE(A)[h]=2\Re\int_\Omega
+ \big[b(\Delta+k_0^2)^2A-\mu A+\beta |A|^2A\big]\bar h,\qquad
+ E'=-2\|A_t\|_2^2.
+\]
+Thus \eqref{eq:flow} is minus one half of the real $L^2$ gradient. The Wirtinger normalization has no factor of one half in the evolution. Denote normalized averages by $\av{f}=V^{-1}\int f$, Fourier coefficients by $\widehat f_j=\av{f\bar e_j}$, and normalized $L^p$ norms by $|f|_p$. Write $\Q(u)=\sum_j\lambda_j|\widehat u_j|^2$.
+\begin{thm}\label{t:g}
+The intensity $M=\|A\|_2^2$ satisfies
+\[
+ M'=2\delta M-2V\Q(A)-2\beta\|A\|_4^4
+ \le 2\delta M-2\beta M^2/V.
+\]
+For positive initial mass $M_0$, the sharp upper envelope is
+\[
+ M(t)\le
+ \begin{cases}
+ M_0\e^{2\delta t}/[1+\beta M_0(\e^{2\delta t}-1)/(V\delta)],&\delta\ne0,\\
+ M_0/(1+2\beta M_0t/V),&\delta=0 .
+ \end{cases}
+\]
+For $\delta\le0$ the sole minimizer is zero. For $\delta>0$ every minimizer is $\rho\e^{i\theta}e_q$, $q\in S$, and the minimum is $-V\delta^2/(2\beta)$.
+\end{thm}
+\begin{proof}
+Pair the flow with $2A$ in the real inner product. Parseval and Jensen give the inequality. Logistic comparison gives the envelope, with zero initial data stationary. Below onset it decays exponentially, at onset as $t^{-1}$, and above onset its limit is $V\delta/\beta$. No convergence to that limit is asserted for arbitrary data.
+
+For $\delta\le0$, $E=V\Q(A)-\delta M+\beta\|A\|_4^4/2$. Above onset complete the square to get
+\begin{equation}\label{eq:excess}
+ E(A)+V\delta^2/(2\beta)=V\Q(A)+\tfrac{\beta}{2}\int_\Omega(|A|^2-\rho^2)^2 .
+\end{equation}
+The proposed waves attain equality. Any equality field is supported on the finite set $S$ and has constant modulus. If two or more coefficients are nonzero, choose a linear functional separating the support. Its extreme frequencies $j_+,j_-$ contribute the unique term $\widehat A_{j_+}\overline{\widehat A_{j_-}}$ at $j_+-j_-$ in $|A|^2$, a contradiction. This works even for ties between different radii. The same equality conditions in the mass estimate give the scalar logistic waves with arbitrary initial modulus.
+\end{proof}
+\head{Existence}
+For $d\le3$, $H^2$ is a Banach algebra and the Fourier semigroup has norm at most $\e^{\delta t}$ on $H^2$. Local contraction of the Duhamel map on a bounded ball follows from the cubic Lipschitz estimate. Its multiplier gains two derivatives at cost $O(1+t^{-1/2})$ on bounded time intervals, so iteration away from zero gives smoothness. Integrate dissipation from positive times and pass to zero by $H^2$ continuity. Energy controls the $H^2$ norm by quartic absorption and the fourth-order tail. This prevents finite-time blowup. In higher dimensions the differential statements assume regular solutions.
+\newpage
+\sect{Point evaluation and winding}
+Use $A=\rho u$. All subsequent barrier comparisons use
+\begin{equation}\label{eq:scale}
+ \F_\delta(u)=\frac{\beta}{V\delta^2}(E(A)-\min E)
+ =\Q(u)/\delta+W(u),\qquad W(u)=\tfrac12\av{(|u|^2-1)^2}.
+\end{equation}
+Write $\B=\beta B/(V\delta^2)$ and $\M_q=\beta C_q/(V\delta^2)$. Let $p=Pu$ be Fourier projection onto $S$, $h=u-p$, $g=\min_{j\notin S}\lambda_j>0$, $D=\#(S-S)$ and $K=\sum_{j\notin S}1/\lambda_j$. In dimensions below four, $K<\infty$.
+\begin{thm}\label{t:point}
+For $d\le3$, $B$ is attained and
+\[
+ \B\ \ge\ \min\left\{\tfrac12,\,
+ \left[\frac{2}{H+\sqrt{H^2+4K\delta}}\right]^2\right\},
+ \qquad H=D\big(\sqrt2+2\sqrt{2\delta/g}\big).
+\]
+Every solution in Theorem~\ref{t:g} starting with excess strictly below $B$ remains uniformly nonzero and preserves its vector of winding numbers for all future time.
+\end{thm}
+\begin{proof}
+Sublevels bound $|u|_4$ and $\Q(u)$, hence $H^2$ since $\lambda_j$ grows as $b|j|^4$. Weak compactness and compact embedding into $C^0$ preserve a point zero along a minimizing subsequence. The quadratic form is weakly lower semicontinuous. A minimum of zero would contradict Theorem~\ref{t:g}. The same argument separates a strictly lower sublevel from every point zero by a uniform modulus margin.
+
+For $f=\F_\delta(u)\le1/2$, Jensen gives $|p|_2\le |u|_2\le\sqrt2$ and $|h|_2\le\sqrt{\delta f/g}$. Each Fourier coefficient of $|p|^2-1$ is bounded by
+\[
+ \sqrt{2f}+(|u|_2+|p|_2)|h|_2\le H\sqrt f/D.
+\]
+Consequently $\||p|^2-1\|_\infty\le H\sqrt f$. Cauchy--Schwarz gives $\|h\|_\infty^2\le K\delta f$. At a zero, $1\le H\sqrt f+K\delta f$. Solve the quadratic. Energy descent and continuity into $C^0$ supply the nonvanishing homotopy on each fundamental loop.
+\end{proof}
+\head{Quantitative distance}
+Set $J=\sup_{j\notin S}(1+|j|^2)^2/\lambda_j$. In normalized Fourier norms, $\|h\|_{H^2}\le\sqrt{J\delta f}$. This also bounds $K$ by $J\sum_j(1+|j|^2)^{-2}$, displaying the embedding constant. In the shell, start with $r_0=H\sqrt f/D$. For each of at most $\#S-1$ steps, discard the smaller extreme coefficient. Its modulus is at most $\sqrt{r_i}$ by the unique extreme difference. The next coefficient bound is $r_{i+1}=r_i+2\sqrt{2r_i}+r_i$ by the $L^2$ product estimate. The last modulus differs from one by at most $r_{\rm last}$, using the constant coefficient. Thus a bound for the distance to a unit ground wave in $H^2$ is $\sqrt{J\delta f}+\max_{j\in S}(1+|j|^2)(\sum_i\sqrt{r_i}+r_{\rm last})$, summing over discards. The bound vanishes with $f$ even for degenerate shells.
+\newpage
+\sect{What changes in dimension four}
+\begin{thm}\label{t:cap}
+For smooth point-zero competitors $\B=0$ in $d\ge4$. For every fixed torus and every nonzero $q\in S$, in all dimensions,
+\[
+ \M_q\ \ge\ \min\{1/2,H^{-2}\}>0 .
+\]
+\end{thm}
+\begin{proof}
+In a coordinate ball let $u=e_q(1-\eta)$, with $0\le\eta\le1$ smooth and equal to one near the center. The ground wave is in the kernel of the shifted quadratic form. Hence $\Q(u)=\Q(e_q\eta)\le C\|\eta\|_{H^2}^2$ and $W(u)\le 2|\eta|_2^2$. For $d>4$ scale a fixed cutoff to radius $\epsilon$ at squared cost $O(\epsilon^{d-4})$.
+
+In $d=4$ use $\eta(r)=\chi(\log(r_0/r)/R)$ with smooth $\chi=0$ on $(-\infty,0]$, $\chi=1$ on $[1,\infty)$ and $0\le\chi\le1$. Extend across the origin by one. On the annulus
+\[
+ \Delta\eta=r^{-2}(\chi''/R^2-2\chi'/R).
+\]
+The squared Laplacian norm is $O(R^{-1})$ after changing variables. The lower derivatives vanish in $L^2$ by the exponential radial weight and bounded derivatives of $\chi$. This proves the assertion without taking point values of arbitrary $H^2$ equivalence classes.
+
+For a path between opposite waves, project it continuously onto $S$. If every cost were below the displayed bound, $\||p|^2-1\|_\infty<1$ throughout by the dimension-independent coefficient estimate. The projected path would join two different degrees without a zero. This contradicts homotopy invariance.
+\end{proof}
+\head{A Fourier construction}
+For $j=0,\dots,N-1$ average the characters with lattice indices in $[2^j,2^{j+1})^d$, and let $\eta_N$ be the mean of these $N$ block averages. Then $\eta_N(0)=1$, $|\eta_N|\le1$, and disjointness gives
+\[
+ \|\eta_N\|_{H^2}^2\le C N^{-2}\sum_{j<N}2^{(4-d)j}.
+\]
+Although this cutoff is complex, $\big||1-\eta_N|^2-1\big|\le3|\eta_N|$. This yields smooth competitors with $O(N^{-1})$ cost at $d=4$, and a single high block suffices above four. A positive coercive higher-order penalty controlling $H^s$ with $s>d/2$ and retaining nonzero minimizers restores the compactness proof. Merely asking for smooth test fields does not.
+\head{Endpoint topology}
+There is also a positive, possibly smaller, threshold ensuring that any two continuous zero-free endpoints of a low-energy path have identical windings, in all dimensions. Take $H\sqrt f<1/2$. Along each primitive coordinate direction of period $2\pi$ in lattice coordinates, Fubini gives at least one parallel loop with squared $H^1$ tail norm at most $C_\Lambda J\delta f$. Its uniform tail is bounded by the circle embedding constant times the square root. For small $f$ this is below $1/\sqrt2$, so $u$ and $p$ agree in degree on that loop. Parallel loops have equal degree for a continuous nonvanishing endpoint. Repeat for each generator. Intermediate zeros may occur in high dimension.
+
+\newpage
+\sect{An improved path and the onset exponent}
+For distinct $q,r\in S$ and $p=a e_q+c e_r$ one has
+\begin{equation}\label{eq:two}
+ W(p)=\tfrac12(|a|^2+|c|^2-1)^2+|a|^2|c|^2 .
+\end{equation}
+In particular, $a=1-s,c=s$ gives exactly $3s^2(1-s)^2$, with maximum $3/16$. The midpoint vanishes somewhere since a nontrivial character on the torus is surjective. For an improved path take
+\[
+ p_\theta=\sqrt z(\cos\theta\,e_q+\sin\theta\,e_r),\quad
+ w=\cos^2\theta\sin^2\theta,\quad z=(1+2w)^{-1},\quad 0\le\theta\le\pi/2 .
+\]
+Minimization in $z$ gives $W=w/(1+2w)$ with maximum $1/6$. Every path in this two-mode plane must meet equal moduli, where the value is at least $1/6$ by \eqref{eq:two}. This proves the restricted minimax result.
+
+\head{Strict improvement in the full space}
+For $r=-q$ the midpoint has $a=c=1/\sqrt3$. In the direction $-(e_{3q}+e_{-3q})$ the derivative of $\F_\delta$ is $-4/(3\sqrt3)$ there. The quadratic derivative vanishes by shell orthogonality. A smooth bump in $\theta$ around the unique maximum, with sufficiently small positive amplitude, decreases the maximum strictly by continuity and the gap on the compact complement. The perturbed midpoint still vanishes at $q\cdot x=\pi/2$. Thus $\M_q<1/6$ and $\B<1/6$ for every $\delta>0$ with $q\ne0$ in $S$. The case $S=\{0\}$ instead has the zero field as a competitor with cost $1/2$.
+
+\begin{prop}\label{t:limit}
+For fixed geometry, $b,k_0,\beta$ and $d\le3$,
+\[
+ \lim_{\delta\downarrow0}\B
+ =\min\{W(p):p\in\Ran P,\ p(0)=0\}>0 .
+\]
+For every dimension, $\M_q$ converges to the corresponding shell minimax of $W$. Hence each positive dimensional cost $B$ or $C_q$ in these statements has sharp exponent two in $\delta$.
+\end{prop}
+\begin{proof}
+Translate zeros to the origin. A bounded normalized cost forces $|p|_2$ bounded and $\|h\|_{H^2}=O(\sqrt\delta)$. In low dimensions this gives subsequential uniform convergence to a shell polynomial with a zero. The reverse bound uses the shell competitor. The finite-dimensional minimum exists by coercivity and is positive by constant-modulus rigidity.
+
+For paths in any dimension, use the pointwise tangent inequality
+\begin{equation}\label{eq:tangent}
+ W(p+h)\ge W(p)+2\Re\av{(|p|^2-1)\bar p h}-|h|_2^2 .
+\end{equation}
+It follows by convexity of $|z|^4$. On bounded sublevels, $(|p|^2-1)p$ is uniformly bounded since the shell is finite. Completing the square against $(g/\delta-1)|h|_2^2$ gives $\F_\delta\ge W(p)-O(\delta)$ uniformly. Project nearly optimal paths and use shell paths for the converse. Positivity follows also from Theorem~\ref{t:cap}.
+\end{proof}
+\newpage
+\sect{A single minimizing pair}
+\begin{thm}\label{t:pair}
+Suppose $S=\{q,-q\}$, $q\ne0$. For all sufficiently small positive $\delta$,
+\[
+ \M_q=\frac16-\frac{2\delta}{27\lambda_{3q}}+O(\delta^2).
+\]
+For $d\le3$ one has the exact equality $\B=\M_q$ throughout a sufficiently small right neighborhood of onset. The neighborhood may depend on the torus.
+\end{thm}
+\begin{proof}
+Let $L$ be the diagonal operator with entries $\lambda_j$, inverted only off $S$, and $R(p)=(I-P)(|p|^2-1)p$. On the shell ball $|p|_2\le 2$ solve
+\[
+ h=-\delta L^{-1}(I-P)\big[(|p+h|^2-1)(p+h)\big].
+\]
+Work in $H^s$ for fixed $s>d/2+2$. The inverse is bounded there and the product is continuous. On the unit ball in the complement, the right hand side maps into the ball and has Lipschitz constant $O(\delta)$ uniformly. The implicit function theorem (or differentiation of this contraction) gives a smooth map $h_\delta(p)=-\delta L^{-1}R(p)+O(\delta^2)$ with the expansion uniform through two derivatives in $p$. Indeed the derivative in $h$ of the equation moved to the left is identity plus an $O(\delta)$ operator, including at zero. Compactness of the parameter ball gives uniform Taylor remainders.
+
+For any other tail $h_\delta+v\in X$, inequality \eqref{eq:tangent} at $p+h_\delta$ and the tail equation give
+\begin{equation}\label{eq:conv}
+ \F_\delta(p+h_\delta+v)\ge G_\delta(p)+(1/\delta-1/g)\Q(v),
+ \qquad G_\delta(p)=\F_\delta(p+h_\delta).
+\end{equation}
+Thus the local construction is the unique global tail minimum for $\delta<g$. Expanding and using the two third harmonics gives, after translation and constant phase make $a,c\ge0$,
+\[
+ G_\delta(a e_q+c e_{-q})=W(p)
+ -\delta\frac{a^4c^2+a^2c^4}{\lambda_{3q}}+O_{C^2}(\delta^2).
+\]
+Only paths with peak below $1/2$ matter and these satisfy $|p|_2\le\sqrt2$. Write $a=\sqrt z\cos\theta,c=\sqrt z\sin\theta$. At zero parameter the radial minimum is $z=(1+2w)^{-1}$ with radial second derivative $1+2w\ge1$. On $[1/3,3/2]$ the perturbed critical point is unique for small $\delta$ and is smooth in $\theta$. Outside that interval in $[0,2]$ the unperturbed radial excess over its minimum has a uniform positive gap, so no lower branch is lost.
+
+The minimized function of $\theta$ is $C^2$-close to $w/(1+2w)$ and symmetric about $\pi/4$ by conjugation. Its unique maximum stays at $\pi/4$ by strict local concavity and the gap away from the maximum. The resulting path has the required endpoints, since pure waves already minimize the energy. Conversely every reversal crosses $|a|=|c|$ and hence costs at least this maximum. Evaluating the expansion at $a=c=1/\sqrt3$ incurs only $O(\delta^2)$ from the optimizing radial shift.
+\newpage
+It remains to control the point constraint. Denote the reduced maximum by $m_\delta$. A field costing less than $m_\delta$ has bounded $p$. If it also has a zero, then as $\delta\downarrow0$ compactness in the proof of Proposition~\ref{t:limit} forces $(a,c)\to(1/\sqrt3,1/\sqrt3)$, since equality in the shell point problem requires both moduli equal and optimal. This statement is by contradiction along arbitrary sequences of such competitors.
+
+Put $y=q\cdot x$. The fixed-point iteration preserves functions of $y$, real Fourier coefficients and odd harmonics. Swapping $a,c$ conjugates the solution. Thus the imaginary part of $h_\delta$ vanishes for $a=c$ and is bounded in sup norm by $C\delta|a-c|$ by the derivative estimate. At a zero of $p+h_\delta+v$, if $|\sin y|\ge1/2$, the imaginary part gives $\|v\|_\infty\ge |a-c|/4$ for small $\delta$. Otherwise the real part $(a+c)\cos y+O(\delta)$ is bounded away from zero, giving the same bound near equality. Since $\Q(v)\ge \|v\|_\infty^2/K$, equation \eqref{eq:conv} gives a penalty of at least $(1/\delta-1/g)(a-c)^2/(16K)$.
+
+By symmetry and bounded second derivatives, $G_\delta(a,c)\ge G_\delta((a+c)/2,(a+c)/2)-C'(a-c)^2\ge m_\delta-C'(a-c)^2$. The penalty dominates for small $\delta$. Hence no cheaper point zero exists. Conversely $\B\le\M_q$ by continuity in space and time for $d\le3$. Equivalently the balanced minimizing tail vanishes with the cosine at $y=\pi/2$, by the real even odd-harmonic expansion.
+\end{proof}
+\fig{onset}{\textbf{Figure 1.} Left, exact paths compared at the same coefficient ratio. Right, the peak from a relaxed one-dimensional string, with $b=\beta=k_0=1$ and circumference $2\pi$. Here $\lambda_{3q}=64$ and the limiting slope is $1/864$. The numerical string illustrates the asymptotic prediction.}
+
+\head{Scope of the equality}
+The smallness requirement in Theorem~\ref{t:pair} is qualitative. Its proof uses the fixed off-shell gap, the point-evaluation constant and the isolation of the minimizing pair. Uniformity under growth of the torus, limits with closing spectral gaps and extension to multiple resonant pairs do not follow. Indeed the next example shows that even with only a single pair, equality can fail as $\delta$ increases.
+\newpage
+\sect{A certified separation in three dimensions}
+\begin{thm}\label{t:strict}
+On the rectangular torus of periods $(2\pi,\pi,\pi)$ take $k_0=b=\beta=\mu=1$. Then $\mu_c=0$, $S=\{\pm(1,0,0)\}$, $g=1$ and
+\[
+ \B\le\frac{8095376448506327005948167780529}{50000000000000000000000000000000}
+ <\frac{33}{200}\le \M_{(1,0,0)} < \frac16 .
+\]
+Thus a point zero can be strictly cheaper than a change between opposite ground waves, even below the point-capacity threshold.
+\end{thm}
+\begin{proof}
+A continuous reversal crosses equal moduli of the two resonant coefficients. For cost below $1/2$ we have $|u|_2^2\le2$, so their common modulus $a$ satisfies $0\le x=a^2\le1$. Rephase and translate as above. By \eqref{eq:tangent}, $\Q(h)-|h|_2^2$ is nonnegative and costs at least $63$ times the squared norm of the two third harmonics. The linear term there has coefficients $a^3$. Completing squares bounds the crossing cost below by
+\[
+ \frac16+3(x-1/3)^2-\frac{2x^3}{63}\ \ge\ \frac{33}{200}.
+\]
+For example expand $x^3$ about $1/3$ and bound it above by $1/27+(x-1/3)/3+2(x-1/3)^2$ on $[0,1]$. The remaining quadratic has positive minimum after subtracting $33/200$.
+
+For the upper bound write $u=\sum_{m=(i,j,k)}c_m\exp(\mathrm{i}(ix_1+2jx_2+2kx_3))/D_0$ with integer numerators. Here the $\mathrm{i}$ outside the parentheses denotes the imaginary unit. The file \texttt{results/competitor.json} gives the 729 entries on $[-4,4]^3$ and $D_0=10^8$. Their sum is zero. Define $H_\ell=\sum_m c_m c_{m-\ell}-D_0^2{\bf1}_{\ell=0}$. Direct integer convolution gives the first fraction via
+\[
+ \F_1=\frac{\sum_m(i^2+4j^2+4k^2-1)^2 c_m^2}{D_0^2}+
+ \frac{\sum_\ell H_\ell^2}{2D_0^4}.
+\]
+The smaller certificate below suffices independently for strictness. The strict upper bound for the reversal follows from the perturbed path.
+\end{proof}
+\head{A short reproducible alternative}
+For $D_0=10^4$ give the same coefficient to every sign and permutation of the last two indices with $j^2+k^2=t$ in the table. All omitted coefficients vanish.
+\begin{center}
+\begin{tabular}{c|rrrrrrr}\toprule
+$t\backslash i$&$-3$&$-2$&$-1$&0&1&2&3\\\midrule
+0&$-33$&$-103$&$-4837$&$-858$&6652&$-85$&24\\
+1&0&$-12$&$-36$&$-65$&$-36$&$-12$&0\\
+2&0&0&$-9$&$-11$&$-9$&0&0\\\bottomrule
+\end{tabular}
+\end{center}
+The 39 entries give $103074208695053/625000000000000<33/200$. This alternative is checked using the Lean integer calculation and a second Python convolution.
+
+\newpage
+\sect{Expanding boxes and localized zeros}
+\begin{thm}\label{t:boxes}
+Fix $d\le3$, $b,\beta,k_0,\delta>0$. On rectangular tori with all lengths at least one, $0<c\le B\le C<\infty$, uniformly in the lengths, adjusting $\mu$ to keep $\delta$ fixed. On rings the same bounds hold for $C_q$ whenever $q\in S$ is nonzero.
+\end{thm}
+\begin{proof}
+Use total scaled cost $e=V\F_\delta(u)$. Since $\mu_c\le b k_0^4$, all minimizing frequencies are bounded, and for some fixed large $R$ one has $\lambda_j\ge c_0(1+|j|^2)^2$ outside $|j|\le R$. Split $u=v+w$ at this cutoff. Each unit frequency cube contains at most $C_d V$ lattice points by the lower length bound. Therefore
+\[
+ \|w\|_\infty^2\le\delta e\, V^{-1}\sum_{|j|>R}\lambda_j^{-1}\le C_1 e.
+\]
+Suppose $e\le1$. On each unit cube in the periodic extension, the $L^4$ norm of $u$ is uniformly bounded by $|u|^4\le 2+2(|u|^2-1)^2$ and bounded covering multiplicity. Thus $v$ is bounded locally in $L^4$ with the same uniformity. Choose a Schwartz kernel whose Euclidean Fourier transform is one on $|j|\le R$. Convolution on the extension reproduces $v$. Summing the derivative convolution over unit cubes by H\"older gives $\|\nabla v\|_\infty\le C_2$, independently of the lengths.
+
+At a zero $x_0$, $|u(x)|\le 2\sqrt{C_1e}+C_2|x-x_0|$. If $e$ approached zero, $|u|$ would stay below $1/2$ on a fixed ball of radius less than $1/4$, contradicting the defect integral. For the upper bound multiply a minimizing wave by $1-\eta$ with a fixed smooth cutoff in this ball, equal to one at its center. The quadratic cross term vanishes and all remaining costs are uniformly bounded.
+
+On a ring use coordinates $[0,L]$. Let $a$ be a smooth step from zero to one on $[0,1/8]$. Blend the two waves with weight $a(x)a(L-x)a(t-x)$ on the new wave, moving $t$ from zero to $L+1$. Then interpolate this weight to one. The weight is periodic and smooth at the seam, and all derivatives up to order two are uniformly bounded. Outside layers of bounded total length the local excess density is zero. This gives an $X$-continuous path of bounded total cost. The lower bound follows from the required zero.
+\end{proof}
+\head{Whole space}
+On $\R^d$ with a prescribed plane-wave background, $|q|=k_0$, consider smooth compact perturbations and the relative cost
+$\int (b|(\Delta+k_0^2)u|^2/\delta+(|u|^2-1)^2/2)$.
+A vanishing-cost sequence with a zero translated to the origin is bounded in $H^2(B_1)$ by the interior Laplacian estimate on $B_2$ and the local $L^4$ bound. Uniform convergence on a smaller closed ball would give a unit-modulus limit with a zero. A cutoff gives the upper bound. The point estimate survives on this background. The torus generators have no automatic whole-space counterparts.
+
+\newpage
+\sect{Which extensions survive?}
+\head{Conservative cubic--quintic equation}
+For a sufficiently regular Hamiltonian flow conserving mass and
+\[
+ H_{\rm cq}=\int_\Omega |(\Delta+k_0^2)\psi|^2-\tfrac{\beta_H}{2}|\psi|^4+
+ \tfrac{\gamma}{3}|\psi|^6,\qquad \beta_H,\gamma>0,
+\]
+put $b=1$, $s=|\psi|^2$, $m=\av{s}>0$. Subtract the energy of $\sqrt m\,e_q$ for $q\in S$. Because the tangent term integrates to zero,
+\[
+ (H_{\rm cq}-H_{\rm plane})/V=\Q(\psi)+
+ \av{(s-m)^2\big[\gamma(s+2m)/3-\beta_H/2\big]} .
+\]
+If $m\ge3\beta_H/(4\gamma)$ this is nonnegative. At equality of the parameter bound the integrand allows $s=0$ or $m$, but its mean constraint still forces $s=m$ almost everywhere for a ground state. The shell argument applies. Bounded energy controls $H^2$ by fixed mass and a lower bound on the polynomial. Thus the compactness proof gives a positive point barrier for $d\le3$ at fixed mass. In higher dimensions normalize the smooth cutoffs to fixed mass. Their normalization factors approach one and their bounded polynomial defects tend to zero. The barrier is then zero. No relaxation to the ground state follows from conservation.
+
+\head{Localized waves}
+A finite-mass $H^2$ field on $\R^d$, $d\le3$, decays uniformly at infinity by uniform continuity and integrability. Approximation by compactly supported smooth fields, rescaled to restore mass, costs arbitrarily little extra energy. Consequently the unrestricted point condition has zero excess above a localized infimum. Orbital stability could protect a particular moving contour if a reference orbit has a positive modulus margin there and tracking is continuous. This requires independent dynamical estimates \cite{sol}.
+
+\head{Reconnection in the scoped problem GC204}
+In the unit three-ball with trace one, set $K=\int|\nabla u|^2$, $P=\int(1-|u|^2)^2/\epsilon^2$ as in \cite{registry}. Extend $v=u-1$ by zero. For $0<r\le1$ let $u_r(x)=1+v(x/r)$ and $u_0=1$. This path is continuous in $H^1$ by density and the dilation norm formulas, including at zero. Its energy is $rK+r^3P$. Join either endpoint to one and reverse the second path. The maximum equals the larger endpoint energy. Thus the requested excess is exactly zero for every allowed pair. Smooth examples are obtained from tubular defining functions of links, as detailed in the proof supplement. This compression permits singular events and loss of the links. A second derivative would scale in squared norm as $r^{-1}$ even for smooth gluing. A fourth-order reconnection threshold is open. Dynamical constructions such as \cite{vortex} address a different question.
+
+\newpage
+\sect{Metastability, noise and gain}
+\head{Discrete stationary levels}
+For $j$ with $\sigma_j=\delta-\lambda_j>0$ the wave $\sqrt{\sigma_j/\beta}\,e_j$ is stationary and has excess $V(\delta^2-\sigma_j^2)/(2\beta)$. At fixed parameters there are finitely many such frequencies. In the co-rotating variable $\sqrt{\sigma_j/\beta}+v$, the quadratic term per volume is
+\[
+ \sum_\ell(\lambda_{j+\ell}-\lambda_j)|\widehat v_\ell|^2+
+ 2\sigma_j\av{(\Re v)^2}.
+\]
+The constant imaginary direction is phase. Each pair $\ell,-\ell$ with $\ell\ne0$ yields the block on $(\widehat v_\ell,\overline{\widehat v_{-\ell}})$
+\[
+ \begin{pmatrix}
+ \lambda_{j+\ell}-\lambda_j+\sigma_j & \sigma_j\\
+ \sigma_j & \lambda_{j-\ell}-\lambda_j+\sigma_j
+ \end{pmatrix}.
+\]
+Positivity of every block gives a strict local minimum modulo phase for $d\le3$. The tail grows quartically, the remaining spectrum is finite, and the Taylor remainder is $O(\|v\|_{H^2}^3)$ locally. Rotate phase so the constant imaginary perturbation vanishes. On the $2\pi$ ring set $b=\beta=1$, $k_0^2=0.49$ and $\delta=0.12$. Then $\lambda_0=0$, $\lambda_1=0.02$, $\lambda_2=12.08$. For $j=1$ the first block has diagonal $(12.16,0.08)$ and off-diagonal $0.10$. All higher blocks have diagonals at least $0.10$, with at least one strict. This gives distinct strict levels for the ground and wound patterns, with a phase degeneracy at each. Other winding classes need not admit stationary plane waves.
+
+\head{A noise normalization check}
+For a finite Fourier truncation in real orthonormal coordinates with isotropic noise $\sqrt\varepsilon\,dW$, the quadratic action along an absolutely continuous path is
+\[
+ I=\tfrac12\int|\dot z+\nabla E/2|^2dt
+ = E(z_T)-E(z_0)+\tfrac12\int|\dot z-\nabla E/2|^2dt.
+\]
+Stopping at the maximum bounds the action below by the energy climb. Equality up to a saddle needs an accessible reversed descent. The continuous phase symmetry, competing saddles, choice of covariance and infinite-dimensional limit preclude inferring an escape prefactor from $B$ alone \cite{noise}.
+
+\head{Propagation and correction}
+Sampling the linearization at zero every $\tau>0$ gives multipliers $\exp(\tau(\delta-\lambda_j))$ with largest gain $\exp(\tau\delta)$. If a scalar recursion has positive multiplier $p-c$, then identifying it with this largest gain exactly matches the contraction threshold. The identification is a choice. For signed gains use $|p-c|$, and $p-c=-2$ already rules out a one-sided comparison. No correspondence of the nonlinear terms or empirical systems follows.
+
+
+\newpage
+\sect{Numerical checks and limitations}
+Use $b=\beta=k_0=1$, $\delta=1$ unless varied, with periods $2\pi L$ and transverse periods $\pi$. Ground-wave and path calculations use $L=1$. Fourier collocation and finite elements were run independently. The real-gradient identity and the segment formula agree within $10^{-12}$ on the tested Fourier grids. Cubic Hermite interpolation in one dimension uses seven-point Gaussian integration. In dimensions two and three the mixed piecewise-linear method computes the Laplacian by the mass-matrix solve and uses nodal potential quadrature. These discrete energies need not be continuum upper bounds.
+\fig{capacity}{\textbf{Figure 2.} Left, localized initialization in three dimensions compared with a rigorous lower bound on reversal. Right, radial quadrature of the four-dimensional cutoff including the inner ball. The dashed guide shows inverse logarithmic scaling.}
+
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Grid & Resolution & Point cost & Ground excess\\\midrule
+Tetrahedra &12&0.1631021&$5.08\,10^{-4}$\\
+&16&0.1619068&$1.63\,10^{-4}$\\
+&20&0.1612041&$6.70\,10^{-5}$\\
+Fourier &25&0.1597436&\textit{unreported}\\
+&33&0.1594203&\textit{unreported}\\
+&41&0.1592199&\textit{unreported}\\\bottomrule
+\end{tabular}
+\end{center}
+In this table the cost uses normalization \eqref{eq:scale} and a zero at a grid vertex. The ground-wave Fourier checks were performed separately at resolutions $9,15,23$ in three dimensions. The two discretizations indicate a lower branch than the symmetric stationary profile. Neither implies that a particular solver reached a global constrained minimum. The rational Fourier series in Theorem~\ref{t:strict} independently proves separation.
+
+At $\delta=1/2$ and $1/8$, the three fine Fourier grids instead converged from a hole to the same values as the one-dimensional string to the reported precision. These runs cannot locate a bifurcation. In four dimensions the radial computation resolves logarithmic scales without meshing an exponentially small core. It tests a competitor family only.
+\newpage
+\sect{Dynamics and transition paths}
+\fig{refinement}{\textbf{Figure 3.} Left, fixed-grid splitting errors under step doubling. Right, two initial guesses for point-constrained minimization. The odd profile retains a cost proportional to box length, while a local hole permits a lower cost on large rings.}
+
+Time stepping used linear half-steps and the exact local cubic damping map. Over $0\le t\le0.5$ all sampled loop degrees were conserved to within $7\,10^{-16}$ and no sampled energy increase was detected. Initial excesses need not lie below the analytic threshold. These are short-time checks of perturbed waves, with no claim of a discrete energy theorem.
+
+For reversal we evolved strings of real Fourier coefficients with fixed endpoints, semi-implicit treatment of the linear term and arclength redistribution, following the general phase-slip strategy of \cite{string}. Increasing the cutoff from 5 to 13 and the number of images from 31 to 121 at $\delta=1$ yielded peak $0.16551836127$. The maximum normal residual fell from $0.00442$ to $0.00110$, while the midpoint residual was below $10^{-9}$. The symmetry restriction and the nonzero residual prevent an exact minimax inference. With $121$ images at $\delta=1/64$, $(1/6-\mathrm{peak})/\delta=0.0011572661$ compared with $1/864=0.0011574074\ldots$.
+
+\head{Conclusion}
+On a fixed box in low dimension, dissipation below a positive threshold supplies the amplitude margin needed for winding conservation. Dimension four removes this pointwise implication. An independent projection argument keeps distinct ground-wave windings separated in energy. The equality near onset and strict separation away from onset explain why a zero-constrained optimization cannot generally substitute for a transition calculation.
+
+\head{Reproducibility and proof status}
+The accompanying numerical report describes dependency revisions, mesh families, tests and competing stationary points. The Lean module checks algebraic reductions, topological implications with explicit inputs, and an integer certificate. Compact embeddings, Fourier reconstruction, the reduced minimization argument and the PDE estimates are written proofs. This manuscript is a research draft. Neither independent peer review nor an exhaustive priority search is claimed.
+\newpage
+\sect{Relation to prior work}
+Complex Swift--Hohenberg studies already address finite-wavenumber selection, defects, coarsening and wave stability \cite{sh1,sh2}. Superconducting rings and strips give well-developed phase-slip examples \cite{ring,string}. Polyharmonic capacity explains the fourth-order point threshold \cite{cap}. The present comparison fixes both the point constraint and the unrestricted path space, then asks when they give identical costs. We have not established publication priority for this comparison. The accompanying novelty audit separates sources, transferable methods and unresolved comparisons.
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt}
+\bibitem{reyes} R. J. Reyes. \emph{The Geometry of Resonance}. 2025. \href{https://doi.org/10.5281/zenodo.15644222}{doi:10.5281/zenodo.15644222}.
+\bibitem{registry} R. J. Reyes. \emph{Mathematical manuscripts and scoped problem repository}. E13, E61, GC204, GC209, GC248. \href{https://github.com/rickyjreyes/math/tree/b59519cbaa8936bee3f3184973503e2cf151aff9}{Source snapshot b59519c}.
+\bibitem{dim} R. J. Reyes. \emph{Hard Upper Bound on Spatial Dimensionality in Wave Confinement Theory}. 2025. \href{https://doi.org/10.5281/zenodo.17081283}{doi:10.5281/zenodo.17081283}.
+\bibitem{sh1} \emph{Faceting and coarsening dynamics in the complex Swift--Hohenberg equation}. Phys. Rev. E 80, 046221 (2009). \href{https://doi.org/10.1103/PhysRevE.80.046221}{doi:10.1103/PhysRevE.80.046221}.
+\bibitem{sh2} \emph{Traveling waves and defects in the complex Swift--Hohenberg equation}. Phys. Rev. E 84, 056203 (2011). \href{https://doi.org/10.1103/PhysRevE.84.056203}{doi:10.1103/PhysRevE.84.056203}.
+\bibitem{ring} \emph{Deterministic phase slips in mesoscopic superconducting rings}. Nat. Commun. 7, 13551 (2016). \href{https://doi.org/10.1038/ncomms13551}{doi:10.1038/ncomms13551}.
+\bibitem{string} C. Qiu and T. Qian. \emph{Numerical study of the phase slip in two-dimensional superconducting strips}. Phys. Rev. B 77, 174517 (2008). \href{https://doi.org/10.1103/PhysRevB.77.174517}{doi:10.1103/PhysRevB.77.174517}.
+\bibitem{cap} V. Felli and G. Romani. \emph{Perturbed eigenvalues of polyharmonic operators in domains with small holes}. \href{https://arxiv.org/abs/2210.06360}{arXiv:2210.06360}.
+\bibitem{sol} D. Bonheure et al. \emph{Orbitally stable standing waves of a mixed dispersion nonlinear Schr\"odinger equation}. \href{https://doi.org/10.1137/17M1154138}{doi:10.1137/17M1154138}.
+\bibitem{vortex} A. Enciso and D. Peralta-Salas. \emph{Approximation theorems for the Schr\"odinger equation and quantum vortex reconnection}. \href{https://doi.org/10.1007/s00220-021-04177-w}{doi:10.1007/s00220-021-04177-w}.
+\bibitem{noise} N. Berglund and B. Gentz. \emph{The Eyring--Kramers law for potentials with nonquadratic saddles}. \href{https://arxiv.org/abs/0807.1681}{arXiv:0807.1681}.
+\end{thebibliography}\endgroup
+\end{document}
