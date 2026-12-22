@@ -1,0 +1,34 @@
+repo	path	commit	date	text_blob_if_retrieved
+geometry_of_resonance	EQUATIONS.md	bab97a47b29e4279ba508c90e6c8eda7e4f0d847	2026-10-15T00:45:26Z	25c9057a90f4af2b0a3d514c35a6c2b9cb03b37d
+geometry_of_resonance	EQUATIONS.md	f925c770737e1b81f8d788db8d42cf82fedbde37	2026-06-04T06:43:39Z	4626f4db0851dde22304427496a78698125b5018
+geometry_of_resonance	EQUATIONS.md	9c903fb109f600db5c09f9aaddab0a4940cc894e	2025-12-29T22:07:00Z	60d3791e88de11992bfabfa3d970f6b4c396b45d
+geometry_of_resonance	EQUATIONS.md	d770e4a89c89046b1295517ac66d27b1ea8dfa03	2025-12-29T22:04:36Z	a66f868c12c44f2579251d440e52b6b18a4f91cf
+geometry_of_resonance	EQUATIONS.md	7dfea8d4e4d007ddbfd5f0b3d3b3d5aa2024f00a	2025-12-29T21:53:38Z	8cacb19930d450645d9995380d2790a759bd105d
+geometry_of_resonance	EQUATIONS.md	2c63ebb64984258218558042da8bc3d3790a7c7a	2025-12-29T19:23:37Z	0f1eed7b482a2441b3b7980be3cb55a8dcd1eb15
+geometry_of_resonance	EQUATIONS.md	66c6a07b6f8625989911af96345366b12fe952f0	2025-12-29T19:12:32Z	a06a3cbbf8b52de1a10bec06a098b561b5922b2b
+geometry_of_resonance	EQUATIONS.md	e8fd9d5e9c600217a553f16a496eeca03f9a652b	2025-12-20T01:42:28Z	6b739468b1396d68615ca6f20b53a52ff84a50cd
+geometry_of_resonance	EQUATIONS.md	51038fa30c68da163b0fd7487ddfd585361aaa54	2025-12-20T00:54:08Z	c5e0451594a6268e59aa7ea277d013f4f115f159
+geometry_of_resonance	MASTER_EQUATIONS.md	bab97a47b29e4279ba508c90e6c8eda7e4f0d847	2026-10-15T00:45:26Z	7ead13e0daa8420b4d1d15677e2e27793a91d753
+geometry_of_resonance	MASTER_EQUATIONS.md	9528dcbcfc2f0703890b02c8ed039e22b2920c6e	2025-12-29T21:58:08Z	72e5d92904030aff1a081addb5c08f4a59dee09c
+geometry_of_resonance	MASTER_EQUATIONS.md	2c63ebb64984258218558042da8bc3d3790a7c7a	2025-12-29T19:23:37Z	78f9d58c28154f99a4f3ae8b9aa4ea345dd9abe3
+geometry_of_resonance	MASTER_EQUATIONS.md	e8fd9d5e9c600217a553f16a496eeca03f9a652b	2025-12-20T01:42:28Z	9c23b489539d933a5461b6cfd99a39244d1e2e0d
+geometry_of_resonance	MASTER_EQUATIONS.md	51038fa30c68da163b0fd7487ddfd585361aaa54	2025-12-20T00:54:08Z	fdc7b964e24afbe7504f9904ee4005f13fd373ca
+geometry_of_resonance	Papers/Reyes - 2025 - Rest Energy from Density-Weighted Loop Curvature A Covariant Locking Principle.pdf	8b9ed7934e23cfe14c1a76ed749fb2efeb333527	2026-06-04T07:26:32Z	-
+geometry_of_resonance	Papers/Reyes - 2025 - Rest Energy from Density-Weighted Loop Curvature A Covariant Locking Principle.pdf	f925c770737e1b81f8d788db8d42cf82fedbde37	2026-06-04T06:43:39Z	-
+geometry_of_resonance	Papers/Reyes - 2025 - Wave Confinement Theory Predicts the Koide Mass Relation A Curvature–Harmonic Origin of Fermion Mas.pdf	f925c770737e1b81f8d788db8d42cf82fedbde37	2026-06-04T06:43:39Z	-
+geometry_of_resonance	Papers/Reyes - 2026 - Log-Spectral Structure and Koide-Like Winding Geometry in Open-Data B⁰ → K⁰ μ⁺μ⁻ Candidate Spectra.pdf	f925c770737e1b81f8d788db8d42cf82fedbde37	2026-06-04T06:43:39Z	-
+geometry_of_resonance	Papers/Reyes - 2026 - Logarithmic Curvature Flow, Filament Localization, and the Geometric Origin of the Lepton Mass Spect.pdf	f925c770737e1b81f8d788db8d42cf82fedbde37	2026-06-04T06:43:39Z	-
+geometry_of_resonance	lean/ReleaseProofs/R25_ScaleWinding.lean	b89fa04d8ff1ea01988c301e18ad3eda56dc6954	2026-10-28T03:01:58Z	0a0c72b2946b3272531982f20937fe18752c2f0a
+geometry_of_resonance	lean/ReleaseProofs/R25_ScaleWinding.lean	9bf85c3bfbf28f7f6a85d910d558dcab8f77f27d	2026-10-28T02:54:26Z	8432ad694cccca2d3ab9052ce2663197905ed02b
+mass	lean/ReleaseProofs/R14_Koide.lean	67625e616c3a7b6cd0dd090d15a35505d7a827f5	2026-10-28T03:04:08Z	fcb7d443d5e014b3b27168fba7fc02f4d992a010
+mass	lean/ReleaseProofs/R14_Koide.lean	92fe334e131c79b8993579230cd68f536fa28105	2026-10-28T02:55:19Z	a4dcf962714975c4d318dae11df3c4850edc83e8
+mass	lean/ReleaseProofs/R16_LogCurvature.lean	b879f5c800062001e868a86349183064c66f8498	2026-10-28T02:55:22Z	058bafcf11fa9566c252287dbe76f4835d6ea525
+dimension	lean/ReleaseProofs/R26_Filaments.lean	f862c4d9d05f0914e9cf62d5a0035af6f0f5644a	2026-11-08T20:48:26Z	a16f194a0260bbc55a65e18c5a21aa1b4d44b467
+wct-lean	EQUATIONS.md	5858938f394b26d18aace3cf1feb60b7d1d31137	2026-06-26T23:59:57Z	5fc2b69750dfc40a39c4e1c6bfc2bb0cdad450f4
+wct-lean	EQUATIONS.md	3039c39d4c85ab5bb9ca211a255d844ba874ee40	2026-02-02T20:40:24Z	9ae04051820b51fa3773c04ce27cae2c5a2b7a0c
+wct-lean	MASTER_EQUATIONS.md	5858938f394b26d18aace3cf1feb60b7d1d31137	2026-06-26T23:59:57Z	72e5d92904030aff1a081addb5c08f4a59dee09c
+wct-lean	MASTER_EQUATIONS.md	3039c39d4c85ab5bb9ca211a255d844ba874ee40	2026-02-02T20:40:24Z	7d4a870582d59e6c5c59e71636761e7a5b6c3caf
+wct-lean	WCTLean/Models/FormalUpgrades.lean	c5fa538852513adf126e8555338ba4806c7d64c6	2026-09-11T23:06:51Z	02b703059c48a6f13298343dd8b6268792eda076
+wct-lean	WCTLean/Models/FormalUpgrades.lean	863d85067446e0af8e4835c30344133a06b45256	2026-09-11T23:03:00Z	67574b68b873bb085509af9684ed0752054961b8
+wct-lean	WCTLean/Models/LogFlow.lean	3e077ad2c3bc0f5b4d5fa2b26ee341ff16ca73bc	2026-06-29T23:20:55Z	6d963468dce9a6b5e092882bdd98cd1832112ce6
+wct-lean	WCTLean/Models/LogFlow.lean	0c2bcaa36aaf620b2a803f6120f586576db1cf10	2026-06-27T07:17:39Z	c32cbc6d24f662201ade7534490d371764aeaa16

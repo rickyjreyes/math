@@ -1,0 +1,14 @@
+Symbolic checks passed
+R16 normalized 1.22474487139 30.9924833557
+R16 fractional 1.41421356237 18.1294405673
+R14 Eq6 normalized 1.65831239518 12.4222610609
+R14 Eq6 fractional 2.2360679775 7.80792506332
+Koide geometric 22.9564392374 2.00510223611
+adjacent supremum 1.58113883008 13.7143923618
+adjacent triple maximum 1.29099444874 24.6001179849
+adjacent triple next 1.18321595662 37.3474220059
+Q012 at eta=1 0.34204919199620815 formal eta at 2/3 49.24154912177809
+Retrospective comparisons
+Fe II step 1.2221000558845319 implied x if zero reference 0.49352854659297596 minimum eta for one adjacent step 0.40383644875604696
+GWTC step 1.911237738099027 implied x if zero reference 2.6528296915338854 minimum eta for one adjacent step 1.3880165918932028
+Fe difference in grid increments 10.500428856691588
