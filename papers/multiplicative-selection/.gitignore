@@ -1,0 +1,7 @@
+__pycache__/
+*.npz
+results/*[0-9].csv
+*.log
+*.aux
+*.out
+.venv/

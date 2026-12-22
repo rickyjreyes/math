@@ -4,7 +4,7 @@ namespace ReyesMath.MultiplicativeSelection
 
 -- Integral identity after division of each virial by its positive inverse size.
 theorem dilation_bound (A B C K u v j₁ j₂ : ℝ)
-    (ha : 0 < A) (hc : 0 < C) (hu : 0 < u) (hv : u ≤ v)
+    (hc : 0 < C) (hu : 0 < u) (hv : u ≤ v)
     (h₁ : 4*A*u^2+C*u+j₁ = B) (h₂ : 4*A*v^2+2*C*v+j₂ = B)
     (hi : j₁ ≤ 4*K*u^2) (hj : 0 ≤ j₂) :
     A * ((v/u)^2-1) < K := by
@@ -24,7 +24,7 @@ theorem quotient_derivative (x : ℝ) (hx : 0 ≤ x) :
     4/(1+x)-3*x/(1+x)^2 = (x+4)/(1+x)^2 := by
   have h : 0 < 1+x := by positivity
   field_simp
-  <;> ring
+  ring
 
 -- Markov transition observables are exact differences of vertex labels.
 theorem telescoping (x : ℕ → ℝ) (n : ℕ) :
