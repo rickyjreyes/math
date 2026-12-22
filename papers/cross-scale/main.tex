@@ -1,0 +1,251 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.95in,headheight=15pt,headsep=17pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\definecolor{ink}{HTML}{193850}
+\definecolor{sea}{HTML}{057A70}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{R. J. Reyes \quad / \quad Spectral recurrence across scales}}
+\fancyhead[R]{\small\textcolor{sea}{Research draft}}
+\fancyfoot[L]{\footnotesize Fe II \quad / \quad GWTC \quad / \quad Wave Confinement Theory}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\secx}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\hd}[1]{\par\smallskip{\bfseries\color{sea}#1.}\enspace}
+\newcommand{\fig}[2]{\begin{center}\includegraphics[width=.96\linewidth]{#1.pdf}\end{center}\vspace{-4pt}{\small #2\par}}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\ka}{k_{\rm A}}\newcommand{\kg}{k_{\rm G}}
+\newcommand{\ii}{\mathrm i}
+\newtheorem{prop}{Proposition}
+\raggedbottom
+\hypersetup{pdftitle={Can a common confinement law predict atomic and gravitational log frequencies?},pdfauthor={Richard J. Reyes}}
+\begin{document}
+\thispagestyle{empty}
+{\sffamily\small\color{sea}WAVE CONFINEMENT THEORY \quad / \quad CROSS-SCALE INVESTIGATION\par}
+\vspace{9pt}
+{\LARGE\bfseries\color{ink}\raggedright Can a common confinement law predict atomic and gravitational log frequencies?\par}
+\vspace{7pt}
+{\large Richard J. Reyes}\quad Independent Researcher\\
+\href{https://orcid.org/0009-0005-5975-8718}{ORCID 0009-0005-5975-8718}\quad December 22, 2026\quad Research draft
+\par{\color{sea}\rule{\linewidth}{.8pt}}
+\hd{Abstract}
+We test whether a common finite-wavelength field predicts the frequencies of reported log-periodic features in a catalogue of 9,447 Fe II lines and in source-frame chirp masses. We derive the observable transfer of a dilation eigenmode, its attenuation under random scale mixing and a necessary spectral-window condition. With unknown observation exponents the common model spans every pair of positive frequencies. With unit exponents the nearest periodic modes of the measured spans require disjoint carrier intervals. A scale-invariant radial extension also fails to fix the observed pair. An independent numerical-relativity input gives a conditional merger step with log frequency 9.7632, sensitive to mass ratio and spin. A secondary Fe II component at 9.7 has a conditional score exceeded in 1,430 of 8,192 correlated simulations. No common physical generator or independently predicted pair is identified. The result narrows the admissible mechanisms and provides a prospective test gate.
+
+\secx{What would constitute a prediction?}
+For $x>0$ write $y=\ln(x/x_0)$ and $\theta=ky+\phi$. Recurrence of the complex phase at $\lambda x$ is equivalent to $k\ln\lambda=2\pi n$. With positive orientation the fundamental ratio is $\exp(2\pi/k)$. This is the downstream scale-winding relation in Reyes \cite{r25}. It becomes predictive only when a mode, a sector and a physical interval are fixed independently.
+
+We require a single field model, independent boundary data and observation laws for atomic line counts and detected binaries. The two reported frequencies are comparison targets. No parameter extracted from one target is credited as a first-principles prediction of the other. The published tests \cite{nist,gwtc} remain intact. All transfers explored here are retrospective.
+
+The proposed fifteen-decade separation is motivation. A transition wavelength, an orbital radius, a binary separation and a horizon radius are different quantities. Neither catalogue measures the radius of a common confined field. Our tests are invariant under changes of measurement units and assume no particular length ratio.
+
+\newpage
+\secx{From spatial dynamics to a log spectrum}
+For the variational phase-flux amplitude equation in Reyes \cite{pff,math}, $b,\beta>0$,
+\[
+ A_t=(r-a\Delta-b\Delta^2)A-\beta|A|^2A,\qquad
+ \sigma(q)=r+a q^2-bq^4=\mu-b(q^2-K^2)^2 ,
+\]
+where $a>0$, $K^2=a/(2b)$ and $\mu=r+a^2/(4b)$. The unbounded spatial dispersion selects an inverse length. The exact amplitude pole of the corrected action \cite{geo} instead minimizes a squared oscillation frequency. In its notation
+\[
+ q_{\min}=\frac{G-a_0\sqrt{(G^2+B s^2)/(a_0^2+B)}}{B}
+\]
+is a squared momentum in the admissible regime and depends on coefficients. Neither result gives a dimensionless log frequency. An imposed spatial phase $Kr$ at $r=r_0e^y$ has derivative $Kr_0e^y$ in $y$, which is not constant.
+
+\hd{An actual radial reduction}
+On a three-dimensional angular channel with $J=\ell(\ell+1)$ and $D=\partial_y$,
+\[
+ \Delta=r^{-2}(D^2+D-J),\quad
+ \Delta^2=r^{-4}[(D-2)^2+(D-2)-J](D^2+D-J).
+\]
+Distinct radial powers prevent translation invariance of the original constant-coefficient mixture in $y$. Acting on $r^s$ gives three powers $r^s,r^{s-2},r^{s-4}$. For a nonreal exponent the Laplacian coefficient $s(s+1)-J$ cannot vanish. Thus no exact single complex power solves the homogeneous linear eigenproblem on an open shell with $a,b>0$. A finite log wave packet, a weighted operator or additional interactions could evade this argument.
+
+\hd{A stronger test under deliberately favorable weights}
+Set $\psi=r^{1/2}u(y)Y_{\ell m}$ with a unit angular harmonic. The integrated biharmonic term becomes
+$\int |(D^2+2D+3/4-J)u|^2dy$.
+Consider adding a scale-invariant compression $-\alpha\int |Du|^2dy$ and a constant quadratic shift. This auxiliary extension grants the desired symmetry. Its quadratic Fourier symbol up to the shift is
+\[
+ P_J(k)=(3/4-J-k^2)^2+(4-\alpha)k^2,\qquad
+ k_*^2=\max(0,\alpha/2-5/4-J).
+\]
+When both channels are active and the observable slopes have unit magnitude, a common $\alpha$ requires $\ka^2-\kg^2=J_{\rm G}-J_{\rm A}$. The central values give $887.26152$, outside the exact even-integer set. The sign is impossible if the gravitational channel is a monopole. This arithmetic comparison has no statistical exclusion strength by itself. The measured peaks are uncertain, the channels unspecified and the extra weight unproved. In the original functional the ordinary gradient term retains a radial factor $r^2$ after this substitution.
+
+\newpage
+\secx{Selection, winding and the observable}
+Assume provisionally that the amplitude equation acts directly on log length $y$ with period $L$. Periodicity of a nonzero single mode gives $e^{iqL}=1$ and hence $q_n=2\pi n/L$. More generally a continuous nonvanishing phase has a lift on the interval. The endpoint mismatch is $2\pi n$. Only a constant gradient identifies this quotient with the local frequency. Minimizing a weighted phase mismatch $\int w(\chi'-g)^2$ at fixed winding gives
+\[
+ E_n^{\min}=(2\pi n-\textstyle\int g)^2/\textstyle\int w^{-1}.
+\]
+Cauchy--Schwarz gives the bound, with equality for $\chi'-g$ proportional to $w^{-1}$. This selects the integer nearest $\int g/(2\pi)$ if the weight and target are fixed and sectors can equilibrate. It does not supply the target circulation.
+
+\begin{prop}
+For $n\ge1$ the mode $n$ maximizes growth precisely when
+\[
+ (q_{n-1}^2+q_n^2)/2\le K^2\le(q_n^2+q_{n+1}^2)/2 .
+\]
+If the maximum $s$ is positive, a wave of modulus $\sqrt{s/\beta}$ at that frequency minimizes the full energy. For a fixed periodic interval its orbit under phase rotations is Lyapunov stable in $H^2$ for the dissipative flow.
+\end{prop}
+\begin{proof}
+Growth decreases with distance of $q_n^2$ from $K^2$. Only adjacent squared frequencies bound the cell. With normalized Fourier coefficients, the energy per length above the minimum is
+\[
+ \sum_j(s-\sigma(q_j))|\widehat A_j|^2+
+ \tfrac{\beta}{2}\left\langle (|A|^2-s/\beta)^2\right\rangle .
+\]
+An equality field has finite spectral support and constant modulus. Two extreme nonzero coefficients would yield a nonzero extreme difference in $|A|^2$. Hence there is just one. Any minimizing sequence converges along a subsequence in $H^2$ since the off-shell weights grow quartically and the finite projection is bounded. The phase circles are finitely many and separated. Dissipation therefore traps nearby data in the same small neighborhood by continuity. In one dimension local existence follows by the semigroup contraction in the $H^2$ algebra. Energy bounds the $H^2$ norm by quartic absorption, giving global continuation.
+\end{proof}
+\hd{A detector obstruction}
+A pure minimizer has constant intensity. Every local phase-invariant expression built from this wave and its derivatives is constant by translation combined with a phase rotation. Even a selected mode therefore need not appear in a count spectrum. A coherent background $A_0$ yields a cross term $2\Re(\bar A_0 A)$, as in the conditional response of \cite{geo}. Two opposite waves yield a beat at $2q$. Both require independently justified preparation and coupling.
+
+\newpage
+\secx{Transfer and identifiability}
+Let $s$ now denote a latent log scale. For a Fourier component of a rate density on that scale, consider a response $y=c+p s+\xi$, $p\ne0$, with independent error of density $h$. A change of variables gives
+\[
+ \int e^{iKs} h(y-c-ps)\,ds=
+ |p|^{-1}e^{iK(y-c)/p}\widehat h(K/p),\qquad
+ \widehat h(t)=\int e^{-itv}h(v)\,dv .
+\]
+This holds on the whole line for the bounded test harmonic. On finite support or with scale-dependent selection the integral is truncated or weighted and harmonics mix. For deterministic smooth maps constant transfer requires $\theta'(s)=k y'(s)$ throughout the active interval. With $\theta'=K$ this forces an affine log map. For $x=C r^p$ the invariant is $|p|k=|K|$. A shift of units rotates phase and leaves $k$ unchanged.
+
+\begin{prop}
+With a common positive carrier and two unrestricted positive observation slopes the attainable observed frequency set is exactly $(0,\infty)^2$. The restriction supplies no improvement in an optimized likelihood that otherwise allows independent phases, amplitudes and backgrounds.
+\end{prop}
+\begin{proof}
+For any proposed $(a,b)$ choose $p_{\rm A}=K/a$ and $p_{\rm G}=K/b$. The reverse inclusion is immediate. The two families of detected harmonics then coincide. Even fixing winding one allows arbitrary $k$ if $L=2\pi/k$ may be chosen after observation. No such construction constitutes a prediction.
+\end{proof}
+\hd{A direct boundary test}
+With physical log lengths $L_j$ and slopes $p_j$ in the convention above, the conditional constraint is $k_j|p_j|L_j=2\pi|n_j|$. For the diagnostic of treating the observed log spans as latent domains, take unit slopes. The measured cycle counts are 10.73965 and 6.86149. Neither closes. Even granting the nearest integers 11 and 7, the carrier intervals in Proposition 1 are $[30.6622,33.5761]$ and $[9.2161,10.6262]$. Their intersection is empty. These are catalogue windows rather than physical boundary determinations. A twist replaces $2\pi n$ by $2\pi n+\chi$. An adjustable twist simply fits the discrepancy.
+
+\hd{Curvature and topology}
+Under homothetic dilation by $c$ both curvature and torsion scale as $c^{-1}$. A normalized weighted mean with covariantly transported weights retains this scaling. The inverse-length mass law of \cite{mass} would give $p=-1$. A toroidal winding fixes circulation along a loop. A solenoidal current can close on loops of continuously varying size. Neither gives a sequence of occupied radii. The Koide angle is homogeneous of degree zero and is unchanged by a common mass scaling. A logarithmic chain rule or an unspecified renormalization cycle similarly leaves the period free.
+
+\hd{A scale-free check}
+For a common latent complex exponent, the actually testable transport invariant is $|p_j| k_j$. If all atomic energies and both component masses scale inversely with the same confinement size, then $|p_{\rm A}|=|p_{\rm G}|=1$. A shared fundamental would imply $\ka=\kg$. In contrast an atomic kinetic energy scaling as inverse radius squared and a mass scaling inversely would imply $\ka=\kg/2$. Neither produces the reported pair. Fitting the slope ratio $3.22954$ by hand removes this test.
+
+\newpage
+\secx{Atomic observation law and direct test}
+Let $E_j$ be the eigenvalues of an electronic Hamiltonian including electron repulsion, configuration interaction and spin-orbit coupling. For an optically thin line list a schematic expected density in log wavenumber is
+\[
+ f_{\rm A}(y)\propto \sum_{u>l} C_{ul}P_u A_{ul}
+ R_{ul}\!\left(y-\ln\frac{E_u-E_l}{hc\,\widetilde\nu_0}\right).
+\]
+Here $P_u$ is occupation, $A_{ul}$ a radiative rate and $R_{ul}$ the response. For distinct catalogue entries the weights must instead be inclusion probabilities, functions of strength, coverage, blending and source. A spectral line and a recorded photon are different sampling units.
+
+An electric dipole transition changes parity with $\Delta J=0,\pm1$ excluding $0\to0$. Approximate LS coupling favors $\Delta S=0$. Spin-orbit and configuration mixing relax the latter restriction \cite{levels}. If both energies are multiplied by the same factor, their gap scales by that factor. Conversely a log modulation of individual energies need not persist in differences. A shift of the energy origin changes level ratios without changing any line. Even a Rydberg tail $E_\infty-C/(n-\delta_\ell)^2$ gives adjacent binding-energy ratios tending to one. The ionization edge alone provides no positive lower transition gap or log period.
+
+\hd{Reconstruction}
+Filtering the pinned Fe table gives 9,862 Fe II entries and 9,447 distinct wavenumbers. The median absolute discrepancy between $E_u-E_l$ in spectroscopic units and recorded wavenumber is $0.005$ cm$^{-1}$, with 99th percentile $0.180$. The 160-bin count vector is reproduced exactly. Fitting sine and cosine coefficients on a smoothed envelope with intercept and linear drift gives $\Delta D=315.727661$ at $\ka$. Adding $\kg$ to that fit improves twice log likelihood by $95.2255$.
+
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+Sample or background & Weight & $\Delta D_{\rm A}$ & $\Delta D_{\rm G\mid A}$\\\midrule
+All distinct wavenumbers &9447&315.73&95.23\\
+Dominant reference &5868&344.45&84.35\\
+Remaining references &3579&29.19&36.63\\
+Equal multiplet proxy &4465&132.77&31.10\\
+Parity and $J$ compatible &8902&309.58&102.91\\
+Same subset, level graph &8902&149.29&395.10\\
+Also same spin proxy &4438&105.42&58.44\\
+Same spin subset, level graph &4438&27.58&82.93\\\bottomrule
+\end{tabular}
+\end{center}
+The graph reweights allowed edges to match observed upper and lower level degrees. It omits transition matrix elements. Its large residuals illustrate misspecification. Weighted gains compare models within a row only. Shared levels and reference selection prevent a simple independent Poisson interpretation. The two-frequency fit gives secondary phases $-2.416$ and $-1.559$ radians in the dominant reference and its complement. Thus a pooled coefficient conceals source dependence.
+
+\newpage
+\secx{Gravitational observation law and a physical scale step}
+For mass ratio $q=m_1/m_2\ge1$, $\eta=q/(1+q)^2$, $M=m_1+m_2$, the source chirp mass is $\mc=M\eta^{3/5}$. The detector-frame value is $(1+z)\mc$. A detected population in $y=\ln(\mc/M_\odot)$ requires
+\[
+ f_{\rm G}(y)\propto\int \frac{dV_c}{dz}\frac{\mathcal R(\vartheta,z)}{1+z}
+ P_{\rm det}(\vartheta,z)\,R(y\mid\vartheta,z,{\rm det})\,d\vartheta\,dz .
+\]
+The source parameters $\vartheta$ include masses and spins. Common rescaling of both masses preserves $q$ and scales $\mc$ linearly. Vacuum general relativity permits that rescaling and gives no preferred mass ladder. Stellar evolution, metallicity, pair instability, formation channels, delay times and retention can impose mass scales and widths. Measurement posteriors and selection must be propagated \cite{lvk,hier}.
+
+\hd{A parameter-free conditional step}
+Suppose two identical copies of a parent merger each leave a retained remnant $f M$, and those remnants merge with each other. The next chirp mass is $2^{-1/5} f M$. Hence
+\[
+ \lambda_{\rm twin}=2^{-1/5}f\eta^{-3/5},\qquad
+ k_{\rm step}=2\pi/\ln\lambda_{\rm twin}.
+\]
+For nonspinning equal parents numerical relativity gives $f=0.95162\pm0.00002$ \cite{nr}. This yields $1.90324$ and $9.76320$ with numerical input range $[9.76289,9.76352]$. The frozen $9.7$ would require $f=0.955619$ in this idealization. Its acceptance band includes the numerical benchmark. Neither a repeated hierarchy nor its observability follows from one step.
+
+\fig{mechanisms}{\textbf{Figure 1.} Left, allowed carrier intervals under unit-slope periodic identification of the empirical spans. Right, twin-remnant recurrence calculated from five nonspinning mass ratios \cite{ratio}. The shaded band is an acceptance interval, not a confidence interval.}
+
+\newpage
+\secx{Loss of coherence and competing predictions}
+For independent log steps $Z_j$ with a common distribution the expected phase factor after $n$ steps equals $(\mathbb E e^{ikZ})^n$. Its modulus is one exactly when $kZ$ is constant modulo $2\pi$ almost surely, by the variance identity for a unit complex number. A coherent recurrence at the same phase also needs the phase increment to vanish modulo $2\pi$. Orientation, pairing and selection matter even when all steps are dimensionless.
+
+For parent mass ratio two, $f=0.96124$ gives $\lambda=2.06326$ and $k=8.67501$ \cite{ratio}. Equal-mass spins $-0.6,+0.6$ aligned with the orbital axis in the signed convention give frequencies about $9.575,10.180$ respectively \cite{spin}. The equal-mass nonspinning merger itself produces a remnant spin near 0.68646 \cite{nr}, invalidating automatic reuse of its initial conditions.
+
+As a retrospective stress test, use the tabulated mass estimates for 157 training and 104 holdout BBHs with valid mass fields. Replacing each parent by an equal pair but retaining its inferred mass fraction gives a training median step of 1.909. Using the actual point-estimate ratio $2^{-1/5}M_f/\mc$ gives 1.983. The corresponding five-step coherence moduli under independent empirical resampling are 0.991 and 0.597, with holdout analogues 0.990 and 0.623. These summaries are sensitive to marginal medians and detector selection. They are hypothetical steps, not reconstructed histories.
+
+\hd{Fixed-frequency discrimination}
+For a common historical training KDE $p_0$ in log mass and each candidate $k$, use
+\[
+ p_k(y)=Z_k^{-1}p_0(y)\exp(a\cos ky+b\sin ky).
+\]
+Retain the frozen pair at 9.7. Fit the other two coefficients on the same 173 training events, then score 104 GWTC-5 and 67 GWTC-6 events. The reported figures are twice the log score relative to $p_0$. The last column is a paired event standard error for the GWTC-6 difference from the frozen model conditional on training.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+Rule & $k$ & GWTC-5 & GWTC-6 & SE of difference\\\midrule
+Frozen &9.7000&9.950&5.502&0\\
+Direct Fe transfer &31.3265&3.059&0.941&4.789\\
+Fe divided by $\pi$ &9.9715&9.997&6.925&0.898\\
+Lossless doubling &9.0647&8.259&0.927&1.986\\
+Nonspinning GR step &9.7632&9.997&5.889&0.213\\
+Fe divided by two &15.6633&0.700&4.539&4.355\\
+Fe divided by three &10.4422&9.112&7.521&2.249\\\bottomrule
+\end{tabular}
+\end{center}
+A higher retrospective score cannot promote a rule to prospective status. The third-harmonic candidate is outside the original band. In the reverse direction $3\kg$ gives only 14.12 on Fe II and $\pi\kg$ gives 225.51, compared with 315.73 at its own fitted frequency. These are descriptive comparisons, with no common physical predictive distribution to test.
+
+\newpage
+\secx{Uncertainty, selection and robustness}
+The iron fit uses $\cos(ky+\phi)$ in units referenced to 1 cm$^{-1}$. The gravitational fit uses $\cos(ky-\phi)$ in solar masses. Comparing their raw phase numbers across units would be meaningless. Their frequencies give
+\[
+ \ka/\kg=3.2295392384,\quad \lambda_{\rm A}=1.222100056,\quad
+ \lambda_{\rm G}=1.911237738.
+\]
+The 60-draw Fe audit interval $[31.15077,31.48559]$ maps to $[3.21142,3.24594]$ holding $\kg$ fixed. For $R=\ka/\kg$, first-order relative variance is $v_{\rm A}/\ka^2+v_{\rm G}/\kg^2-2c/(\ka\kg)$ with frequency variances $v_j$ and covariance $c$. The GW acceptance interval is not a sampling interval. A joint confidence level cannot be inferred.
+
+\fig{discrimination}{\textbf{Figure 2.} Left, retrospective Fe score checks with exact binomial 95 percent Monte Carlo intervals and add-one estimates. The Poisson marker is resolution limited. Right, changes in twice log score with one paired standard error. These bars condition on model choices and omit historical search uncertainty.}
+
+\hd{The secondary iron component}
+Fit the envelope, slope and primary harmonic. Residualize the 9.7 sine and cosine against those four fitted columns in the Poisson information metric. The two-dimensional score quadratic is 93.7214. Generate bin counts with that fitted mean multiplied by $\exp(Z_i-s^2/2)$ for a stationary Gaussian field of covariance $s^2\exp(-|y_i-y_j|/L)$. Rebuild the envelope and refit the primary term each time. For $s=0.4,L=0.07$, informed by the archived Cox fit, 1,430 of 8,192 draws reach the score. The add-one tail is 0.17466. Halving or doubling $L$ gives 0.12474 or 0.16490. Independent Poisson draws give zero exceedances. This new bin-level diagnostic is conditional on an estimated mean, has no global search correction and differs from the archived fine-grid validation. It shows sensitivity to correlation, not absence of a harmonic.
+
+\newpage
+\secx{What remains established}
+\hd{Original statistical claims}
+The original Fe scan records zero exceedances in 20 million frozen Poisson scans at each binning, giving $5.327\sigma$ under the add-one convention and a one-sided 95 percent upper tail bound of $1.50\,10^{-7}$. This is an extended calibration on known data. At 160 bins the primary scan has $p=0.056$ under the archived correlated Cox model and $0.0049$ under the strongest completeness field. Across binnings these become 0.16 and 0.027. Low injection recovery cautions against treating these as evidence of absence \cite{nist}.
+
+On GWTC-6 the frozen statistic is 5.501923, with 83 of 10,000 null scores at least as large and $p=0.00839916$. A descriptive refit gives phase 1.078268 versus 1.098235 frozen. The bootstrap interval for their difference is $[-0.98028,0.85230]$ radians. The phase and score use the same events. The cumulative 344-event $5.229\sigma$ estimate conditions on frequency and bandwidth while refitting harmonic coefficients. Reselecting bandwidth gives $4.761\sigma$. Full historical selection is unresolved. A conditional structured generator with zero selection exponent gives $4.123\sigma$ under the corresponding fixed-bandwidth replay \cite{gwtc}. None of these calibrations is a joint mechanism test.
+
+\hd{Numerical verification}
+Three grid refinements of the fourth-order log model at $K=1$, $\mu=0.32$, $b=\beta=1$ and $L/(2\pi)=2.2,2.8,4.1$ selected indices 2, 3, 4 from a biased multimode seed. Intensity standard deviations were below $5\,10^{-8}$ at time 60. A separate discrete Laplacian eigenanalysis compared periodic, antiperiodic and simply supported conditions. At 256 nodes all selected wavenumbers were within 0.001 of their respective continuum values. At 2.2 cycles the twist changed the selected magnitude from 0.9091 to 1.1364. This is a diagnostic of boundary dependence with prescribed coefficients.
+
+\hd{Verdict}
+The evidence supports classification C only as a description of fitted harmonics. D remains possible. The transfer identity is universal for an affine log transformation but is not evidence of a shared physical fixed point. A shared universality class would require a common coarse-grained operator, symmetries, relevant parameters and scaling observables. A shared physical law would additionally require the atomic and population response kernels. Neither has been established. The two measurements cannot be converted into a combined discovery significance for WCT.
+
+\hd{Reproducibility}
+The accompanying code, exact input pins, data tables, proof module, obstruction ledger and prospective protocol define the computational scope. Lean checks eight reductions including transfer, spectral ordering and two-component coherence loss. The radial calculation, field analysis and statistical conclusions are not kernel-certified. Existing protocols remain unchanged. No new physical prediction has passed the activation gate.
+\newpage
+\secx{Sources and attribution}
+\small
+The repository snapshots in \texttt{sources.json} specify the revision of each data product. The study uses the actual Fe II wavenumbers, level labels and references, plus the original training, holdout and prospective GWTC-6 mass estimates. No unpublished validation sample is needed to reproduce the calculations.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{5pt}
+\bibitem{r25} R. J. Reyes. Exact Scale-Winding Bijection Between Discrete Scale Invariance and WCT Active-Domain Phase Closure. \href{https://doi.org/10.5281/zenodo.22665914}{Zenodo 22665914}. See also the author's \href{https://github.com/rickyjreyes/geometry_of_resonance/blob/9c7664fe468c5081e7028a4b94bcacff35cee5e0/lean/ReleaseProofs/R25_ScaleWinding.lean}{Lean formulation}.
+\bibitem{pff} R. J. Reyes. Phase-Flux Field. \href{https://doi.org/10.5281/zenodo.17578766}{Zenodo 17578766}. The foundational framework is described in \href{https://doi.org/10.5281/zenodo.15644222}{The Geometry of Resonance}.
+\bibitem{math} R. J. Reyes. Band-pass amplitude equation, E61 linear threshold and weighted closed-loop phase locking. \href{https://github.com/rickyjreyes/math/tree/b59519cbaa8936bee3f3184973503e2cf151aff9/papers}{Mathematical manuscript archive}.
+\bibitem{geo} R. J. Reyes. \href{https://github.com/rickyjreyes/geometry_of_resonance/tree/9c7664fe468c5081e7028a4b94bcacff35cee5e0/docs/cross_paper}{Corrected action, finite-scale selection, active-domain and observable maps}.
+\bibitem{mass} R. J. Reyes. \href{https://doi.org/10.5281/zenodo.20533537}{Rest energy from density-weighted loop curvature}, \href{https://doi.org/10.5281/zenodo.18936949}{Logarithmic curvature flow}, and \href{https://github.com/rickyjreyes/mass/tree/d2598396de81bb013fff05dc4fdedb5a725913cb/lean/ReleaseProofs}{formal scale-identifiability results}.
+\bibitem{nist} R. J. Reyes. \href{https://doi.org/10.5281/zenodo.20435463}{Bin-stable log-periodic structure in public NIST atomic line list}. \href{https://github.com/rickyjreyes/NIST/pull/11}{Extreme-tail validation and alternative nulls}.
+\bibitem{gwtc} R. J. Reyes. \href{https://doi.org/10.5281/zenodo.22118639}{Log-periodic structure in the GWTC chirp-mass distribution}. \href{https://github.com/rickyjreyes/GWTC/tree/9b6581ee5ddc3674f77bfa692941c5b0159ec586/validation/GWTC6_20261217}{GWTC-6 evaluation} and \href{https://github.com/rickyjreyes/GWTC/tree/9b6581ee5ddc3674f77bfa692941c5b0159ec586/research/selection_adjusted_significance}{selection replay}.
+\bibitem{levels} NIST. \href{https://physics.nist.gov/PhysRefData/Handbook/Tables/irontable6.htm}{Energy levels of singly ionized iron} and \href{https://physics.nist.gov/Pubs/AtSpec/node17.html}{Atomic spectroscopy, spectral lines and selection rules}.
+\bibitem{lvk} LIGO Scientific, Virgo and KAGRA Collaborations. GWTC-5.0: Population properties of merging compact binaries. \href{https://arxiv.org/abs/2605.27226}{arXiv:2605.27226}.
+\bibitem{hier} D. Gerosa and M. Fishbach. Hierarchical mergers of stellar-mass black holes and their gravitational-wave signatures. \href{https://arxiv.org/abs/2105.03439}{arXiv:2105.03439}.
+\bibitem{nr} M. A. Scheel et al. High-accuracy waveforms for binary black hole inspiral, merger, and ringdown. \href{https://arxiv.org/abs/0810.1767}{arXiv:0810.1767}.
+\bibitem{ratio} Numerical-relativity remnant masses for nonspinning unequal-mass binaries. \href{https://arxiv.org/pdf/1206.3015}{arXiv:1206.3015, Table I}.
+\bibitem{spin} D. A. Hemberger et al. Final spin and radiated energy in numerical simulations of binary black holes with equal masses and equal, aligned or anti-aligned spins. \href{https://arxiv.org/pdf/1305.5991}{arXiv:1305.5991}.
+\end{thebibliography}
+\end{document}
