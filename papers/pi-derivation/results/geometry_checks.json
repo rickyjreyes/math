@@ -1,0 +1,102 @@
+[
+  {
+    "check": "helix full_turn: J equals the angle swept",
+    "pass": true,
+    "detail": "2*pi"
+  },
+  {
+    "check": "helix half_turn: J equals the angle swept",
+    "pass": true,
+    "detail": "pi"
+  },
+  {
+    "check": "helix J independent of pitch",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "Gauss-Bonnet on the torus: total curvature 0",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "outer half carries 4 pi",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "conformal poloidal period at eta^2=0.1",
+    "pass": true,
+    "detail": "0.0"
+  },
+  {
+    "check": "conformal poloidal period at eta^2=0.5",
+    "pass": true,
+    "detail": "-1.069105884036878258456214586860592751526078752042e-50"
+  },
+  {
+    "check": "conformal poloidal period at eta^2=0.8",
+    "pass": true,
+    "detail": "2.138211768073756516912429173721185503052157504084e-50"
+  },
+  {
+    "check": "Willmore torus is conformally square",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "torus curve (1, 0) integrals converged",
+    "pass": true,
+    "detail": "0.0"
+  },
+  {
+    "check": "torus curve (0, 1) integrals converged",
+    "pass": true,
+    "detail": "0.0"
+  },
+  {
+    "check": "torus curve (1, 1) integrals converged",
+    "pass": true,
+    "detail": "0.0"
+  },
+  {
+    "check": "torus curve (2, 3) integrals converged",
+    "pass": true,
+    "detail": "0.0"
+  },
+  {
+    "check": "torus curve (3, 2) integrals converged",
+    "pass": true,
+    "detail": "0.0"
+  },
+  {
+    "check": "torus curve (2, 5) integrals converged",
+    "pass": true,
+    "detail": "0.0"
+  },
+  {
+    "check": "torus curve (3, 4) integrals converged",
+    "pass": true,
+    "detail": "0.0"
+  },
+  {
+    "check": "toroidal circle T(1,0) has total curvature 2 pi",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "meridian T(0,1) has total curvature 2 pi",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "printed R16 (22): g' = C exp(kappa r)/r solves it",
+    "pass": true,
+    "detail": "C*exp(kappa*r)/r"
+  },
+  {
+    "check": "log rate of g' is kappa - 1/r",
+    "pass": true,
+    "detail": ""
+  }
+]

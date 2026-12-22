@@ -1,0 +1,21 @@
+{
+  "cole_hopf": "Exact for (grad u)^2. R16 Eqs. (6)-(8), (12) and (22) write |grad u|^2, valid only for real positive psi. For the complex filament ansatz (21) the reduced equation gains -m^2/r^2 - k^2.",
+  "harmonic_exponents": "single-valued harmonic functions: r^{+-n} e^{i n theta}, n integer, plus ln r",
+  "log_spiral": {
+    "radial_log_frequency": "nu",
+    "angular_log_rate": "-nu per radian",
+    "half_turn_log_increment": "pi nu",
+    "full_turn_log_increment": "2 pi nu",
+    "single_valued_only_if": "nu = 0 (and s integer)"
+  },
+  "requirement": {
+    "half_turn_nu": "0.202732554054082",
+    "full_turn_nu": "0.101366277027041",
+    "statement": "The imaginary exponent would have to equal (1/2) ln(3/2) or (1/4) ln(3/2): a logarithm of the atomic spectral ratio. By Hermite-Lindemann ln(3/2) is transcendental, so no exponent defined by an algebraic indicial equation can equal it."
+  },
+  "filament_increment": {
+    "integral": "-kappa*r0 + kappa*r1 + log(r0/r1)",
+    "thin_filament_bound": "kappa (r1 - r0) <= kappa r_core << 1 for r_core << R",
+    "pi_requires": "kappa (r1 - r0) - ln(r1/r0) = pi"
+  }
+}

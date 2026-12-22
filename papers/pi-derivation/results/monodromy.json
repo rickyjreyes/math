@@ -1,0 +1,156 @@
+{
+  "linear_indicial_roots": {
+    "laplacian": "0, 2-d",
+    "bilaplacian": {
+      "1": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "2": [
+        "0",
+        "2"
+      ],
+      "3": [
+        "-1",
+        "0",
+        "1",
+        "2"
+      ],
+      "4": [
+        "-2",
+        "0",
+        "2"
+      ],
+      "5": [
+        "-3",
+        "-1",
+        "0",
+        "2"
+      ],
+      "6": [
+        "-4",
+        "-2",
+        "0",
+        "2"
+      ]
+    },
+    "reading": "all real: the linear WCT operators have no imaginary scaling dimension"
+  },
+  "hardy_thresholds": {
+    "-Lap - g/r^2": "complex exponents iff g > (d-2)^2/4",
+    "Lap^2 - g/r^4": "complex exponents iff g exceeds the Rellich constant d^2(d-4)^2/16",
+    "WCT": "no inverse-square or inverse-quartic potential appears in L1"
+  },
+  "singular_profile": {
+    "A2": "8*a4*(-d**2 + 10*d - 24)/beta",
+    "exists_for_beta_positive": {
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": true,
+      "6": false,
+      "7": false
+    },
+    "reading": "with beta > 0 (P09: all coefficients positive) a real profile exists only for 4 < d < 6"
+  },
+  "linearization": {
+    "d=5, beta sign +": {
+      "amplitude": {
+        "polynomial": "p**4 + 2*p**3 - 5*p**2 - 6*p + 24",
+        "roots": [
+          "-2.53788335094 - 0.950246574327*I",
+          "-2.53788335094 + 0.950246574327*I",
+          "1.53788335094 - 0.950246574327*I",
+          "1.53788335094 + 0.950246574327*I"
+        ],
+        "exact_roots": [
+          "-1/2 - sqrt(13 - 4*sqrt(15)*I)/2",
+          "-1/2 + sqrt(13 - 4*sqrt(15)*I)/2",
+          "-1/2 - sqrt(13 + 4*sqrt(15)*I)/2",
+          "-1/2 + sqrt(13 + 4*sqrt(15)*I)/2"
+        ],
+        "nu": [
+          "0.950246574326677"
+        ]
+      },
+      "phase": {
+        "polynomial": "p**4 + 2*p**3 - 5*p**2 - 6*p + 8",
+        "roots": [
+          "-2.56155281281",
+          "-2.00000000000",
+          "1.00000000000",
+          "1.56155281281"
+        ],
+        "exact_roots": [
+          "-2",
+          "1",
+          "-1/2 + sqrt(17)/2",
+          "-sqrt(17)/2 - 1/2"
+        ],
+        "nu": []
+      }
+    },
+    "d=3, beta sign -": {
+      "amplitude": {
+        "polynomial": "p**4 - 2*p**3 - p**2 + 2*p - 72",
+        "roots": [
+          "-2.62953730531",
+          "3.62953730531",
+          "0.5 - 2.70074133255*I",
+          "0.5 + 2.70074133255*I"
+        ],
+        "exact_roots": [
+          "1/2 - sqrt(5 - 4*sqrt(73))/2",
+          "1/2 + sqrt(5 - 4*sqrt(73))/2",
+          "1/2 - sqrt(5 + 4*sqrt(73))/2",
+          "1/2 + sqrt(5 + 4*sqrt(73))/2"
+        ],
+        "nu": [
+          "2.70074133254511"
+        ]
+      },
+      "phase": {
+        "polynomial": "p**4 - 2*p**3 - p**2 + 2*p - 24",
+        "roots": [
+          "-2.00000000000",
+          "3.00000000000",
+          "0.5 - 1.9364916731*I",
+          "0.5 + 1.9364916731*I"
+        ],
+        "exact_roots": [
+          "-2",
+          "3",
+          "1/2 - sqrt(15)*I/2",
+          "1/2 + sqrt(15)*I/2"
+        ],
+        "nu": [
+          "1.93649167310371"
+        ]
+      }
+    },
+    "d=3 exact": {
+      "nu_phase": "sqrt(15)/2 = 1.93649167310371",
+      "nu_amplitude": "sqrt(4 sqrt(73) - 5)/2 = 2.70074133254511",
+      "status": "algebraic; requires beta < 0, contrary to P09"
+    }
+  },
+  "transcendence": "If alpha != 0 is algebraic, e^alpha is transcendental (Hermite-Lindemann). e^{ln(3/2)} = 3/2 is algebraic, so ln(3/2) is transcendental and so are 4/ln(3/2) and ln(3/2)/2. Hence no exponent fixed by a polynomial indicial equation with algebraic coefficients equals k_G, and no such nu gives a monodromy log increment pi * ln(sqrt(3/2)).",
+  "monodromy": {
+    "half_turn_factor": "exp(-+ pi nu)",
+    "full_turn_factor": "exp(-2 pi nu)",
+    "efimov_like": "zeros of cos(nu ln r) are spaced pi/nu in ln r; crests 2 pi/nu: a factor 2, not pi"
+  },
+  "spectral_measure": {
+    "dirichlet_series": "sum r(N) N^-s = 2 zeta(s) L(s, chi_-8)",
+    "poles": "only s = 1 (L(s,chi_-8) is entire for a non-principal character)",
+    "residue": "2 L(1,chi_-8) = pi/sqrt(2): pi enters the Weyl density, a normalization",
+    "reading": "No complex poles, hence no intrinsic constant log frequency in the counting measure of the toroidal spectrum. The 4 pi/ln(3/2) frequency belongs to a selected 2-3 sub-ladder, not to the spectrum.",
+    "check_value_s3": {
+      "series": "2.47076193438",
+      "product": "2.47076205792"
+    }
+  }
+}

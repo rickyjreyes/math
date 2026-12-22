@@ -1,0 +1,133 @@
+{
+  "helix": {
+    "full_turn": {
+      "int_kappa": "2*pi*R/sqrt(R**2 + p**2)",
+      "int_tau": "2*pi*p/sqrt(R**2 + p**2)",
+      "J": "2*pi"
+    },
+    "half_turn": {
+      "int_kappa": "pi*R/sqrt(R**2 + p**2)",
+      "int_tau": "pi*p/sqrt(R**2 + p**2)",
+      "J": "pi"
+    }
+  },
+  "pitch_convention": "x_turn = (2 pi p / R)^2 = 4 pi^2 x_rad; R10 uses per turn, R16 per radian",
+  "path_ratios": {
+    "circumference/diameter": "pi",
+    "semicircle/radius": "pi",
+    "semicircle/diameter": "pi/2",
+    "circumference/radius": "2*pi"
+  },
+  "closed_loop_obstruction": "For single-valued positive X on a closed loop the net log increment oint d ln X is zero; a log increment proportional to arclength around a loop requires a multivalued (covering) field, i.e. monodromy.",
+  "total_curvature": {
+    "Fenchel": "closed space curve: int kappa >= 2 pi, equality iff planar convex",
+    "Fary_Milnor": "knotted: int kappa > 4 pi",
+    "ratios_of_equality_cases": "rational (e.g. 2 pi : 4 pi : 2 pi n)"
+  },
+  "gauss_bonnet": {
+    "total": "0",
+    "outer": "4 pi",
+    "inner": "-4 pi",
+    "ratio": "-1"
+  },
+  "conformal_modulus": {
+    "formula": "period ratio = eta / sqrt(1 - eta^2) (pi cancels)",
+    "rows": [
+      {
+        "eta2": "0.1",
+        "psi_period": "2.0943951023932",
+        "modulus_ratio": "0.333333333333333"
+      },
+      {
+        "eta2": "0.5",
+        "psi_period": "6.28318530717959",
+        "modulus_ratio": "1.0"
+      },
+      {
+        "eta2": "0.8",
+        "psi_period": "12.5663706143592",
+        "modulus_ratio": "2.0"
+      }
+    ],
+    "willmore": "eta^2 = 1/2 gives a conformally square torus (ratio 1)"
+  },
+  "willmore_torus_curves": [
+    {
+      "p_q": [
+        1,
+        0
+      ],
+      "int_kappa_over_2pi": "1.0",
+      "int_tau_over_2pi": "0.0",
+      "J_over_2pi": "1.0",
+      "refinement_difference": "0.0"
+    },
+    {
+      "p_q": [
+        0,
+        1
+      ],
+      "int_kappa_over_2pi": "1.0",
+      "int_tau_over_2pi": "0.0",
+      "J_over_2pi": "1.0",
+      "refinement_difference": "0.0"
+    },
+    {
+      "p_q": [
+        1,
+        1
+      ],
+      "int_kappa_over_2pi": "1.24844836691",
+      "int_tau_over_2pi": "-0.874509856254",
+      "J_over_2pi": "1.8667314119",
+      "refinement_difference": "0.0"
+    },
+    {
+      "p_q": [
+        2,
+        3
+      ],
+      "int_kappa_over_2pi": "3.33908895784",
+      "int_tau_over_2pi": "-2.08971853059",
+      "J_over_2pi": "4.57324188131",
+      "refinement_difference": "0.0"
+    },
+    {
+      "p_q": [
+        3,
+        2
+      ],
+      "int_kappa_over_2pi": "3.08295149064",
+      "int_tau_over_2pi": "-2.08971853059",
+      "J_over_2pi": "4.75992143338",
+      "refinement_difference": "0.0"
+    },
+    {
+      "p_q": [
+        2,
+        5
+      ],
+      "int_kappa_over_2pi": "5.20432272854",
+      "int_tau_over_2pi": "-2.43815939763",
+      "J_over_2pi": "6.27723872171",
+      "refinement_difference": "0.0"
+    },
+    {
+      "p_q": [
+        3,
+        4
+      ],
+      "int_kappa_over_2pi": "4.56945376217",
+      "int_tau_over_2pi": "-2.99189017671",
+      "J_over_2pi": "6.44000869676",
+      "refinement_difference": "0.0"
+    }
+  ],
+  "torus_curve_reading": "Planar circles give the Fenchel equality value 2 pi exactly; genuinely knotted curves give values that vary continuously with eta, with no selected ratio of pi between any two curves.",
+  "filament_printed_eq22": {
+    "g_prime": "C*exp(kappa*r)/r",
+    "log_rate": "d ln g'/dr = kappa - 1/r",
+    "pi_increment_requires": "Delta r = pi / kappa = pi R, outside the thin-filament regime r << R"
+  },
+  "filament_corrected": "g'' + g'/r - kappa cos(phi) g' - (m^2/r^2 + k^2) g = 0; for kappa -> 0 the solutions are I_m(k r), K_m(k r): real exponential rate k (axial wavenumber), algebraic in the mode data."
+}

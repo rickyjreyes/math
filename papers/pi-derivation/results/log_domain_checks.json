@@ -1,0 +1,27 @@
+[
+  {
+    "check": "Cole-Hopf identity with (grad u)^2",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "(grad u)^2 != |grad u|^2 for complex u",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "r^p cos(n theta) harmonic iff p = +-n",
+    "pass": true,
+    "detail": "-n**2 + p**2"
+  },
+  {
+    "check": "ln|z^(s+i nu)| = s ln r - nu theta",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "z^(s+i nu) is harmonic",
+    "pass": true,
+    "detail": ""
+  }
+]

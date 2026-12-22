@@ -1,0 +1,64 @@
+name: Pi derivation checks
+on:
+  push:
+    branches: [research/pi-cross-scale-derivation]
+  pull_request:
+    paths: ['lean/MathProofs/PiTransfer.lean', 'papers/pi-derivation/**', '.github/workflows/pi-derivation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git rev-parse HEAD
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Reject unfinished proof markers and new axioms
+        run: |
+          if grep -nE '\b(sorry|admit)\b|^[[:space:]]*axiom[[:space:]]' lean/MathProofs/PiTransfer.lean; then exit 1; fi
+      - working-directory: lean
+        name: Kernel check and axiom audit
+        run: |
+          set -eo pipefail
+          lake update
+          lake exe cache get
+          lake env lean MathProofs/PiTransfer.lean 2>&1 | tee /tmp/audit
+          python3 - <<'PY'
+          import re
+          s = open('/tmp/audit').read()
+          assert 'error' not in s.lower(), s
+          src = open('MathProofs/PiTransfer.lean').read()
+          roots = set(re.findall(r'^theorem (\w+)', src, re.M))
+          found = set()
+          for name, ax in re.findall(r"'ReyesMath\.PiTransfer\.(\w+)' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])", s):
+              found.add(name)
+              if ax:
+                  assert set(map(str.strip, ax.split(','))) <= {'propext', 'Classical.choice', 'Quot.sound'}, (name, ax)
+          assert found == roots and len(found) == 17, (sorted(found), sorted(roots))
+          print('Verified', len(found), sorted(found))
+          PY
+  calculations:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install sympy==1.14.0 mpmath==1.3.0 numpy matplotlib
+      - name: Archive consistency
+        working-directory: papers/pi-derivation
+        run: python3 test.py
+      - name: Regenerate symbolic and numerical results and compare
+        working-directory: papers/pi-derivation
+        run: |
+          set -eo pipefail
+          cp -r results /tmp/archived
+          for s in convention observable_map geometry log_domain monodromy torus_spectrum a2_braid normalization; do
+            python3 calc/$s.py
+          done
+          python3 calc/compare.py /tmp/archived results

@@ -1,0 +1,57 @@
+[
+  {
+    "check": "weights have squared norm 2/3",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "six roots of squared length 2",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "Cartan eigenvalues 1 and 3",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "Coxeter element eigenvalues are cube roots of unity",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "braid relation in reduced Burau",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "(s1 s2)^3 = t^3 I (full twist is central, phase t^3)",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "1/2 + 1/3 + 1/6 = 1",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "pi/2 + pi/3 + pi/6 = pi",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "ln A_{n+1}/ln A_n -> golden ratio",
+    "pass": true,
+    "detail": "-0.000000000021402709765100085480541652511068098762545035831583"
+  },
+  {
+    "check": "f_p ||mu||^2 = 2/9 only with f_p = 1/3",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "saturated f_p = 1/2 gives 1/3",
+    "pass": true,
+    "detail": ""
+  }
+]

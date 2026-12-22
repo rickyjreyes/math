@@ -1,0 +1,46 @@
+{
+  "result": "Both observable maps preserve the ladder ratio exactly for every fixed index offset; they shift phase by k ln g(Delta). A pi in k_A/k_G cannot originate in the observable map unless one map has homogeneity degree pi relative to the other.",
+  "families_k_A": [
+    {
+      "Delta": 1,
+      "ln_offset": "-1.492789425",
+      "phase_mod_2pi": "4.000231048"
+    },
+    {
+      "Delta": 2,
+      "ln_offset": "-0.6931471806",
+      "phase_mod_2pi": "3.650388772"
+    },
+    {
+      "Delta": 3,
+      "ln_offset": "-0.1777910665",
+      "phase_mod_2pi": "0.7729986386"
+    },
+    {
+      "Delta": 4,
+      "ln_offset": "0.2231435513",
+      "phase_mod_2pi": "0.6325874929"
+    },
+    {
+      "Delta": 5,
+      "ln_offset": "0.5628539455",
+      "phase_mod_2pi": "4.877870924"
+    },
+    {
+      "Delta": 6,
+      "ln_offset": "0.8649974375",
+      "phase_mod_2pi": "1.675677455"
+    },
+    {
+      "Delta": 7,
+      "ln_offset": "1.14215504",
+      "phase_mod_2pi": "3.982294521"
+    },
+    {
+      "Delta": 8,
+      "ln_offset": "1.401798548",
+      "phase_mod_2pi": "5.746106313"
+    }
+  ],
+  "coherence_of_8_families": "0.15354925"
+}
