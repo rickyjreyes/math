@@ -1,0 +1,823 @@
+{
+  "inherited": "https://github.com/rickyjreyes/geometry_of_resonance/blob/9c7664fe468c5081e7028a4b94bcacff35cee5e0/audit/cross_paper/DERIVATION_GRAPH.json",
+  "edges": [
+    {
+      "id": "B01",
+      "from": "S004",
+      "to": "general_Hessian",
+      "classification": "DERIVED_BY_CROSS_PAPER_COMPOSITION",
+      "source": [
+        "S004 §§1-4; Q1"
+      ],
+      "conditions": [
+        "On-shell background, smooth weight and perturbation jets, fixed flat foliation"
+      ],
+      "free": [
+        "potential",
+        "background",
+        "epsilon",
+        "alpha",
+        "kappa",
+        "theta",
+        "gamma",
+        "foliation"
+      ],
+      "scope": "Taylor-expand F H and V including all derivative terms"
+    },
+    {
+      "id": "B02",
+      "from": "general_Hessian",
+      "to": "plane_wave_matrix",
+      "classification": "DERIVED_BY_CROSS_PAPER_COMPOSITION",
+      "source": [
+        "S004 §4; Q3-Q5"
+      ],
+      "conditions": [
+        "Homogeneous plane carrier; background condition Q3"
+      ],
+      "free": [
+        "carrier",
+        "potential",
+        "background",
+        "kappa",
+        "theta",
+        "gamma"
+      ],
+      "scope": "Co-rotate, Fourier transform, retain off-diagonal terms and determinant"
+    },
+    {
+      "id": "B03",
+      "from": "plane_wave_matrix",
+      "to": "all_static_poles",
+      "classification": "DERIVED_BY_CROSS_PAPER_COMPOSITION",
+      "source": [
+        "S004; Q6-Q7"
+      ],
+      "conditions": [
+        "Static carrier; Vprime=0; K>0"
+      ],
+      "free": [
+        "background",
+        "potential",
+        "kappa",
+        "theta",
+        "gamma"
+      ],
+      "scope": "Solve quadratic in y and evaluate pole residues"
+    },
+    {
+      "id": "B04",
+      "from": "all_static_poles",
+      "to": "Geometry_EFT_amplitude",
+      "classification": "CONTROLLED_EFFECTIVE_REDUCTION",
+      "source": [
+        "S004; Q7",
+        "P01 Appendix Y.1 Eq504",
+        "E1-E4"
+      ],
+      "conditions": [
+        "Positive discriminant margin; spectral support below ghost; C2<0"
+      ],
+      "free": [
+        "background",
+        "potential",
+        "epsilon",
+        "alpha",
+        "kappa",
+        "theta",
+        "gamma",
+        "cutoff",
+        "time_scale"
+      ],
+      "scope": "Analytic branch normalization and spatial Taylor expansion; E3 coefficient map"
+    },
+    {
+      "id": "B05",
+      "from": "all_static_poles",
+      "to": "finite_wavenumber",
+      "classification": "PARAMETER_DEPENDENT",
+      "source": [
+        "Q7; E1; F1-F2"
+      ],
+      "conditions": [
+        "0<4Km^2<1; G C0>s; G^2<4KT"
+      ],
+      "free": [
+        "background",
+        "potential",
+        "epsilon",
+        "alpha",
+        "kappa",
+        "theta",
+        "gamma"
+      ],
+      "scope": "Strict convexity and exact positive stationary root"
+    },
+    {
+      "id": "B06",
+      "from": "S004",
+      "to": "ghost_free_fundamental_theory",
+      "classification": "OBSTRUCTED",
+      "source": [
+        "Q6-Q7",
+        "P19 §5 Eqs14-16"
+      ],
+      "conditions": [
+        "Literal nondegenerate higher-time action at nonzero background"
+      ],
+      "free": [
+        "kappa",
+        "background",
+        "cutoff"
+      ],
+      "scope": "Retain upper negative-residue pole; nondegenerate time Hessian"
+    },
+    {
+      "id": "B07",
+      "from": "Geometry_EFT_amplitude",
+      "to": "damped_EFT",
+      "classification": "CONDITIONAL",
+      "source": [
+        "P1",
+        "P02 §4"
+      ],
+      "conditions": [
+        "Physical damping/preparation specified independently in canonical sector"
+      ],
+      "free": [
+        "damping",
+        "observable",
+        "cutoff"
+      ],
+      "scope": "Adopt the physical damping premise already phenomenologically used by gradient rails"
+    },
+    {
+      "id": "B08",
+      "from": "damped_EFT",
+      "to": "PFF_coefficients",
+      "classification": "CONTROLLED_EFFECTIVE_REDUCTION",
+      "source": [
+        "P1-P2",
+        "P02 Eqs8-10"
+      ],
+      "conditions": [
+        "Overdamped slow preparation; t>>eta^-1; low-energy cutoff"
+      ],
+      "free": [
+        "damping",
+        "background",
+        "potential",
+        "kappa",
+        "theta",
+        "gamma"
+      ],
+      "scope": "Expand both damped exponents and select the prepared slow sector"
+    },
+    {
+      "id": "B09",
+      "from": "PFF_coefficients",
+      "to": "PFF_band_and_saturation",
+      "classification": "DERIVED_IN_EXISTING_PAPER",
+      "source": [
+        "P02 §§4-5 Eqs8-10"
+      ],
+      "conditions": [
+        "Declared gradient rail; b,beta>0; onset requires mu>0"
+      ],
+      "free": [
+        "pff_nonlinearity",
+        "damping"
+      ],
+      "scope": "Complete square sigma=mu-b(q-qstar)^2; variational descent"
+    },
+    {
+      "id": "B10",
+      "from": "PFF_band_and_saturation",
+      "to": "SH_CGL_envelope",
+      "classification": "PERTURBATIVE",
+      "source": [
+        "P02 §7 and Appendix R",
+        "P12 §§1.4,2.1-2.5",
+        "P13 surrogate section"
+      ],
+      "conditions": [
+        "One-dimensional single complex carrier and weak detuning; real field changes cubic factor"
+      ],
+      "free": [
+        "pff_nonlinearity"
+      ],
+      "scope": "Multiscale expansion gives 4b kstar^2 B_XX and cubic saturation"
+    },
+    {
+      "id": "B11",
+      "from": "finite_wavenumber",
+      "to": "linear_homogeneous_localized_eigenstate",
+      "classification": "OBSTRUCTED",
+      "source": [
+        "Q7; E2",
+        "L localization Fourier-support argument"
+      ],
+      "conditions": [
+        "Whole-space constant coefficients; isolated spectral level; L2 state"
+      ],
+      "free": [],
+      "scope": "A measure-zero level surface supports no nonzero L2 Fourier function"
+    },
+    {
+      "id": "B12",
+      "from": "closure_functional",
+      "to": "fixed_shape_radius",
+      "classification": "DERIVED_IN_EXISTING_PAPER",
+      "source": [
+        "P09 Eq8 and Eqs15-22; Corollary6.4"
+      ],
+      "conditions": [
+        "All closure coefficients positive; fixed nonzero H2 shape and L2 mass; R3"
+      ],
+      "free": [
+        "closure_coefficients",
+        "mass_constraint",
+        "shape"
+      ],
+      "scope": "Exact dilation formula; collapse to +infinity and spreading to 0 from below"
+    },
+    {
+      "id": "B13",
+      "from": "fixed_shape_radius",
+      "to": "explicit_orbit_radius",
+      "classification": "PERTURBATIVE",
+      "source": [
+        "P09 Eq19",
+        "L2-L3"
+      ],
+      "conditions": [
+        "Bounded fixed shape; small density in quotient at derived root"
+      ],
+      "free": [
+        "closure_coefficients",
+        "mass_constraint",
+        "shape"
+      ],
+      "scope": "Minimize A/R^4-B/R^2+C/R^3 exactly at retained order"
+    },
+    {
+      "id": "B14",
+      "from": "S004",
+      "to": "closure_functional",
+      "classification": "NOT_DERIVED",
+      "source": [
+        "S004 §2",
+        "P09 Eq8",
+        "E5"
+      ],
+      "conditions": [
+        "A common nonlinear reduction and inherited constraint would be required"
+      ],
+      "free": [
+        "potential",
+        "closure_coefficients",
+        "mass_constraint",
+        "background"
+      ],
+      "scope": "Quadratic matching is available; nonlinear vertices, charge constraint and functional are not matched"
+    },
+    {
+      "id": "B15",
+      "from": "closure_functional",
+      "to": "free_space_bound_minimizer",
+      "classification": "NOT_DERIVED",
+      "source": [
+        "P09 §11 Eqs35-37",
+        "L4",
+        "P14 §§11-12"
+      ],
+      "conditions": [
+        "Need exclusion of vanishing and dichotomy for general minimizing sequences"
+      ],
+      "free": [
+        "closure_coefficients",
+        "mass_constraint"
+      ],
+      "scope": "Compare against delocalized-carrier threshold and establish compactness/strict binding"
+    },
+    {
+      "id": "B16",
+      "from": "entropy_penalty",
+      "to": "entropy_orbit_radius",
+      "classification": "CONDITIONAL",
+      "source": [
+        "P01 §28 pp87-88; §40.3 p129",
+        "L entropy calculation"
+      ],
+      "conditions": [
+        "Choose positive entropy penalty at fixed mass; controlled fixed shape"
+      ],
+      "free": [
+        "entropy",
+        "shape",
+        "mass_constraint",
+        "potential"
+      ],
+      "scope": "Dilation gives S0+d log R; minimize positive inverse powers plus tau d log R"
+    },
+    {
+      "id": "B17",
+      "from": "S004",
+      "to": "entropy_penalty",
+      "classification": "CONDITIONAL",
+      "source": [
+        "S004 unspecified V",
+        "P01 §§28,40.3"
+      ],
+      "conditions": [
+        "Declare energy sign, normalization and fixed-mass or nonlocal entropy functional"
+      ],
+      "free": [
+        "potential",
+        "entropy",
+        "mass_constraint"
+      ],
+      "scope": "Specify an existing candidate physical term; it is not forced by general V"
+    },
+    {
+      "id": "B18",
+      "from": "S004",
+      "to": "corrected_radial_Hessian",
+      "classification": "DERIVED_BY_CROSS_PAPER_COMPOSITION",
+      "source": [
+        "S004 §§2-4",
+        "P10 §§3-7 Hessian-general",
+        "R1-R4"
+      ],
+      "conditions": [
+        "Static real on-shell radial background; boundary terms vanish only under declared BC"
+      ],
+      "free": [
+        "radial_background",
+        "potential",
+        "kappa",
+        "theta",
+        "gamma"
+      ],
+      "scope": "Expand actual S004 weight and integrate B1 r Delta r including Delta B1/2"
+    },
+    {
+      "id": "B19",
+      "from": "corrected_radial_Hessian",
+      "to": "PFF_second_order_operator",
+      "classification": "CONDITIONAL",
+      "source": [
+        "P02 §§2.3,6 Eq13",
+        "R5"
+      ],
+      "conditions": [
+        "Constant a4 and exact R,W matching identities, or another controlled factorization"
+      ],
+      "free": [
+        "radial_background"
+      ],
+      "scope": "Expand square: R=2a4 VTheta,W=a4(VTheta^2-Delta VTheta)+gap"
+    },
+    {
+      "id": "B20",
+      "from": "corrected_radial_Hessian",
+      "to": "discrete_shell_spectrum",
+      "classification": "NOT_DERIVED",
+      "source": [
+        "R4",
+        "P09 §11",
+        "P02 §6"
+      ],
+      "conditions": [
+        "Self-consistent bound background and self-adjoint physical domain needed"
+      ],
+      "free": [
+        "radial_background",
+        "shape"
+      ],
+      "scope": "Free space is continuous; a derived well may have bound states; a supplied disk imports R"
+    },
+    {
+      "id": "B21",
+      "from": "PFF_second_order_operator",
+      "to": "conditional_radial_quantization",
+      "classification": "CONDITIONAL",
+      "source": [
+        "P02 Eq13",
+        "R6-R7"
+      ],
+      "conditions": [
+        "Two simple turning points and WKB matching; declared self-adjoint domain"
+      ],
+      "free": [
+        "radial_background"
+      ],
+      "scope": "Liouville transform and radial oscillation action"
+    },
+    {
+      "id": "B22",
+      "from": "discrete_shell_spectrum",
+      "to": "physical_domain",
+      "classification": "NOT_DERIVED",
+      "source": [
+        "R4-R7",
+        "D2"
+      ],
+      "conditions": [
+        "Need selected state and operational edge definition"
+      ],
+      "free": [
+        "radial_background",
+        "observable",
+        "sector_preparation"
+      ],
+      "scope": "A spectrum labels states but does not alone fix chosen domain edges"
+    },
+    {
+      "id": "B23",
+      "from": "S004",
+      "to": "static_sector_energy",
+      "classification": "DERIVED_BY_CROSS_PAPER_COMPOSITION",
+      "source": [
+        "S004 §2",
+        "W1"
+      ],
+      "conditions": [
+        "Static cylindrical ansatz; regular core; finite or renormalized energy domain"
+      ],
+      "free": [
+        "potential",
+        "radial_background",
+        "sector_preparation",
+        "kappa",
+        "theta",
+        "gamma"
+      ],
+      "scope": "Insert exact polar Laplacian into all S004 static terms"
+    },
+    {
+      "id": "B24",
+      "from": "given_loop_geometry",
+      "to": "locking_energy_minimum",
+      "classification": "DERIVED_IN_EXISTING_PAPER",
+      "source": [
+        "P22 §3 Eq3.1; P08",
+        "W2"
+      ],
+      "conditions": [
+        "Positive weight, fixed loop and fixed winding"
+      ],
+      "free": [
+        "loop_geometry",
+        "sector_preparation"
+      ],
+      "scope": "Weighted constrained minimization yields squared mismatch/Iw"
+    },
+    {
+      "id": "B25",
+      "from": "static_sector_energy",
+      "to": "selected_winding",
+      "classification": "NOT_DERIVED",
+      "source": [
+        "W1-W2",
+        "P14 §11"
+      ],
+      "conditions": [
+        "Physical branch, complete constraint and preparation needed"
+      ],
+      "free": [
+        "sector_preparation",
+        "loop_geometry",
+        "potential",
+        "radial_background"
+      ],
+      "scope": "No solved full sector energies; fixed-loop nearest integer is insufficient"
+    },
+    {
+      "id": "B26",
+      "from": "PFF_field",
+      "to": "phase_slip_permission",
+      "classification": "DERIVED_IN_EXISTING_PAPER",
+      "source": [
+        "P02 §§3,6",
+        "P14 §8"
+      ],
+      "conditions": [
+        "Complex field nonzero on loop except during slip"
+      ],
+      "free": [
+        "sector_preparation"
+      ],
+      "scope": "Continuous nonzero evolution preserves winding; zeros allow change"
+    },
+    {
+      "id": "B27",
+      "from": "physical_domain",
+      "to": "active_log_window",
+      "classification": "NOT_DERIVED",
+      "source": [
+        "P03 premises",
+        "D1-D2"
+      ],
+      "conditions": [
+        "Independent positive measurable X and endpoints"
+      ],
+      "free": [
+        "observable",
+        "radial_background",
+        "loop_geometry"
+      ],
+      "scope": "Test candidate mass, curvature, frequency and radius maps"
+    },
+    {
+      "id": "B28",
+      "from": "confined_log_eigenmode",
+      "to": "scale_winding_DSI",
+      "classification": "DERIVED_IN_EXISTING_PAPER",
+      "source": [
+        "P03 scale-winding theorem",
+        "D1"
+      ],
+      "conditions": [
+        "Independently generated stable log mode, fixed domain, nonzero n and orientation"
+      ],
+      "free": [
+        "sector_preparation",
+        "observable"
+      ],
+      "scope": "Apply existing recurrence theorem once premises hold"
+    },
+    {
+      "id": "B29",
+      "from": "spatial_phase",
+      "to": "log_phase_frequency",
+      "classification": "CONDITIONAL",
+      "source": [
+        "D2",
+        "P03"
+      ],
+      "conditions": [
+        "Positive differentiable monotone X(s) on branch"
+      ],
+      "free": [
+        "observable",
+        "radial_background"
+      ],
+      "scope": "Chain rule; constant carrier becomes exponential phase for log radius"
+    },
+    {
+      "id": "B30",
+      "from": "prepared_amplitude_branch",
+      "to": "linear_response",
+      "classification": "CONDITIONAL",
+      "source": [
+        "Q6-Q7",
+        "O1",
+        "P02 intensity definition"
+      ],
+      "conditions": [
+        "Weak calibrated source, declared retarded state/cutoff and smooth detector response"
+      ],
+      "free": [
+        "observable",
+        "background",
+        "cutoff",
+        "damping"
+      ],
+      "scope": "Invert derived kernel; retain residues in physical field"
+    },
+    {
+      "id": "B31",
+      "from": "scale_winding_DSI",
+      "to": "estimator_frequency",
+      "classification": "CONDITIONAL",
+      "source": [
+        "P03",
+        "O2"
+      ],
+      "conditions": [
+        "Nonzero fundamental, declared response and coordinate map, fixed nuisance/window/estimator"
+      ],
+      "free": [
+        "observable"
+      ],
+      "scope": "Compute harmonic content and detector transfer before frequency fitting"
+    },
+    {
+      "id": "B32",
+      "from": "geometric_T",
+      "to": "singular_value_sqrt6",
+      "classification": "DERIVED_IN_EXISTING_PAPER",
+      "source": [
+        "P05 geometric map; P06",
+        "Prior geometric audit"
+      ],
+      "conditions": [
+        "Exact Euclidean maps and stated inner products"
+      ],
+      "free": [],
+      "scope": "Compute exact Gram map"
+    },
+    {
+      "id": "B33",
+      "from": "geometric_T",
+      "to": "physical_dilation",
+      "classification": "NOT_DERIVED",
+      "source": [
+        "P05/P06",
+        "O2 operator discussion"
+      ],
+      "conditions": [
+        "Need physical invariant state space and typed embeddings"
+      ],
+      "free": [
+        "embeddings",
+        "radial_background"
+      ],
+      "scope": "Test translation/radial operators; none supplies required embeddings or dilation"
+    },
+    {
+      "id": "B34",
+      "from": "single_embedding_equation",
+      "to": "typed_intertwiner",
+      "classification": "OBSTRUCTED",
+      "source": [
+        "User candidate D I=I T",
+        "P05 T:R->R3"
+      ],
+      "conditions": [
+        "One I cannot have two incompatible domains"
+      ],
+      "free": [
+        "embeddings"
+      ],
+      "scope": "Check domains and codomains before spectral interpretation"
+    },
+    {
+      "id": "B35",
+      "from": "S004",
+      "to": "nonlinear_vertices",
+      "classification": "DERIVED_BY_CROSS_PAPER_COMPOSITION",
+      "source": [
+        "S004 §2",
+        "E5"
+      ],
+      "conditions": [
+        "Static homogeneous background; sufficient derivatives of V,F"
+      ],
+      "free": [
+        "potential",
+        "background",
+        "epsilon",
+        "alpha",
+        "kappa",
+        "theta",
+        "gamma"
+      ],
+      "scope": "Expand cubic and quartic potential/derivative vertices"
+    },
+    {
+      "id": "B36",
+      "from": "closure_functional",
+      "to": "closure_weak_PFF_symbol",
+      "classification": "DERIVED_BY_CROSS_PAPER_COMPOSITION",
+      "source": [
+        "P09 Eqs8,24,29",
+        "L weak-field correction"
+      ],
+      "conditions": [
+        "Weak amplitude compared with delta_r; declared projected real-gradient flow"
+      ],
+      "free": [
+        "closure_coefficients",
+        "mass_constraint"
+      ],
+      "scope": "Retain quadratic kappa_r/delta_r^2 contribution; a=2a2,b=2(a4+kappa_r/delta_r^2)"
+    },
+    {
+      "id": "B37",
+      "from": "closure_functional",
+      "to": "vanishing_threshold",
+      "classification": "DERIVED_BY_CROSS_PAPER_COMPOSITION",
+      "source": [
+        "P09 Eq8",
+        "L4"
+      ],
+      "conditions": [
+        "Fixed mass, broad modulated Schwartz packets, R to infinity"
+      ],
+      "free": [
+        "closure_coefficients",
+        "mass_constraint"
+      ],
+      "scope": "Take packet limit and minimize full dilute quadratic symbol"
+    },
+    {
+      "id": "B38",
+      "from": "Coulomb_phase_tail",
+      "to": "topological_charge_coefficient",
+      "classification": "OBSTRUCTED",
+      "source": [
+        "P20 §§5-7 Eqs35,44-46"
+      ],
+      "conditions": [
+        "Spherical theta=C/r outside core"
+      ],
+      "free": [
+        "loop_geometry"
+      ],
+      "scope": "Closed-path circulation is zero while spherical flux is nonzero"
+    },
+    {
+      "id": "I1",
+      "from": "CLE5 flat torus",
+      "to": "R09 root spectrum",
+      "classification": "CONDITIONALLY_IMPLICIT",
+      "scope": "R09 applies to CLE5 angular eigenvalues"
+    },
+    {
+      "id": "I2",
+      "from": "R09 root spectrum",
+      "to": "R16 helix contrast",
+      "classification": "IMPLICITLY_DERIVABLE",
+      "scope": "Reciprocal contrasts under shared aspect and matched labels"
+    },
+    {
+      "id": "I3",
+      "from": "Willmore equality",
+      "to": "CLE5 flat torus",
+      "classification": "CONDITIONALLY_IMPLICIT",
+      "scope": "Shape minimizes stated expression"
+    },
+    {
+      "id": "I4",
+      "from": "CLE5 flat torus",
+      "to": "finite ladders",
+      "classification": "IMPLICITLY_DERIVABLE",
+      "scope": "Conditional shape and unrestricted integer sectors"
+    },
+    {
+      "id": "I5",
+      "from": "PFF_band_and_saturation",
+      "to": "finite ladders",
+      "classification": "NOT_ENTAILED",
+      "scope": "At most two distinct maximizing norms"
+    },
+    {
+      "id": "I6",
+      "from": "R14 spin harmonic",
+      "to": "R16 helix contrast",
+      "classification": "CONDITIONALLY_IMPLICIT",
+      "scope": "Identify normalized and physical pitch"
+    },
+    {
+      "id": "I7",
+      "from": "R14 fraction",
+      "to": "R14 spin harmonic",
+      "classification": "NOT_ENTAILED",
+      "scope": "Equations 12 and 115 fail to yield stated spin-half pitch"
+    },
+    {
+      "id": "I8",
+      "from": "R16 helix contrast",
+      "to": "Koide progression",
+      "classification": "NOT_ENTAILED",
+      "scope": "Rational squared step contradicts Koide"
+    },
+    {
+      "id": "I9",
+      "from": "R16 envelope",
+      "to": "R14 spin harmonic",
+      "classification": "NOT_ENTAILED",
+      "scope": "Negative quadratic coefficient"
+    },
+    {
+      "id": "I10",
+      "from": "R16 helix contrast",
+      "to": "locking_energy_minimum",
+      "classification": "STRUCTURAL_CORRESPONDENCE",
+      "scope": "Constant one-turn integral, seam required"
+    },
+    {
+      "id": "I11",
+      "from": "explicit_orbit_radius",
+      "to": "closure_weak_PFF_symbol",
+      "classification": "IMPLICITLY_DERIVABLE",
+      "scope": "See dimensionless elimination in MAP"
+    },
+    {
+      "id": "I12",
+      "from": "finite ladders",
+      "to": "physical_dilation",
+      "classification": "NOT_ENTAILED",
+      "scope": "Spectrum alone does not give state or population weights"
+    },
+    {
+      "id": "I13",
+      "from": "scale_winding_DSI",
+      "to": "GWTC phase",
+      "classification": "NOT_ENTAILED",
+      "scope": "Origin and additive phase remain free"
+    }
+  ]
+}
