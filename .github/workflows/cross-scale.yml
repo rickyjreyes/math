@@ -1,0 +1,35 @@
+name: Cross-scale checks
+on:
+  push:
+    branches: [research/cross-scale-identifiability]
+  pull_request:
+    paths: ['lean/MathProofs/CrossScale.lean', 'papers/cross-scale/**']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git rev-parse HEAD
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - working-directory: lean
+        run: |
+          set -eo pipefail
+          lake update
+          lake exe cache get
+          lake env lean MathProofs/CrossScale.lean | tee /tmp/audit
+          python3 - <<'PY'
+          import re
+          s=open('/tmp/audit').read()
+          roots=set(re.findall(r'^theorem (\w+)',open('MathProofs/CrossScale.lean').read(),re.M))
+          found=set()
+          for name,ax in re.findall(r"'ReyesMath.CrossScale\.(\w+)' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])",s):
+              found.add(name)
+              if ax: assert set(map(str.strip,ax.split(','))) <= {'propext','Classical.choice','Quot.sound'}
+          assert found==roots and len(found)==8, (found,roots)
+          print('Verified',sorted(found))
+          PY
