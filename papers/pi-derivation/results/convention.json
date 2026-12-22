@@ -1,0 +1,52 @@
+{
+  "lambda_A": "1.22474487139159",
+  "k_A": "30.9924833556995",
+  "k_G": "9.86521384950573",
+  "lambda_G_hypothesis": "1.89061675731407",
+  "P_A": "0.202732554054082",
+  "P_G": "0.6369031024598",
+  "observed_ratio": "3.22953923837576",
+  "observed_ratio_over_pi": "1.02799426739348",
+  "nist_vs_k_A_rel": "0.010778331",
+  "gwtc_vs_k_G_rel": "-0.016747113",
+  "lambda_nist_vs_sqrt_3_2_rel": "-0.0021594828",
+  "lambda_gwtc_vs_hyp_rel": "0.010907013",
+  "pi_degree_ledger": [
+    {
+      "mechanism": "spectral ladder ratio lambda (algebraic)",
+      "period": "log period ln(lambda)",
+      "pi_degree_of_period": 0,
+      "frequency": "k = 2 pi / ln(lambda)",
+      "pi_degree_of_frequency": 1
+    },
+    {
+      "mechanism": "closure angle 2 pi q times a log pitch c",
+      "period": "log period 2 pi q c",
+      "pi_degree_of_period": 1,
+      "frequency": "k = 1/(q c)",
+      "pi_degree_of_frequency": 0
+    },
+    {
+      "mechanism": "complex indicial exponent s + i nu (nu algebraic)",
+      "period": "log period 2 pi / nu",
+      "pi_degree_of_period": 1,
+      "frequency": "k = nu",
+      "pi_degree_of_frequency": 0
+    },
+    {
+      "mechanism": "observable homogeneous of rational degree d",
+      "period": "multiplies P by d",
+      "pi_degree_of_period": 0,
+      "frequency": "k -> k/d",
+      "pi_degree_of_frequency": 0
+    }
+  ],
+  "requirement": "k_A has pi degree 1 and k_G pi degree 0, so P_G must carry one more factor of pi than P_A: one domain spectral, the other angle- or exponent-generated.",
+  "counterexample_twin_remnant": {
+    "k_twin": "9.76320435024718",
+    "step": "1.90324",
+    "k_A_over_k_twin": "3.1744171528",
+    "over_pi_minus_1": "0.0104484",
+    "pi_degree": "both frequencies have pi degree 1, so their ratio ln(step)/ln(sqrt(3/2)) contains no pi"
+  }
+}

@@ -1,0 +1,67 @@
+[
+  {
+    "check": "k_A equals 4 pi / ln(3/2)",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "k_A / k_G = pi exactly",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "log period P_G = pi * P_A",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "lambda_G = (3/2)^(pi/2) = lambda_A^pi",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "k_G = 2 * (cyclic atomic frequency)",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "k_G is the atomic frequency read in ln(M^d) with d = pi",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "gravitational phase advances exactly 2 rad per atomic step",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "atomic phase advances exactly 2 pi rad per atomic step",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "k_A numeric 30.9924833557",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "k_G numeric 9.8652138495",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "observed ratio is k_NIST / k_GWTC",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "observed ratio exceeds pi by 2.799%",
+    "pass": true,
+    "detail": "0.027994267393475131071669760654330824969942096535077"
+  },
+  {
+    "check": "pi-free mechanism pair lands within 1.1% of pi",
+    "pass": true,
+    "detail": ""
+  }
+]

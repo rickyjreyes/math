@@ -1,0 +1,52 @@
+[
+  {
+    "check": "composition identity N(ac-2bd, ad+bc) = N(a,b) N(c,d)",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "Weyl constant pi/sqrt 2 to 0.1% at X = 1e6",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "D=1 sequence ratios 3/2",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "D=2 sequence ratios 3/2",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "D=3 sequence ratios 3/2",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "D=4 sequence ratios 3/2",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "D=5 sequence ratios 3/2",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "D=6 sequence ratios 3/2",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "log periods from one base with rational exponents have rational ratio",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "2-3 lattice approximates pi ln(3/2) to < 1e-3 within exponents 5000",
+    "pass": true,
+    "detail": "0.0000090673541912562730733612748274382874970740100319306"
+  }
+]

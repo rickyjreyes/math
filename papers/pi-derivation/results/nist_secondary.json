@@ -1,0 +1,237 @@
+{
+  "source": "NIST 502e3ea canonical scanner, 160 bins, degree-1 drift, 2,500-point grid",
+  "frozen_width": 6.0,
+  "rows": [
+    {
+      "sigma_bins": 3.0,
+      "k_primary": 31.390156062424968,
+      "dD_primary": 100.79965182310576,
+      "k_secondary": 9.91656662665066,
+      "dD_secondary": 11.584859814255765,
+      "lambda_secondary": 1.884391411635269,
+      "ratio": 3.165425821681496,
+      "global_max_k": 31.390156062424968
+    },
+    {
+      "sigma_bins": 3.5,
+      "k_primary": 31.358343337334933,
+      "dD_primary": 146.3445308566707,
+      "k_secondary": 9.884753901560623,
+      "dD_secondary": 20.002236907344354,
+      "lambda_secondary": 1.8882379275816474,
+      "ratio": 3.172394947777508,
+      "global_max_k": 31.358343337334933
+    },
+    {
+      "sigma_bins": 4.0,
+      "k_primary": 31.358343337334933,
+      "dD_primary": 191.87416936129245,
+      "k_secondary": 9.852941176470589,
+      "dD_secondary": 31.680173176165454,
+      "lambda_secondary": 1.8921172103938773,
+      "ratio": 3.1826378312519035,
+      "global_max_k": 31.358343337334933
+    },
+    {
+      "sigma_bins": 4.5,
+      "k_primary": 31.358343337334933,
+      "dD_primary": 233.15679939876736,
+      "k_secondary": 9.852941176470589,
+      "dD_secondary": 46.94657065402123,
+      "lambda_secondary": 1.8921172103938773,
+      "ratio": 3.1826378312519035,
+      "global_max_k": 31.358343337334933
+    },
+    {
+      "sigma_bins": 5.0,
+      "k_primary": 31.3265306122449,
+      "dD_primary": 267.8044792999033,
+      "k_secondary": 9.821128451380552,
+      "dD_secondary": 66.00147819157587,
+      "lambda_secondary": 1.896029672278571,
+      "ratio": 3.1897078596748565,
+      "global_max_k": 31.3265306122449
+    },
+    {
+      "sigma_bins": 5.5,
+      "k_primary": 31.3265306122449,
+      "dD_primary": 295.1449595341611,
+      "k_secondary": 9.789315726290516,
+      "dD_secondary": 88.93896410606499,
+      "lambda_secondary": 1.89997573227428,
+      "ratio": 3.200073579005457,
+      "global_max_k": 31.3265306122449
+    },
+    {
+      "sigma_bins": 6.0,
+      "k_primary": 31.3265306122449,
+      "dD_primary": 315.7276606037285,
+      "k_secondary": 9.789315726290516,
+      "dD_secondary": 115.77957909589975,
+      "lambda_secondary": 1.89997573227428,
+      "ratio": 3.200073579005457,
+      "global_max_k": 31.3265306122449
+    },
+    {
+      "sigma_bins": 6.5,
+      "k_primary": 31.3265306122449,
+      "dD_primary": 330.7629778159991,
+      "k_secondary": 9.75750300120048,
+      "dD_secondary": 146.4278904032783,
+      "lambda_secondary": 1.903955816391723,
+      "ratio": 3.2105068897637796,
+      "global_max_k": 31.3265306122449
+    },
+    {
+      "sigma_bins": 7.0,
+      "k_primary": 31.29471788715486,
+      "dD_primary": 341.6236376770835,
+      "k_secondary": 9.75750300120048,
+      "dD_secondary": 180.73440695078068,
+      "lambda_secondary": 1.903955816391723,
+      "ratio": 3.20724655511811,
+      "global_max_k": 31.29471788715486
+    },
+    {
+      "sigma_bins": 7.5,
+      "k_primary": 31.29471788715486,
+      "dD_primary": 349.5360091537791,
+      "k_secondary": 9.725690276110443,
+      "dD_secondary": 218.4353981092837,
+      "lambda_secondary": 1.9079703577574445,
+      "ratio": 3.217737456026662,
+      "global_max_k": 31.29471788715486
+    },
+    {
+      "sigma_bins": 8.0,
+      "k_primary": 31.29471788715486,
+      "dD_primary": 355.41615108806604,
+      "k_secondary": 9.725690276110443,
+      "dD_secondary": 259.2415109918463,
+      "lambda_secondary": 1.9079703577574445,
+      "ratio": 3.217737456026662,
+      "global_max_k": 31.29471788715486
+    },
+    {
+      "sigma_bins": 8.5,
+      "k_primary": 31.29471788715486,
+      "dD_primary": 359.9473382704907,
+      "k_secondary": 9.725690276110443,
+      "dD_secondary": 302.7338798506503,
+      "lambda_secondary": 1.9079703577574445,
+      "ratio": 3.217737456026662,
+      "global_max_k": 31.29471788715486
+    },
+    {
+      "sigma_bins": 9.0,
+      "k_primary": 31.29471788715486,
+      "dD_primary": 363.5818909871955,
+      "k_secondary": 9.693877551020408,
+      "dD_secondary": 348.48899408615694,
+      "lambda_secondary": 1.912019796760998,
+      "ratio": 3.228297213622291,
+      "global_max_k": 31.29471788715486
+    },
+    {
+      "sigma_bins": 9.5,
+      "k_primary": 31.29471788715486,
+      "dD_primary": 366.5981535451524,
+      "k_secondary": 9.693877551020408,
+      "dD_secondary": 396.05749252465966,
+      "lambda_secondary": 1.912019796760998,
+      "ratio": 3.228297213622291,
+      "global_max_k": 9.693877551020408
+    },
+    {
+      "sigma_bins": 10.0,
+      "k_primary": 31.29471788715486,
+      "dD_primary": 369.1581684485907,
+      "k_secondary": 9.693877551020408,
+      "dD_secondary": 444.91257155052904,
+      "lambda_secondary": 1.912019796760998,
+      "ratio": 3.228297213622291,
+      "global_max_k": 9.693877551020408
+    },
+    {
+      "sigma_bins": 10.5,
+      "k_primary": 31.29471788715486,
+      "dD_primary": 371.35620745272945,
+      "k_secondary": 9.693877551020408,
+      "dD_secondary": 494.5543911730656,
+      "lambda_secondary": 1.912019796760998,
+      "ratio": 3.228297213622291,
+      "global_max_k": 9.693877551020408
+    },
+    {
+      "sigma_bins": 11.0,
+      "k_primary": 31.29471788715486,
+      "dD_primary": 373.25549558878583,
+      "k_secondary": 9.693877551020408,
+      "dD_secondary": 544.494668273863,
+      "lambda_secondary": 1.912019796760998,
+      "ratio": 3.228297213622291,
+      "global_max_k": 9.693877551020408
+    },
+    {
+      "sigma_bins": 11.5,
+      "k_primary": 31.29471788715486,
+      "dD_primary": 374.9057196672936,
+      "k_secondary": 9.662064825930372,
+      "dD_secondary": 594.316573190184,
+      "lambda_secondary": 1.9161045812057578,
+      "ratio": 3.238926508044977,
+      "global_max_k": 9.662064825930372
+    },
+    {
+      "sigma_bins": 12.0,
+      "k_primary": 31.29471788715486,
+      "dD_primary": 376.3494552659065,
+      "k_secondary": 9.662064825930372,
+      "dD_secondary": 643.5424602341852,
+      "lambda_secondary": 1.9161045812057578,
+      "ratio": 3.238926508044977,
+      "global_max_k": 9.662064825930372
+    },
+    {
+      "sigma_bins": 12.5,
+      "k_primary": 31.29471788715486,
+      "dD_primary": 377.61869458014144,
+      "k_secondary": 9.662064825930372,
+      "dD_secondary": 691.7752317399834,
+      "lambda_secondary": 1.9161045812057578,
+      "ratio": 3.238926508044977,
+      "global_max_k": 9.662064825930372
+    },
+    {
+      "sigma_bins": 13.0,
+      "k_primary": 31.29471788715486,
+      "dD_primary": 378.73283214173216,
+      "k_secondary": 9.662064825930372,
+      "dD_secondary": 738.6683561024277,
+      "lambda_secondary": 1.9161045812057578,
+      "ratio": 3.238926508044977,
+      "global_max_k": 9.662064825930372
+    },
+    {
+      "sigma_bins": 13.5,
+      "k_primary": 31.29471788715486,
+      "dD_primary": 379.7011679010486,
+      "k_secondary": 9.662064825930372,
+      "dD_secondary": 783.9269931094382,
+      "lambda_secondary": 1.9161045812057578,
+      "ratio": 3.238926508044977,
+      "global_max_k": 9.662064825930372
+    },
+    {
+      "sigma_bins": 14.0,
+      "k_primary": 31.29471788715486,
+      "dD_primary": 380.5288762579921,
+      "k_secondary": 9.662064825930372,
+      "dD_secondary": 827.3098696641027,
+      "lambda_secondary": 1.9161045812057578,
+      "ratio": 3.238926508044977,
+      "global_max_k": 9.662064825930372
+    }
+  ],
+  "reading": "Retrospective. Inside the Fe II catalogue alone, the secondary peak moves from k = 9.79 (frozen width) to 9.69 at widths 9-10 bins, where its ratio to the primary peak is 3.228, within 0.04% of the atomic-gravitational ratio 3.2295. A ratio near pi therefore does not require two physical domains."
+}

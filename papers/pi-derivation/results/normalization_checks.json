@@ -1,0 +1,62 @@
+[
+  {
+    "check": "R14 (12) solves to x = 1",
+    "pass": true,
+    "detail": "[1]"
+  },
+  {
+    "check": "R14 (115) solves to x = 4 s^2",
+    "pass": true,
+    "detail": "[4*s**2]"
+  },
+  {
+    "check": "printed (13)/(116) value differs from both at s = 1/2",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "(64)-(65): x <= 4s^2",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "only the printed x = 1/2 yields sqrt(3/2) on the R16 branch",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "pitch-convention swaps do not produce k_G",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "R14 (6) = R16 (31) only where x (x+2)^2 = 0",
+    "pass": true,
+    "detail": "x*(x + 2)**2"
+  },
+  {
+    "check": "R16 (51): sigma = e cos - e^2 cos^2 + O(e^3)",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "R16 (53) with a plus sign has no real solution",
+    "pass": true,
+    "detail": "[]"
+  },
+  {
+    "check": "R16 (53) works with a minus sign",
+    "pass": true,
+    "detail": "[{a: -1/2, b: e, sigma_s: 1/4}, {a: 1/2, b: -e, sigma_s: 1/4}]"
+  },
+  {
+    "check": "Q = 2/3 at K^2 = 1/2 and Q = 1/3 at K^2 = 1",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "CLE8 eigenvalue is 1/r^2 under CLE5",
+    "pass": true,
+    "detail": ""
+  }
+]

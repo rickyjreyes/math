@@ -1,0 +1,32 @@
+[
+  {
+    "check": "fixed-offset transitions of a geometric ladder are geometric with the same ratio",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "transition family offset is ln(lambda^Delta - 1)",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "chirp mass is homogeneous of degree one",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "chirp masses of fixed-offset ladder pairs are geometric with the same ratio",
+    "pass": true,
+    "detail": "lambda"
+  },
+  {
+    "check": "degree-d observable divides the log frequency by d",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "family phases are not all aligned (dephasing factor < 1)",
+    "pass": true,
+    "detail": "0.15354925160306303437709312161015980784762114806563"
+  }
+]

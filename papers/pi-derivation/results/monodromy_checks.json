@@ -1,0 +1,147 @@
+[
+  {
+    "check": "indicial polynomials verified in d=1",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "indicial polynomials verified in d=2",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "indicial polynomials verified in d=3",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "indicial polynomials verified in d=4",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "indicial polynomials verified in d=5",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "indicial polynomials verified in d=6",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "profile amplitude A^2 = -8 a4 (d-4)(d-6)/beta",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "no singular profile in d=1,2,3 for beta>0",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "profile exists in d=5 for beta>0",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "d=3 phase mode: w^2 = -15/4",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "d=3 amplitude mode: w^2 = 5/4 - sqrt 73",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "both d=3 exponents are far below k_G",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "log(-z) = log z + i pi (principal branch, Im z>0)",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "|continued z^(i nu)| = |z^(i nu)| e^(-2 pi nu)",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "Mellin transform equals (2-s)/((2-s)^2+k^2)",
+    "pass": true,
+    "detail": "(2 - s)/(k**2 + (s - 2)**2)"
+  },
+  {
+    "check": "Mellin poles of a log-cosine sit at 2 +- i k",
+    "pass": true,
+    "detail": "[-I*k + 2, I*k + 2]"
+  },
+  {
+    "check": "r(N) = 2 sum chi_-8 at N=1",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "r(N) = 2 sum chi_-8 at N=2",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "r(N) = 2 sum chi_-8 at N=3",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "r(N) = 2 sum chi_-8 at N=6",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "r(N) = 2 sum chi_-8 at N=9",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "r(N) = 2 sum chi_-8 at N=11",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "r(N) = 2 sum chi_-8 at N=17",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "r(N) = 2 sum chi_-8 at N=18",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "r(N) = 2 sum chi_-8 at N=27",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "r(N) = 2 sum chi_-8 at N=99",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "r(N) = 2 sum chi_-8 at N=162",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "Dirichlet series matches 2 zeta(3) L(3,chi_-8) to 1e-6",
+    "pass": true,
+    "detail": "-0.00000012353286601850905771252100965467202107455339746204"
+  },
+  {
+    "check": "2 L(1, chi_-8) = pi/sqrt 2",
+    "pass": true,
+    "detail": ""
+  }
+]
