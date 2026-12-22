@@ -196,6 +196,67 @@ theorem witness_data :
     (103074208695053:ℤ)*200 < 33*625000000000000 := by
   decide +kernel
 
+/-- A dimension dichotomy with explicit interfaces. In low dimensions
+the input is a point-evaluation estimate. The high dimensional input is
+a family of defect competitors controlled by normalized dyadic blocks. -/
+theorem dimension_gap {X : Type*} (E : X → ℝ) (zero : Set X) (d : ℕ)
+    (D e k C : ℝ) (hd : 0 < D) (he : 0 ≤ e) (hk : 0 ≤ k) (hc : 0 < C)
+    (hn : ∀ x ∈ zero, 0 ≤ E x)
+    (point : d ≤ 3 → ∀ x ∈ zero, 1 ≤ D*e*Real.sqrt (E x) + k*E x)
+    (blocks : 4 ≤ d → ∀ N : ℕ, 0 < N → ∃ x ∈ zero,
+      E x ≤ C * ((∑ j ∈ Finset.range N, ((2:ℝ)^j)^4/((2:ℝ)^j)^d) / (N:ℝ)^2)) :
+    (∃ c : ℝ, 0 < c ∧ ∀ x ∈ zero, c ≤ E x) ↔ d ≤ 3 := by
+  constructor
+  · rintro ⟨c, hcp, hmin⟩
+    by_contra hh
+    have hd4 : 4 ≤ d := by omega
+    obtain ⟨n, hlt⟩ := exists_nat_gt (C/c)
+    have hn' : (0:ℝ) < n := lt_trans (div_pos hc hcp) hlt
+    have hnat : 0 < n := by exact_mod_cast hn'
+    obtain ⟨x,hx,he'⟩ := blocks hd4 n hnat
+    have h1 := he'.trans (mul_le_mul_of_nonneg_left (block_bound d hd4 n hnat) hc.le)
+    have h2 : C/(n:ℝ) < c := (div_lt_iff₀ hn').2 (by
+      simpa [mul_comm] using (div_lt_iff₀ hcp).1 hlt)
+    have h3 : E x ≤ C/(n:ℝ) := by simpa [div_eq_mul_inv] using h1
+    exact (not_lt.mpr (hmin x hx)) (lt_of_le_of_lt h3 h2)
+  · intro h
+    have hp : 0 < (D*e+k+1)^2 := by positivity
+    refine ⟨1/(D*e+k+1)^2, one_div_pos.mpr hp, ?_⟩
+    intro x hx
+    apply (div_le_iff₀ hp).2
+    rw [mul_comm (E x)]
+    exact projected_cost D e k (E x) hd he hk (hn x hx) (point h x hx)
+
+/-- Every continuous reversal satisfying the moment estimates exceeds the
+small competitor. Only the two projected powers have to be continuous. -/
+theorem reversal_gap (x y f : ℝ → ℝ) (hx : Continuous x) (hy : Continuous y)
+    (ha : x 0 ≤ y 0) (hb : y 1 ≤ x 1)
+    (moment : ∀ t ∈ Set.Icc (0:ℝ) 1, x t = y t → f t < 1/2 →
+      ∃ a u v : ℝ, a^2 ≤ 1 ∧
+      1/6 + 3*(a^2-1/3)^2 + 63*(u^2+v^2) + 2*a^3*(u+v) ≤ f t) :
+    ∃ t ∈ Set.Icc (0:ℝ) 1, (103074208695053:ℝ)/625000000000000 < 33/200 ∧
+      33/200 ≤ f t := by
+  obtain ⟨t,ht,he⟩ := crossing x y hx hy ha hb
+  refine ⟨t,ht,by norm_num,?_⟩
+  by_cases hl : f t < 1/2
+  · obtain ⟨a,u,v,ha',h⟩ := moment t ht he hl
+    exact le_trans (crossing_cost a u v ha') h
+  · linarith
+
+/-- Arithmetic of the two-amplitude saddle and the optimally rescaled path. -/
+theorem radial_completion (s z : ℝ) (hs : 0 ≤ s) :
+    ((z-1)^2 + 2*s*z^2)/2 =
+      s/(1+2*s) + (1+2*s)/2*(z-1/(1+2*s))^2 := by
+  have hp : 0 < 1+2*s := by linarith
+  field_simp
+  <;> ring
+
+theorem third_harmonic (a b l x y : ℝ) (hl : 0 < l) :
+    l*(x^2+y^2)+2*(a^2*b*x+b^2*a*y) =
+    l*((x+a^2*b/l)^2+(y+b^2*a/l)^2)-(a^4*b^2+b^4*a^2)/l := by
+  field_simp
+  <;> ring
+
 end ReyesMath.WindingBarriers
 
 #print axioms ReyesMath.WindingBarriers.mass_bound
@@ -215,3 +276,7 @@ end ReyesMath.WindingBarriers
 #print axioms ReyesMath.WindingBarriers.crossing_cost
 #print axioms ReyesMath.WindingBarriers.block_bound
 #print axioms ReyesMath.WindingBarriers.witness_data
+#print axioms ReyesMath.WindingBarriers.dimension_gap
+#print axioms ReyesMath.WindingBarriers.reversal_gap
+#print axioms ReyesMath.WindingBarriers.radial_completion
+#print axioms ReyesMath.WindingBarriers.third_harmonic
