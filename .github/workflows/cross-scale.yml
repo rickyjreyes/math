@@ -33,3 +33,5 @@ jobs:
           assert found==roots and len(found)==8, (found,roots)
           print('Verified',sorted(found))
           PY
+      - working-directory: papers/cross-scale
+        run: python3 test.py
