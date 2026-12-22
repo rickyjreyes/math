@@ -1,0 +1,32 @@
+name: Winding barrier kernel and axiom check
+on:
+  push:
+    branches: [research/nonlinear-winding-barriers]
+  pull_request:
+    paths: ['lean/MathProofs/WindingBarriers.lean', 'lean/scripts_audit/winding_axioms.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: lean
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Resolve pinned Mathlib
+        run: |
+          lake update
+          lake exe cache get
+      - name: Verify every theorem and its axiom closure
+        run: |
+          set -o pipefail
+          git rev-parse HEAD
+          lake env lean MathProofs/WindingBarriers.lean 2>&1 | tee /tmp/winding.log
+          python3 scripts_audit/winding_axioms.py /tmp/winding.log
