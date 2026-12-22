@@ -52,6 +52,17 @@ theorem arbitrary_retention (m f : ℝ) (hm : 0 < m) (hf : 0 < f) (hg : f ≤ 1)
 theorem phase_gain (r g : ℝ) (hr : 0 < r) : 1 < g*r ↔ 1/r < g :=
   (div_lt_iff₀ hr).symm
 
+-- No unbounded geometric inverse-radius ladder at fixed shape and additive norm.
+theorem finite_ladder (A B C u r : ℝ) (n : ℕ) (ha : 0 < A)
+    (hc : 0 < C) (hu : 0 < u) (hr : 1 ≤ r) (j : ℝ) (hj : 0 ≤ j)
+    (h : 4*A*(u*r^n)^2 + C*2^n*(u*r^n) + j = B) :
+    (2*r)^n < B/(C*u) := by
+  have hr' : 0 < r := by linarith
+  apply (lt_div_iff₀ (mul_pos hc hu)).2
+  rw [mul_pow]
+  have hp : 0 < 4*A*(u*r^n)^2 := by positivity
+  linarith
+
 end ReyesMath.MultiplicativeSelection
 #print axioms ReyesMath.MultiplicativeSelection.dilation_bound
 #print axioms ReyesMath.MultiplicativeSelection.quotient_envelope
@@ -60,3 +71,4 @@ end ReyesMath.MultiplicativeSelection
 #print axioms ReyesMath.MultiplicativeSelection.gauge_eigenmode
 #print axioms ReyesMath.MultiplicativeSelection.arbitrary_retention
 #print axioms ReyesMath.MultiplicativeSelection.phase_gain
+#print axioms ReyesMath.MultiplicativeSelection.finite_ladder

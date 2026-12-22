@@ -38,7 +38,7 @@ def scan(y):
     return v-b,c
 if __name__=='__main__':
     res=[];curves=[];ys=[]
-    for model in ['minimal','expanded','noMix','noSO','two']:
+    for model in ['minimal','expanded','noMix','noSO','two','fock']:
         for size in [20,10,5,2.5]:
             tag=model+str(size)
             g,s,r,j=np.loadtxt(O/(tag+'.csv'),delimiter=',',skiprows=1,unpack=True)

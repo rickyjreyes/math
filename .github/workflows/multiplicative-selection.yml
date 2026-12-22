@@ -30,6 +30,8 @@ jobs:
           for name,ax in re.findall(r"'ReyesMath.MultiplicativeSelection\.(\w+)' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])",s):
               found.add(name)
               if ax: assert set(map(str.strip,ax.split(','))) <= {'propext','Classical.choice','Quot.sound'}
-          assert found==roots and len(found)==7, (found,roots)
+          assert found==roots and len(found)==8, (found,roots)
           print('Verified',sorted(found))
           PY
+      - working-directory: papers/multiplicative-selection
+        run: python3 test.py

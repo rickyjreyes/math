@@ -49,7 +49,17 @@ def radial(h):
     def one(a,b):return (E[a] if a==b else 0)+integral(a,b,VC-V)
     def so(a,b):return .5*alpha**2*integral(a,b,np.gradient(V,h)/r)
     def dip(a,b):return integral(a,b,r)
-    return one,so,F,dip,E,err
+    @functools.lru_cache(None)
+    def exchange(a,b):
+        # Replace local core exchange by the Slater determinant Fock contraction.
+        l=a[1]
+        val=integral(a,b,-26/r+coul(C)-VC)
+        for c in core:
+            j=c[1]
+            for k in range(abs(l-j),l+j+1):
+                val-=(2*j+1)*float(wigner_3j(l,k,j,0,0,0))**2*F(a,c,c,b,k)
+        return val
+    return one,so,F,dip,E,err,exchange
 
 @functools.lru_cache(None)
 def ang(l,m,k,q,j,n):
@@ -61,15 +71,15 @@ N=len(orb)
 pairs=list(it.combinations(range(N),2))
 idx={v:i for i,v in enumerate(pairs)}
 def matrices(h):
-    one,so,F,dip,E,err=radial(h)
-    H,S,D,J=np.zeros((4,N,N))
+    one,so,F,dip,E,err,exchange=radial(h)
+    H,S,D,J,Z=np.zeros((5,N,N))
     for i,(a,m,s) in enumerate(orb):
         l=a[1]
         for j,(b,n,t) in enumerate(orb):
             if s==t:D[i,j]=dip(a,b)*ang(l,m,1,0,b[1],n)
             if l!=b[1]:continue
             if s==t and m==n:
-                H[i,j]=one(a,b)
+                H[i,j]=one(a,b);Z[i,j]=exchange(a,b)
                 if l:S[i,j]=so(a,b)*m*s/2
             elif s==-t and 2*m+s==2*n+t:
                 S[i,j]=so(a,b)*.5*np.sqrt(l*(l+1)-m*n)
@@ -87,7 +97,7 @@ def matrices(h):
         for b,(k,p) in enumerate(pairs[:a+1]):
             G[a,b]=G[b,a]=raw(i,j,k,p)-raw(i,j,p,k)
     assert max(abs(M-M.T).max() for M in (S,H,D))<1e-8
-    return H,S,D,J,G,E,err
+    return H,S,D,J,G,E,err,Z
 def basis(twoM):
     configs=list(it.combinations(range(10),7))+[c+(z,) for c in it.combinations(range(10),6) for z in range(10,N)]
     configs += [c+(a,b) for c in it.combinations(range(10),5) for a,b in it.combinations(range(10,18),2) if a<12]
@@ -108,19 +118,21 @@ def lift(left,right,rank):
     return lambda w:sparse.coo_matrix((w[a,b]*s,(i,j)),shape=(len(left),len(right))).toarray()
 one=lift(det,det,1);two=lift(det,det,2);raiseop=lift(raised,det,1)
 def spectrum(h):
-    H,S,D,J,G,E,err=matrices(h)
+    H,S,D,J,G,E,err,Z=matrices(h)
+    Z=one(Z)
     H=one(H)+two(G);S=one(S);D=one(D);J=raiseop(J);J=J.T@J+.75*np.eye(len(det))
     assert np.max(abs((H+S)@J-J@(H+S)))<1e-7
     cf=np.array([(active.index(orb[c[-1]][0])+(6 if c[-2]>=10 else 0)) for c in det])
     parity=np.array([active[c%6][1]%2 for c in cf])
     print("grid",h,len(det),"SCF",err,[(z,round(E[z],5)) for z in active],flush=True)
     checks=[]
-    for variant in ['minimal','expanded','noSO','noMix','two']:
+    for variant in ['minimal','expanded','noSO','noMix','two','fock']:
         mat=H+(0 if variant=='noSO' else S)
+        if variant=='fock':mat=mat+Z
         if variant=='noMix':mat=mat*(cf[:,None]==cf[None,:])
         # noSO has exact degeneracies. A commuting J^2 split resolves the basis.
         def channel(t):
-            m=np.flatnonzero((parity==t)&(cf <= (2 if variant=='minimal' else 9 if variant=='two' else 5)))
+            m=np.flatnonzero((parity==t)&(cf <= (2 if variant=='minimal' else 9 if variant in ('two','fock') else 5)))
             op=mat[np.ix_(m,m)];j2=J[np.ix_(m,m)]
             e,u=eigh(op+1e-8*j2)
             jj=np.sum(u*(j2@u),axis=0)
@@ -140,6 +152,12 @@ def spectrum(h):
         g=abs(gap[i,l]);ju=np.where(gap[i,l]>0,k[l],j[i])
         rates=(g/cm)**3*strength/(2*ju+2)
         tag=variant+str(1000*h).removesuffix(".0")
+        if variant in ('two','fock'):
+            z0=min(x.min(),y.min())
+            save("levels"+tag,'parity energy twice_J dominant weight',[
+                [par,(e-z0)*cm,2*int(lab)+1,int(np.argmax(prob)),max(prob)]
+                for par,(ids,ens,vec,js) in enumerate(((a,x,U,j),(b,y,V,k))) for e,wave,lab in zip(ens,vec.T,js)
+                for prob in [np.bincount(cf[ids],wave**2)]])
         save(tag,'gap strength rate upper2J',zip(g,strength,rates,2*ju+1))
         checks.append([tag,len(x),len(y),g.size,np.min(g),np.median(g),np.max(g),np.sum(strength),err])
     return checks
