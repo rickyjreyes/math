@@ -52,6 +52,16 @@ class Checks(unittest.TestCase):
         r=read('capacity4')
         self.assertLess(abs(float(r[-1]['product'])-float(r[-2]['product'])),.05)
         self.assertLess(float(r[-1]['excess']),.51)
+    def test_transverse(self):
+        rows=read('transverse')
+        self.assertEqual({(int(v['d']),int(v['sign']),int(v['cutoff'])) for v in rows},
+                         {(d,t,n) for d in (2,3) for t in (-1,1) for n in (3,5)})
+        for v in rows:
+            self.assertLess(float(v['change']),1e-10)
+            self.assertLess(float(v['transverse']),1e-7)
+            self.assertGreater(float(v['peak']),.165)
+            self.assertLess(float(v['peak']),1/6)
+            self.assertLess(float(v['normal']),.01)
     def test_witness(self):
         for name in ('small','competitor'):
             w=json.loads(Path('results/'+name+'.json').read_text())

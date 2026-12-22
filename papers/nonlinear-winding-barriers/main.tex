@@ -33,7 +33,7 @@
 \thispagestyle{empty}
 {\sffamily\small\color{sea} WAVE CONFINEMENT THEORY \quad / \quad MATHEMATICAL RESEARCH DRAFT\par}
 \vspace{8pt}
-{\LARGE\bfseries\color{ink} Nonlinear Confinement Criticality and Dimension-Dependent Topological Protection in Fourth-Order Wavefields\par}
+{\LARGE\bfseries\color{ink}\raggedright Nonlinear Confinement Criticality and\\ Dimension-Dependent Topological Protection\\ in Fourth-Order Wavefields\par}
 \vspace{6pt}
 {\large Richard J. Reyes}\quad Independent Researcher\\
 \href{https://orcid.org/0009-0005-5975-8718}{ORCID 0009-0005-5975-8718}\quad December 21, 2026
@@ -151,7 +151,7 @@ There is also a positive, possibly smaller, threshold ensuring that any two cont
 
 \newpage
 \sect{An improved path and the onset exponent}
-For distinct $q,r\in S$ and $p=a e_q+c e_r$ one has
+The two-mode quartic already appears for opposite waves in \cite[Appendix A]{fflo}. For distinct $q,r\in S$ and $p=a e_q+c e_r$ one has
 \begin{equation}\label{eq:two}
  W(p)=\tfrac12(|a|^2+|c|^2-1)^2+|a|^2|c|^2 .
 \end{equation}
@@ -298,7 +298,7 @@ If $m\ge3\beta_H/(4\gamma)$ this is nonnegative. At equality of the parameter bo
 A finite-mass $H^2$ field on $\R^d$, $d\le3$, decays uniformly at infinity by uniform continuity and integrability. Approximation by compactly supported smooth fields, rescaled to restore mass, costs arbitrarily little extra energy. Consequently the unrestricted point condition has zero excess above a localized infimum. Orbital stability could protect a particular moving contour if a reference orbit has a positive modulus margin there and tracking is continuous. This requires independent dynamical estimates \cite{sol}.
 
 \head{Reconnection in the scoped problem GC204}
-In the unit three-ball with trace one, set $K=\int|\nabla u|^2$, $P=\int(1-|u|^2)^2/\epsilon^2$ as in \cite{registry}. Extend $v=u-1$ by zero. For $0<r\le1$ let $u_r(x)=1+v(x/r)$ and $u_0=1$. This path is continuous in $H^1$ by density and the dilation norm formulas, including at zero. Its energy is $rK+r^3P$. Join either endpoint to one and reverse the second path. The maximum equals the larger endpoint energy. Thus the requested excess is exactly zero for every allowed pair. Smooth examples are obtained from tubular defining functions of links, as detailed in the proof supplement. This compression permits singular events and loss of the links. A second derivative would scale in squared norm as $r^{-1}$ even for smooth gluing. A fourth-order reconnection threshold is open. Dynamical constructions such as \cite{vortex} address a different question.
+In the unit three-ball with trace one, set $K=\int|\nabla u|^2$, $P=\int(1-|u|^2)^2/\epsilon^2$ as in \cite{registry}. Extend $v=u-1$ by zero. For $0<r\le1$ let $u_r(x)=1+v(x/r)$ and $u_0=1$. This path is continuous in $H^1$ by density and the dilation norm formulas, including at zero. Its energy is $rK+r^3P$. Join either endpoint to one and reverse the second path. The maximum equals the larger endpoint energy. Thus the requested excess is exactly zero for every allowed pair. Smooth examples are obtained from defining functions of circles, as detailed in the proof supplement. This compression permits singular events and loss of the links. A second derivative would scale in squared norm as $r^{-1}$ even for smooth gluing. A fourth-order reconnection threshold is open. Dynamical constructions such as \cite{vortex} address a different question.
 
 \newpage
 \sect{Metastability, noise and gain}
@@ -363,13 +363,14 @@ On a fixed box in low dimension, dissipation below a positive threshold supplies
 The accompanying numerical report describes dependency revisions, mesh families, tests and competing stationary points. The Lean module checks algebraic reductions, topological implications with explicit inputs, and an integer certificate. Compact embeddings, Fourier reconstruction, the reduced minimization argument and the PDE estimates are written proofs. This manuscript is a research draft. Neither independent peer review nor an exhaustive priority search is claimed.
 \newpage
 \sect{Relation to prior work}
-Complex Swift--Hohenberg studies already address finite-wavenumber selection, defects, coarsening and wave stability \cite{sh1,sh2}. Superconducting rings and strips give well-developed phase-slip examples \cite{ring,string}. Polyharmonic capacity explains the fourth-order point threshold \cite{cap}. The present comparison fixes both the point constraint and the unrestricted path space, then asks when they give identical costs. We have not established publication priority for this comparison. The accompanying novelty audit separates sources, transferable methods and unresolved comparisons.
+In one dimension the integrated energy in \cite[Eq.~(1)]{fflo} agrees with \eqref{eq:E} for $\alpha=bk_0^4-\mu$, $K=-2bk_0^2$ and $\widetilde K=b$. Their Appendix A gives the two-mode quartic and single-wave selection. Their domain walls on a wire are distinct from paths on a periodic box. Complex Swift--Hohenberg studies already address finite-wavenumber selection, defects, coarsening and wave stability \cite{sh1,sh2}. Superconducting rings and strips give well-developed phase-slip examples \cite{ring,string}. Polyharmonic capacity explains the fourth-order point threshold \cite{cap}. The present comparison fixes both the point constraint and the unrestricted path space, then asks when they give identical costs. We have not established publication priority for this comparison. The accompanying novelty audit separates sources, transferable methods and unresolved comparisons.
 \begingroup\small
 \begin{thebibliography}{99}
 \setlength{\itemsep}{4pt}
 \bibitem{reyes} R. J. Reyes. \emph{The Geometry of Resonance}. 2025. \href{https://doi.org/10.5281/zenodo.15644222}{doi:10.5281/zenodo.15644222}.
 \bibitem{registry} R. J. Reyes. \emph{Mathematical manuscripts and scoped problem repository}. E13, E61, GC204, GC209, GC248. \href{https://github.com/rickyjreyes/math/tree/b59519cbaa8936bee3f3184973503e2cf151aff9}{Source snapshot b59519c}.
 \bibitem{dim} R. J. Reyes. \emph{Hard Upper Bound on Spatial Dimensionality in Wave Confinement Theory}. 2025. \href{https://doi.org/10.5281/zenodo.17081283}{doi:10.5281/zenodo.17081283}.
+\bibitem{fflo} K. V. Samokhin and B. P. Truong. \emph{Current-carrying states in FFLO superconductors}. \href{https://arxiv.org/abs/1711.06715}{arXiv:1711.06715}.
 \bibitem{sh1} \emph{Faceting and coarsening dynamics in the complex Swift--Hohenberg equation}. Phys. Rev. E 80, 046221 (2009). \href{https://doi.org/10.1103/PhysRevE.80.046221}{doi:10.1103/PhysRevE.80.046221}.
 \bibitem{sh2} \emph{Traveling waves and defects in the complex Swift--Hohenberg equation}. Phys. Rev. E 84, 056203 (2011). \href{https://doi.org/10.1103/PhysRevE.84.056203}{doi:10.1103/PhysRevE.84.056203}.
 \bibitem{ring} \emph{Deterministic phase slips in mesoscopic superconducting rings}. Nat. Commun. 7, 13551 (2016). \href{https://doi.org/10.1038/ncomms13551}{doi:10.1038/ncomms13551}.

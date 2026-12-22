@@ -6,9 +6,10 @@ test_mesh (__main__.Checks.test_mesh) ... ok
 test_stationary (__main__.Checks.test_stationary) ... ok
 test_string (__main__.Checks.test_string) ... ok
 test_time (__main__.Checks.test_time) ... ok
+test_transverse (__main__.Checks.test_transverse) ... ok
 test_witness (__main__.Checks.test_witness) ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests in 0.102s
+Ran 10 tests in 0.109s
 
 OK

@@ -3,7 +3,7 @@ on:
   push:
     branches: [research/nonlinear-winding-barriers]
   pull_request:
-    paths: ['lean/MathProofs/WindingBarriers.lean', 'lean/scripts_audit/winding_axioms.py']
+    paths: ['papers/nonlinear-winding-barriers/**', 'lean/MathProofs/WindingBarriers.lean', 'lean/scripts_audit/winding_axioms.py']
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,3 +30,13 @@ jobs:
           git rev-parse HEAD
           lake env lean MathProofs/WindingBarriers.lean 2>&1 | tee /tmp/winding.log
           python3 scripts_audit/winding_axioms.py /tmp/winding.log
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check archived numerical tables and both Fourier witnesses
+        working-directory: papers/nonlinear-winding-barriers
+        run: |
+          git rev-parse HEAD
+          python3 scripts/test_results.py

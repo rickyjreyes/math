@@ -18,6 +18,7 @@ fi
 mkdir -p figures results
 python scripts/validate.py | tee results/run.log
 python scripts/independent.py
+python scripts/transverse.py
 python scripts/witness.py
 python scripts/test_results.py 2>&1 | tee results/tests.txt
 python scripts/figures.py
