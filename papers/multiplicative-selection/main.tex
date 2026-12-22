@@ -1,0 +1,210 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.95in,headheight=15pt,headsep=17pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\definecolor{ink}{HTML}{193850}
+\definecolor{sea}{HTML}{057A70}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{R. J. Reyes \quad / \quad Multiplicative evolution}}
+\fancyhead[R]{\small\textcolor{sea}{Research draft}}
+\fancyfoot[L]{\footnotesize Fe II \quad / \quad GWTC \quad / \quad Wave Confinement Theory}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\secx}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\hd}[1]{\par\smallskip{\bfseries\color{sea}#1.}\enspace}
+\newcommand{\fig}[2]{\begin{center}\includegraphics[width=.96\linewidth]{#1.pdf}\end{center}\vspace{-4pt}{\small #2\par}}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\ka}{k_{\rm A}}\newcommand{\kg}{k_{\rm G}}
+\newcommand{\ii}{\mathrm i}
+\newtheorem{prop}{Proposition}
+\raggedbottom
+\hypersetup{pdftitle={Multiplicative evolution and frequency selection in Fe II and gravitational mergers},pdfauthor={Richard J. Reyes}}
+\begin{document}
+\thispagestyle{empty}
+{\sffamily\small\color{sea}WAVE CONFINEMENT THEORY \quad / \quad RESEARCH DRAFT\par}
+\vspace{8pt}
+{\LARGE\bfseries\color{ink}\raggedright Multiplicative evolution and frequency selection in Fe II and gravitational mergers\par}
+\vspace{7pt}
+{\large Richard J. Reyes}\quad Independent Researcher\\
+\href{https://orcid.org/0009-0005-5975-8718}{ORCID 0009-0005-5975-8718}\quad December 22, 2026
+\par{\color{sea}\rule{\linewidth}{.8pt}}
+\hd{Abstract}
+Can an evolution law select two observed log frequencies without fitting either? We construct a restricted electronic Hamiltonian for singly ionized iron, a spontaneous-transition graph, gravitational merger kernels and a constrained dilation of the WCT closure energy. A frozen-core calculation with explicit exchange recovers the dominant ground configuration but overestimates its first splitting. The strongest log frequencies of three response models are 26.08, 14.47 and 14.53, compared to 31.33 in the catalogue. Log increments between connected lines telescope, making the phase-weighted transition matrix similar to the original at every frequency. For gravitating binaries an ideal equal-parent step yields 9.7632. A spread of steps removes exact renewal at this frequency. A virial inequality rules out indefinite geometric growth on a fixed-shape WCT branch with additive norm and inverse-size mass. These results restrict the route to a unification. They provide no first-principles selection of the observed pair.
+
+\secx{The prediction problem}
+The historical Fe II line-count and chirp-mass studies \cite{a,g} report $\ka=31.3265306122449$ and $\kg=9.7$. Their fundamental factors are $1.2221000559$ and $1.9112377381$. The frequencies were known before this investigation. We separate forward generation from retrospective scoring in software. This separation cannot restore blindness.
+
+The previous comparison \cite{prev} established that unrestricted power maps can reproduce any positive frequency pair. Here we ask two more restrictive questions. Does a physical transition operator select a frequency through repeated steps? Does a confined family select its own change of scale when its norm grows? A count spectrum also needs a measurement law. A maximum in a finite spectral window need not be an eigenfrequency.
+
+For $u=\ln(x/x_0)$ and a multiplier $R$, the convolution operator $Tf(x)=\mathbb E f(x/R)$ acts on $\exp(iku)$ by $\mathbb E\exp(-ik\ln R)$. We write $Z(k)$ for the complex conjugate, the forward phase factor. For independent identical steps the mean phase after $n$ steps is $Z^n$. This independence assumption fails on an atomic cascade, where consecutive lines share a level.
+
+\newpage
+\secx{An electronic calculation without fitted level energies}
+Use atomic units and nuclear charge 26. Freeze the eighteen electrons through $3p$ and retain seven active electrons. First generate orbitals in the central field of the core plus $3d^6$, with normalized reduced radial functions $P_{nl}$. Write $D(r)=\sum N_{nl}P_{nl}(r)^2$ for the radial density. Iterate
+\[
+ V(r)=-\frac{26}{r}+\int\frac{D(s)}{\max(r,s)}ds-
+ \left(\frac{3D(r)}{4\pi^2r^2}\right)^{1/3},
+ \quad
+ \left(-\tfrac12\partial_r^2+\frac{l(l+1)}{2r^2}+V\right)P_{nl}
+ =\epsilon_{nl}P_{nl}.
+\]
+We use zero endpoint values at zero and 80 Bohr, tridiagonal central differences, and radial states indexed by $n-l-1$ interior nodes. The occupied states are held fixed during iteration. The $4s,4p,4d,5s,5p$ functions are generated in the converged potential. A uniform radial mesh is halved from 0.02 to 0.0025 Bohr. The largest potential update residual before mixing is below $10^{-8}$ on each grid.
+
+\hd{Active Hamiltonian}
+In the final determinant calculation remove the generating potential from the one-body matrix and insert the nuclear and core direct field. Compare local core exchange with the explicit exchange contraction for a filled core. For equal orbital angular momentum $l$ the latter is
+\[
+ -\sum_{c\in{\rm core}}\sum_L(2l_c+1)
+ \begin{pmatrix}l&L&l_c\\0&0&0\end{pmatrix}^{\!2}
+ R^L(ac,cb),\qquad
+ R^L(ab,cd)=\iint P_a(r)P_c(r)P_b(s)P_d(s)
+ \frac{r_<^L}{r_>^{L+1}}\,dr\,ds.
+\]
+The notation $R^L(ac,cb)$ means the four ordered arguments $a,c,c,b$. We project the active two-body Coulomb interaction using these radial integrals and spherical-harmonic matrix elements, antisymmetrize and add the central Pauli term $\alpha^2 V'(r)\mathbf L\cdot\mathbf S/(2r)$. This is a leading spin-orbit approximation. It omits scalar relativistic corrections, Breit coupling, orbital relaxation and much of the correlation space.
+
+The largest basis contains $3d^7$, $3d^6nl$ for the five added orbitals, $3d^54s^2$ and $3d^54s4p$. At $M_J=1/2$ it has 458 even and 777 odd determinants. Every half-integer multiplet contributes one representative. We obtain $J^2$ from $J_-J_++3/4$ and check its commutator with the local-exchange Hamiltonian and the half-integer labels in all models. A tiny commuting split resolves angular degeneracies and is subtracted from the energies. This calculation tests electronic structure independently of the measured log period. It does not derive the electronic Hamiltonian from WCT.
+
+\newpage
+\secx{From states to counted lines}
+For each opposite-parity pair with $|\Delta J|\le1$ compute $g=|E_u-E_l|/(hc)$ in inverse centimeters and the dipole element for $M_J=1/2$, $q=0$. Divide its squared modulus by the corresponding squared Wigner $3j$ factor to recover the reduced line strength $S$. The spontaneous-rate proxy is $A\propto g^3 S/(2J_u+1)$. For a catalogue the relevant expected bin count is
+\[
+ \mathbb E Y_b=\sum_{ul}\Pr(\text{line included}\mid u,l,\text{source})
+ \int_b R_{ul}(y-\ln g)\,dy .
+\]
+The response includes coverage and blending. A photon intensity is a different observable. We use three stress cases with sharp binning. Unit weight counts all angular candidates, including dark ones. Square-root rate is a soft sensitivity proxy. Weight $(2J_u+1)A$ assumes population proportional to degeneracy. None is a calibrated completeness curve.
+
+\hd{Spectral check}
+Using the same 160 bins, Gaussian smoothing width six bins and 2,500 frequencies from 0.5 to 80 as the catalogue, fit intercept, slope, sine and cosine by Poisson likelihood. Normalize synthetic weights to unit sum. Compare gains only within a spectrum. The 164,428 angular candidates of the largest basis include transitions outside the measured window. For the explicit exchange model the ground sector is predominantly $3d^64s$ with $J=9/2$. Its first four excitation energies are 474.75, 827.69, 1072.55 and 1216.92 cm$^{-1}$ versus 384.790, 667.683, 862.613 and 977.053 in the NIST handbook \cite{levels}. The first predominantly $3d^7$ level is at about 15,442 versus 1,873 cm$^{-1}$. This large failure limits any physical frequency inference.
+
+\fig{atomic}{\textbf{Figure 1.} Independent forward spectra on the historical window. Each gain curve is divided by its own maximum. Dashed black shows the historical line list. The coarse meshes miss changes in the leading peak. Convergence in mesh size cannot repair electronic model error.}
+
+\newpage
+\secx{A frequency-blind atomic transition operator}
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+Finest grid & Pair support & Square-root rate & Photon proxy\\\midrule
+$3d^7,3d^64s,3d^64p$ &28.02&36.38&36.58\\
+Add $4d,5s,5p$ &22.32&18.16&13.64\\
+Same without configuration mixing &22.67&18.00&13.51\\
+Same without spin-orbit &22.29&18.22&13.64\\
+Add $3d^54s^2,3d^54s4p$ &18.35&18.06&13.48\\
+Same with explicit core exchange &26.08&14.47&14.53\\\bottomrule
+\end{tabular}
+\end{center}
+For the last row the corresponding recurrences are 1.27245, 1.54396 and 1.54102. The last mesh refinement changes the frequencies by 0.032, 0.032 and 0.064, respectively. At the empirical frequency the gains are only 10.4, 17.1 and 40.9 percent of their own maxima. The fitted phase errors are $-1.90,1.42,1.65$ radians. This is a sensitivity analysis, not a sampling confidence interval.
+
+\begin{prop}
+For a finite transition matrix $P$ between line states with positive labels $g_i$, define $P_{ij}(k)=P_{ij}\exp(ik\ln(g_j/g_i))$. All eigenvalues, singular values and norms of powers are independent of $k$ in the Euclidean metric.
+\end{prop}
+\begin{proof}
+With $D_{ii}=\exp(ik\ln g_i)$ one has $P(k)=D^*PD$. The product of step ratios along any path equals its last label divided by its first. Thus every closed path has unit ratio. The diagonal conjugation is unitary and passes to powers.
+\end{proof}
+This excludes frequency selection by spectral radius for any such ratio graph, including repeated excitation cycles. Entrance and exit projections can still produce frequency-dependent finite signals. A new phase increment with nonzero circulation on a closed path would evade this particular obstruction.
+
+\hd{Actual catalogue graph}
+We used the 5,440 entries with positive tabulated rates, retaining separate branches. States are transitions. Link $u\to l$ to $l\to j$ with probability $A_{lj}/\sum_h A_{lh}$ over recorded decays. Missing continuation terminates the chain. Matching energy, configuration, term and $J$ gives 690 levels and 47,278 links. Downward transitions give a nilpotent operator. Starting uniformly over emitting upper levels and weighting their decays by rates gives positive support everywhere. It vanishes after ten advances and survives nine with tiny probability. At $\ka$ the conditional one-step phase magnitude is 0.03593. The two-step value is 0.05786 versus 0.00129 under independent reuse. The observed line list is not a time-ordered cascade.
+\newpage
+\secx{An inverse-size test of the WCT energy}
+We now use the P09 energy in the WCT localization ledger \cite{w}. Let $u$ be a smooth normalized shape on $\mathbb R^3$. Define $G=\|\nabla u\|_2^2$, $H=\|\Delta u\|_2^2$ and $Q=\|u\|_4^4$. For $M>0$ set $\psi=\sqrt{M}t^{3/2}u(t\,\cdot)$ with inverse size $t>0$. All coefficients are positive. The exact energy divided by $M$ is
+\[
+ a_4Ht^4-a_2Gt^2+\frac{\beta}{2}MQt^3+
+ \kappa t^4\int\frac{|\Delta u|^2}{d+Mt^3|u|^2},\qquad d=\delta_r^2 .
+\]
+The physical mass of a homothetic loop scales as $t$ if the normalized curvature and torsion weight is transported with the loop \cite{mass}. This identification and additivity of the field norm in a merger are hypotheses. The functional alone supplies neither.
+
+\begin{prop}
+At any stationary inverse size, writing $\Phi(x)=(x+4)/(1+x)^2$, one has
+\[
+ 4a_4Ht^2+\tfrac32\beta MQt+
+ \frac{\kappa}{d}t^2\int|\Delta u|^2\Phi(Mt^3|u|^2/d)=2a_2G .
+\]
+For stationary states with the same shape and respective norms $M,2M$, let their inverse sizes be $t,rt$ with $r>1$. Necessarily
+\[
+ \frac{\kappa}{a_4 d}>\frac{4(r^2-1)}{D(r)},\quad
+ D(r)=\sup_{x\ge0}\{\Phi(x)-r^2\Phi(2r^3x)\}.
+\]
+In particular an indefinite sequence with norm doubling and a fixed inverse-size multiplier $r\ge1$ is impossible.
+\end{prop}
+\begin{proof}
+Differentiate the energy divided by $M$ and divide by $t$. The denominator is bounded below and $\Phi$ is bounded. Subtract the stationary identities. The positive quartic-density difference is $\tfrac32\beta MQt(2r-1)$. The quotient term available to offset it and the ordinary stiffness is at most $(\kappa/d)t^2HD(r)$. Dropping that strictly positive difference proves the bound. The supremum is positive since the difference is asymptotic to $(1-1/(2r))/x$. At generation $n$, positivity of the other terms gives
+\[
+ (2r)^n < \frac{2a_2G}{(3/2)\beta MQt}.
+\]
+The right side is finite and independent of $n$.
+\end{proof}
+This excludes a fixed-shape infinite ladder. Shape changes, nonadditive norms, scale-dependent coefficients or a different physical mass law can evade it. No such escape fixes the step by itself.
+
+\newpage
+\secx{How restrictive is the dilation test?}
+For the gravitational target $r=1.9112377381$, the numerical supremum is 1.4501503 near $x=0.34863$. The necessary dimensionless coefficient ratio is above approximately 7.317. A conservative calculation with rational arithmetic proves the bound $>7.30$ throughout $[1.911237,1.911238]$. Indeed $\Phi$ decreases. On $x\in[x_i,x_{i+1}]$ and $r\in[l,h]$ the difference is at most
+\[
+ \Phi(x_i)-l^2\Phi(2h^3 x_{i+1}).
+\]
+Use intervals of length $1/1000$ on $[0,2]$ and $\Phi(2)$ thereafter. The same method gives $>7.24$ for the numerical-relativity benchmark and $>2.16$ for the iron step if one were to impose the same doubling construction. The latter lacks an atomic interpretation. Satisfying a necessary inequality does not predict a step.
+
+\hd{Shape control}
+For $u=\pi^{-3/4}\exp(-|x|^2/2)$ one has $H=15/4$, $G=3/2$. We used dimensionless $a_4=\beta=d=1$, $a_2\in\{1,10,100\}$, $\kappa\in\{0,1,10,100,1000\}$ and $M=1,2$. Numerical quadrature and bracketing gave inverse-size ratios between 0.99293 and 1.56727. This stress grid demonstrates coefficient dependence. It is neither an allowed physical parameter range nor an exhaustive search. The Gaussian is a scale probe, not a representation of a toroidal state.
+
+\hd{Conservation and phase closure}
+The preferred spatial carrier $K^2=a_2/(2a_4)$ of the quadratic part fixes an inverse length. Neither $Q/G$ nor the quotient integral in Proposition 2 cancels upon specifying $K$. A loop winding fixes circulation on that loop. The winding can remain constant through continuous dilations, so it cannot select $r$. Even a fixed log winding gives $k=2\pi n/L$ only with an independently identified log period $L$. A solenoidal flow constrains divergence, whereas a radiated fraction requires an outgoing flux and a dynamical loss law.
+
+If the initial total rest mass is $2m$, any retained fraction $0<f\le1$ satisfies scalar energy bookkeeping with remnant $2mf$ and radiated energy $2mc^2(1-f)$. This statement makes no assertion that every such pair solves general relativity. Coupled field equations and angular-momentum balance are needed. The static WCT calculation does not determine $f=0.9556188690$.
+
+\hd{Other scale mechanisms}
+For a positive kernel an exact nonzero real renewal pole requires $Z(k)=1$. Equality of the unit-circle average to one forces $k\ln R\in2\pi\mathbb Z$ almost surely. Thus a continuous component rules out an exact real pole for $k\ne0$. Complex poles require the analytic continuation of a specified kernel. A renormalization limit cycle likewise needs an external return map. An arbitrary imaginary scaling exponent simply restates the requested frequency.
+
+\newpage
+\secx{Gravitational kernels and population evolution}
+For parent mass ratio $q\ge1$ and retained fraction $f$, two identical parent remnants merging together give a chirp-mass step
+\[
+ R(q,f)=2^{-1/5} f\big[q/(1+q)^2\big]^{-3/5}.
+\]
+This follows by dividing the chirp mass of the equal remnants by the parent value. Numerical relativity gives $f=0.95162\pm0.00002$ for nonspinning equal parents \cite{nr}. Thus $R=1.90324$, $k=9.76320435$ with numerical-input range $[9.76289,9.76352]$. A remnant spin of about 0.68646 prevents automatic reuse of the same assumptions.
+
+For a scalar renewal driven by a source the formal response denominator is $|1-Z(k)|$ where a stationary solution exists. We calculated its first interior local minimum on the historical frequency grid and refined it. Equal weighting of equal-mass spin cases $-0.6,+0.6$ \cite{spin} gives $k=9.8681$ with denominator 0.0185. For nonspinning ratios $1,2,3,4,6$ the recoil speeds are approximately $0,148,174,157,118$ km/s \cite{ratio}. Equal prior weights with escape speeds 50, 150 and 200 km/s respectively give $9.7632,10.2112,7.3461$ and denominators approximately $0,0.439,0.582$. These are scenario inputs, not inferred environment probabilities or measured population resonances.
+
+\fig{transport}{\textbf{Figure 2.} Left, conditional endpoint phase coherence and remaining probability in the observed graph. Right, six generations from 65,536 initial masses uniform in log on $[1,6]$. Random pairing can narrow the mass distribution and increase a single Fourier resultant without creating a ladder. At 50 km/s only five random pairs remain at generation five.}
+
+For the population calculation, interpolate tabulated nonspinning loss and kick in $q$. Remove ratios above six and remnants above the escape limit. Pair randomly or by adjacent mass. Resetting spin is deliberately a control. We do not simulate post-merger spin transport, star formation, recoil direction or detector selection. A within-generation resultant alone has no interpretation as a phase-coherent intergenerational signal.
+
+\newpage
+\secx{Can nonlinear saturation repair the phase?}
+For an independent step, write $Z=\rho e^{i\theta}$. Compose multiplication by $Z$ with the exact unit-time flow of the WCT single-mode amplitude equation $\dot a=g a-|a|^2a$. The composition is a conditional diagnostic. WCT has not been shown to prescribe the merger kernel or the duration between steps. Integrating the logistic equation gives
+\[
+ a_{n+1}=\frac{e^g Z a_n}{\sqrt{1+C_g\rho^2|a_n|^2}},
+ \quad C_g=\frac{e^{2g}-1}{g},\quad C_0=2.
+\]
+Linear amplitude recovery needs $e^g\rho>1$. Above threshold the attracting squared radius is $(e^{2g}\rho^2-1)/(C_g\rho^2)$, as follows by writing an affine recursion for the reciprocal squared modulus. The angle advances by $\theta$ every step. Two trajectories differing initially by a global rotation retain that offset even when their radii converge. An unforced equivariant map cannot attract all such initial conditions to one absolute phase. Relative phase locking among interacting modes is a separate question.
+
+At $\kg$, the spin bracket gives $\rho=0.9821$ and threshold $g=0.0180$. The three- and five-ratio retained mixtures give $0.5052,0.1976$, requiring $g>0.6828,1.6214$. After 250 updates with initial offset $\pi/2$, the offset persists for every tested gain. Supplying an unmeasured external reference to lock it would introduce another parameter.
+
+\hd{Frequency transfer}
+An observable $x=C s^p$ transfers a dilation harmonic to $k_x=|k_s/p|$. A common latent fundamental would require $|p_{\rm G}/p_{\rm A}|=3.2295392384$. Transport of electronic energies by a common multiplier scales their differences by the same multiplier. Transport of both binary masses scales chirp mass linearly. These homogeneities provide no $3.22954$ exponent ratio. Neither an integer third harmonic nor $\pi$ gives the exact central ratio. The latter would give $9.97154439$ when applied to the iron result. This calculation uses the target spectrum. There is no calibrated joint frequency interval to assign significance to a discrepancy.
+
+\hd{Verdict}
+No tested mechanism independently generates the pair. The atomic result is a negative test of restricted electronic models. The conjugacy and fixed-shape inequalities give exact obstructions within their stated assumptions. The gravitational benchmark remains a conditional one-step calculation. The common logarithmic representation is descriptive. The data may have unrelated origins. A new prospective prediction would require independent dynamical and observation laws. No such prediction is activated, and the frozen protocol of \cite{prev} is unchanged.
+
+\newpage
+\secx{Scope and reproducibility}
+The calculation uses the historical data manifest of \cite{prev}. Frequencies were known before this investigation. The separation of forward simulation and target comparison makes input dependencies inspectable but cannot recover blindness. Model variants provide sensitivity checks only. All quoted conditional significances belong to the original analyses.
+
+From the manuscript directory, install the pinned Python requirements in the sibling cross-scale directory and run \texttt{bash reproduce.sh}. The script downloads checked inputs, regenerates the atomic and population calculations, evaluates the frozen contrasts and rebuilds both figures. The repository contains the summary tables and an obstruction ledger.
+
+The Lean module \texttt{MathProofs.MultiplicativeSelection} checks algebraic implications under explicit hypotheses. Neither the physical hypotheses nor the numerical diagonalizations are Lean theorems. The rational bound has a separate Python certificate. The archived regression checks are distinct from a full computational rerun.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\bibitem{r25} R. J. Reyes. Exact Scale-Winding Bijection Between Discrete Scale Invariance and WCT Active-Domain Phase Closure. \href{https://doi.org/10.5281/zenodo.22665914}{Zenodo 22665914}. See also the author's \href{https://github.com/rickyjreyes/geometry_of_resonance/blob/9c7664fe468c5081e7028a4b94bcacff35cee5e0/lean/ReleaseProofs/R25_ScaleWinding.lean}{Lean formulation}.
+\bibitem{pff} R. J. Reyes. Phase-Flux Field. \href{https://doi.org/10.5281/zenodo.17578766}{Zenodo 17578766}. The foundational framework is described in \href{https://doi.org/10.5281/zenodo.15644222}{The Geometry of Resonance}.
+\bibitem{mass} R. J. Reyes. \href{https://doi.org/10.5281/zenodo.20533537}{Rest energy from density-weighted loop curvature}, \href{https://doi.org/10.5281/zenodo.18936949}{Logarithmic curvature flow}, and \href{https://github.com/rickyjreyes/mass/tree/d2598396de81bb013fff05dc4fdedb5a725913cb/lean/ReleaseProofs}{formal scale-identifiability results}.
+\bibitem{a} R. J. Reyes. \href{https://doi.org/10.5281/zenodo.20435463}{Bin-stable log-periodic structure in public NIST atomic line list}. \href{https://github.com/rickyjreyes/NIST/pull/11}{Extreme-tail validation and alternative nulls}.
+\bibitem{g} R. J. Reyes. \href{https://doi.org/10.5281/zenodo.22118639}{Log-periodic structure in the GWTC chirp-mass distribution}. \href{https://github.com/rickyjreyes/GWTC/tree/9b6581ee5ddc3674f77bfa692941c5b0159ec586/validation/GWTC6_20261217}{GWTC-6 evaluation} and \href{https://github.com/rickyjreyes/GWTC/tree/9b6581ee5ddc3674f77bfa692941c5b0159ec586/research/selection_adjusted_significance}{selection replay}.
+\bibitem{levels} NIST. \href{https://physics.nist.gov/PhysRefData/Handbook/Tables/irontable6.htm}{Energy levels of singly ionized iron} and \href{https://physics.nist.gov/Pubs/AtSpec/node17.html}{Atomic spectroscopy, spectral lines and selection rules}.
+\bibitem{prev} R. J. Reyes. \href{https://github.com/rickyjreyes/math/pull/121}{Cross-scale identifiability analysis and frozen protocol, PR 121}.
+\bibitem{w} R. J. Reyes. \href{https://github.com/rickyjreyes/geometry_of_resonance/blob/9c7664fe468c5081e7028a4b94bcacff35cee5e0/docs/cross_paper/LOCALIZATION_AND_DOMAIN_SELECTION.md}{Localization and domain selection}, equations L1--L2.
+\bibitem{nr} M. A. Scheel et al. \href{https://arxiv.org/abs/0810.1767}{High-accuracy waveforms for binary black hole inspiral, merger, and ringdown}.
+\bibitem{spin} D. A. Hemberger et al. \href{https://arxiv.org/abs/1305.5991}{Remnant properties for equal-mass binaries with aligned spins}.
+\bibitem{ratio} \href{https://arxiv.org/abs/1206.3015}{Numerical relativity simulations, arXiv:1206.3015}, Table I.
+\end{thebibliography}
+\endgroup
+\end{document}
