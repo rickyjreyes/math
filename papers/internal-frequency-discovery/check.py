@@ -23,6 +23,10 @@ curvature=1/(R*(1+x))
 torsion=s.sqrt(x)*curvature
 assert s.simplify(length**2*(curvature**2+torsion**2)-4*s.pi**2)==0
 assert s.simplify((length*torsion/(2*s.pi))**2-x/(1+x))==0
+e,z=s.symbols("e z", real=True)
+assert s.expand(e*z-e**2*z**2-(s.Rational(1,4)-(e*z-s.Rational(1,2))**2))==0
+y=x/t**3
+assert s.simplify(-t**5*s.diff(t**(-4)/(1+y),t)-(4+y)/(1+y)**2)==0
 print('Symbolic checks passed')
 def k(r):
     return 2*math.pi/math.log(r)

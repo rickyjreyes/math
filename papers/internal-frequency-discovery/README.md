@@ -1,5 +1,7 @@
 # Does WCT already select the Fe II and GWTC frequencies?
 
+**[Reciprocal spectrum and finite geometric sequences](TORUS.md)** derives the second route to the candidate ratio and the exact limit on its repetition.
+
 Internal mathematical audit of Richard J. Reyes's WCT. [Equation dependency map and verdicts](MAP.md) · [Symbolic checks](check.py) · [Output](checks.txt) · [Revision ledger](history.tsv)
 
 **Result.** Releases 14 and 16 contain a conditional contrast close to the Fe II ratio. A contrast between two masses is insufficient to generate a recurring density modulation. Neither observed frequency follows from the tested equations. Several stronger restrictions result from eliminating parameters across the papers.
