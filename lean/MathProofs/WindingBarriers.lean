@@ -249,13 +249,13 @@ theorem radial_completion (s z : ℝ) (hs : 0 ≤ s) :
       s/(1+2*s) + (1+2*s)/2*(z-1/(1+2*s))^2 := by
   have hp : 0 < 1+2*s := by linarith
   field_simp
-  <;> ring
+  ring
 
 theorem third_harmonic (a b l x y : ℝ) (hl : 0 < l) :
     l*(x^2+y^2)+2*(a^2*b*x+b^2*a*y) =
     l*((x+a^2*b/l)^2+(y+b^2*a/l)^2)-(a^4*b^2+b^4*a^2)/l := by
   field_simp
-  <;> ring
+  ring
 
 end ReyesMath.WindingBarriers
 

@@ -1,0 +1,14 @@
+test_capacity (__main__.Checks.test_capacity) ... ok
+test_different_starts (__main__.Checks.test_different_starts) ... ok
+test_fourier (__main__.Checks.test_fourier) ... ok
+test_logistic (__main__.Checks.test_logistic) ... ok
+test_mesh (__main__.Checks.test_mesh) ... ok
+test_stationary (__main__.Checks.test_stationary) ... ok
+test_string (__main__.Checks.test_string) ... ok
+test_time (__main__.Checks.test_time) ... ok
+test_witness (__main__.Checks.test_witness) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.102s
+
+OK
