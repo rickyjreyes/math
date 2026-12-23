@@ -1,0 +1,62 @@
+name: Harmonic-map checks
+on:
+  push:
+    branches: [research/harmonic-subharmonic-map]
+  pull_request:
+    paths: ['lean/MathProofs/HarmonicMap.lean', 'papers/harmonic-map/**', 'papers/fractional-root/calc/frozen.py', '.github/workflows/harmonic-map.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git rev-parse HEAD
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Reject unfinished proof markers and new axioms
+        run: |
+          if grep -nE '\b(sorry|admit)\b|^[[:space:]]*axiom[[:space:]]' lean/MathProofs/HarmonicMap.lean; then exit 1; fi
+      - working-directory: lean
+        name: Kernel check and axiom audit
+        run: |
+          set -eo pipefail
+          lake update
+          lake exe cache get
+          lake env lean MathProofs/HarmonicMap.lean 2>&1 | tee /tmp/audit
+          python3 - <<'PY'
+          import re
+          s = open('/tmp/audit').read()
+          assert 'error' not in s.lower(), s
+          src = open('MathProofs/HarmonicMap.lean').read()
+          roots = set(re.findall(r'^theorem (\w+)', src, re.M))
+          found = set()
+          for name, ax in re.findall(r"'ReyesMath\.HarmonicMap\.(\w+)' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])", s):
+              found.add(name)
+              if ax:
+                  assert set(map(str.strip, ax.split(','))) <= {'propext', 'Classical.choice', 'Quot.sound'}, (name, ax)
+          assert found == roots and len(found) == 17, (sorted(found), sorted(roots))
+          print('Verified', len(found), sorted(found))
+          PY
+  calculations:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas matplotlib
+      - name: Regression tests
+        working-directory: papers/harmonic-map
+        run: python3 test.py
+      - name: Regenerate results and compare
+        working-directory: papers/harmonic-map
+        run: |
+          set -eo pipefail
+          cp -r results /tmp/archived
+          (cd calc && python3 reconstruct.py && python3 sectors.py)
+          python3 calc/compare.py /tmp/archived results
