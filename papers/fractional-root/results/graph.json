@@ -1,0 +1,331 @@
+{
+  "nodes": {
+    "1": {
+      "r": 2
+    },
+    "2": {
+      "r": 2
+    },
+    "3": {
+      "r": 4
+    },
+    "4": {
+      "r": 2
+    },
+    "6": {
+      "r": 4
+    },
+    "8": {
+      "r": 2
+    },
+    "9": {
+      "r": 6
+    },
+    "11": {
+      "r": 4
+    },
+    "12": {
+      "r": 4
+    }
+  },
+  "edges": [
+    {
+      "N_i": 1,
+      "N_j": 2,
+      "lam": 1.4142135623730951,
+      "k": 18.129440567308777,
+      "integer_step": true,
+      "candidate": ""
+    },
+    {
+      "N_i": 1,
+      "N_j": 3,
+      "lam": 1.7320508075688772,
+      "k": 11.438403469520507,
+      "integer_step": true,
+      "candidate": ""
+    },
+    {
+      "N_i": 1,
+      "N_j": 4,
+      "lam": 2.0,
+      "k": 9.064720283654388,
+      "integer_step": true,
+      "candidate": ""
+    },
+    {
+      "N_i": 1,
+      "N_j": 6,
+      "lam": 2.449489742783178,
+      "k": 7.0134249770551795,
+      "integer_step": true,
+      "candidate": ""
+    },
+    {
+      "N_i": 1,
+      "N_j": 8,
+      "lam": 2.8284271247461903,
+      "k": 6.043146855769592,
+      "integer_step": true,
+      "candidate": ""
+    },
+    {
+      "N_i": 1,
+      "N_j": 9,
+      "lam": 3.0,
+      "k": 5.7192017347602535,
+      "integer_step": true,
+      "candidate": ""
+    },
+    {
+      "N_i": 1,
+      "N_j": 11,
+      "lam": 3.3166247903554,
+      "k": 5.240583588829581,
+      "integer_step": true,
+      "candidate": ""
+    },
+    {
+      "N_i": 1,
+      "N_j": 12,
+      "lam": 3.4641016151377544,
+      "k": 5.0570795548522,
+      "integer_step": true,
+      "candidate": ""
+    },
+    {
+      "N_i": 2,
+      "N_j": 3,
+      "lam": 1.224744871391589,
+      "k": 30.992483355699473,
+      "integer_step": false,
+      "candidate": "Fe II candidate"
+    },
+    {
+      "N_i": 2,
+      "N_j": 4,
+      "lam": 1.4142135623730951,
+      "k": 18.129440567308777,
+      "integer_step": true,
+      "candidate": ""
+    },
+    {
+      "N_i": 2,
+      "N_j": 6,
+      "lam": 1.7320508075688772,
+      "k": 11.438403469520507,
+      "integer_step": true,
+      "candidate": ""
+    },
+    {
+      "N_i": 2,
+      "N_j": 8,
+      "lam": 2.0,
+      "k": 9.064720283654388,
+      "integer_step": true,
+      "candidate": ""
+    },
+    {
+      "N_i": 2,
+      "N_j": 9,
+      "lam": 2.1213203435596424,
+      "k": 8.354869663817155,
+      "integer_step": false,
+      "candidate": ""
+    },
+    {
+      "N_i": 2,
+      "N_j": 11,
+      "lam": 2.345207879911715,
+      "k": 7.371394443303853,
+      "integer_step": false,
+      "candidate": ""
+    },
+    {
+      "N_i": 2,
+      "N_j": 12,
+      "lam": 2.449489742783178,
+      "k": 7.0134249770551795,
+      "integer_step": true,
+      "candidate": ""
+    },
+    {
+      "N_i": 3,
+      "N_j": 4,
+      "lam": 1.1547005383792515,
+      "k": 43.68145191412807,
+      "integer_step": false,
+      "candidate": ""
+    },
+    {
+      "N_i": 3,
+      "N_j": 6,
+      "lam": 1.4142135623730951,
+      "k": 18.129440567308777,
+      "integer_step": true,
+      "candidate": ""
+    },
+    {
+      "N_i": 3,
+      "N_j": 8,
+      "lam": 1.632993161855452,
+      "k": 12.811985955529956,
+      "integer_step": false,
+      "candidate": ""
+    },
+    {
+      "N_i": 3,
+      "N_j": 9,
+      "lam": 1.7320508075688772,
+      "k": 11.438403469520507,
+      "integer_step": true,
+      "candidate": ""
+    },
+    {
+      "N_i": 3,
+      "N_j": 11,
+      "lam": 1.9148542155126762,
+      "k": 9.671773407215898,
+      "integer_step": false,
+      "candidate": "GWTC candidate"
+    },
+    {
+      "N_i": 3,
+      "N_j": 12,
+      "lam": 2.0,
+      "k": 9.064720283654388,
+      "integer_step": true,
+      "candidate": ""
+    },
+    {
+      "N_i": 4,
+      "N_j": 6,
+      "lam": 1.224744871391589,
+      "k": 30.992483355699473,
+      "integer_step": false,
+      "candidate": ""
+    },
+    {
+      "N_i": 4,
+      "N_j": 8,
+      "lam": 1.4142135623730951,
+      "k": 18.129440567308777,
+      "integer_step": true,
+      "candidate": ""
+    },
+    {
+      "N_i": 4,
+      "N_j": 9,
+      "lam": 1.5,
+      "k": 15.496241677849737,
+      "integer_step": false,
+      "candidate": ""
+    },
+    {
+      "N_i": 4,
+      "N_j": 11,
+      "lam": 1.6583123951777,
+      "k": 12.42226106094414,
+      "integer_step": false,
+      "candidate": ""
+    },
+    {
+      "N_i": 4,
+      "N_j": 12,
+      "lam": 1.7320508075688772,
+      "k": 11.438403469520507,
+      "integer_step": true,
+      "candidate": ""
+    },
+    {
+      "N_i": 6,
+      "N_j": 8,
+      "lam": 1.1547005383792515,
+      "k": 43.68145191412807,
+      "integer_step": false,
+      "candidate": ""
+    },
+    {
+      "N_i": 6,
+      "N_j": 9,
+      "lam": 1.224744871391589,
+      "k": 30.992483355699473,
+      "integer_step": false,
+      "candidate": ""
+    },
+    {
+      "N_i": 6,
+      "N_j": 11,
+      "lam": 1.35400640077266,
+      "k": 20.73193917986631,
+      "integer_step": false,
+      "candidate": ""
+    },
+    {
+      "N_i": 6,
+      "N_j": 12,
+      "lam": 1.4142135623730951,
+      "k": 18.129440567308777,
+      "integer_step": true,
+      "candidate": ""
+    },
+    {
+      "N_i": 8,
+      "N_j": 9,
+      "lam": 1.0606601717798212,
+      "k": 106.69083662455355,
+      "integer_step": false,
+      "candidate": ""
+    },
+    {
+      "N_i": 8,
+      "N_j": 11,
+      "lam": 1.1726039399558574,
+      "k": 39.460585279441204,
+      "integer_step": false,
+      "candidate": ""
+    },
+    {
+      "N_i": 8,
+      "N_j": 12,
+      "lam": 1.224744871391589,
+      "k": 30.992483355699473,
+      "integer_step": false,
+      "candidate": ""
+    },
+    {
+      "N_i": 9,
+      "N_j": 11,
+      "lam": 1.1055415967851334,
+      "k": 62.62185211158214,
+      "integer_step": false,
+      "candidate": ""
+    },
+    {
+      "N_i": 9,
+      "N_j": 12,
+      "lam": 1.1547005383792515,
+      "k": 43.68145191412807,
+      "integer_step": false,
+      "candidate": ""
+    },
+    {
+      "N_i": 11,
+      "N_j": 12,
+      "lam": 1.044465935734187,
+      "k": 144.42215545970356,
+      "integer_step": false,
+      "candidate": ""
+    }
+  ],
+  "composed_chain": {
+    "path": [
+      2,
+      3,
+      11
+    ],
+    "lam_2_11": 2.345207879911715,
+    "k_2_11": 7.371394443303853
+  },
+  "note": "Edges are all ordered pairs of represented norms <= 12. No existing WCT result removes any edge; 'integer_step' marks ratios reachable by multiplying by one Gaussian-type element (TORUS.md mechanism)."
+}

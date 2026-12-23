@@ -1,0 +1,37 @@
+[
+  {
+    "check": "eligible set is Fe II, Ti I, Co II and GWTC",
+    "pass": true,
+    "detail": "['Co_II', 'Fe_II', 'GWTC', 'Ti_I']"
+  },
+  {
+    "check": "composition lambda_23 * lambda_3,11 = lambda_2,11",
+    "pass": true,
+    "detail": "2.3452078799117144"
+  },
+  {
+    "check": "degeneracy r(2)=2, r(3)=4, r(11)=4 over Z^2",
+    "pass": true,
+    "detail": "(2, 4, 4)"
+  },
+  {
+    "check": "3/2 is not an integer step and 11/3 is not an integer step",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "Fe II nearest CLE8 branch is 3/2",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "GWTC nearest N<=12 branch is 11/3",
+    "pass": true,
+    "detail": "(np.float64(3.0), np.float64(11.0))"
+  },
+  {
+    "check": "GWTC is not on the CLE8 branch",
+    "pass": true,
+    "detail": ""
+  }
+]
