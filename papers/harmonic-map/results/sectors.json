@@ -1,0 +1,277 @@
+{
+ "AA_lattice_points": {
+  "11": [
+   3,
+   1
+  ],
+  "3": [
+   1,
+   1
+  ],
+  "note": "odd-odd points of A^2+2B^2, i.e. N(1/2,1/2) and N(3/2,1/2)"
+ },
+ "branch_log_ratios": {
+  "ln(11/3)/ln(3/2)": 3.2044261223672446,
+  "ln(6)/ln(11/3)": 1.379037123638972,
+  "ln(6)/ln(3/2)": 4.419022582702909
+ },
+ "chance_ground_rule": {
+  "0.094": 0.05708138991409876,
+  "0.166": 0.10084695838218292,
+  "0.332": 0.20208181196189942
+ },
+ "chance_lowest_three_rule": {
+  "0.094": 0.0941438766187436,
+  "0.166": 0.16631818023502165,
+  "0.332": 0.3233898213435958
+ },
+ "checks": {
+  "AA ground transition is 11/3": true,
+  "AA sector levels are 3 mod 8 and start 3, 11": true,
+  "Fe II matches no sector ground transition": true,
+  "GWTC within 2 sigma of AA, for all frozen sigmas": true,
+  "LHCb target is exactly CMS/2": true,
+  "PA ground ratio 3, AP ground ratio 9, PP ratio 2": true,
+  "double cover spectrum is the union of the four sectors": true,
+  "energy minimisation selects PP (zero mode)": true
+ },
+ "double_cover_equals_union_of_sectors": true,
+ "energy_minimum_sector": "PP",
+ "gwtc_z_AA_by_sigma": {
+  "0.094": 0.3002829019585213,
+  "0.166": 0.1700397155668735,
+  "0.332": 0.08501985778343675
+ },
+ "harmonic_ratio_test": {
+  "Fe II / CMS": {
+   "abs_diff": 0.04123153806745172,
+   "chance_as_close_uniform_1_5": 0.7948005129987175,
+   "nearest_n_over_j": "9/2",
+   "ratio": 4.458768461932548,
+   "rel_diff": 0.009247292928411198
+  },
+  "Fe II / GWTC": {
+   "abs_diff": 0.020460761649484294,
+   "chance_as_close_uniform_1_5": 0.47594131014672464,
+   "nearest_n_over_j": "13/4",
+   "ratio": 3.2295392383505157,
+   "rel_diff": 0.006335504893860528
+  },
+  "GWTC / CMS": {
+   "abs_diff": 0.01937938112501114,
+   "chance_as_close_uniform_1_5": 0.45420136449658877,
+   "nearest_n_over_j": "7/5",
+   "ratio": 1.3806206188749888,
+   "rel_diff": 0.014036717154639198
+  }
+ },
+ "lhcb_is_cms_over_2": true,
+ "sector_ground_energy_order_4N": {
+  "AA": 3,
+  "AP": 1,
+  "PA": 2,
+  "PP": 0
+ },
+ "sectors": {
+  "AA": {
+   "degeneracies": [
+    4,
+    4,
+    4,
+    8,
+    4,
+    8
+   ],
+   "first_excited_4N": 11,
+   "first_levels_4N": [
+    3,
+    11,
+    19,
+    27,
+    43,
+    51
+   ],
+   "ground_nonzero_4N": 3,
+   "ground_ratio": "11/3",
+   "k_ground": 9.671773407215898,
+   "residue": [
+    3
+   ],
+   "zero_mode": false
+  },
+  "AP": {
+   "degeneracies": [
+    2,
+    6,
+    4,
+    2,
+    8,
+    4
+   ],
+   "first_excited_4N": 9,
+   "first_levels_4N": [
+    1,
+    9,
+    17,
+    25,
+    33,
+    41
+   ],
+   "ground_nonzero_4N": 1,
+   "ground_ratio": "9",
+   "k_ground": 5.7192017347602535,
+   "residue": [
+    1
+   ],
+   "zero_mode": false
+  },
+  "PA": {
+   "degeneracies": [
+    2,
+    4,
+    6,
+    4,
+    4,
+    4
+   ],
+   "first_excited_4N": 6,
+   "first_levels_4N": [
+    2,
+    6,
+    18,
+    22,
+    34,
+    38
+   ],
+   "ground_nonzero_4N": 2,
+   "ground_ratio": "3",
+   "k_ground": 11.438403469520507,
+   "residue": [
+    2,
+    6
+   ],
+   "zero_mode": false
+  },
+  "PP": {
+   "degeneracies": [
+    2,
+    2,
+    4,
+    2,
+    4,
+    2
+   ],
+   "first_excited_4N": 8,
+   "first_levels_4N": [
+    4,
+    8,
+    12,
+    16,
+    24,
+    32
+   ],
+   "ground_nonzero_4N": 4,
+   "ground_ratio": "2",
+   "k_ground": 18.129440567308777,
+   "residue": [
+    0,
+    4
+   ],
+   "zero_mode": true
+  }
+ },
+ "targets": {
+  "CMS": {
+   "by_sector": {
+    "AA": {
+     "k_sector": 9.671773407215898,
+     "rel": -0.27357419056590127,
+     "z": null
+    },
+    "AP": {
+     "k_sector": 5.7192017347602535,
+     "rel": 0.22846266871446863,
+     "z": null
+    },
+    "PA": {
+     "k_sector": 11.438403469520507,
+     "rel": -0.3857686656427657,
+     "z": null
+    },
+    "PP": {
+     "k_sector": 18.129440567308777,
+     "rel": -0.6124631755781227,
+     "z": null
+    }
+   },
+   "hit_2sigma": false,
+   "nearest": "AP"
+  },
+  "Fe II": {
+   "by_sector": {
+    "AA": {
+     "k_sector": 9.671773407215898,
+     "rel": 2.238964489038583,
+     "z": 136.13896412026708
+    },
+    "AP": {
+     "k_sector": 5.7192017347602535,
+     "rel": 4.477430603925566,
+     "z": 160.98796187214873
+    },
+    "PA": {
+     "k_sector": 11.438403469520507,
+     "rel": 1.7387153019627828,
+     "z": 125.03252758110615
+    },
+    "PP": {
+     "k_sector": 18.129440567308777,
+     "rel": 0.7279369705697578,
+     "z": 82.96736606629919
+    }
+   },
+   "hit_2sigma": false,
+   "nearest": "PP"
+  },
+  "GWTC": {
+   "by_sector": {
+    "AA": {
+     "k_sector": 9.671773407215898,
+     "rel": 0.0029184505876700406,
+     "z": 0.1700397155668735
+    },
+    "AP": {
+     "k_sector": 5.7192017347602535,
+     "rel": 0.69604088994539,
+     "z": 23.980712441203288
+    },
+    "PA": {
+     "k_sector": 11.438403469520507,
+     "rel": -0.15197955502730498,
+     "z": -10.472310057352455
+    },
+    "PP": {
+     "k_sector": 18.129440567308777,
+     "rel": -0.46495866962982,
+     "z": -50.77976245366733
+    }
+   },
+   "hit_2sigma": true,
+   "nearest": "AA"
+  }
+ },
+ "wider_rule_k_values": [
+  4.435377463092251,
+  5.7192017347602535,
+  5.7192017347602535,
+  6.807990522103969,
+  9.671773407215898,
+  11.438403469520507,
+  11.438403469520507,
+  11.438403469520507,
+  18.129440567308777,
+  19.75879334971289,
+  22.99243494699827,
+  30.992483355699473
+ ]
+}
