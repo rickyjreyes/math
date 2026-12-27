@@ -6,15 +6,15 @@ Date: 2026-11-24. Original model only. This document contains analytical results
 
 For beta,gamma>0, real k, and u in H^2(R^2; C), write M=||u||_2^2, T=||(Delta+k^2)u||_2^2, Q=||u||_4^4, S=||u||_6^6, E=T-beta Q/2+gamma S/3, I(m)=inf_{M=m} E. Set
 
-\[
+$$
 C=3\beta^2/(16\gamma),\qquad r_*=3\beta/(4\gamma),\qquad f(m)=I(m)/m+C.
-\]
+$$
 
 Use the merged original-model Fourier bound from GC16ShellFourier: for every eta>0,
 
-\[
+$$
 \|u\|_\infty^2\le (T+\eta M)/(4\sqrt\eta).
-\]
+$$
 
 The exact bulk completion gives E>=T-CM. The earlier analytical large-disc carrier trial (GC06_SHELL_BINDING_2026-11-24.md, section 5) gives f(m)=O(m^{-1/2}) and f(m)>=0 for all sufficiently large m, at each fixed parameter tuple. The latter asymptotic is not Lean-certified here.
 
@@ -22,9 +22,9 @@ The exact bulk completion gives E>=T-CM. The earlier analytical large-disc carri
 
 **Theorem 1.** Let a,s>0 with beta s a<=2C. Then
 
-\[
+$$
  I(a)\ge (-C+\min(s^2,C/2))a.
-\]
+$$
 
 Proof: If a trial U of mass a has T>=s^2 a, the bulk completion suffices. Otherwise choose eta=s^2 in the Fourier bound. Then ||U||_infty^2<=sa/2, Q<=sa^2/2, and E>=-beta Q/2>=-Ca/2. Both cases imply the bound; take the infimum. For each fixed A>0 choose s=2C/(beta A) and g_A=min(s^2,C/2)>0. It follows uniformly that f(a)>=g_A for 0<a<=A. This improves the previous qualitative strict gap I(a)>-Ca to an explicit positive gap, uniform in k.
 
@@ -34,29 +34,29 @@ Lean candidate roots: field_bulk_gap, inf_bulk_gap in GC16BulkBinding.
 
 Let delta>0 and C_delta=3(beta+delta)^2/(16gamma). The lower bound for the Hamiltonian with coupling beta+delta, evaluated on the very same U, yields
 
-\[
+$$
  (\delta/2)Q\le E+C_\delta M.
-\]
+$$
 
 For t>=1, amplitude scaling V=sqrt(t)U gives
 
-\[
+$$
  E(V)=t^3 E-(t^3-t)T+(\beta/2)(t-1)t^2Q .
-\]
+$$
 
 Dropping the nonpositive kinetic correction and applying the shifted-coupling bound gives
 
-\[
+$$
  I(tb)\le [t^3+(t-1)t^2\beta/\delta]I(b)
  +(t-1)t^2(\beta/\delta)C_\delta b.
-\]
+$$
 
 There is no attainment assumption: take a minimizing sequence at b and pass the inequality to its limit. For a>0, b>=a, and t=1+a/b, this implies
 
-\[
+$$
  \frac{I(a+b)-I(b)}{a}
  \le -C +2C a/b +(7+4\beta/\delta)f(b)+4C\delta/\beta. \tag{1}
-\]
+$$
 
 To check the algebra, the exact upper bound before replacing t-dependent factors is
 -C+C(t^2-t)+(t^2+t+1+t^2 beta/delta)f(b)+t^2 C delta/beta, because (beta/delta)(C_delta-C)=2C+C delta/beta. Now 1<=t<=2 and f(b)>=0. This is a finite-difference bound, not a derivative or a smoothness claim about I.
@@ -67,9 +67,9 @@ Lean candidate roots: quartic_shift_bound, scaled_field_upper, inf_scaled_upper,
 
 **Theorem 2.** For each fixed admissible parameter tuple and each A>0 there exists M_A>=2A such that for every m>=M_A and every 0<a<=A,
 
-\[
+$$
  I(m)<I(a)+I(m-a).
-\]
+$$
 
 Proof: choose the s and g_A of Theorem 1; set delta=beta g_A/(16C)>0. For b sufficiently large, b>=A and 2CA/b<=g_A/4, while (7+4beta/delta)f(b)<=g_A/4 by the prior analytical bulk limit. Also 4C delta/beta=g_A/4. Equation (1) then gives I(a+b)-I(b)<=(-C+3g_A/4)a<(-C+g_A)a<=I(a). Choose M_A=A plus a uniform lower threshold for b, so b=m-a qualifies for every 0<a<=A. QED.
 
@@ -82,9 +82,9 @@ The asymptotic quantifiers in this section depend on the analytical bulk-limit c
 ## 5. Analytical extension strictly past the current explicit mass ceilings
 
 Let k be nonzero and let
-\[
+$$
  M_0=\max(2\sqrt3/\sqrt\gamma,\ 3\beta/(\gamma k^2)).
-\]
+$$
 There exists epsilon>0 (depending on the tuple) such that I(b)/b is strictly decreasing on 0<b<=M_0+epsilon, and hence strict binding and compactness hold there. This is an existence result for an extension, not an explicit new uniform numerical ceiling.
 
 Proof: the merged shell and virial results give strict per-mass decrease below and through M_0 (for the shell case use gap_shell for a+b<2 mShell). In particular all minimizing sequences at M_0 are compact modulo translations. Every minimizing profile U of mass M_0 is dilation-stationary. Write x=S(U)/Q(U), well-defined since Q>0. We prove x<r_*.
