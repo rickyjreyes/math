@@ -6,11 +6,11 @@ Date: 2026-11-24. Original whole-space cubic-quintic Hamiltonian, no substituted
 
 Fix real k and beta,gamma>0. Let rho=|u|^2, r=3 beta/(4 gamma), C=3 beta^2/(16 gamma). For u in H^2(R^2; C) put
 
-\[
+$$
  {\cal F}(u)=E(u)+CM(u)=\int_{\mathbb R^2}
  \left(|(\Delta+k^2)u|^2+V(\rho)\right),\quad
  V(q)=\frac\gamma3 q(q-r)^2.
-\]
+$$
 
 Write F(m)=I(m)+Cm, f(m)=F(m)/m. These equal the original constrained infimum and its excess; M is the mathematical L^2 mass. The exact square completion and uniform finite-mass positive gap are already established in PR #109. The prior disc carrier upper trial gives F(m)<=K sqrt(m) for all sufficiently large m, at each fixed tuple. We prove a matching order lower bound without assuming attainment.
 
@@ -30,22 +30,22 @@ Let N_H=|H|. For each nonempty lattice row of H choose its rightmost high cell. 
 
 On good-low Q_i we have rho<r/4 and V(rho)>=(gamma/3)(3r/4)^2 rho; hence their total mass is at most L_0 cal F(u), with L_0=3/(gamma(3r/4)^2). On bad squares use the pointwise bound in section 2 to obtain mass <=2r N_B+3/(gamma r^2) cal F(u). On high squares use rho<5r/4, giving mass <=(5r/4)N_H. Summing on the partition,
 
-\[
+$$
  M(u)\le (L_0+3/(\gamma r^2)+18r/\epsilon){\cal F}(u)
        +(5r/4)(9/\epsilon)^2{\cal F}(u)^2.
-\]
+$$
 
 In particular some L>0, depending only on the tuple, satisfies M<=L(cal F+cal F^2) for all u. For M=m>0 and cal F<=1 this yields cal F>=m/(2L); for cal F>=1 it yields cal F>=sqrt(m/(2L)). Taking the infimum,
 
-\[
+$$
  \boxed{F(m)\ge\min\{m/(2L),\sqrt{m/(2L)}\}>0.}
-\]
+$$
 
 In conjunction with the existing upper trial,
 
-\[
+$$
  0<c_1\sqrt m\le F(m)\le c_2\sqrt m
-\]
+$$
 for all sufficiently large m. This is an order estimate, not existence of a limiting surface-tension constant. It holds for every fixed k (including zero), and does not require radiality, minimizers, a positivity-preserving Green function, a diameter bound or a priori profile geometry.
 
 For later use, choose c=min(1/(2L),1/sqrt(2L))>0. For every a>0 we have f(a)>=c/sqrt(max(1,a)) by the preceding minimum formula.
@@ -54,25 +54,25 @@ For later use, choose c=min(1/(2L),1/sqrt(2L))>0. For every a>0 we have f(a)>=c/
 
 The exact finite increment estimate of PR #109 gives, for 0<a<=b and any delta>0,
 
-\[
+$$
  [I(a+b)-I(b)]/a
  \le -C+2Ca/b+(7+4\beta/\delta)f(b)+4C\delta/\beta .
-\]
+$$
 
 Because f(b)>0, choose delta=beta sqrt(f(b)/C). This yields
 
-\[
+$$
  [I(a+b)-I(b)]/a
  \le -C+2Ca/b+7f(b)+8\sqrt{Cf(b)} .\tag{1}
-\]
+$$
 
 Thus strict binding holds for the split (a,b) if 2Ca/b+7f(b)+8 sqrt(C f(b))<f(a). The new Lean module GC16InterfaceBinding uses the exact verified finite-increment result to encode the optimized inequality and certificate. It also exposes a precise statement transferring the fieldwise cell-counting bound of section 3 to I; that transfer has the cell estimate as an explicit hypothesis, not an extra global axiom.
 
 **Square-root exclusion theorem.** For each fixed admissible tuple there exist eta>0 and M0 such that for every m>=M0 and every 0<a<=eta sqrt(m),
 
-\[
+$$
  I(m)<I(a)+I(m-a).
-\]
+$$
 
 Proof. For fixed eta and m large, b=m-a>=m/2, a<=b, eta sqrt(m)>=1. The upper bound f(b)<=K/sqrt(b) gives
 2Ca/b+7f(b)+8 sqrt(C f(b))
