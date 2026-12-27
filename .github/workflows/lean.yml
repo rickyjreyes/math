@@ -2,7 +2,7 @@ name: Lean supporting theorems
 on:
   push:
     branches: [main, proofs/m6b-issue-42-continuum]
-    paths: ['lean/**', '.github/workflows/lean.yml']
+    paths: ['lean/**', 'scripts/*check_proof_markers.py', '.github/workflows/lean.yml']
   pull_request:
   workflow_dispatch:
 permissions:
@@ -25,7 +25,8 @@ jobs:
           lake exe cache get
       - name: Reject unfinished proof markers
         run: |
-          if grep -rnE '^[[:space:]]*(sorry|admit|axiom)([[:space:]]|$)' MathProofs; then exit 1; fi
+          python3 -m unittest discover -s ../scripts -p 'test_check_proof_markers.py'
+          python3 ../scripts/check_proof_markers.py MathProofs
       - name: Kernel check maintained declarations
         run: lake build
       - name: F09 and GC26 transitive axiom audit
