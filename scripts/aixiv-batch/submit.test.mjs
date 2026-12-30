@@ -69,4 +69,24 @@ test('ambiguous POST keeps pending and does not retry',async()=>{
 test('rate limit blocks another publication before any network call',async()=>{
  const a=setup([],{ledger:{old:{status:'published',finished_at:'2026-12-31T23:59:59Z'}}});await assert.rejects(()=>publishOne(p,a.rl,a.opts),/ten minutes/);assert.equal(a.calls.length,0);
 });
+test('defaults mode validates automatically but requires exactly one paper-specific publication confirmation',async()=>{
+ const a=setup(['PUBLISH '+p.id]);
+ assert.equal(await publishOne(p,a.rl,{...a.opts,defaults:true}),'published');
+ const dry=a.calls.find(c=>c.url==='/submit?dry_run=1').o.body;
+ const real=a.calls.find(c=>c.url==='/submit').o.body;
+ assert.equal(real.get('license'),'CC BY-NC-ND 4.0');
+ assert.equal(real.get('authors'),'Richard J. Reyes');
+ assert.equal(real.get('process_summary'),dry.get('process_summary'));
+ assert.ok(real.get('process_summary').includes('Recorded AI/provenance declaration:'));
+ assert.equal(real.has('trace'),false);
+});
+test('defaults never submits a hold, unknown AI provenance, recorded paper, duplicate, declined or failed validation',async()=>{
+ for(const item of [rows[0],rows[1],hold,unknown]){
+  const a=setup([]);assert.equal(await publishOne(item,a.rl,{...a.opts,defaults:true}),'skip');assert.equal(a.calls.length,0);
+ }
+ const a=setup(['quit']);assert.equal(await publishOne(p,a.rl,{...a.opts,defaults:true}),'quit');assert.equal(a.calls.filter(c=>c.url==='/submit').length,0);
+ const b=setup(['']);assert.equal(await publishOne(p,b.rl,{...b.opts,defaults:true}),'skip');assert.equal(b.calls.filter(c=>c.url==='/submit').length,0);
+ const c=setup([],{dry:{...validDry,dry_run:false}});await assert.rejects(()=>publishOne(p,c.rl,{...c.opts,defaults:true}));assert.equal(c.calls.filter(c=>c.url==='/submit').length,0);
+ const d=setup([],{duplicates:{papers:[{title:p.title}]}});assert.equal(await publishOne(p,d.rl,{...d.opts,defaults:true}),'skip');assert.equal(d.calls.length,1);
+});
 
