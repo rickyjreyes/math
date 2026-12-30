@@ -1,0 +1,72 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { quickFields, validateDry, possibleDuplicates, publishOne, rows, known } from './submit.mjs';
+const p=rows.find(x=>x.id==='band-selective-green-kernel-bound');
+const hold=rows.find(x=>x.id==='e59-dominant-annulus-projection');
+const unknown=rows.find(x=>x.id==='exact-positive-wavenumber-minimum');
+const fields=quickFields(p);
+const validDry = {ok:true,dry_run:true,resolved:{title:p.title,authors:p.authors,abstract:p.abstract},sessions_would_attach:[]};
+const now=()=>Date.parse('2027-01-01T00:00:00Z');
+function setup(answers, {dry=validDry, duplicates=[], rejectPublish=false, ledger={}}={}){
+ const calls=[],writes=[];
+ const rl={question:async()=>{assert.ok(answers.length,'unexpected prompt');return answers.shift();}};
+ const opts={quick:true,batch:true,now,assetsFn:()=>({source:Buffer.from('source'),pdf:Buffer.from('%PDF-test')}),readLedgerFn:()=>ledger,writeLedgerFn:l=>writes.push(structuredClone(l)),requestFn:async(url,o)=>{
+  calls.push({url,o});
+  if(url.startsWith('/papers?q='))return duplicates;
+  if(url==='/submit?dry_run=1')return dry;
+  if(url==='/submit'){if(rejectPublish)throw Error('simulated timeout');return {aixiv_id:'TEST',abs_url:'https://aixiv.online/abs/TEST'};}
+  if(url==='/papers/TEST')return {license:fields.license};
+  throw Error('Unexpected request '+url);
+ }};
+ return {rl,opts,calls,writes};
+}
+test('quick selection and known publications',()=>{
+ assert.equal(rows.length,30);
+ assert.ok(rows.every(x=>x.manuscript_date==='2026-10-26'&&x.reference_count>0&&x.manuscript_date_basis));
+ assert.equal(rows.filter(x=>x.bibliographic_revision==='2026-12-30').length,21);
+ assert.equal(rows.filter(x=>x.hold_reasons.length).length,9);
+ assert.equal(fields.authors,'Richard J. Reyes');
+ assert.equal(fields.license,'CC BY-NC-ND 4.0');
+ assert.equal(quickFields(hold),null);assert.equal(quickFields(unknown),null);
+ assert.equal(rows.filter(x=>quickFields(x)&&!known(x)).length,12);
+ assert.equal(known(rows[0]).aixiv_id,'2612.13233');
+ assert.equal(known(rows[1]).aixiv_id,'2612.13256');
+});
+test('dry-run rejects missing or changed fields/no dry run/sessions, allows omitted license with warning',()=>{
+ assert.equal(validateDry(validDry,fields),false);
+ assert.equal(validateDry({...validDry,resolved:{...validDry.resolved,license:fields.license}},fields),true);
+ for(const d of [{...validDry,dry_run:false},{...validDry,resolved:{...validDry.resolved,authors:'Other'}},{...validDry,resolved:{...validDry.resolved,license:'CC BY 4.0'}},{...validDry,sessions_would_attach:['test']},{...validDry,resolved:{}}])assert.throws(()=>validateDry(d,fields));
+});
+test('known paper, hold, pending receipt, duplicate and declined validation never post',async()=>{
+ for(const item of [rows[0],rows[1],hold]){const a=setup([]);assert.equal(await publishOne(item,a.rl,a.opts),'skip');assert.equal(a.calls.length,0);}
+ const pending=setup([],{ledger:{[p.id]:{status:'pending'}}});assert.equal(await publishOne(p,pending.rl,pending.opts),'skip');assert.equal(pending.calls.length,0);
+ const dupe=setup([],{duplicates:{papers:[{title:p.title}]}});assert.equal(await publishOne(p,dupe.rl,dupe.opts),'skip');assert.equal(dupe.calls.length,1);
+ const skip=setup(['']);assert.equal(await publishOne(p,skip.rl,skip.opts),'skip');assert.equal(skip.calls.length,1);
+});
+test('dry run never publishes without exact paper-specific phrase',async()=>{
+ const a=setup(['DRY RUN','PUBLISH wrong']);assert.equal(await publishOne(p,a.rl,a.opts),'skip');
+ assert.equal(a.calls.filter(c=>c.url==='/submit').length,0);assert.equal(a.writes.length,0);
+ const b=setup(['DRY RUN'],{dry:{...validDry,dry_run:false}});await assert.rejects(()=>publishOne(p,b.rl,b.opts));assert.equal(b.calls.filter(c=>c.url==='/submit').length,0);
+});
+test('manual declaration required when original model unknown',async()=>{
+ const a=setup(['','']);assert.equal(await publishOne(unknown,a.rl,a.opts),'skip');assert.equal(a.calls.length,1);
+});
+test('EDIT returns to detailed mode and decline prevents upload',async()=>{
+ const a=setup(['EDIT','','']);assert.equal(await publishOne(p,a.rl,a.opts),'skip');assert.equal(a.calls.length,1);
+});
+test('exact approval sends same bytes and metadata, saves pending then published; no traces',async()=>{
+ const a=setup(['DRY RUN','PUBLISH '+p.id]);assert.equal(await publishOne(p,a.rl,a.opts),'published');
+ const dry=a.calls.find(c=>c.url==='/submit?dry_run=1').o.body, real=a.calls.find(c=>c.url==='/submit').o.body;
+ assert.equal(dry.get('dry_run'),'1');assert.equal(real.has('dry_run'),false);
+ for(const [k,v] of real.entries()){if(typeof v==='string')assert.equal(dry.get(k),v);else assert.deepEqual(await v.arrayBuffer(),await dry.get(k).arrayBuffer());}
+ assert.equal(real.has('trace'),false);assert.equal(real.get('authors'),'Richard J. Reyes');assert.equal(real.get('license'),fields.license);
+ assert.equal(a.writes[0][p.id].status,'pending');assert.equal(a.writes[1][p.id].status,'published');
+});
+test('ambiguous POST keeps pending and does not retry',async()=>{
+ const a=setup(['DRY RUN','PUBLISH '+p.id],{rejectPublish:true});await assert.rejects(()=>publishOne(p,a.rl,a.opts));
+ assert.equal(a.calls.filter(c=>c.url==='/submit').length,1);assert.equal(a.writes.at(-1)[p.id].status,'pending');
+});
+test('rate limit blocks another publication before any network call',async()=>{
+ const a=setup([],{ledger:{old:{status:'published',finished_at:'2026-12-31T23:59:59Z'}}});await assert.rejects(()=>publishOne(p,a.rl,a.opts),/ten minutes/);assert.equal(a.calls.length,0);
+});
+
