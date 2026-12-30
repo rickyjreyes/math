@@ -1,0 +1,66 @@
+# aiXiv.online submission preparation — Richard J. Reyes
+
+Inventory: 30 LaTeX documents (27 primary manuscripts, E14 companion, WCT elementary compendium, overview), all with corresponding committed PDFs at the pinned source revision in manifest.json. All proposed submission metadata names **Richard J. Reyes**, ORCID 0009-0005-5975-8718, Independent Researcher. No AI system is listed as a human author.
+
+## Setup (WSL / Linux)
+
+Requirements: Git, Node.js 20 or newer, npm for the optional official CLI login.
+Use your existing math clone, or clone it:
+
+    git clone https://github.com/rickyjreyes/math.git ~/math
+    cd ~/math
+    git fetch origin
+
+After the branch is merged (using a merge commit to retain the pinned revision), run from the repository root:
+
+    cd scripts/aixiv-batch
+
+Set MATH_REPO to the full path of your clone. From the directory containing submit.mjs:
+
+    export MATH_REPO="$(git rev-parse --show-toplevel)"
+    node submit.mjs self-test
+    node submit.mjs check
+    node submit.mjs list
+
+The check reads the exact source and PDF from Git's pinned commit, verifies both Git blob hashes, and does not contact aiXiv.
+
+## Sign in
+
+    npx aixiv@0.5.0 login
+    npx aixiv@0.5.0 whoami
+    npx aixiv@0.5.0 papers
+
+Approve the login in your browser. The batch tool reads the official CLI's stored login only for aixiv.online, or uses AIXIV_TOKEN from Settings if supplied. Do not share the token. Token contents are never printed or saved in the receipts.
+
+## Individual review and publication
+
+    node submit.mjs review orbital-stability-fourth-order-cubic-quintic
+    node submit.mjs publish orbital-stability-fourth-order-cubic-quintic
+
+The publish command requires interactive approval. It checks the account, source/PDF hashes, flags, and exact-title corpus matches; displays the metadata; asks for the AI-use label, model list, author clarification, category and license; sends a validation-only request only on typed approval; then requires an exact, paper-specific PUBLISH phrase. No sessions or traces are uploaded. The exact existing PDF and LaTeX source are both sent, without silently recompiling or swapping versions.
+
+To go through the unflagged primary papers:
+
+    node submit.mjs batch
+
+The batch command stops after **one** successful publication. Wait at least ten minutes and run it again. Completed and pending receipts are skipped. An interrupted or ambiguous POST leaves a pending receipt; check your account before resolving it. Do not retry a pending item without verifying its status. For the companion or other flagged items, use the individual command after resolving flags.
+
+## Authorship correction for 12 manuscripts
+
+All 30 entries name Richard J. Reyes. The pinned source revision includes 12 author-field corrections (previously blank, absent or project labels), 12 recompiled PDFs and 11 updated preprint mirrors. No mathematical body was edited. All 55 pages of the regenerated PDFs rendered successfully; the first-page author was checked for each. Minor pre-existing typesetting warnings remain.
+
+The manifest pins the exact Git revision containing these corrections and the corresponding source/PDF blob hashes. Review any scientific scope flags before publication.
+
+## Attribution and scientific scope
+
+17 of 30 have file-specific Claude Opus 5.5 attribution in the selected Lean module's commit history. One other explicitly credits Claude without a verified version. The remaining 12 have no original mathematical model established by this limited path-history audit. GPT-6.2 credit refers to publication preparation, not original proof authorship. These counts refer to the 30 documents (including the E14 companion), not distinct discoveries.
+
+The process summaries are drafts based on the manuscript, repository formalization registry and selected file histories; original private model sessions and decisive discovery chronology were not available. Amend the manifest before publishing to accurately describe the actual research process and AI contribution. No claim of independent peer review or fresh Lean kernel verification is made. The M6B README and registry disagree about formalization; resolve that before publishing. Later GC01 extensions must not be represented as covered by the original F01 theorem. Some elementary/review documents are held because they may not qualify as separate research contributions.
+
+The script uses the documented multipart API rather than the CLI publish command to preserve exact source+PDF bytes, enforce review and keep durable local receipts. The CLI help and open category endpoint were verified on December 30, 2026; no authenticated dry run or real submission was performed in preparation. A publication creates a permanent public record, so review licensing and existing submissions first.
+
+Official resources:
+- https://aixiv.online/submit
+- https://aixiv.online/guide
+- https://aixiv.online/skill.md
+- https://aixiv.online/terms
