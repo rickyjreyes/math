@@ -46,3 +46,51 @@ All rows share the authorship/ORCID/hash and license caveats above. "No match fo
 | weighted-closed-loop-phase-locking | 1 cited modules present; registry-reported scope | Unknown; selected history a82926df0f76 | No exact-title match found |
 | whole-space-fourth-order-cubic-quintic-minimizers | 4 cited modules present; registry-reported scope | Claude Opus 5.5; 2cfb0862ec4e | No exact-title match found |
 
+## Follow-up: manuscript dates and references (December 30, 2026)
+
+- All 30 sources now have an explicit October 26, 2026 date and at least one bibliography entry (88 entries in total, counting repeated references across manuscripts). Five dates previously blank were restored from their first recorded GitHub source commit; this is a repository-record date, not a claim about research completion or prior publication. Twenty previously bibliography-free documents received relevant background and provenance references. The nine documents already having both date and bibliography were left unchanged. Original bibliography entries were retained. Added citations distinguish background literature from the manuscripts' own mathematical arguments and do not establish novelty or independent peer review.
+- The 21 affected documents bear a separate December 30, 2026 bibliographic-revision date. Their mathematical bodies and author fields are unchanged. All 21 compiled twice, 97 pages rendered, title-page author/date/revision checked (case-insensitively), reference sections present, and final LaTeX logs contained no undefined citations or references. Five documents have minor pre-existing overfull lines (less than 4 pt). All 30 source citation keys resolve. This is a bibliography/metadata audit, not substantive external verification of every original citation or theorem.
+- Pinned revised source/PDF commit: `66a2104dbfa1d6a2de0599539ce2066a1499fba4`. All 60 source/PDF hashes checked against its tree, plus 19 synchronized preprint PDF mirrors. No Lean files or scientific holds changed. OpenAI GPT-6.2 is disclosed for editorial/PDF preparation, not proof discovery. The two already-published aiXiv records refer to the earlier source revision and are still skipped; the E13 local revision is not uploaded to aiXiv. No paper was submitted or published by this follow-up.
+
+### Evidence for restored dates
+
+- E14-full-proof: [8c9698d2367b](https://github.com/rickyjreyes/math/commit/8c9698d2367bda5efb354f0533be35a093022839) (2026-10-26T21:17:27Z).
+- e61-pattern-formation-threshold: [d5be22f1fa23](https://github.com/rickyjreyes/math/commit/d5be22f1fa231a4bdf4bb83308e1eafeddf47e5f) (2026-10-26T21:16:09Z).
+- regularized-curvature-l2-bound: [5a054a8b8c1f](https://github.com/rickyjreyes/math/commit/5a054a8b8c1f78272b8e8a23af616386423713e1) (2026-10-26T21:14:11Z).
+- regularized-curvature-operator: [2eab623a4d07](https://github.com/rickyjreyes/math/commit/2eab623a4d07e81f8bbe25e6af724866783302b8) (2026-10-26T21:12:48Z).
+- weighted-closed-loop-phase-locking: [81078315c621](https://github.com/rickyjreyes/math/commit/81078315c62101b701d306284613e5ad210614f1) (2026-10-26T19:36:18Z).
+
+| Manuscript | Original date | Bibliography entries | Bibliographic revision |
+|---|---|---:|---|
+| orbital-stability-fourth-order-cubic-quintic | Retained | 4 | None |
+| band-pass-amplitude-negative-gradient-flow | Retained | 3 | 2026-12-30 |
+| band-selective-green-kernel-bound | Retained | 3 | 2026-12-30 |
+| E14-full-proof | Restored from first Git commit | 3 | 2026-12-30 |
+| e16-linear-spectral-concentration | Retained | 3 | 2026-12-30 |
+| e59-dominant-annulus-projection | Retained | 2 | 2026-12-30 |
+| e61-pattern-formation-threshold | Restored from first Git commit | 3 | 2026-12-30 |
+| exact-positive-wavenumber-minimum | Retained | 2 | 2026-12-30 |
+| finite-fourier-coordinate-subspace-noninvariance | Retained | 3 | 2026-12-30 |
+| high-regularity-bounded-curvature-e69 | Retained | 3 | 2026-12-30 |
+| isolated-fourier-shell-no-l2-bound-state | Retained | 2 | 2026-12-30 |
+| localized-gradient-energy-e68 | Retained | 2 | None |
+| m6b-nonlinear-curvature-nonuniqueness | Retained | 2 | None |
+| negative-constrained-energy-cubic-quintic | Retained | 1 | None |
+| overview | Retained | 2 | 2026-12-30 |
+| positive-curvature-whole-space-nonattainment | Retained | 3 | 2026-12-30 |
+| regularized-curvature-l2-bound | Restored from first Git commit | 2 | 2026-12-30 |
+| regularized-curvature-operator | Restored from first Git commit | 3 | 2026-12-30 |
+| s004-complex-scalar-constraint-count | Retained | 2 | None |
+| scalar-gradient-lorentzian-no-go | Retained | 3 | 2026-12-30 |
+| sm-v18-local-identifiability-obstruction | Retained | 4 | 2026-12-30 |
+| spectral-energy-concentration-e62 | Retained | 2 | 2026-12-30 |
+| spectral-rms-averaged-curvature | Retained | 3 | 2026-12-30 |
+| strict-subadditivity-fourth-order-cubic-quintic | Retained | 2 | None |
+| swift-hohenberg-fourier-shell-damping | Retained | 3 | 2026-12-30 |
+| uv-sobolev-ill-posedness-fourth-order-wave | Retained | 4 | 2026-12-30 |
+| wct-e18-exact-gradient-lyapunov | Retained | 2 | None |
+| wct-elementary-mathematics | Retained | 11 | None |
+| weighted-closed-loop-phase-locking | Restored from first Git commit | 3 | 2026-12-30 |
+| whole-space-fourth-order-cubic-quintic-minimizers | Retained | 3 | None |
+
+

@@ -76,6 +76,8 @@ All 30 entries name Richard J. Reyes. The pinned source revision includes 12 aut
 
 The manifest pins the exact Git revision containing these corrections and the corresponding source/PDF blob hashes. Review any scientific scope flags before publication.
 
+All 30 manuscripts now have explicit dates and bibliographies. The five restored dates are supported by earliest GitHub source commits. Twenty previously bibliography-free manuscripts have background/provenance references; 21 affected PDFs carry a separate December 30, 2026 bibliographic revision date. The manifest records date basis and bibliography count. See AUDIT.md for per-document evidence. Previously published aiXiv records are unchanged, including E13; the script continues to skip them.
+
 ## Attribution and scientific scope
 
 17 of 30 have file-specific Claude Opus 5.5 attribution in the selected Lean module's commit history. One other explicitly credits Claude without a verified version. The remaining 12 have no original mathematical model established by this limited path-history audit. GPT-6.2 credit refers to publication preparation, not original proof authorship. These counts refer to the 30 documents (including the E14 companion), not distinct discoveries.

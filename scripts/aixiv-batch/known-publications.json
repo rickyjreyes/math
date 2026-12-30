@@ -4,7 +4,8 @@
     "aixiv_id": "2612.13233",
     "abs_url": "https://aixiv.online/abs/2612.13233",
     "finished_at": "2026-12-30T17:28:47Z",
-    "evidence": "Public aiXiv abstract record: Richard J. Reyes, CC BY-NC-ND 4.0, source revision matches manifest.",
+    "evidence": "Public aiXiv abstract record: Richard J. Reyes, CC BY-NC-ND 4.0, source revision matched the original manifest.",
+    "published_source_revision": "603b13fd7e92a8f29f0180aa2d053e561e3d129e",
     "license": "CC BY-NC-ND 4.0"
   },
   "band-pass-amplitude-negative-gradient-flow": {
@@ -12,7 +13,8 @@
     "aixiv_id": "2612.13256",
     "abs_url": "https://aixiv.online/abs/2612.13256",
     "finished_at": "2026-12-30T21:39:14.245Z",
-    "evidence": "Author supplied successful publication receipt with matching title/source/PDF SHA and successful AI-use PATCH. Public record not independently retrieved.",
+    "evidence": "Author supplied successful publication receipt with matching title/source/PDF SHA and successful AI-use PATCH. Public record not independently retrieved. The December 30 bibliographic revision in GitHub is not uploaded to aiXiv.",
+    "published_source_revision": "603b13fd7e92a8f29f0180aa2d053e561e3d129e",
     "license_requested": "CC BY-NC-ND 4.0"
   }
 }

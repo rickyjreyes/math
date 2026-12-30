@@ -66,7 +66,7 @@ function metadata(p,level,models,notes,license,category=p.category){
   ai_contribution:level,ai_models:models,ai_statement:notes,
   process_summary:p.process_summary+'\n\nAuthor-reviewed declaration: '+notes,
   verification_notes:p.verification_notes,
-  comments:'ORCID: '+p.orcid+'; Affiliation: '+p.affiliation+'. Source revision: '+manifest.commit+'. Manuscript: '+p.source+'. Not independently peer-reviewed.',
+  comments:'ORCID: '+p.orcid+'; Affiliation: '+p.affiliation+'. Manuscript date: '+p.manuscript_date+(p.bibliographic_revision?'; Bibliographic revision: '+p.bibliographic_revision:'')+'. Source revision: '+manifest.commit+'. Manuscript: '+p.source+'. Not independently peer-reviewed.',
   license};
 }
 function list(){
@@ -81,6 +81,7 @@ function validateManifest(){
  for(const p of rows){
   if(!p.title||!p.abstract||!p.source||!p.pdf||!p.category||p.authors!=='Richard J. Reyes'||p.orcid!=='0009-0005-5975-8718'||!p.source_author.startsWith('Richard J. Reyes')||!Array.isArray(p.hold_reasons)||!Array.isArray(p.models))throw Error('Invalid metadata: '+p.id);
   if(!/^[0-9a-f]{40}$/.test(p.source_sha)||!/^[0-9a-f]{40}$/.test(p.pdf_sha))throw Error('Invalid pinned SHA: '+p.id);
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(p.manuscript_date)||!p.manuscript_date_basis||!Number.isInteger(p.reference_count)||p.reference_count<1)throw Error('Invalid manuscript date/reference metadata: '+p.id);
  }
 }
 async function selftest(){
@@ -90,7 +91,7 @@ async function selftest(){
  if(f.get('authors')!=='Richard J. Reyes'||f.get('primary_category')!==p.category||f.has('trace')||f.has('anonymous'))throw Error('Payload self-test failed.');
  if(Buffer.compare(Buffer.from(await f.get('source').arrayBuffer()),source)||Buffer.compare(Buffer.from(await f.get('pdf').arrayBuffer()),pdf))throw Error('Asset byte check failed.');
  if(hash(Buffer.from('hello\n'))!=='ce013625030ba8dba906f756967f9e9ca394464a')throw Error('Git hash check failed.');
- console.log('PASS: 30 unique entries, author/ORCID/hash format, multipart fields, exact byte preservation, no sessions, Git blob hashing. No network or publication.');
+ console.log('PASS: 30 unique entries, author/ORCID/date/reference/hash format, multipart fields, exact byte preservation, no sessions, Git blob hashing. No network or publication.');
 }
 async function preflight(rl){
  const account=await request('/me');const a=account.user??account.account??account.me??account;

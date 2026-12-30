@@ -22,6 +22,8 @@ function setup(answers, {dry=validDry, duplicates=[], rejectPublish=false, ledge
 }
 test('quick selection and known publications',()=>{
  assert.equal(rows.length,30);
+ assert.ok(rows.every(x=>x.manuscript_date==='2026-10-26'&&x.reference_count>0&&x.manuscript_date_basis));
+ assert.equal(rows.filter(x=>x.bibliographic_revision==='2026-12-30').length,21);
  assert.equal(rows.filter(x=>x.hold_reasons.length).length,9);
  assert.equal(fields.authors,'Richard J. Reyes');
  assert.equal(fields.license,'CC BY-NC-ND 4.0');
