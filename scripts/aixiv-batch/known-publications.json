@@ -1,0 +1,19 @@
+{
+  "orbital-stability-fourth-order-cubic-quintic": {
+    "status": "published",
+    "aixiv_id": "2612.13233",
+    "abs_url": "https://aixiv.online/abs/2612.13233",
+    "finished_at": "2026-12-30T17:28:47Z",
+    "evidence": "Public aiXiv abstract record: Richard J. Reyes, CC BY-NC-ND 4.0, source revision matches manifest.",
+    "license": "CC BY-NC-ND 4.0"
+  },
+  "band-pass-amplitude-negative-gradient-flow": {
+    "status": "published",
+    "aixiv_id": "2612.13256",
+    "abs_url": "https://aixiv.online/abs/2612.13256",
+    "finished_at": "2026-12-30T21:39:14.245Z",
+    "evidence": "Author supplied successful publication receipt with matching title/source/PDF SHA and successful AI-use PATCH. Public record not independently retrieved.",
+    "license_requested": "CC BY-NC-ND 4.0"
+  }
+}
+
