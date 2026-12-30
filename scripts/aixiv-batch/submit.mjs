@@ -138,9 +138,10 @@ async function detailedFields(p,rl){
 
  return metadata(p,level,models,notes,license,category);
 }
-async function publishOne(p,rl,{batch=false,quick=false,requestFn=request,assetsFn=assets,readLedgerFn=readLedger,writeLedgerFn=writeLedger,now=Date.now}={}){
+async function publishOne(p,rl,{batch=false,quick=false,defaults=false,requestFn=request,assetsFn=assets,readLedgerFn=readLedger,writeLedgerFn=writeLedger,now=Date.now}={}){
  const ledger=readLedgerFn();
  if(pendingOrPublished(p,ledger)){console.log('Known publication or receipt; skipping:',p.id,pendingOrPublished(p,ledger));return 'skip';}
+ if(defaults&&!quickFields(p)){console.log('HOLD or manual AI declaration required:',p.id);return 'skip';}
  const recent=[...Object.values(ledger),...Object.values(publishedRecords)].find(x=>x.status==='published'&&now()-Date.parse(x.finished_at)<600000);
  if(recent)throw Error('A paper was published within the last ten minutes. Wait before submitting another.');
  
@@ -154,8 +155,16 @@ async function publishOne(p,rl,{batch=false,quick=false,requestFn=request,assets
  const found=possibleDuplicates(duplicates,p.title);
  if(found.length){console.log('Possible exact duplicate(s):',JSON.stringify(found,null,2));console.log('Do not publish a duplicate; check ownership and use the revision workflow if needed.');return 'skip';}
  console.log('No exact title match detected. Search results are not exhaustive; manually review your account papers before each publication.');
- let fields=quick?quickFields(p):null;
- if(fields){
+ let fields=quick||defaults?quickFields(p):null;
+ if(defaults){
+  // This explicit command authorizes validation of public Git artifacts, not publication.
+  // Preserve recorded provenance without implying a separate detailed author review.
+  fields.process_summary=p.process_summary+'\n\nRecorded AI/provenance declaration: '+fields.ai_statement;
+  console.log('\nUsing established settings:',p.id,'\nAuthor:',fields.authors,'\nORCID:',p.orcid,'\nCategory:',fields.primary_category,'\nAI level:',fields.ai_contribution,'\nAI models:',fields.ai_models,'\nLicense:',fields.license);
+  console.log('Full metadata: node submit.mjs review '+p.id);
+  console.log('PDF and source SHA verified:',p.pdf_sha,p.source_sha);
+  console.log('Sending public source and PDF for validation only; no publication or private session attachment.');
+ } else if(fields){
   console.log('\n--- PREPARED METADATA: review every field ---');
   console.log(JSON.stringify(fields,null,2));
   console.log('Source:', 'https://github.com/'+manifest.repo+'/blob/'+manifest.commit+'/'+p.source);
@@ -175,9 +184,14 @@ async function publishOne(p,rl,{batch=false,quick=false,requestFn=request,assets
  }
  const dry=await requestFn('/submit?dry_run=1',{method:'POST',body:payload(p,fields,a,true)});
  const licenseEchoed=validateDry(dry,fields);
- console.log('DRY-RUN RESPONSE (review resolved metadata, warnings and license):\n'+JSON.stringify(dry,null,2));
+ if(defaults){
+  console.log('DRY RUN PASSED:',dry.resolved.title,'|',dry.resolved.authors);
+  if(dry.warnings)console.log('Server warnings:',JSON.stringify(dry.warnings,null,2));
+  console.log('License terms:',term,'\nConfirm publication rights, prior grants and accuracy of manuscript-specific AI attribution before publishing.');
+ }else console.log('DRY-RUN RESPONSE (review resolved metadata, warnings and license):\n'+JSON.stringify(dry,null,2));
  if(!licenseEchoed)console.warn('Server did not echo license. Requested '+fields.license+'; final approval acknowledges that the license is not yet independently confirmed. Check the public record after publication.');
- if((await rl.question('To publish this specific paper permanently, type PUBLISH '+p.id+': ')).trim()!=='PUBLISH '+p.id){console.log('Not published.');return 'skip';}
+ const approval=(await rl.question('To publish this specific paper permanently, type PUBLISH '+p.id+(defaults?' [or quit / Enter to skip]':'')+': ')).trim();
+ if(approval!=='PUBLISH '+p.id){console.log('Not published.');return defaults&&approval.toLowerCase()==='quit'?'quit':'skip';}
  // Store pending before the POST. A dropped connection can mask a successful submission.
  // Never automatically retry ambiguous publication; inspect your account and reconcile first.
  ledger[p.id]={status:'pending',title:p.title,started_at:new Date().toISOString(),source_sha:p.source_sha,pdf_sha:p.pdf_sha};writeLedgerFn(ledger);
@@ -204,18 +218,23 @@ async function main(){
  if(cmd==='review')return review(get(id));
  if(cmd==='self-test')return selftest();
  if(cmd==='check'){for(const p of rows){assets(p);console.log('VERIFIED',p.id);}return;}
- if(!['publish','batch','publish-quick','batch-quick'].includes(cmd))throw Error('Usage: node submit.mjs list | review ID | check | self-test | publish ID | batch | publish-quick ID | batch-quick');
+ if(!['publish','batch','publish-quick','batch-quick','publish-defaults','batch-defaults'].includes(cmd))throw Error('Usage: node submit.mjs list | review ID | check | self-test | publish ID | batch | publish-quick ID | batch-quick | publish-defaults ID | batch-defaults');
  if(!stdin.isTTY||!stdout.isTTY)throw Error('Publishing requires an interactive terminal.');
  const rl=createInterface({input:stdin,output:stdout});
  try {
    await preflight(rl);
-   if(cmd==='publish'||cmd==='publish-quick')await publishOne(get(id),rl,{quick:cmd==='publish-quick'});
+   if(cmd==='publish'||cmd==='publish-quick'||cmd==='publish-defaults')await publishOne(get(id),rl,{quick:cmd==='publish-quick',defaults:cmd==='publish-defaults'});
    else {
     for(const p of rows){
       if(pendingOrPublished(p,readLedger())){console.log('ALREADY RECORDED',p.id);continue;}
       if(p.kind!=='primary'||p.hold_reasons.length){console.log('HOLD',p.id);continue;}
-      const choice=(await rl.question('Review '+p.id+'? [y/N/quit] ')).trim().toLowerCase();if(choice==='quit')break;if(choice!=='y')continue;
-      const outcome=await publishOne(p,rl,{batch:true,quick:cmd==='batch-quick'});
+      if(cmd==='batch-defaults'){
+       if(!quickFields(p)){console.log('MANUAL AI DECLARATION REQUIRED',p.id);continue;}
+      }else{
+       const choice=(await rl.question('Review '+p.id+'? [y/N/quit] ')).trim().toLowerCase();if(choice==='quit')break;if(choice!=='y')continue;
+      }
+      const outcome=await publishOne(p,rl,{batch:true,quick:cmd==='batch-quick',defaults:cmd==='batch-defaults'});
+      if(outcome==='quit')break;
       if(outcome==='published'){console.log('Stopping after one successful publication to respect rate limits. Wait at least ten minutes, then rerun batch; receipts prevent repeat publication.');break;}
     }
    }

@@ -70,6 +70,16 @@ After the successful dry run, inspect the resolved metadata and warnings, then t
 
 The script skips the two known existing publications even without local receipts (see known-publications.json), preserves all scientific holds, and stops after one successful publication. Wait ten minutes. Never delete receipts to retry. Check your existing papers with `npx --yes aixiv@0.5.0 papers` first. Read [AUDIT.md](AUDIT.md) for the full 30-document evidence and limitations. Original `batch` and `publish ID` remain available.
 
+### Reuse established settings (one publication confirmation)
+
+    node submit.mjs batch-defaults
+
+Or select a particular eligible manuscript:
+
+    node submit.mjs publish-defaults band-selective-green-kernel-bound
+
+These explicit commands authorize validation-only upload of the pinned public source/PDF after account confirmation. They reuse the manuscript-specific category, AI attribution, author and preferred CC BY-NC-ND 4.0 license without the preliminary per-paper review or DRY RUN prompts. After successful validation, confirm permanent publication by typing the exact displayed `PUBLISH ID` phrase. Enter skips; quit stops. Full metadata remains available via `node submit.mjs review ID`. Confirm publication rights, prior grants and the factual accuracy of the recorded attribution; no model history is invented. Scientific holds, unverified AI declarations, known publications, duplicate matches and pending receipts are skipped, and the batch still stops after one successful publication. Wait at least ten minutes before the next run. No live submission occurs during the tests.
+
 ## Authorship correction for 12 manuscripts
 
 All 30 entries name Richard J. Reyes. The pinned source revision includes 12 author-field corrections (previously blank, absent or project labels), 12 recompiled PDFs and 11 updated preprint mirrors. No mathematical body was edited. All 55 pages of the regenerated PDFs rendered successfully; the first-page author was checked for each. Minor pre-existing typesetting warnings remain.
