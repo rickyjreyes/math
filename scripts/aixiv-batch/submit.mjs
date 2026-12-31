@@ -13,6 +13,7 @@ import {stdin, stdout} from 'node:process';
 const here=path.dirname(fileURLToPath(import.meta.url));
 const manifest=JSON.parse(fs.readFileSync(path.join(here,'manifest.json'),'utf8'));
 const repo=path.resolve(process.env.MATH_REPO || process.cwd());
+const pdfDir=path.resolve(process.env.MATH_PDF_DIR || path.join(repo,'dist','submission-ready'));
 const ledgerFile=path.join(here,'receipts.json');
 const base='https://aixiv.online/api/v1';
 const user=manifest.username;
@@ -34,13 +35,22 @@ const pendingOrPublished=(p,ledger)=>known(p)||ledger[p.id]||null;
 const get=(id)=>{const p=rows.find(x=>x.id===id);if(!p)throw Error('Unknown manuscript ID: '+id);return p;};
 function readLedger(){if(!fs.existsSync(ledgerFile))return {};return JSON.parse(fs.readFileSync(ledgerFile,'utf8'));}
 function writeLedger(ledger){const tmp=ledgerFile+'.tmp';fs.writeFileSync(tmp,JSON.stringify(ledger,null,2)+'\n',{mode:0o600});fs.renameSync(tmp,ledgerFile);}
-function asset(rel,sha){
-  const bytes=execFileSync('git',['-C',repo,'show',manifest.commit+':'+rel],{maxBuffer:64*1024*1024,stdio:['ignore','pipe','pipe']});
-  if(hash(bytes)!==sha)throw Error('Git blob mismatch: '+rel);
-  if(rel.endsWith('.pdf')&&!bytes.subarray(0,5).equals(Buffer.from('%PDF-')))throw Error('Not a PDF: '+rel);
+const sha256=(bytes)=>createHash('sha256').update(bytes).digest('hex');
+// The source comes from the pinned commit. PDFs are build artifacts, checked against the pinned SHA-256.
+function pdfAsset(p,dir=pdfDir){
+  const file=path.join(dir,p.public_name+'.pdf');
+  if(!fs.existsSync(file))throw Error('Missing '+file+'. Run bash scripts/build_pdfs.sh, or download the submission-ready-manuscripts artifact and set MATH_PDF_DIR to its PDF folder.');
+  const bytes=fs.readFileSync(file);
+  if(!bytes.subarray(0,5).equals(Buffer.from('%PDF-')))throw Error('Not a PDF: '+file);
+  if(sha256(bytes)!==p.pdf_sha256)throw Error('PDF differs from the validated build: '+file+'. Use the submission-ready-manuscripts artifact from CI.');
   return bytes;
 }
-function assets(p){return {source:asset(p.source,p.source_sha),pdf:asset(p.pdf,p.pdf_sha)};}
+function sourceAsset(rel,sha){
+  const bytes=execFileSync('git',['-C',repo,'show',manifest.commit+':'+rel],{maxBuffer:64*1024*1024,stdio:['ignore','pipe','pipe']});
+  if(hash(bytes)!==sha)throw Error('Git blob mismatch: '+rel);
+  return bytes;
+}
+function assets(p){return {source:sourceAsset(p.source,p.source_sha),pdf:pdfAsset(p)};}
 async function request(endpoint, {method='GET',body,auth=true,json=false}={}){
   const response=await fetch(base+endpoint,{method,body,headers:{...(auth?{Authorization:'Bearer '+token()}:{}),...(json?{'Content-Type':'application/json'}:{})},redirect:'error',signal:AbortSignal.timeout(180000)});
   const raw=await response.text();let data;
@@ -55,8 +65,8 @@ async function request(endpoint, {method='GET',body,auth=true,json=false}={}){
 function payload(p,fields,a,dry=false){
  const f=new FormData();
  for(const [k,v] of Object.entries(fields)) if(k!=='ai_statement' && v!==null&&v!==undefined && v!=='')f.append(k,String(v));
- f.append('source',new Blob([a.source],{type:'application/x-tex'}),path.basename(p.source));
- f.append('pdf',new Blob([a.pdf],{type:'application/pdf'}),path.basename(p.pdf));
+ f.append('source',new Blob([a.source],{type:'application/x-tex'}),p.public_name+'.tex');
+ f.append('pdf',new Blob([a.pdf],{type:'application/pdf'}),p.public_name+'.pdf');
  if(dry)f.append('dry_run','1');
  // No trace/session attachment here, by design.
  return f;
@@ -75,12 +85,14 @@ function list(){
  rows.forEach((p,i)=>console.log(String(i+1).padStart(2),p.id,'|',p.category,'|',pendingOrPublished(p,ledger)?'ALREADY RECORDED':p.hold_reasons.length?'REVIEW FLAGS':p.ai_contribution_proposed?'candidate (quick review)':'candidate (manual AI declaration)','|',p.title));
  console.log('All entries require individual confirmation. Non-primary documents default to hold.');
 }
-function review(p){console.log(JSON.stringify(p,null,2));console.log('\nSource: https://github.com/'+manifest.repo+'/blob/'+manifest.commit+'/'+p.source+'\nPDF: https://github.com/'+manifest.repo+'/blob/'+manifest.commit+'/'+p.pdf);}
+function review(p){console.log(JSON.stringify(p,null,2));console.log('\nSource: https://github.com/'+manifest.repo+'/blob/'+manifest.commit+'/'+p.source+'\nPDF: '+path.join(pdfDir,p.public_name+'.pdf')+' (SHA-256 '+p.pdf_sha256+')');}
+const internalId=/\b(?:E\d{1,3}|F\d{2}|M\d{1,2}[A-Z]?|S\d{3}|GC\d{1,3}|v\d+)\b/i;
 function validateManifest(){
- if(rows.length!==30||new Set(rows.map(p=>p.id)).size!==30)throw Error('Unexpected manuscript inventory.');
+ if(!rows.length||new Set(rows.map(p=>p.id)).size!==rows.length||new Set(rows.map(p=>p.public_name)).size!==rows.length)throw Error('Unexpected manuscript inventory.');
  for(const p of rows){
-  if(!p.title||!p.abstract||!p.source||!p.pdf||!p.category||p.authors!=='Richard J. Reyes'||p.orcid!=='0009-0005-5975-8718'||!p.source_author.startsWith('Richard J. Reyes')||!Array.isArray(p.hold_reasons)||!Array.isArray(p.models))throw Error('Invalid metadata: '+p.id);
-  if(!/^[0-9a-f]{40}$/.test(p.source_sha)||!/^[0-9a-f]{40}$/.test(p.pdf_sha))throw Error('Invalid pinned SHA: '+p.id);
+  if(!p.title||!p.previous_title||!p.public_name||!p.abstract||!p.source||!p.category||p.authors!=='Richard J. Reyes'||p.orcid!=='0009-0005-5975-8718'||!p.source_author.startsWith('Richard J. Reyes')||!Array.isArray(p.hold_reasons)||!Array.isArray(p.models))throw Error('Invalid metadata: '+p.id);
+  if(!/^[0-9a-f]{40}$/.test(p.source_sha)||!/^[0-9a-f]{64}$/.test(p.pdf_sha256))throw Error('Invalid pinned SHA: '+p.id);
+  if(internalId.test(p.title)||internalId.test(p.public_name.replaceAll('-',' ')))throw Error('Internal identifier in public title or filename: '+p.id);
   if(!/^\d{4}-\d{2}-\d{2}$/.test(p.manuscript_date)||!p.manuscript_date_basis||!Number.isInteger(p.reference_count)||p.reference_count<1)throw Error('Invalid manuscript date/reference metadata: '+p.id);
  }
 }
@@ -91,7 +103,7 @@ async function selftest(){
  if(f.get('authors')!=='Richard J. Reyes'||f.get('primary_category')!==p.category||f.has('trace')||f.has('anonymous'))throw Error('Payload self-test failed.');
  if(Buffer.compare(Buffer.from(await f.get('source').arrayBuffer()),source)||Buffer.compare(Buffer.from(await f.get('pdf').arrayBuffer()),pdf))throw Error('Asset byte check failed.');
  if(hash(Buffer.from('hello\n'))!=='ce013625030ba8dba906f756967f9e9ca394464a')throw Error('Git hash check failed.');
- console.log('PASS: 30 unique entries, author/ORCID/date/reference/hash format, multipart fields, exact byte preservation, no sessions, Git blob hashing. No network or publication.');
+ console.log('PASS: '+rows.length+' unique entries, author/ORCID/date/reference/hash format, multipart fields, exact byte preservation, no sessions, Git blob hashing. No network or publication.');
 }
 async function preflight(rl){
  const account=await request('/me');const a=account.user??account.account??account.me??account;
@@ -151,8 +163,12 @@ async function publishOne(p,rl,{batch=false,quick=false,defaults=false,requestFn
   if((await rl.question('After resolving flags, type REVIEWED '+p.id+': ')).trim()!=='REVIEWED '+p.id)return 'skip';
  }
  const a=assetsFn(p);
- const duplicates=await requestFn('/papers?q='+encodeURIComponent(p.title)+'&limit=20',{auth:false});
- const found=possibleDuplicates(duplicates,p.title);
+ // Titles were corrected after some papers were published, so look for the earlier title as well.
+ let found=[];
+ for(const title of new Set([p.title,p.previous_title])){
+  found=possibleDuplicates(await requestFn('/papers?q='+encodeURIComponent(title)+'&limit=20',{auth:false}),title);
+  if(found.length)break;
+ }
  if(found.length){console.log('Possible exact duplicate(s):',JSON.stringify(found,null,2));console.log('Do not publish a duplicate; check ownership and use the revision workflow if needed.');return 'skip';}
  console.log('No exact title match detected. Search results are not exhaustive; manually review your account papers before each publication.');
  let fields=quick||defaults?quickFields(p):null;
@@ -162,15 +178,15 @@ async function publishOne(p,rl,{batch=false,quick=false,defaults=false,requestFn
   fields.process_summary=p.process_summary+'\n\nRecorded AI/provenance declaration: '+fields.ai_statement;
   console.log('\nUsing established settings:',p.id,'\nAuthor:',fields.authors,'\nORCID:',p.orcid,'\nCategory:',fields.primary_category,'\nAI level:',fields.ai_contribution,'\nAI models:',fields.ai_models,'\nLicense:',fields.license);
   console.log('Full metadata: node submit.mjs review '+p.id);
-  console.log('PDF and source SHA verified:',p.pdf_sha,p.source_sha);
+  console.log('PDF and source SHA verified:',p.pdf_sha256,p.source_sha);
   console.log('Sending public source and PDF for validation only; no publication or private session attachment.');
  } else if(fields){
   console.log('\n--- PREPARED METADATA: review every field ---');
   console.log(JSON.stringify(fields,null,2));
   console.log('Source:', 'https://github.com/'+manifest.repo+'/blob/'+manifest.commit+'/'+p.source);
-  console.log('PDF:', 'https://github.com/'+manifest.repo+'/blob/'+manifest.commit+'/'+p.pdf);
+  console.log('PDF:', path.join(pdfDir,p.public_name+'.pdf'));
   console.log('License terms:',term,'\nConfirm no broader prior grant conflicts, you have publication rights, and the process/AI statement accurately describes your research. No private sessions. Check your account papers for duplicates.');
-  console.log('PDF and source SHA verified:',p.pdf_sha,p.source_sha);
+  console.log('PDF and source SHA verified:',p.pdf_sha256,p.source_sha);
   const choice=(await rl.question('Approve these exact fields and send for validation only [DRY RUN / EDIT / Enter to skip]: ')).trim();
   if(choice==='EDIT')fields=null;
   else if(choice!=='DRY RUN')return 'skip';
@@ -179,7 +195,7 @@ async function publishOne(p,rl,{batch=false,quick=false,defaults=false,requestFn
   fields=await detailedFields(p,rl);
   if(!fields)return 'skip';
   console.log('\nEXACT SUBMISSION METADATA:\n'+JSON.stringify(fields,null,2));
-  console.log('PDF and source SHA verified:',p.pdf_sha,p.source_sha);
+  console.log('PDF and source SHA verified:',p.pdf_sha256,p.source_sha);
   if((await rl.question('Authorize sending these public artifacts to aiXiv for validation only? Type DRY RUN: ')).trim()!=='DRY RUN')return 'skip';
  }
  const dry=await requestFn('/submit?dry_run=1',{method:'POST',body:payload(p,fields,a,true)});
@@ -194,7 +210,7 @@ async function publishOne(p,rl,{batch=false,quick=false,defaults=false,requestFn
  if(approval!=='PUBLISH '+p.id){console.log('Not published.');return defaults&&approval.toLowerCase()==='quit'?'quit':'skip';}
  // Store pending before the POST. A dropped connection can mask a successful submission.
  // Never automatically retry ambiguous publication; inspect your account and reconcile first.
- ledger[p.id]={status:'pending',title:p.title,started_at:new Date().toISOString(),source_sha:p.source_sha,pdf_sha:p.pdf_sha};writeLedgerFn(ledger);
+ ledger[p.id]={status:'pending',title:p.title,started_at:new Date().toISOString(),source_sha:p.source_sha,pdf_sha256:p.pdf_sha256};writeLedgerFn(ledger);
  try{
   const data=await requestFn('/submit',{method:'POST',body:payload(p,fields,a)});
   const id=data.aixiv_id??data.paper?.aixiv_id;
@@ -240,6 +256,6 @@ async function main(){
    }
  } finally {rl.close();}
 }
-export { quickFields, validateDry, possibleDuplicates, publishOne, rows, known };
+export { pdfAsset, payload, quickFields, validateDry, possibleDuplicates, publishOne, rows, known };
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))main().catch(e=>{console.error(e.message);process.exitCode=1;});
 

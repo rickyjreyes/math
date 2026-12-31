@@ -93,4 +93,10 @@ All rows share the authorship/ORCID/hash and license caveats above. "No match fo
 | weighted-closed-loop-phase-locking | Restored from first Git commit | 3 | 2026-12-30 |
 | whole-space-fourth-order-cubic-quintic-minimizers | Retained | 3 | None |
 
+## Follow-up: titles, PDFs and publication status (December 31, 2026)
 
+- Internal identifiers were removed from 13 of the 30 public titles in this change; the E13 and E58 titles had already been replaced by their aiXiv revisions. All 30 PDFs now carry an explicit embedded title and author. No abstract, theorem, proof or identifier in a manuscript body changed.
+- The public aiXiv profile and records were read on December 31, 2026. They list **nine** papers, not the two recorded above: 2612.13233, 13256, 13257, 13258, 13259, 13260, 13263, 13264 and 13265. The LaTeX source hash of every version was matched to a Git revision; see known-publications.json. The tables above are kept as the December 30 record.
+- The revisions prepared in PRs #133, #134 and #136 are live as version 2, version 2 and version 3. Their sources are merged here as the latest manuscript text.
+- The E14 companion was published separately as 2612.13260 although this audit recommended attaching it to E13. That record is retained.
+- PDFs of unpublished manuscripts are build artifacts, pinned by SHA-256. Nothing was submitted, revised or withdrawn on aiXiv by this follow-up.
