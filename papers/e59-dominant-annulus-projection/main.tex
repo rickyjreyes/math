@@ -1,6 +1,25 @@
 \documentclass[11pt]{article}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+  \usepackage{listings}
+  \DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+  \DeclareUnicodeCharacter{03A6}{\ensuremath{\Phi}}
+  \DeclareUnicodeCharacter{03A8}{\ensuremath{\Psi}}
+  \DeclareUnicodeCharacter{2097}{\ensuremath{_{\ell}}}
+  \lstnewenvironment{LeanCode}{\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false,
+  literate={ℝ}{{\ensuremath{\mathbb R}}}1 {ℤ}{{\ensuremath{\mathbb Z}}}1 {ℂ}{{\ensuremath{\mathbb C}}}1 {ℕ}{{\ensuremath{\mathbb N}}}1
+  {∀}{{\ensuremath{\forall}}}1 {∈}{{\ensuremath{\in}}}1 {∉}{{\ensuremath{\notin}}}1 {∧}{{\ensuremath{\land}}}1 {∨}{{\ensuremath{\lor}}}1 {→}{{\ensuremath{\to}}}1 {↔}{{\ensuremath{\leftrightarrow}}}1
+  {≤}{{\ensuremath{\le}}}1 {≠}{{\ensuremath{\ne}}}1 {‖}{{\ensuremath{\Vert}}}1 {π}{{\ensuremath{\pi}}}1 {•}{{\ensuremath{\bullet}}}1 {∅}{{\ensuremath{\varnothing}}}1 {ₗ}{{\ensuremath{_{\ell}}}}1 {ᶜ}{{\ensuremath{^{c}}}}1 }}{}
+\else
+  \usepackage{fontspec}
+  \setmonofont{DejaVu Sans Mono}[Scale=0.84]
+  \usepackage{fancyvrb}
+  \DefineVerbatimEnvironment{LeanCode}{Verbatim}{fontsize=\small}
+\fi
+\usepackage[expansion=false]{microtype}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage[margin=1in]{geometry}
 \usepackage[hidelinks]{hyperref}
@@ -16,28 +35,50 @@
 \newcommand{\PA}{P_{k_{\star}}}
 \newcommand{\ii}{\mathrm{i}}
 
-\title{E59: Idempotence and Orthogonality of the Dominant-Annulus Fourier Projection}
+\title{E59: A Lean 4 Formalization of Sharp Fourier Projections on the Flat Torus}
 \author{Richard J. Reyes}
-\date{October 26, 2026\\\small Bibliographic revision: December 30, 2026}
+\date{October 26, 2026\\\small Formalization-focused revision: December 30, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We show that restriction to a fixed dominant Fourier annulus on the periodic domain
-is an idempotent, self-adjoint contraction on $L^{2}$, hence an orthogonal projection.
-We also establish its exact energy decomposition, its best-approximation property,
-and the corresponding discrete Fourier transform identity.  The result concerns a
-fixed sharp spectral mask; it does not assert invariance of the selected subspace
-under nonlinear evolution.
+Restriction to a fixed subset of an orthonormal Fourier basis is the
+classical orthogonal projection onto its closed span. This paper documents
+a Lean 4 formalization of that fact on the actual complex $L^2$ space of
+a flat torus. The development transports Mathlib's multivariate Fourier
+Hilbert basis from the unit torus to arbitrary positive periods, constructs
+bounded Fourier multipliers, identifies sharp masks with the orthogonal
+projection onto the corresponding closed submodule, and certifies Parseval
+energy splitting, unique best approximation, energy fractions, and the
+finite unitary-matrix analogue. We give the exact main declaration
+statements, their correspondence to the classical mathematics, and pinned
+reproduction instructions. A fixed annulus is one instance of the arbitrary
+mask construction. No novelty is claimed for the classical mathematical
+identities, or for nonlinear confinement or invariance.
 \end{abstract}
+
+\section*{Contribution and prior mathematics}
+E59 and E62 are internal equation identifiers from the research program: E59 denotes the fixed sharp-mask projection and E62 denotes the retained spectral-energy fraction. The projection theorem, Parseval identity, and orthonormal-basis
+coefficient truncation are standard Hilbert-space and Fourier-analysis
+results; see Kreyszig~\cite[Sec.~3.3]{bgHilbert} and
+Grafakos~\cite[Ch.~3]{bgFourier}. The annular shape is not needed
+for any projection argument. The contribution documented here is a
+reproducible formalization artifact: it connects Fourier coefficients
+defined by integration on the physical torus to Mathlib's Hilbert-space
+projection interface, using bounded complex-linear maps on genuine
+$L^2$ classes rather than a finite-coordinate surrogate. It provides
+an explicit verification interface for subsequent spectral arguments.
+We do not claim priority over other formalizations of classical projection
+theory; Mathlib's existing Hilbert basis and orthogonal projection
+infrastructure are essential dependencies.
 
 \section{Definitions and theorem}
 Let $d\geq 1$, let $\TT^{d}=(\mathbb{R}/2\pi\ZZ)^{d}$, and equip
 $L^{2}(\TT^{d};\mathbb{C})$ with the normalized inner product
 \begin{equation}
 \langle A,B\rangle := \frac{1}{(2\pi)^{d}}
-  \int_{\TT^{d}} A(x)\overline{B(x)}\,dx,
+  \int_{\TT^{d}} \overline{A(x)}B(x)\,dx,
 \qquad \|A\|_{2}^{2}=\langle A,A\rangle.
 \end{equation}
 Its Fourier coefficients are
@@ -50,11 +91,15 @@ and $A=\sum_{k\in\ZZ^{d}}\widehat A_{k}e^{\ii k\cdot x}$
 with convergence in $L^{2}$.  Parseval's identity states
 \begin{equation}\label{eq:parseval}
 \langle A,B\rangle = \sum_{k\in\ZZ^{d}}
-    \widehat A_{k}\overline{\widehat B_{k}},
+    \overline{\widehat A_{k}}\widehat B_{k},
 \qquad \|A\|_{2}^{2}=\sum_{k\in\ZZ^{d}}|\widehat A_{k}|^{2}.
 \end{equation}
-Fix a preferred wavenumber $k_{\star}\geq0$ and bandwidth
-$\Delta k\geq0$.  Define the \emph{fixed} dominant annulus
+The inner product convention, conjugate-linear in its first
+argument, agrees with Lean. For the geometric application one usually
+takes a preferred wavenumber $k_{\star}\geq0$ and bandwidth
+$\Delta k\geq0$. The operator statements below hold without these
+restrictions, for any real $k_{\star},\Delta k$ (a negative bandwidth
+gives the empty set). Define the \emph{fixed} dominant annulus
 \begin{equation}\label{eq:annulus}
 \calA:=\left\{k\in\ZZ^{d}:\bigl||k|-k_{\star}\bigr|\leq\Delta k\right\}.
 \end{equation}
@@ -70,7 +115,11 @@ The corresponding band-limited subspace is
 \widehat B_{k}=0\ \text{for all }k\notin\calA\right\}.
 \end{equation}
 
-\begin{theorem}[E59: dominant-annulus projection]\label{thm:e59}
+The argument works unchanged with any fixed subset $S\subseteq\ZZ^d$
+in place of $\calA$, with the indicator and coefficient subspace defined
+using $S$. In particular the annular specialization is classical.
+
+\begin{theorem}[Classical projection identity, E59 specialization]\label{thm:e59}
 The operator $\PA:L^{2}(\TT^{d})\to L^{2}(\TT^{d})$
 defined by \eqref{eq:projection} is bounded and satisfies
 \begin{equation}\label{eq:main}
@@ -92,95 +141,44 @@ if $\calA=\varnothing$, then $\PA=0$.
 \end{theorem}
 
 \begin{proof}
-\textbf{Well-definedness and boundedness.}
-Because $\chi_{\calA}(k)\in\{0,1\}$, the coefficient sequence
-$(\chi_{\calA}(k)\widehat A_k)_{k\in\ZZ^d}$ belongs to $\ell^{2}$.
-Thus \eqref{eq:projection} defines an $L^{2}$ function.  By Parseval,
-\begin{equation}\label{eq:contraction}
-\|\PA A\|_{2}^{2}
- =\sum_{k\in\ZZ^{d}}\chi_{\calA}(k)^{2}|\widehat A_{k}|^{2}
- =\sum_{k\in\calA}|\widehat A_{k}|^{2}
- \leq\sum_{k\in\ZZ^{d}}|\widehat A_{k}|^{2}
- =\|A\|_{2}^{2}.
-\end{equation}
-In particular $\PA$ is a bounded linear map.
-
-\medskip\noindent
-\textbf{Idempotence.}
-Uniqueness of Fourier coefficients gives
-\begin{equation}
-\widehat{(\PA A)}_k=\chi_{\calA}(k)\widehat A_k.
-\end{equation}
-Applying $\PA$ once more,
-\begin{align}
-\PA^{2}A
- &=\sum_{k\in\ZZ^{d}}\chi_{\calA}(k)
-       \widehat{(\PA A)}_k e^{\ii k\cdot x}\\
- &=\sum_{k\in\ZZ^{d}}\chi_{\calA}(k)^{2}
-       \widehat A_k e^{\ii k\cdot x}\\
- &=\sum_{k\in\ZZ^{d}}\chi_{\calA}(k)
-       \widehat A_k e^{\ii k\cdot x}
- =\PA A.
-\end{align}
-The penultimate equality uses precisely
-$\chi_{\calA}(k)^{2}=\chi_{\calA}(k)$ for every $k$.
-Since $A$ is arbitrary, $\boxed{\PA^{2}=\PA}$.
-
-\medskip\noindent
-\textbf{Self-adjointness and range.}
-For $A,B\in L^{2}$, Parseval yields
-\begin{align}
-\langle\PA A,B\rangle
- &=\sum_k\chi_{\calA}(k)\widehat A_k\overline{\widehat B_k}\\
- &=\sum_k\widehat A_k\overline{\chi_{\calA}(k)\widehat B_k}
- =\langle A,\PA B\rangle,
-\end{align}
-because $\chi_{\calA}$ is real.  Hence $\PA^{*}=\PA$.
-Every $\PA A$ has Fourier support in $\calA$, so
-$\operatorname{Ran}(\PA)\subseteq\calH$.
-Conversely, if $B\in\calH$, then $\PA B=B$ by the multiplier
-formula, so $\calH\subseteq\operatorname{Ran}(\PA)$.
-Thus $\operatorname{Ran}(\PA)=\calH$.  Self-adjointness and
-idempotence show that $\PA$ is its orthogonal projection.
-
-\medskip\noindent
-\textbf{Energy decomposition.}
-The Fourier supports of $\PA A$ and $(I-\PA)A$ are disjoint,
-so their inner product vanishes by Parseval:
-$\langle\PA A,(I-\PA)A\rangle=0$.
-Expanding $A=\PA A+(I-\PA)A$ gives \eqref{eq:pythagoras}.
-
-\medskip\noindent
-\textbf{Best approximation.}
-For any $B\in\calH$, the vectors $(I-\PA)A$ and
-$\PA A-B\in\calH$ are orthogonal.  Therefore
-\begin{equation}
-\|A-B\|_{2}^{2}
- =\|(I-\PA)A\|_{2}^{2}+\|\PA A-B\|_{2}^{2}
- \geq\|(I-\PA)A\|_{2}^{2},
-\end{equation}
-with equality exactly when $B=\PA A$.  This proves \eqref{eq:best}.
-Finally, \eqref{eq:contraction} implies $\|\PA\|_{\mathrm{op}}\leq1$.
-If $k\in\calA$, the nonzero function $e^{\ii k\cdot x}$ is fixed
-by $\PA$, proving $\|\PA\|_{\mathrm{op}}=1$; when $\calA$ is empty,
-\eqref{eq:projection} gives the zero operator.
+For any fixed subset $S\subseteq\ZZ^d$, its indicator satisfies
+$\chi_S=\overline{\chi_S}=\chi_S^2$. The Fourier coefficient map is
+unitary by Parseval, so multiplication by $\chi_S$ on $\ell^2$ is a
+bounded self-adjoint idempotent: it fixes precisely the sequences
+supported on $S$, has norm at most one, and vanishes on the
+complementary coordinates. Conjugating this map by the Fourier
+coefficient map therefore gives the orthogonal projection $P_S$ onto
+$\mathcal H_S$; in particular
+\[
+\|P_S A\|_2^2=\sum_{k\in S}|\widehat A_k|^2\leq\|A\|_2^2.
+\]
+The supports of $P_S A$ and $(I-P_S)A$ are disjoint in Fourier
+coordinates, giving \eqref{eq:pythagoras}. For $B\in\mathcal H_S$,
+\[
+\|A-B\|_2^2=\|(I-P_S)A\|_2^2+\|P_S A-B\|_2^2,
+\]
+so equality at the minimum holds exactly when $B=P_S A$.
+If $S$ is nonempty, a unit Fourier basis vector with index in $S$
+is fixed by $P_S$, so the operator norm is one; if $S$ is empty,
+the operator vanishes. Set $S=\calA$ to obtain every assertion of
+Theorem~\ref{thm:e59}.
 \end{proof}
 
-\section{Spectral concentration (E62)}
+\section{Classical retained-energy fraction (E62)}
 For $A\neq0$, define the retained spectral-energy fraction
 \begin{equation}
 \eta(A):=\frac{\sum_{k\in\calA}|\widehat A_k|^{2}}
                  {\sum_{k\in\ZZ^d}|\widehat A_k|^{2}}
        =\frac{\|\PA A\|_{2}^{2}}{\|A\|_{2}^{2}}.
 \end{equation}
-Equation \eqref{eq:contraction} immediately implies
+The contraction and Pythagorean identity imply
 \begin{equation}
 0\leq\eta(A)\leq1,
 \qquad
 \eta(A)=1\quad\Longleftrightarrow\quad \PA A=A.
 \end{equation}
 
-\section{Discrete FFT implementation}
+\section{Classical discrete FFT identity}
 Let $F\in\mathbb{C}^{N\times N}$ be a unitary discrete Fourier
 transform matrix ($F^{*}F=FF^{*}=I$), and let
 $D=\operatorname{diag}(m_1,\ldots,m_N)$ with $m_j\in\{0,1\}$
@@ -189,9 +187,164 @@ operator $P=F^{*}DF$ satisfies
 \begin{equation}
 P^{2}=F^{*}DF F^{*}DF=F^{*}D^{2}F=F^{*}DF=P,
 \end{equation}
-since $D^{2}=D$.  Likewise $P^{*}=P$.  Floating-point FFT
-implementations satisfy these identities up to rounding error when
-the same mask and transform conventions are used twice.
+since $D^{2}=D$. Likewise $P^{*}=P$. In fact $FF^*=I$ alone
+suffices for this algebraic proof, as in the Lean statement. The
+formalization concerns exact complex matrices, not a floating-point
+FFT algorithm or an error bound.
+
+\section{Formalization: implementation and exact specifications}
+\label{sec:lean}
+The source is \texttt{lean/MathProofs/TorusFourier.lean}, in
+namespace \texttt{ReyesMath.TorusL2}~\cite{bgcode}. It uses Lean 4
+and Mathlib v4.23.0~\cite{bgmathlib} (Mathlib revision \texttt{37df177aaa77}; full SHA in the reproduction instructions). For $L>0$ and $d\in\mathbb N$,
+\texttt{Tor L d} is the product of $d$ copies of \texttt{AddCircle L},
+\texttt{μ} is the product of normalized Haar
+measures, and \texttt{L2 L d} abbreviates \texttt{Lp} over this measure
+with complex scalars and exponent two. Lean also permits $d=0$.
+The following describes the dependency structure.
+
+\begin{enumerate}
+\item \texttt{sc}, \texttt{mp\_Φ} and \texttt{mp\_Ψ} give the measure-preserving
+period rescaling; \texttt{eqU} is its induced linear isometric
+equivalence on $L^2$. The definition \texttt{basis} transports
+Mathlib's \texttt{UnitAddTorus.}\allowbreak\texttt{mFourierBasis} along this equivalence.
+\item \texttt{coef} defines Fourier coefficients by integration.
+\texttt{repr\_eq\_coef} identifies them with basis coordinates;
+\texttt{hasSum\_series}, \texttt{hasSum\_inner},
+\texttt{hasSum\_sq} and \texttt{coef\_eq\_volume} establish the
+series, Parseval identities and normalization. In particular the
+representation is on the function-space $L^2$, not merely a vector of
+discrete coefficients.
+\item \texttt{mult} constructs a bounded complex-linear multiplier
+using \texttt{mem}$\ell$\texttt{p\_mul} and \texttt{norm\_multₗ\_le}. For any set
+\texttt{S : Set (Fin d} $\to$ $\mathbb Z$\texttt{)}, the definition
+\texttt{P} specializes \texttt{mult} to its indicator. The
+submodule \texttt{H} consists of vectors whose Fourier coefficients
+vanish outside \texttt{S}; \texttt{isClosed\_H} proves closedness.
+\texttt{P\_eq\_starProjection} identifies the constructed map with
+Mathlib's orthogonal projection, rather than only proving algebraic
+idempotence. This is the reusable interface for arbitrary masks.
+\end{enumerate}
+
+\subsection{Generic definitions and closest-point declaration}
+The following exact source definitions use the surrounding variables
+$L>0$, $d\in\mathbb N$, and the complex normed spaces defined above.
+The definitions occur after \texttt{variable (L d) in} in the source.
+\begin{LeanCode}
+def P (S : Set (Fin d → ℤ)) : L2 L d →L[ℂ] L2 L d := mult L d (chi S) (norm_chi_le S)
+\end{LeanCode}
+\begin{LeanCode}
+def H (S : Set (Fin d → ℤ)) : Submodule ℂ (L2 L d) where
+  carrier := {B | ∀ k ∉ S, coef B k = 0}
+  add_mem' {A B} hA hB k hk := by
+    rw [Set.mem_setOf_eq] at hA hB; rw [coef_add, hA k hk, hB k hk, add_zero]
+  zero_mem' k _ := coef_zero k
+  smul_mem' c B hB k hk := by
+    rw [Set.mem_setOf_eq] at hB; rw [coef_smul, hB k hk, mul_zero]
+\end{LeanCode}
+The generic closest-point theorem below uses the surrounding variable
+\texttt{S}. This is the result used to obtain the annulus-specific
+best-approximation clause of Theorem~\ref{thm:e59}.
+\begin{LeanCode}
+theorem best_approx (A : L2 L d) :
+    P L d S A ∈ H L d S ∧ (∀ B ∈ H L d S, ‖A - P L d S A‖ ≤ ‖A - B‖) ∧
+      ∀ B ∈ H L d S, ‖A - B‖ ≤ ‖A - P L d S A‖ → B = P L d S A
+\end{LeanCode}
+\subsection{Theorem 1: annulus specialization}
+The declaration below is reproduced verbatim except that its proof
+body is omitted. The implicit dimension $d$ is a natural number.
+\texttt{Pk} and \texttt{Hk} specialize \texttt{P} and \texttt{H}
+to the symmetric annulus on the torus of period $2\pi$.
+\begin{LeanCode}
+theorem e59 (kstar dk : ℝ) :
+    (∀ A : L2 (2 * π) d, HasSum (fun k => (chi (annulus kstar dk) k * coef A k) •
+      basis (2 * π) d k) (Pk kstar dk A)) ∧
+    (Pk kstar dk).comp (Pk kstar dk) = Pk (d := d) kstar dk ∧
+    ContinuousLinearMap.adjoint (Pk (d := d) kstar dk) = Pk kstar dk ∧
+    (∀ A : L2 (2 * π) d, ‖Pk kstar dk A‖ ≤ ‖A‖) ∧
+    LinearMap.range (Pk (d := d) kstar dk) = Hk kstar dk ∧
+    (∀ A : L2 (2 * π) d, Pk kstar dk A = (Hk kstar dk).starProjection A) ∧
+    (∀ A : L2 (2 * π) d, ‖A‖ ^ 2 = ‖Pk kstar dk A‖ ^ 2 + ‖A - Pk kstar dk A‖ ^ 2) ∧
+    (∀ A : L2 (2 * π) d, Pk kstar dk A ∈ Hk kstar dk ∧
+      (∀ B ∈ Hk kstar dk, ‖A - Pk kstar dk A‖ ≤ ‖A - B‖) ∧
+      ∀ B ∈ Hk kstar dk, ‖A - B‖ ≤ ‖A - Pk kstar dk A‖ → B = Pk kstar dk A) ∧
+    ((annulus (d := d) kstar dk).Nonempty → ‖Pk (d := d) kstar dk‖ = 1) ∧
+    (annulus (d := d) kstar dk = ∅ → Pk (d := d) kstar dk = 0)
+\end{LeanCode}
+The ten conjuncts, in order, express the convergent Fourier series,
+idempotence, self-adjointness, contraction, exact range, agreement
+with \texttt{starProjection}, Pythagoras, unique best approximation,
+unit operator norm for a nonempty mask, and the zero map for an empty
+mask. The generic declarations \texttt{hasSum\_P},
+\texttt{P\_idem}, \texttt{P\_adjoint}, \texttt{norm\_P\_le},
+\texttt{range\_P}, \texttt{P\_eq\_starProjection},
+\texttt{pythagoras}, \texttt{best\_approx}, \texttt{opNorm\_P}
+and \texttt{P\_empty} are assembled into this statement.
+Neither real annulus parameter is constrained in the declaration.
+
+\subsection{Sections 2 and 3: energy and exact finite matrices}
+The following statement corresponds to Section 2; the nonzero-input
+hypothesis is explicit.
+\begin{LeanCode}
+theorem e59_fraction (kstar dk : ℝ) {A : L2 (2 * π) d} (hA : A ≠ 0) :
+    eta (annulus kstar dk) A = ‖Pk kstar dk A‖ ^ 2 / ‖A‖ ^ 2 ∧
+      0 ≤ eta (annulus kstar dk) A ∧ eta (annulus kstar dk) A ≤ 1 ∧
+      (eta (annulus kstar dk) A = 1 ↔ Pk kstar dk A = A)
+\end{LeanCode}
+The next statement corresponds to Section 3. Its hypothesis
+\texttt{hF} is the right-unitary identity and \texttt{hm} is the
+pointwise binary mask assumption. It does not require an FFT
+implementation.
+\begin{LeanCode}
+theorem fft_projector {N : ℕ} (F : Matrix (Fin N) (Fin N) ℂ) (hF : F * F.conjTranspose = 1)
+    (m : Fin N → ℂ) (hm : ∀ j, m j = 0 ∨ m j = 1) :
+    (F.conjTranspose * Matrix.diagonal m * F) * (F.conjTranspose * Matrix.diagonal m * F) =
+        F.conjTranspose * Matrix.diagonal m * F ∧
+      (F.conjTranspose * Matrix.diagonal m * F).conjTranspose =
+        F.conjTranspose * Matrix.diagonal m * F
+\end{LeanCode}
+\subsection{Smooth multiplier qualification}
+The exact criterion for a bounded complex-valued symbol is:
+\begin{LeanCode}
+theorem mult_idem_iff_mem {w : (Fin d → ℤ) → ℂ} {C : ℝ} (hw : ∀ k, ‖w k‖ ≤ C) :
+    (mult L d w hw).comp (mult L d w hw) = mult L d w hw ↔ ∀ k, w k = 0 ∨ w k = 1
+\end{LeanCode}
+This declaration makes no annular or smoothness assumption. It
+formalizes both directions of the criterion in Remark 2.
+
+\subsection{Reproduction and audit}
+The source and audit script can be retrieved at revision
+\href{https://github.com/rickyjreyes/math/tree/e2db3ab523863086e2c151e1f61b2464dc34ebca}{\texttt{e2db3ab52386}}.
+The repository's analytic certification report~\cite{bgaudit} records
+a successful full-library build at
+\href{https://github.com/rickyjreyes/math/tree/a9a5c32f86c6d417c24fedd9863e2f9b0402d009}{\texttt{a9a5c32f86c6}}.
+The \texttt{TorusFourier.lean} source at these two revisions is
+byte-identical (Git blob \texttt{2a903cee5ce3}).
+The report documents an axiom audit covering the four original displayed theorem
+declarations and the annulus-convention theorem: dependencies are
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound},
+with no \texttt{sorryAx} or added project axioms. The historical build and audit evidence is attributed to the repository report. The expanded audit additionally checks P, H, and \texttt{best\_approx}; the fresh hosted audit is tracked at \href{https://github.com/rickyjreyes/math/pull/136/checks}{PR 136 checks}. Its outcome must be verified before publication.
+
+With Git and the Lean toolchain manager installed, reproduce the
+source build and the repository's analytic audit using:
+
+\begin{LeanCode}
+git clone https://github.com/rickyjreyes/math.git
+cd math
+git checkout e2db3ab523863086e2c151e1f61b2464dc34ebca
+cd lean
+lake update
+git -C .lake/packages/mathlib rev-parse HEAD
+# Expected Mathlib commit:
+# 37df177aaa770670452312393d4e84aaad56e7b6
+lake exe cache get
+lake build MathProofs.TorusFourier
+lake build
+lake env lean AnalyticCertificationAudit.lean
+\end{LeanCode}
+The pinned \texttt{lean-toolchain} and \texttt{lakefile.lean}
+specify Lean and Mathlib v4.23.0. The final command audits the
+analytic collection, including the exact declarations printed above.
 
 \section{Scope and qualifications}
 \begin{remark}[Correct annulus convention]
@@ -206,8 +359,11 @@ only the symmetric condition encodes the intended annulus.
 For any bounded Fourier multiplier $Q$ defined by
 $\widehat{QA}_k=w(k)\widehat A_k$, one has $Q^{2}=Q$ if and only if
 $w(k)^{2}=w(k)$ for every admissible Fourier mode $k$, i.e.,
-$w(k)\in\{0,1\}$.  A genuinely tapered band-pass filter is therefore
-not generally idempotent.
+$w(k)\in\{0,1\}$. Indeed, apply $Q^2=Q$ to the Fourier basis
+vector $e_k$ to obtain $w(k)^2 e_k=w(k)e_k$, and conversely
+coefficientwise idempotence implies operator idempotence by uniqueness
+of Fourier coefficients. A tapered filter with any symbol value
+outside $\{0,1\}$ is therefore not idempotent.
 \end{remark}
 
 \begin{remark}[Adaptive selections and nonlinear evolution]
@@ -220,24 +376,40 @@ by itself demonstrate localization, confinement, or stability.
 \end{remark}
 
 \section*{Conclusion}
-For the fixed, sharp dominant-annulus Fourier mask used in E59,
-\[
-\boxed{\PA^{2}=\PA,\qquad\PA^{*}=\PA,\qquad
-       \|\PA A\|_{2}\leq\|A\|_{2}.}
-\]
-Thus E59 is proved as an exact Hilbert-space operator statement.
-
-
-\paragraph{Reference context.}
-For background, see Fourier-analysis background~\cite{bgFourier}.
-The repository registry~\cite{bgregistry} records the scope of formalization and associated code; the mathematical arguments and limitations above remain as stated.
+The mathematical projection identities in E59 are standard consequences
+of Fourier and Hilbert-space theory. The documented formalization
+constructs the sharp-mask operator on the physical torus, proves its
+agreement with the abstract orthogonal projection, and provides
+reusable declarations for arbitrary fixed masks, including the annular
+instance, the energy fraction and exact finite-matrix counterpart.
+The reproduction procedure and source pins make the formal claims
+inspectable. No open problem is claimed solved. No conclusion about
+unprojected nonlinear dynamics follows.
 
 \begin{thebibliography}{9}
-\bibitem{bgFourier}
-L.~Grafakos, \emph{Classical Fourier Analysis}, 3rd ed., Graduate Texts in Mathematics 249, Springer, 2014, \href{https://doi.org/10.1007/978-1-4939-1194-3}{doi:10.1007/978-1-4939-1194-3}.
+\bibitem{bgHilbert}
+E.~Kreyszig, \emph{Introductory Functional Analysis with Applications},
+John Wiley \& Sons, 1978, Sec.~3.3 (Orthogonal Complements and Direct Sums).
 
-\bibitem{bgregistry}
-R.~J. Reyes, \emph{Mathematical Manuscripts and Formal Proof Artifacts}, formalization registry, pinned Git revision \texttt{603b13fd7e92}, \href{https://github.com/rickyjreyes/math/blob/603b13fd7e92a8f29f0180aa2d053e561e3d129e/lean/formalization.yaml}{repository record}.
+\bibitem{bgFourier}
+L.~Grafakos, \emph{Classical Fourier Analysis}, 3rd ed., Graduate Texts
+in Mathematics 249, Springer, 2014, Ch.~3 (Fourier Series),
+\href{https://doi.org/10.1007/978-1-4939-1194-3}{doi:10.1007/978-1-4939-1194-3}.
+
+\bibitem{bgmathlib}
+The mathlib Community, \emph{The Lean Mathematical Library},
+\href{https://github.com/leanprover-community/mathlib4/tree/v4.23.0}{Mathlib4 v4.23.0}.
+
+\bibitem{bgcode}
+R.~J. Reyes, \emph{Mathematical Manuscripts and Formal Proof Artifacts},
+\href{https://github.com/rickyjreyes/math/blob/e2db3ab523863086e2c151e1f61b2464dc34ebca/lean/MathProofs/TorusFourier.lean}{TorusFourier.lean, pinned source},
+and \href{https://github.com/rickyjreyes/math/blob/e2db3ab523863086e2c151e1f61b2464dc34ebca/lean/formalization.yaml}{formalization registry},
+2026.
+
+\bibitem{bgaudit}
+R.~J. Reyes, \emph{Analytic manuscript certification, 2026-10-30},
+\href{https://github.com/rickyjreyes/math/blob/e2db3ab523863086e2c151e1f61b2464dc34ebca/docs/ANALYTIC_CERTIFICATION_2026-10-30.md}{certification report};
+\href{https://github.com/rickyjreyes/math/blob/e2db3ab523863086e2c151e1f61b2464dc34ebca/lean/AnalyticCertificationAudit.lean}{axiom-audit script}.
 \end{thebibliography}
 
 \end{document}

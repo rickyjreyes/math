@@ -74,9 +74,9 @@ Twenty-five corrected WCT registry IDs: Sobolev embeddings, entropy and counting
 
 For the linear fourth-order band-pass flow, proves exact Fourier-power evolution and normalized spectral concentration near the preferred shell under the spectral-access hypothesis. Pointwise argmax convergence additionally requires continuous spectral power vanishing at infinity. This does not establish nonlinear confinement.
 
-**E59: Dominant-annulus Fourier projection (fixed sharp mask)** — [PDF](preprints/e59-dominant-annulus-projection/paper.pdf) · [LaTeX source](papers/e59-dominant-annulus-projection/main.tex) · [Notes](preprints/e59-dominant-annulus-projection/README.md)
+**E59: A Lean 4 Formalization of Sharp Fourier Projections on the Flat Torus** — [PDF](preprints/e59-dominant-annulus-projection/paper.pdf) · [LaTeX source](papers/e59-dominant-annulus-projection/main.tex) · [Notes](preprints/e59-dominant-annulus-projection/README.md)
 
-Establishes idempotence, self-adjointness, contraction, orthogonal energy decomposition, best approximation, and the discrete FFT projection identity. The result concerns a fixed Fourier annulus; it does not imply invariance under unprojected nonlinear flow.
+Documents a Lean 4 formalization of classical orthogonal projection, energy decomposition, best approximation, and the discrete matrix identity. Arbitrary fixed masks include a fixed annulus. No claim of a new classical theorem or nonlinear invariance is made.
 
 **E62: Spectral energy concentration fraction** — [PDF](preprints/spectral-energy-concentration-e62/paper.pdf) · [LaTeX source](papers/spectral-energy-concentration-e62/main.tex) · [Notes](preprints/spectral-energy-concentration-e62/README.md)
 

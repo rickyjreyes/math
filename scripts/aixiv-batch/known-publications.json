@@ -16,6 +16,14 @@
     "evidence": "Author supplied successful publication receipt with matching title/source/PDF SHA and successful AI-use PATCH. Public record not independently retrieved. The December 30 bibliographic revision in GitHub is not uploaded to aiXiv.",
     "published_source_revision": "603b13fd7e92a8f29f0180aa2d053e561e3d129e",
     "license_requested": "CC BY-NC-ND 4.0"
+  },
+  "e59-dominant-annulus-projection": {
+    "status": "published",
+    "aixiv_id": "2612.13263",
+    "abs_url": "https://aixiv.online/abs/2612.13263",
+    "finished_at": "2026-12-31T02:59:15.000Z",
+    "evidence": "Author supplied v2 CLI receipt; v2 retained old source and failed reviewer correspondence. Revision 3 has not been submitted.",
+    "version": 2,
+    "sha256": "7e408ba608c97cc1d96ed35e1b0bbee7b86d068af62c1cef837b21176b32385a"
   }
 }
-

@@ -1,4 +1,4 @@
-# E59 — Dominant-annulus Fourier projection
+# E59: A Lean 4 Formalization of Sharp Fourier Projections on the Flat Torus
 
 [Compiled PDF](paper.pdf) · [LaTeX source](../../papers/e59-dominant-annulus-projection/main.tex) · [Manuscript catalogue](../../CONTENTS.md)
 
@@ -7,7 +7,7 @@
 
 ## Result
 
-On the flat torus, for a **fixed sharp annulus** $\mathcal A$ of allowed Fourier modes, define the Fourier multiplier $P_{\mathcal A}$ by the indicator $\mathbf 1_{\mathcal A}$. The manuscript proves
+On the flat torus, for a **fixed sharp annulus** $\mathcal A$ of allowed Fourier modes, define the Fourier multiplier $P_{\mathcal A}$ by the indicator $\mathbf 1_{\mathcal A}$. The manuscript documents the Lean formalization of the following classical identities
 
 - **Idempotence:** $P_{\mathcal A}^2=P_{\mathcal A}$.
 - **Self-adjointness:** $P_{\mathcal A}^*=P_{\mathcal A}$.
@@ -15,7 +15,15 @@ On the flat torus, for a **fixed sharp annulus** $\mathcal A$ of allowed Fourier
 - **Orthogonal decomposition and best approximation** of $u$ by its selected Fourier-band component.
 - **Discrete Fourier-transform version** for a fixed 0/1 mask, plus the associated retained-energy fraction.
 
-These are exact Hilbert-space/Fourier identities for a *fixed mask*. The annulus must be defined symmetrically as $\bigl||\xi|-k_\star\bigr|\le\Delta k$ if the intended selection is a shell.
+These are established Hilbert-space/Fourier identities for a *fixed mask*. The annulus must be defined symmetrically as $\bigl||\xi|-k_\star\bigr|\le\Delta k$ if the intended selection is a shell.
+
+## Formalization artifact
+
+The canonical manuscript includes the exact definitions and theorem statements for `P`, `H`, `e59`, `best_approx`, `e59_fraction`, `fft_projector` and `mult_idem_iff_mem`, pinned proof source, dependency commit and rebuild commands. The contribution is the reproducible formalization on genuine L², not a claim of novel projection theory.
+
+- [Version note](../../papers/e59-dominant-annulus-projection/aixiv-version-note.md)
+- [Research process summary](../../papers/e59-dominant-annulus-projection/research-summary.md)
+- [Fresh verification PR #136](https://github.com/rickyjreyes/math/pull/136)
 
 ## Scope
 
