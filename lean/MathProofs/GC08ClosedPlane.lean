@@ -5,7 +5,19 @@ import Mathlib
 
 A product type supplies the actual finite-dimensional topology. The
 nonvanishing plane-wave set and its closure are distinguished, including
-the rank-one nodal Hessian stratum. This is a candidate kernel proof.
+the rank-one nodal Hessian stratum.
+
+Status: every declaration below is proved without `sorry` and is checked by the
+Lean kernel (Lean and Mathlib v4.23.0). The nine theorems cited by the manuscript
+in `papers/closed-plane-wave-jet-locus` depend only on `propext`,
+`Classical.choice` and `Quot.sound`; the workflow `manuscript-verification.yml`
+repeats that check whenever this file changes.
+
+Scope: this module proves the closure characterization of the plane-wave jets
+and its corollary for continuous scalar laws. It does not complete the GC08
+problem. The full mixed-jet field correspondence, the smooth invariant (Schwarz)
+factorization and the smooth-extension theorem across nodes are not formalized
+here, and GC08 remains partially resolved in the problem registry.
 -/
 noncomputable section
 namespace ReyesMath.GC08
