@@ -1,0 +1,22 @@
+name: aiXiv priority toolkit (offline)
+on:
+  pull_request:
+    paths:
+      - 'scripts/aixiv-batch/**'
+      - '.github/workflows/aixiv-priority.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node scripts/aixiv-batch/submit.mjs self-test
+      - run: node --test scripts/aixiv-batch/submit.test.mjs
+      - run: node scripts/aixiv-batch/submit.mjs priority-check

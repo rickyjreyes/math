@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "topics": [
+    {
+      "rank": 1,
+      "topic": "Orbital stability",
+      "ids": [
+        "orbital-stability-fourth-order-cubic-quintic"
+      ],
+      "note": "Already recorded: aiXiv 2612.13233. Revision only."
+    },
+    {
+      "rank": 2,
+      "topic": "Curvature operator obstruction and variational geometry",
+      "ids": [
+        "m6b-nonlinear-curvature-nonuniqueness",
+        "s004-complex-scalar-constraint-count"
+      ],
+      "note": "Exact nonuniqueness and restricted fixed-background constraint obstruction. E69 2612.13265 is separate; do not infer a general geometric no-go. Separate geometry formalization PR #65 concerns the rotating-carrier determinant, not this entire topic."
+    },
+    {
+      "rank": 3,
+      "topic": "Strict binding and whole-space minimizer existence",
+      "ids": [
+        "strict-subadditivity-fourth-order-cubic-quintic",
+        "whole-space-fourth-order-cubic-quintic-minimizers"
+      ],
+      "note": "Both are on R^2, not R^4. Check overlap with already published orbital stability paper; distinct emphasis is not evidence of novelty."
+    },
+    {
+      "rank": 4,
+      "topic": "Fourth-order wave Sobolev ill-posedness",
+      "ids": [
+        "uv-sobolev-ill-posedness-fourth-order-wave"
+      ],
+      "note": "Linear constant-coefficient/constant-background result, not nonlinear norm inflation."
+    },
+    {
+      "rank": 5,
+      "topic": "Singular curvature limits and nodal obstructions",
+      "ids": [
+        "regularized-curvature-operator"
+      ],
+      "note": "Public math paper covers singular-limit consistency away from nodes. Separate wct-lean structured curvature integral limits manuscript (PR #65) is conditional and pending integration, provenance and fresh verification."
+    },
+    {
+      "rank": 6,
+      "topic": "Computational complexity lower bounds and obstruction theorems",
+      "ids": [],
+      "note": "HOLD: separate repository release approval is unresolved. No private or patent-sensitive material exported. Classical P versus NP remains open."
+    },
+    {
+      "rank": 7,
+      "topic": "Positive curvature energy nonattainment",
+      "ids": [
+        "positive-curvature-whole-space-nonattainment"
+      ],
+      "note": "Global nonattainment in all finite dimensions; strict spreading/no local minimizer only for d=1,...,4."
+    },
+    {
+      "rank": 8,
+      "topic": "Closed plane-wave jet classification",
+      "ids": [
+        "closed-plane-wave-jet-locus"
+      ],
+      "note": "REVISION ONLY: 2612.13864. See math PR #138 for v2 and commands. Never submit as new."
+    },
+    {
+      "rank": 9,
+      "topic": "Variational stability and parameter identifiability",
+      "ids": [
+        "sm-v18-local-identifiability-obstruction"
+      ],
+      "note": "Identifiability obstruction for frozen model only. Additional development not cleared for release; no new physical mass/stability claim."
+    }
+  ],
+  "observed_publications": {
+    "closed-plane-wave-jet-locus": {
+      "status": "published",
+      "aixiv_id": "2612.13864",
+      "abs_url": "https://aixiv.online/abs/2612.13864",
+      "version": 1,
+      "finished_at": "2026-12-31T22:44:46Z",
+      "license": "CC BY-NC-ND 4.0",
+      "published_source_revision": "30c05792eae90a061826c0783feab6b453d98df2",
+      "evidence": "Live public record inspected 2026-12-31: title, author, v1 timestamp, source SHA-256 7414fe1bf87ac48ae71090f154ac67b0663eb8fc2dbd08c3ff8aee649053e04a, license. Not in listings; revision only."
+    },
+    "exact-positive-wavenumber-minimum": {
+      "status": "reported",
+      "aixiv_id": "2612.13862",
+      "abs_url": "https://aixiv.online/abs/2612.13862",
+      "evidence": "Author-provided profile snapshot; live verification pending. Block duplicate creation."
+    },
+    "isolated-fourier-shell-no-l2-bound-state": {
+      "status": "reported",
+      "aixiv_id": "2612.13857",
+      "abs_url": "https://aixiv.online/abs/2612.13857",
+      "evidence": "Author-provided profile snapshot; live verification pending. Block duplicate creation."
+    }
+  }
+}

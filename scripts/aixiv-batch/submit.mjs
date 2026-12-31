@@ -27,7 +27,10 @@ const token=()=>{
 };
 const hash=(bytes)=>createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
 const rows=manifest.papers;
-const publishedRecords=JSON.parse(fs.readFileSync(path.join(here,'known-publications.json'),'utf8'));
+const priority=JSON.parse(fs.readFileSync(path.join(here,'priority-queue.json'),'utf8'));
+// Author-reported and publicly observed IDs block duplicate creation; authoritative history wins.
+const publishedRecords={...priority.observed_publications,...JSON.parse(fs.readFileSync(path.join(here,'known-publications.json'),'utf8'))};
+const priorityRows=()=>priority.topics.flatMap(t=>t.ids.map(get));
 const preferredLicense='CC BY-NC-ND 4.0';
 const known=p=>publishedRecords[p.id]??null;
 const pendingOrPublished=(p,ledger)=>known(p)||ledger[p.id]||null;
@@ -70,10 +73,12 @@ function payload(p,fields,a,dry=false){
  // No trace/session attachment here, by design.
  return f;
 }
+// Remove only known editorial instructions, retaining all recorded uncertainty and roles.
+function disclosureText(s){return String(s).replace(/The author must review it and add the actual research instructions, decisive ideas, model contributions and failed attempts if known\. ?/g,'').replace(/The author must review it and add the actual research instructions, decisive ideas and model contributions if known\. ?/g,'').replace(/Confirm original model\(s\) and roles before publication\. ?/g,'').trim();}
 function metadata(p,level,models,notes,license,category=p.category){
  return {title:p.title,authors:'Richard J. Reyes',abstract:p.abstract,primary_category:category,repo_url:'https://github.com/'+manifest.repo,
-  ai_contribution:level,ai_models:models,ai_statement:notes,
-  process_summary:p.process_summary+'\n\nAuthor-reviewed declaration: '+notes,
+  ai_contribution:level,ai_models:models,ai_statement:disclosureText(notes),
+  process_summary:disclosureText(p.process_summary)+'\n\nAI/provenance declaration: '+disclosureText(notes),
   verification_notes:p.verification_notes,
   comments:'ORCID: '+p.orcid+'; Affiliation: '+p.affiliation+'. Manuscript date: '+p.manuscript_date+(p.bibliographic_revision?'; Bibliographic revision: '+p.bibliographic_revision:'')+'. Source revision: '+manifest.commit+'. Manuscript: '+p.source+'. Not independently peer-reviewed.',
   license};
@@ -86,7 +91,18 @@ function list(){
 }
 function review(p){console.log(JSON.stringify(p,null,2));console.log('\nSource: https://github.com/'+manifest.repo+'/blob/'+manifest.commit+'/'+p.source+'\nPDF: '+path.join(repo,p.pdf)+' (SHA-256 '+p.pdf_sha256+')');}
 const internalId=/\b(?:E\d{1,3}|F\d{2}|M\d{1,2}[A-Z]?|S\d{3}|GC\d{1,3}|v\d+)\b/i;
+function validatePriority(){
+ if(priority.topics.length!==9||priority.topics.some((t,i)=>t.rank!==i+1||!Array.isArray(t.ids)))throw Error('Invalid priority ranks');
+ const ids=priority.topics.flatMap(t=>t.ids);
+ if(new Set(ids).size!==ids.length||ids.some(id=>!rows.some(p=>p.id===id)))throw Error('Invalid priority manuscript IDs');
+ if(known(get('closed-plane-wave-jet-locus'))?.aixiv_id!=='2612.13864')throw Error('Missing revision-only guard');
+}
+function priorityList(){
+ const ledger=readLedger();
+ for(const t of priority.topics){console.log(t.rank+'. '+t.topic+' | '+t.note);for(const id of t.ids){const p=get(id),record=pendingOrPublished(p,ledger);console.log('  '+id+' | '+(record?'RECORDED / REVISION ONLY '+(record.aixiv_id??''):p.hold_reasons.length?'HOLD':quickFields(p)?'READY FOR REVIEW':'MANUAL AI DECLARATION'));}}
+}
 function validateManifest(){
+ validatePriority();
  if(!rows.length||new Set(rows.map(p=>p.id)).size!==rows.length||new Set(rows.map(p=>p.public_name)).size!==rows.length)throw Error('Unexpected manuscript inventory.');
  for(const p of rows){
   if(!p.title||!p.previous_title||!p.public_name||!p.abstract||!p.source||!p.pdf||!p.category||p.authors!=='Richard J. Reyes'||p.orcid!=='0009-0005-5975-8718'||!p.source_author.startsWith('Richard J. Reyes')||!Array.isArray(p.hold_reasons)||!Array.isArray(p.models))throw Error('Invalid metadata: '+p.id);
@@ -141,7 +157,7 @@ async function detailedFields(p,rl){
  if(!aiLevels.includes(level)){console.log('An explicit valid AI level is required; skipped.');return null;}
  const models=(await rl.question('Confirmed AI models and roles (edit or accept suggested list) ['+p.models.join(', ')+']: ')).trim()||p.models.join(', ');
  const extra=(await rl.question('Enter source-backed corrections/additions to the research process and AI contribution, or type CONFIRM if the displayed disclosure is accurate: ')).trim();
- if(!extra){console.log('Skipped: AI contribution not approved.');return null;}
+ if(!extra||(!p.ai_contribution_proposed&&extra==='CONFIRM')){console.log('Skipped: provide a manuscript-specific author declaration, including any genuinely unknown original model or role.');return null;}
  const notes=p.ai_statement+(extra==='CONFIRM'?'':'\nAuthor clarification: '+extra);
  console.log('License terms:',term,'\nPermanent public record; withdrawal does not erase previous versions.');
  const license=(await rl.question('Type the exact license to authorize (e.g. CC BY 4.0), or leave blank to skip: ')).trim();
@@ -162,6 +178,10 @@ async function publishOne(p,rl,{batch=false,quick=false,defaults=false,requestFn
   if((await rl.question('After resolving flags, type REVIEWED '+p.id+': ')).trim()!=='REVIEWED '+p.id)return 'skip';
  }
  const a=assetsFn(p);
+ if(priority.topics.some(t=>t.rank===3&&t.ids.includes(p.id))){
+  console.log('Overlap review: strict binding and minimizer existence already underlie aiXiv:2612.13233. Confirm the standalone contribution and prior publication status before sending.');
+  if((await rl.question('Type DISTINCT '+p.id+' only if reconciled: ')).trim()!=='DISTINCT '+p.id)return 'skip';
+ }
  // Titles were corrected after some papers were published, so look for the earlier title as well.
  let found=[];
  for(const title of new Set([p.title,p.previous_title])){
@@ -174,7 +194,7 @@ async function publishOne(p,rl,{batch=false,quick=false,defaults=false,requestFn
  if(defaults){
   // This explicit command authorizes validation of public Git artifacts, not publication.
   // Preserve recorded provenance without implying a separate detailed author review.
-  fields.process_summary=p.process_summary+'\n\nRecorded AI/provenance declaration: '+fields.ai_statement;
+  fields.process_summary=disclosureText(p.process_summary)+'\n\nRecorded AI/provenance declaration: '+fields.ai_statement;
   console.log('\nUsing established settings:',p.id,'\nAuthor:',fields.authors,'\nORCID:',p.orcid,'\nCategory:',fields.primary_category,'\nAI level:',fields.ai_contribution,'\nAI models:',fields.ai_models,'\nLicense:',fields.license);
   console.log('Full metadata: node submit.mjs review '+p.id);
   console.log('PDF and source SHA verified:',p.pdf_sha256,p.source_sha);
@@ -230,31 +250,35 @@ async function publishOne(p,rl,{batch=false,quick=false,defaults=false,requestFn
 async function main(){
  validateManifest();const [cmd='list',id]=process.argv.slice(2);
  if(cmd==='list')return list();
+ if(cmd==='priority-list')return priorityList();
+ if(cmd==='priority-check'){for(const p of priorityRows()){assets(p);console.log('VERIFIED',p.id);}return;}
  if(cmd==='review')return review(get(id));
  if(cmd==='self-test')return selftest();
  if(cmd==='check'){for(const p of rows){assets(p);console.log('VERIFIED',p.id);}return;}
- if(!['publish','batch','publish-quick','batch-quick','publish-defaults','batch-defaults'].includes(cmd))throw Error('Usage: node submit.mjs list | review ID | check | self-test | publish ID | batch | publish-quick ID | batch-quick | publish-defaults ID | batch-defaults');
+ if(!['publish','batch','publish-quick','batch-quick','publish-defaults','batch-defaults','batch-priority'].includes(cmd))throw Error('Usage: node submit.mjs list | review ID | check | self-test | publish ID | batch | publish-quick ID | batch-quick | publish-defaults ID | batch-defaults | priority-list | priority-check | batch-priority');
  if(!stdin.isTTY||!stdout.isTTY)throw Error('Publishing requires an interactive terminal.');
  const rl=createInterface({input:stdin,output:stdout});
  try {
    await preflight(rl);
    if(cmd==='publish'||cmd==='publish-quick'||cmd==='publish-defaults')await publishOne(get(id),rl,{quick:cmd==='publish-quick',defaults:cmd==='publish-defaults'});
    else {
-    for(const p of rows){
+    for(const p of (cmd==='batch-priority'?priorityRows():rows)){
       if(pendingOrPublished(p,readLedger())){console.log('ALREADY RECORDED',p.id);continue;}
       if(p.kind!=='primary'||p.hold_reasons.length){console.log('HOLD',p.id);continue;}
-      if(cmd==='batch-defaults'){
+      if(cmd==='batch-priority'){
+       // Priority never auto-selects unknown AI provenance. The detailed path requires explicit declaration.
+      }else if(cmd==='batch-defaults'){
        if(!quickFields(p)){console.log('MANUAL AI DECLARATION REQUIRED',p.id);continue;}
       }else{
        const choice=(await rl.question('Review '+p.id+'? [y/N/quit] ')).trim().toLowerCase();if(choice==='quit')break;if(choice!=='y')continue;
       }
-      const outcome=await publishOne(p,rl,{batch:true,quick:cmd==='batch-quick',defaults:cmd==='batch-defaults'});
+      const outcome=await publishOne(p,rl,{batch:true,quick:cmd==='batch-quick'||cmd==='batch-priority',defaults:cmd==='batch-defaults'});
       if(outcome==='quit')break;
       if(outcome==='published'){console.log('Stopping after one successful publication to respect rate limits. Wait at least ten minutes, then rerun batch; receipts prevent repeat publication.');break;}
     }
    }
  } finally {rl.close();}
 }
-export { pdfAsset, payload, quickFields, validateDry, possibleDuplicates, publishOne, rows, known };
+export { pdfAsset, payload, quickFields, validateDry, possibleDuplicates, publishOne, rows, known, priorityRows, priorityList, disclosureText };
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))main().catch(e=>{console.error(e.message);process.exitCode=1;});
 
