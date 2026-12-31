@@ -1,0 +1,12 @@
+# Manuscript coverage, initial pass
+
+Pinned source commit: e280ef3aecaeafabf639f54bff6c322ff5422523.
+
+All 210 original Lean files were fetched and SHA-checked. The lexical inventory found 4459 candidate declaration occurrences, including 3635 theorem/lemma occurrences. It is not an elaborated inventory or a novelty audit. The repository workflow at aca6e7a881d76f051d6798dce2d6e52769233034 succeeded and no Lean, toolchain or Lean workflow file differed in the compared trees. That does not prove every file or statement was built, nor certify paper prose. The new paper roots are mapped individually and still await a fresh run on the manuscript branch. The remaining unreviewed and related-module entries are an explicit work queue, not evidence that the results lack all existing publications. Coverage percentage of substantive validated theorems is unknown until semantic review is complete.
+
+- existing-ledger-reference: 317
+- new-root-mapped: 16
+- related-module-only: 1856
+- unreviewed: 2270
+
+See summary.json, files-*.json and declarations-*.tsv.gz (gzip-compressed UTF-8 TSV). Existing manuscripts and DOI records are preserved; previous ledger references are recorded without expanding their scope. No external submission or license change is authorized. Cross-repository duplicate and Zenodo statement-level checking remains pending except where discussed in each new manuscript.
