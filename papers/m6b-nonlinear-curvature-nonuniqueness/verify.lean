@@ -1,0 +1,12 @@
+import MathProofs.M6BCurvature
+import MathProofs.M6BDimensionalField
+import MathProofs.M6BManuscript
+import MathProofs.M6BPhaseNonEquivariance
+
+#print axioms ReyesMath.M6B.denominator_pos
+#print axioms ReyesMath.M6B.fieldCurvatureD_at_node
+#print axioms ReyesMath.M6B.fieldCurvatureD_downarrow_zero
+#print axioms ReyesMath.M6B.fieldCurvatureD_phase_invariant_on_open
+#print axioms ReyesMath.M6B.manuscript_closure_nonuniqueness_all_dimensions
+#print axioms ReyesMath.M6B.manuscript_stationary_noninjectivity
+#print axioms ReyesMath.M6B.phase_invariant_not_equivariant

@@ -10,4 +10,4 @@ The Lean 4.23.0 / Mathlib v4.23.0 [certified revision](https://github.com/rickyj
 
 The original aiXiv record is [2612.13256](https://aixiv.online/abs/2612.13256). This repository revision responds to its listing feedback; use the existing record's new-version workflow, not a new paper. See [version note and revised metadata](../../scripts/aixiv-batch/revisions/2612.13256.md).
 
-The companion E14 file is a separate exposition of the same identity and is not a separate primary manuscript.
+The companion proof is published separately as [aiXiv 2612.13260](https://aixiv.online/abs/2612.13260). It proves the same core identities and should not be counted as an additional result. See [how the two papers relate](RELATIONSHIP.md).

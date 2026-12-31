@@ -1,5 +1,13 @@
 # Version history
 
+## 2026-12-31 — Two new manuscripts and record reconciliation
+
+- Added the plane-wave jet locus and shifted-shell estimate manuscripts from [PR #135](https://github.com/rickyjreyes/math/pull/135), with their theorem maps, axiom checks and the declaration coverage inventory. Both await author review.
+- Corrected the M6B notes: the manuscript is Lean-formalized in full, which supersedes the October entry below. Added its statement map and axiom check.
+- Merged the catalogue repairs from [PR #120](https://github.com/rickyjreyes/math/pull/120). GC26 now records the kernel-checked classification of the historical rectangle; it stays partially resolved until the outstanding review.
+- Removed a leftover project label from the author block of the spectral energy concentration manuscript, repaired the GC128 Lean link, and documented [how aiXiv 2612.13256 and 2612.13260 relate](papers/band-pass-amplitude-negative-gradient-flow/RELATIONSHIP.md).
+- No Lean statement or proof changed. [lean_nonregression.py](scripts/lean_nonregression.py) checks this against a baseline.
+
 ## 2026-12-31 — Public titles and one PDF per manuscript
 
 - Removed internal identifiers from public manuscript titles, embedded PDF metadata and PDF filenames. Identifiers remain in theorem labels, manuscript bodies, Lean declarations and catalogue notes. Mathematical content is unchanged.

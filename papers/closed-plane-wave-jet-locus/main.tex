@@ -11,9 +11,11 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={Polynomial Characterization of the Closed Complex Plane-Wave Jet Locus},
+  pdfauthor={Richard J. Reyes}}
 \title{Polynomial Characterization of the Closed Complex Plane-Wave Jet Locus}
 \author{Richard J. Reyes\\{\small Independent Researcher}\\{\small ORCID: \href{https://orcid.org/0009-0005-5975-8718}{0009-0005-5975-8718}}}
-\date{December 30, 2026}
+\date{December 30, 2026\\\small Verification record updated December 31, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -108,8 +110,7 @@ numbered statements. Supplementary observations and human-readable
 rearrangements are distinguished in the text. The formal result
 is the precise Lean statement with its premises.
 
-The maintained Lean workflow succeeded at an earlier revision with identical Lean source files, toolchain and Lean workflow files. This is evidence for the unchanged source; a fresh build is pending.
-Successful run: \url{https://github.com/rickyjreyes/math/actions/runs/52151780014}. Source: \url{https://github.com/rickyjreyes/math/tree/e280ef3aecaeafabf639f54bff6c322ff5422523}. A fresh root-specific axiom audit on the manuscript branch is pending at drafting time.
+The maintained Lean workflow succeeded at an earlier revision with identical Lean source files, toolchain and Lean workflow files. Successful run: \url{https://github.com/rickyjreyes/math/actions/runs/52151780014}. Source: \url{https://github.com/rickyjreyes/math/tree/e280ef3aecaeafabf639f54bff6c322ff5422523}. A root-specific run on the manuscript branch then built this module and reported, for each of the nine declarations below, only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}: \url{https://github.com/rickyjreyes/math/actions/runs/52868289108}.
 
 \paragraph{Module} \url{MathProofs.GC08ClosedPlane}.
 \begin{itemize}
@@ -137,8 +138,8 @@ lake env lean \
 \end{verbatim}
 Inspect all reported transitive axiom sets. Standard permitted dependencies
 are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound};
-unresolved or extra axioms must be reported. Verify the root-specific CI
-receipt before labeling this manuscript fully verified.
+unresolved or extra axioms must be reported. The run covers the listed
+declarations only, not the analytic supplements identified in the text.
 
 \paragraph{Attribution and review.}
 The mathematical results originate in the cited repository and are attributed

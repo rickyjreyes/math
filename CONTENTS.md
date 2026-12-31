@@ -121,7 +121,17 @@ For `r>0, a≥0`, proves `0<G(k)≤1/r`, shell equality, sharp continuum `L²` r
 
 **Nonuniqueness of the Regularized Nonlinear Curvature Closure: Two Exact Counterexamples and Their Scope** (M6B) — PDF: [build artifact](submission/README.md) · [LaTeX source](papers/m6b-nonlinear-curvature-nonuniqueness/main.tex) · [Notes](papers/m6b-nonlinear-curvature-nonuniqueness/README.md)
 
-Analytical counterexamples show (i) the standard node-safe, phase-invariant, unregularized-limit properties do not determine a unique closure; and (ii) even with fixed mass and Dirichlet data the canonical map is not injective modulo global phase. Neither result demonstrates nonuniqueness of an M7 initial-value evolution.
+Analytical counterexamples show (i) the standard node-safe, phase-invariant, unregularized-limit properties do not determine a unique closure; and (ii) even with fixed mass and Dirichlet data the canonical map is not injective modulo global phase. Neither result demonstrates nonuniqueness of an M7 initial-value evolution. Lean-formalized in full ([statement map](papers/m6b-nonlinear-curvature-nonuniqueness/README.md#lean-verification)).
+
+## Plane-wave jets and shifted-shell estimates
+
+**Polynomial Characterization of the Closed Complex Plane-Wave Jet Locus** — PDF: [build artifact](submission/README.md) · [LaTeX source](papers/closed-plane-wave-jet-locus/main.tex) · [Notes](papers/closed-plane-wave-jet-locus/README.md)
+
+A finite system of real polynomial equations describes the closure of the nonzero complex plane-wave second jets exactly, including the limiting jets at a zero of the field. Its nine mapped declarations are kernel-checked ([GC08ClosedPlane](lean/MathProofs/GC08ClosedPlane.lean)). The result concerns finite-dimensional jet data only. Author review pending.
+
+**A Uniform Two-Dimensional Shifted-Shell Fourier Estimate** — PDF: [build artifact](submission/README.md) · [LaTeX source](papers/shifted-shell-sobolev-estimate/main.tex) · [Notes](papers/shifted-shell-sobolev-estimate/README.md)
+
+For $\Delta+k^2$ on $\mathbb R^2$, an inverse-weight integral bound uniform in $k$ gives an explicit pointwise bound on Schwartz functions and an almost-everywhere bound on $H^2$. Its seven mapped declarations are kernel-checked ([GC16ShellFourier](lean/MathProofs/GC16ShellFourier.lean)). The techniques are classical. Author review pending.
 
 ## Swift--Hohenberg Fourier-shell operator
 

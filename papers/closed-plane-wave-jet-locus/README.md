@@ -1,12 +1,13 @@
 # Polynomial Characterization of the Closed Complex Plane-Wave Jet Locus
 
-Richard J. Reyes · ORCID 0009-0005-5975-8718 · Independent Researcher · 2026-12-30
+Richard J. Reyes · ORCID 0009-0005-5975-8718 · Independent Researcher · December 30, 2026
 
-- [LaTeX](main.tex) · [PDF](main.pdf) · [References](references.bib)
-- [Exact Lean statement mapping](theorem-map.json) · [Root-specific audit](verify.lean)
-- Source commit e280ef3aecaeafabf639f54bff6c322ff5422523; Lean/Mathlib v4.23.0.
-- Previous successful Lean workflow: https://github.com/rickyjreyes/math/actions/runs/52151780014 at aca6e7a881d76f051d6798dce2d6e52769233034 (Lean/toolchain source comparison: zero differing files).
+PDF: [build artifact](../../submission/README.md) · [LaTeX source](main.tex) · [References](references.bib) · [Lean statement map](theorem-map.json) · [Axiom audit file](verify.lean)
 
-**Review status:** mathematical exposition and PDF prepared; fresh root-specific verification and author review pending. Scope and nonclaims are stated in the paper. No new publication license granted, no external submission authorized. ChatGPT GPT-6.2 assisted in exposition and manuscript preparation; earlier research model provenance requires author confirmation.
+**Lean source:** [GC08ClosedPlane.lean](../../lean/MathProofs/GC08ClosedPlane.lean), Lean and Mathlib v4.23.0, pinned at `e280ef3aecaeafabf639f54bff6c322ff5422523`.
 
-Compile with pdflatex twice in this directory. The generated bibliography is embedded in the standalone source; references.bib provides editable bibliographic records.
+**Verification:** a [root-specific run](https://github.com/rickyjreyes/math/actions/runs/52868289108) built the module and checked all nine mapped declarations. Each depends only on `propext`, `Classical.choice` and `Quot.sound`. The [manuscript verification workflow](../../.github/workflows/manuscript-verification.yml) repeats this check when a manuscript or its Lean source changes. The run covers the mapped declarations, not the analytic supplements that the text identifies.
+
+**Still open:** author review, confirmation of earlier research model provenance, and a check for duplicates in other repositories and archives. These are recorded as review flags in the [submission manifest](../../submission/manifest.json). Not published and not peer-reviewed. No new publication licence is granted.
+
+OpenAI ChatGPT (GPT-6.2) assisted with exposition, source comparison and typesetting. The bibliography is embedded in the LaTeX source; `references.bib` holds the same records in editable form.
