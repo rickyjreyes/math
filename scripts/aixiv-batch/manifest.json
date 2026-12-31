@@ -1,6 +1,6 @@
 {
   "repo": "rickyjreyes/math",
-  "commit": "62ee5b1dcf7bf4abaea72819ba423099088154e1",
+  "commit": "bff4e07ce1d6fa33c3bc2a480712423440a9db8f",
   "username": "rickyjreyes",
   "papers": [
     {
@@ -176,7 +176,7 @@
       "affiliation": "Independent Researcher",
       "source_author": "Richard J. Reyes; Independent Researcher; ORCID: 0009-0005-5975-8718",
       "source": "papers/closed-plane-wave-jet-locus/main.tex",
-      "source_sha": "",
+      "source_sha": "9c24d9d121bdf90f67dc6c3c44d04ab9bc8b750f",
       "abstract": "We determine the Euclidean closure of the nonzero complex plane-wave second jets in a fixed finite number of spatial dimensions. A finite system of real polynomial equations describes the closure exactly. At a zero of the field, the gradient must vanish and the Hessian is a complex scalar times the square of a real vector. Every such nodal Hessian is attained as a limit along an explicit plane-wave path. Continuous scalar laws calibrated to vanish on nonzero plane-wave jets therefore vanish on this entire closed locus. We present a self-contained proof and identify its Lean 4 realization. The result concerns finite-dimensional jet data.",
       "original_abstract_tex": "We determine the Euclidean closure of the nonzero complex plane-wave second jets in a fixed finite number of spatial dimensions. A finite system of real polynomial equations describes the closure exactly. At a zero of the field, the gradient must vanish and the Hessian is a complex scalar times the square of a real vector. Every such nodal Hessian is attained as a limit along an explicit plane-wave path. Continuous scalar laws calibrated to vanish on nonzero plane-wave jets therefore vanish on this entire closed locus. We present a self-contained proof and identify its Lean 4 realization. The result concerns finite-dimensional jet data.",
       "models": [
@@ -195,7 +195,9 @@
       "kind": "primary",
       "manuscript_date": "2026-12-30",
       "manuscript_date_basis": "Existing LaTeX date retained; verification record updated December 31, 2026.",
-      "reference_count": 2
+      "reference_count": 2,
+      "public_name": "closed-plane-wave-jet-locus",
+      "pdf_sha256": "bf5d00a71b9d712edaca6ad896bb12282d3582737f0cb44647565a264a061b92"
     },
     {
       "id": "e16-linear-spectral-concentration",
@@ -790,7 +792,7 @@
       "affiliation": "Independent Researcher",
       "source_author": "Richard J. Reyes; Independent Researcher; ORCID: 0009-0005-5975-8718",
       "source": "papers/shifted-shell-sobolev-estimate/main.tex",
-      "source_sha": "",
+      "source_sha": "c634ec1f53fd6afd075adce0240154e32fd0245a",
       "abstract": "For the shifted Laplacian \\(\\Delta+k^2\\) on \\(\\mathbb R^2\\) we derive a Fourier-weight estimate uniform in \\(k\\in\\mathbb R\\). With Fourier phase \\(e^{-2\\pi i x\\cdot\\xi}\\), the integral of the inverse weight \\([(4\\pi^2|\\xi|^2-k^2)^2+\\eta]^{-1}\\) is at most \\(1/(4\\sqrt\\eta)\\) for every \\(\\eta>0\\). Weighted Cauchy–Schwarz yields an explicit pointwise bound on Schwartz functions, and approximation supplies the corresponding almost-everywhere bound on the repository's \\(H^2\\) space. We explain these classical techniques in the particular shifted-shell normalization used in the Lean implementation. This is a quadratic estimate.",
       "original_abstract_tex": "For the shifted Laplacian $\\Delta+k^2$ on $\\mathbb R^2$ we derive a Fourier-weight estimate uniform in $k\\in\\mathbb R$. With Fourier phase $e^{-2\\pi i x\\cdot\\xi}$, the integral of the inverse weight $[(4\\pi^2|\\xi|^2-k^2)^2+\\eta]^{-1}$ is at most $1/(4\\sqrt\\eta)$ for every $\\eta>0$. Weighted Cauchy--Schwarz yields an explicit pointwise bound on Schwartz functions, and approximation supplies the corresponding almost-everywhere bound on the repository's $H^2$ space. We explain these classical techniques in the particular shifted-shell normalization used in the Lean implementation. This is a quadratic estimate.",
       "models": [
@@ -809,7 +811,9 @@
       "kind": "primary",
       "manuscript_date": "2026-12-30",
       "manuscript_date_basis": "Existing LaTeX date retained; verification record updated December 31, 2026.",
-      "reference_count": 2
+      "reference_count": 2,
+      "public_name": "shifted-shell-sobolev-estimate",
+      "pdf_sha256": "e23f3c25cc813feab7a85b366b1a0685d86b5eefb1a79107e8f37870844dc413"
     },
     {
       "id": "sm-v18-local-identifiability-obstruction",
@@ -851,7 +855,7 @@
       "affiliation": "Independent Researcher",
       "source_author": "Richard J. Reyes\\\\\\small Manuscript 1 --- Self-Emergent Fourier Cymatics",
       "source": "papers/spectral-energy-concentration-e62/main.tex",
-      "source_sha": "d8563b726c741c4ebbf40060b3dec261e23b226c",
+      "source_sha": "b72087d01f4c7d2748ae1399859d16760e853e32",
       "abstract": "For a nonzero square-integrable field, the fraction of Fourier energy contained in a selected set of modes lies between zero and one. We prove the bound and its equality cases for discrete Fourier series, give an independent proof using orthogonal spectral projection, and establish the continuous-spectrum analogue. The assertion is kinematic: it does not imply dynamical concentration, mode selection, or monotonicity in time.",
       "original_abstract_tex": "For a nonzero square-integrable field, the fraction of Fourier energy contained in a selected set of modes lies between zero and one. We prove the bound and its equality cases for discrete Fourier series, give an independent proof using orthogonal spectral projection, and establish the continuous-spectrum analogue. The assertion is kinematic: it does not imply dynamical concentration, mode selection, or monotonicity in time.",
       "models": [
@@ -881,7 +885,7 @@
       "reference_count": 2,
       "bibliographic_revision": "2026-12-30",
       "public_name": "spectral-energy-concentration",
-      "pdf_sha256": "66ea8f538bf642c0200fb68c8b2cc8e2b3a705955f74bff66b60f1089cfcda1d"
+      "pdf_sha256": "76c828c9acdb1d3fc1c194381b5823471a6dfc95120b2744da7a45b36aa790d5"
     },
     {
       "id": "spectral-rms-averaged-curvature",

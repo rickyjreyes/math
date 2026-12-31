@@ -6,7 +6,7 @@
 - Corrected the M6B notes: the manuscript is Lean-formalized in full, which supersedes the October entry below. Added its statement map and axiom check.
 - Merged the catalogue repairs from [PR #120](https://github.com/rickyjreyes/math/pull/120). GC26 now records the kernel-checked classification of the historical rectangle; it stays partially resolved until the outstanding review.
 - Removed a leftover project label from the author block of the spectral energy concentration manuscript, repaired the GC128 Lean link, and documented [how aiXiv 2612.13256 and 2612.13260 relate](papers/band-pass-amplitude-negative-gradient-flow/RELATIONSHIP.md).
-- No Lean statement or proof changed. [lean_nonregression.py](scripts/lean_nonregression.py) checks this against a baseline.
+- No Lean statement or proof changed. See the [non-regression audit](docs/NON_REGRESSION_AUDIT_2026-12-31.md).
 
 ## 2026-12-31 — Public titles and one PDF per manuscript
 
