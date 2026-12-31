@@ -166,3 +166,8 @@ request). This file adds no declarations to the maintained library.
 #print axioms ReyesMath.BandPass.energy_lower
 #print axioms ReyesMath.BandPass.finite_dissipation
 #print axioms ReyesMath.BandPass.periodic_stationary
+
+-- E59 revision: cover the public definitions and generic best approximation.
+#print axioms ReyesMath.TorusL2.P
+#print axioms ReyesMath.TorusL2.H
+#print axioms ReyesMath.TorusL2.best_approx

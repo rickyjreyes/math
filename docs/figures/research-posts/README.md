@@ -8,14 +8,14 @@ Four visual companions to the fourth-order cubic–quintic mathematical results 
 
 ![One mathematical model: existence, strict binding, and orbital stability](existence-binding-stability.png)
 
-- **Manuscripts:** [whole-space minimizers](../../../preprints/whole-space-fourth-order-cubic-quintic-minimizers/README.md), [strict binding](../../../preprints/strict-subadditivity-fourth-order-cubic-quintic/README.md), [orbital stability](../../../preprints/orbital-stability-fourth-order-cubic-quintic/README.md)
+- **Manuscripts:** [whole-space minimizers](../../../papers/whole-space-fourth-order-cubic-quintic-minimizers/README.md), [strict binding](../../../papers/strict-subadditivity-fourth-order-cubic-quintic/README.md), [orbital stability](../../../papers/orbital-stability-fourth-order-cubic-quintic/README.md)
 - **Lean:** [WholeSpaceMinimizers.lean](../../../lean/MathProofs/WholeSpaceMinimizers.lean), [StrictBinding.lean](../../../lean/MathProofs/StrictBinding.lean), [OrbitalStability.lean](../../../lean/MathProofs/OrbitalStability.lean)
 
 ## Whole-space localization without cavity walls
 
 ![Localized energy minimizers in an unbounded two-dimensional domain, schematic](wave-without-walls.png)
 
-- **Manuscript:** [Whole-space constrained minimizers](../../../preprints/whole-space-fourth-order-cubic-quintic-minimizers/README.md)
+- **Manuscript:** [Whole-space constrained minimizers](../../../papers/whole-space-fourth-order-cubic-quintic-minimizers/README.md)
 - **Lean:** [WholeSpaceMinimizers.lean](../../../lean/MathProofs/WholeSpaceMinimizers.lean)
 - No radial symmetry is imposed in the theorem. The displayed ring is a conceptual motif, **not** an asserted shape or symmetry of a proved minimizer.
 
@@ -23,7 +23,7 @@ Four visual companions to the fourth-order cubic–quintic mathematical results 
 
 ![Schematic comparison of one localized structure and two separated structures](strict-binding.png)
 
-- **Manuscript:** [Strict subadditivity](../../../preprints/strict-subadditivity-fourth-order-cubic-quintic/README.md)
+- **Manuscript:** [Strict subadditivity](../../../papers/strict-subadditivity-fourth-order-cubic-quintic/README.md)
 - **Lean:** [StrictBinding.lean](../../../lean/MathProofs/StrictBinding.lean)
 - The actual theorem is `I(m) < I(μ) + I(m − μ)` for `0 < μ < m ≤ m_B`, with the coefficient and model assumptions in the Lean statement. The illustrated surfaces are **not computed minimizers or energy values**.
 
@@ -31,7 +31,7 @@ Four visual companions to the fourth-order cubic–quintic mathematical results 
 
 ![Different schematic profiles illustrating proximity to the minimizing set](orbital-stability.png)
 
-- **Manuscript:** [Orbital stability of the complete minimizing set](../../../preprints/orbital-stability-fourth-order-cubic-quintic/README.md)
+- **Manuscript:** [Orbital stability of the complete minimizing set](../../../papers/orbital-stability-fourth-order-cubic-quintic/README.md)
 - **Lean:** [OrbitalStability.lean](../../../lean/MathProofs/OrbitalStability.lean)
 - Stability is of the **full set of minimizers** in `H²(ℝ²; ℂ)`. The stages in the image are **not measured or computed time steps**, and the theorem does not claim attraction or uniqueness.
 

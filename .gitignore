@@ -5,3 +5,8 @@
 *.toc
 *.synctex.gz
 lean/.lake/
+
+# Compiled manuscripts are build artifacts; published PDFs live in preprints/
+dist/
+papers/**/*.pdf
+__pycache__/

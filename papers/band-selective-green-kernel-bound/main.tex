@@ -4,6 +4,9 @@
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{4em}
+\hypersetup{pdfauthor={Richard J. Reyes},
+  pdftitle={Formalizing Band-Selective Fourth-Order Resolvents and Green Functions in Lean 4}}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
@@ -14,25 +17,42 @@
 \newcommand{\ip}[2]{\langle #1,#2\rangle}
 \newcommand{\norm}[1]{\lVert #1\rVert}
 
-\title{E58: Sharp Bound for the Band-Selective Green Multiplier}
+\title{Formalizing Band-Selective Fourth-Order Resolvents and Green Functions in Lean 4}
 \author{Richard J. Reyes\\Independent Researcher}
-\date{October 26, 2026\\\small Bibliographic revision: December 30, 2026}
+\date{October 26, 2026\\\small Revised December 30, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-For the fourth-order band-selective operator
-$\mathcal L=r+a(\Delta+k_\star^2)^2$ on $\R^d$, with $r>0$, $a\geq0$,
-and $k_\star\geq0$, we prove the pointwise Fourier-multiplier bound
-$0<G(k)\leq 1/r$. For $a>0$, the bound is sharp exactly on the selected
-shell $|k|=k_\star$. We further prove the exact $L^2$ resolvent norm,
-identify the discrete-spectrum qualification, and distinguish positivity
-of the Fourier multiplier from positivity of the physical-space Green
-function.
+We report a Lean 4/Mathlib formalization of the classical resolvent
+and Green-function theory for the band-selective fourth-order operator
+$\mathcal L=r+a(\Delta+k_\star^2)^2$ on $\R^d$.
+For $r>0$, $a\geq0$, and $k_\star\geq0$, the reciprocal symbol
+has sharp bound $0<G\leq1/r$, and the continuum $L^2$ inverse
+has norm $1/r$. These are standard Fourier-multiplier facts, not
+new bounds. Our contribution is the reusable formal construction
+of bounded and partially defined Fourier multipliers, the connection
+between Schwartz-test-function equations and $L^2$ Fourier
+identities, the sharp norm and nonattainment proofs, a lattice
+maximum argument on a periodic box, and a distributional verification
+of the classical one-dimensional elastic-foundation Green kernel.
+We document the precise Lean declarations, normalization choices,
+and proof obligations, with links to the certified source and builds.
 \end{abstract}
 
-\section{Definitions and principal result}
+\section{Classical setting and formalization objective}
+The operator is associated with the linear Swift--Hohenberg
+pattern-forming model~\cite{bgSH}. The reciprocal-symbol inequality,
+sharp $L^2$ multiplier norm, coercivity and lattice analogue
+below are classical consequences of Fourier analysis~\cite{bgFourier}.
+The one-dimensional kernel is the classical infinite beam on an elastic
+foundation~\cite{bgHetenyi}. We make no novelty claim for these
+identities. The contribution is the Lean development described in
+Section~\ref{sec:formal}, where the analytic statements are connected
+to exported declarations, an explicit Fourier Sobolev domain, and
+machine-checked distributional arguments. E58 is the internal
+repository identifier for this formalization.
 
 Fix an integer $d\geq1$. On the Schwartz class $\mathcal S(\R^d)$,
 consider
@@ -53,7 +73,7 @@ Write
   G(k):=\frac{1}{\ell(k)}.
 \end{equation}
 
-\begin{theorem}[E58: positive, sharply bounded Green multiplier]
+\begin{theorem}[Classical sharp reciprocal-symbol bound]
 \label{thm:E58}
 For every $k\in\R^d$,
 \begin{equation}\label{eq:mainbound}
@@ -158,10 +178,15 @@ $\norm{\mathcal L^{-1}}_{L^2\to L^2}\geq1/r$,
 which, together with \eqref{eq:upper}, proves
 \eqref{eq:operatornorm}.
 
-Finally, if $a>0$, the function
-$(1+|k|^2)^2G(k)$ is bounded: its denominator grows like
-$a|k|^4$ at high frequency and stays strictly positive at finite
-frequency. Hence
+Finally, for $a>0$ the explicit bound used in the formal proof is
+\[
+ (1+|k|^2)^2\leq
+ \left(\frac{2}{r}+\frac{4}{a}+\frac{4k_\star^4}{r}\right)\ell(k).
+\]
+Indeed, setting $q=|k|^2$ and $s=k_\star^2$, one has
+$(1+q)^2\leq 2+2q^2\leq2+4(q-s)^2+4s^2$.
+Apply $\ell\geq r$ and $\ell\geq a(q-s)^2$ to the three terms.
+Thus $(1+|k|^2)^2G(k)\leq C$ with the displayed constant $C$, and
 \begin{equation}
   \int_{\R^d}(1+|k|^2)^4|\widehat u(k)|^2\,dk
   \leq C^2\int_{\R^d}|\widehat f(k)|^2\,dk<\infty,
@@ -218,16 +243,25 @@ decreases with detuning. At high detuning,
   \qquad(\delta\to\infty).
 \end{equation}
 
-For a periodic box, the same Fourier-multiplier inequality holds
-at every admissible discrete wavevector $k\in\Lambda$. However,
-\begin{equation}
+On the periodic box $\mathbb T_L^d=(\R/L\mathbb Z)^d$, $L>0$,
+the admissible lattice is $\Lambda=(2\pi/L)\mathbb Z^d$.
+The inverse is the coefficientwise multiplier
+$\widehat u_n=G(2\pi n/L)\widehat f_n$, uniquely determined since
+$\ell>0$. By Parseval, its operator norm is at most
+$\sup_{k\in\Lambda}G(k)$; testing on a single normalized Fourier
+mode gives the reverse inequality at each $k\in\Lambda$.
+For $a>0$, $G(k)\to0$ as $|k|\to\infty$, so the positive
+supremum is attained on a finite set of lattice frequencies.
+For $a=0$, the function is constant and every mode attains it.
+Hence
+\begin{equation}\label{eq:periodic}
   \norm{\mathcal L^{-1}}_{L^2\to L^2}
-  =\sup_{k\in\Lambda}G(k)
-  \leq\frac1r,
+  =\max_{k\in\Lambda}G(k)\leq\frac1r.
 \end{equation}
-with equality for $a>0$ if and only if the discrete spectrum
-contains a wavevector with $|k|=k_\star$. The maximum is smaller
-than $1/r$ otherwise.
+For $a>0$, the equality criterion in Theorem~\ref{thm:E58}
+then gives equality if and only if a lattice wavevector has
+$|k|=k_\star$; otherwise the norm is strictly smaller.
+This is the statement of \texttt{E58Cert.periodic\_box}.
 
 \section{Fourier multiplier versus physical-space Green function}
 
@@ -242,8 +276,8 @@ $r>0$, $a>0$. Write
   b:=\left(\frac ra\right)^{1/4},
   \qquad t:=\frac{b|x|}{\sqrt2}.
 \end{equation}
-The explicit spatial Green function for
-$\mathcal L=r+a\,d^4/dx^4$ is
+The classical elastic-foundation Green function
+for $\mathcal L=r+a\,d^4/dx^4$ (see Het\'enyi~\cite{bgHetenyi}) is
 \begin{equation}\label{eq:physicalgreen}
   g(x)=\frac{1}{2\sqrt2\,a^{1/4}r^{3/4}}
        e^{-t}\bigl(\cos t+\sin t\bigr).
@@ -253,7 +287,8 @@ solution to $ag''''+rg=0$ away from $x=0$. Indeed, with
 $c=b/\sqrt2$, the function
 $h(x)=e^{-c|x|}(\cos(c|x|)+\sin(c|x|))$
 satisfies $ah''''+rh=0$ for $x\ne0$, is continuous with
-$h'(0^+)=h'(0^-)=0$, and has
+$h'(0^+)=h'(0^-)=0$, has
+$h''(0^+)=h''(0^-)=-2c^2$, and has
 $h'''(0^+)-h'''(0^-)=8c^3$. Multiplying by
 $C=(8ac^3)^{-1}=(2\sqrt2\,a^{1/4}r^{3/4})^{-1}$ gives
 $ag''''+rg=\delta_0$ in the sense of distributions.
@@ -268,13 +303,190 @@ $G(k)>0$ for every $k$. Consequently, positivity of the
 Fourier multiplier must not be confused with pointwise positivity
 of the spatial Green function.
 
+The other pointwise comparison likewise fails in fixed numerical
+units. At $x=0$,
+\begin{equation}\label{eq:origin}
+ g(0)=\frac{1}{2\sqrt2\,a^{1/4}r^{3/4}},
+ \qquad
+ g(0)>\frac1r \quad\Longleftrightarrow\quad r>64a .
+\end{equation}
+Indeed $r g(0)=(r/a)^{1/4}/(2\sqrt2)$, so raising the
+positive quantities to the fourth power gives the equivalence.
+The implication for $r>64a$ is formalized in
+\texttt{E58Green.not\_pointwise\_bound}.
+This numerical comparison is not scale-invariant: if $r$ has units
+$[r]$ and $x$ has units of length, then $a$ has units
+$[r]\,\mathrm{length}^4$. The multiplier has units $[r]^{-1}$,
+whereas in one dimension the convolution kernel has units
+$[r]^{-1}\mathrm{length}^{-1}$. Accordingly the comparison
+is only a statement in fixed units or nondimensional variables,
+not a physical inequality between like-dimensional quantities.
+
+\section{Lean implementation and proof architecture}\label{sec:formal}
+\subsection{Artifact and reproducibility}
+The development uses Lean v4.23.0 and Mathlib v4.23.0, with
+namespace \texttt{ReyesMath}. The certified commit is
+\href{https://github.com/rickyjreyes/math/commit/a9a5c32f86c6d417c24fedd9863e2f9b0402d009}{\texttt{a9a5c32f86c6d417c24fedd9863e2f9b0402d009}}.
+The \href{https://github.com/rickyjreyes/math/actions/runs/40994057031}{focused}
+and \href{https://github.com/rickyjreyes/math/actions/runs/40994056837}{full}
+Lean builds at that commit succeeded. The four main modules,
+under \texttt{lean/MathProofs/}, are
+\texttt{FourierMultiplierL2.lean}, \texttt{E16TorusRemark.lean},
+\texttt{E58Certification.lean} and \texttt{E58GreenFunction.lean};
+their source is unchanged in this revision. See the
+repository registry~\cite{bgregistry}.
+To reproduce, check out the certified revision and, from \texttt{lean/},
+run \texttt{lake exe cache get} followed by \texttt{lake build}.
+This is a source and historical certification report, not a fresh
+kernel run or an independent peer review.
+
+\subsection{Types, conventions and reusable constructions}
+The continuum frequency space is \texttt{EuclideanSpace Real (Fin d)}
+(with \texttt{Real} denoting Lean's real numbers). The continuum
+\texttt{L2 d} is a Mathlib complex $L^2$ space over Lebesgue measure:
+its elements are equivalence classes, not pointwise functions.
+The formal definitions \texttt{E58Cert.ell r a ks} and
+\texttt{E58Cert.G r a ks} are real-valued functions given exactly
+by \eqref{eq:symbol}. The bound and continuity of $G$ are proved
+before constructing the bounded operator \texttt{E58Cert.Linv}.
+
+The shared \texttt{FMult.fmul} construction takes an
+a.e.-strongly measurable complex symbol $m$ and an explicit
+pointwise norm bound, and defines $\F_U^{-1}M_m\F_U$ as a
+continuous complex-linear map using the unitary \texttt{Sobolev.FU}.
+The transform uses $(2\pi)^{-d/2}$ in the forward integral, whereas
+\eqref{eq:fourier} uses no prefactor. This scalar normalization
+does not alter multiplier symbols or operator norms. 
+\texttt{FMult.FU\_fmul} and \texttt{coeFn\_FU\_fmul} establish
+the conjugation identity and its a.e. representative equation.
+\texttt{FMult.opNorm\_fmul} transfers the operator norm through
+the Fourier isometry. The generic multiplier infrastructure is
+also used in the repository's other spectral formalizations.
+
+For unbounded multipliers, the Fourier weight
+\texttt{FMult.bw} is $1+|k|^2$ and \texttt{FMult.InH j}
+asserts $(1+|k|^2)^j\widehat u\in L^2$, i.e.\ membership in
+$H^{2j}$. \texttt{Hdom j} packages this as a submodule, while
+\texttt{pmulOp} returns a Mathlib \texttt{LinearPMap} on that
+domain given a weight-growth bound. This is a design choice:
+the domain is explicit in the type, rather than treating an
+unbounded differential expression as an everywhere-defined map.
+\texttt{E58Cert.Lh4} uses this construction for the
+fourth-order expression; for $a>0$, the inverse maps into
+$H^4$ by \texttt{bw\_sq\_le\_ell} and \texttt{resolvent}.
+Mathlib supplies $L^p$ spaces, continuous linear maps, submodules
+and partial linear maps; the repository builds the multiplier and
+weighted-domain interfaces on top of them.
+
+\subsection{Why the norm and uniqueness proofs require more than scalar algebra}
+The scalar theorem \texttt{E58Cert.theorem\_e58} is not the difficult
+part of the development. The distributional equation is expressed
+by \texttt{E58Cert.Solves}, which quantifies over complex Schwartz
+test functions using the inner-product identity
+$\langle \mathcal L\phi,u\rangle=\langle\phi,f\rangle$.
+\texttt{Lop58} is a continuous-linear Schwartz operator, and
+\texttt{FU\_Lop58} establishes its diagonal symbol.
+\texttt{solves\_iff} reduces the equation to the a.e. identity
+$\ell\widehat u=\widehat f$ via the shared Fourier characterization
+\texttt{SpectralConc.isGen\_iff}. Thus uniqueness follows for
+all $L^2$ solutions, not just initially smooth inputs.
+This bridge is necessary because multiplication by $\ell$
+need not preserve $L^2$ for arbitrary $u$.
+
+The upper norm bound uses an a.e. integral inequality.
+For the lower bound one cannot simply evaluate an $L^2$
+equivalence class on the measure-zero shell. The general
+\texttt{FMult.le\_opNorm\_mulL2} instead uses continuity of
+$m$ and indicators of positive finite-measure neighborhoods;
+\texttt{E58Cert.near\_shell} constructs nonzero near-shell inputs.
+The sharp norm follows, and \texttt{not\_attained} handles
+the measure-zero shell separately from the constant
+case \texttt{attained\_of\_a\_zero}.
+The domain/coercivity proof \texttt{coercivity} then runs in the
+typed $H^4$ domain rather than relying on informal integration
+by parts for arbitrary $L^2$ functions.
+
+\subsection{Discrete Fourier space}
+On the torus the development uses the normalized Haar
+$L^2$ space and the Hilbert basis in \texttt{TorusL2}, built on
+Mathlib's Fourier basis and scaled circles. The discrete squared
+frequency is \texttt{E16Torus.xi2 L n}, with
+$n:\mathrm{Fin}(d)\to\mathbb Z$ and $L>0$.
+\texttt{E58Cert.ellT}, \texttt{GT} and \texttt{LinvT}
+are the lattice symbol, reciprocal and bounded inverse.
+The proof of \texttt{periodic\_box} uses
+\texttt{E16Torus.tendsto\_xi2} along the cofinite filter and
+separates $a=0$ from $a>0$ to obtain a minimizing lattice
+index. \texttt{opNorm\_multT} gives the exact operator norm
+using a basis vector at that index, and
+\texttt{TorusL2.ext\_coef} establishes uniqueness of the
+coefficientwise inverse. This makes the distinction between
+continuum norm nonattainment and discrete norm attainment precise.
+
+\subsection{The classical kernel and distributions}
+\texttt{E58Green.gG} is a concrete real function, with
+normalization \texttt{CG}, scale \texttt{cG} and profile
+\texttt{hG}. The Fourier proof avoids informal contour
+integration: it splits the integral over the two half-lines,
+expands the trigonometric factors as complex exponentials,
+proves integrability on each side, and evaluates the resulting
+decaying exponential integrals. The lemmas
+\texttt{fourier\_hG}, \texttt{pair\_sum} and
+\texttt{fourier\_g} perform this computation. Mathlib's
+Fourier-integral convention uses $2\pi$ in the exponent;
+the proof explicitly rescales the frequency to convert to
+\eqref{eq:fourier}. The \texttt{inversion} declaration
+uses integrability of the profile and multiplier.
+
+For the distributional identity it is insufficient to apply the
+classical fourth derivative across the origin. The formal
+\texttt{distrib} theorem quantifies over every Schwartz test
+function $\phi$ and proves
+$\int g(x)(a\phi''''(x)+r\phi(x))\,dx=\phi(0)$.
+It uses Mathlib's Schwartz differentiation, Fourier
+differentiation and integral interchange results, cancels the
+symbol in frequency space and evaluates Fourier inversion at zero.
+The separate \texttt{ode} theorem checks the classical derivatives
+off the origin and the matching conditions.
+The declarations \texttt{sign\_change} and
+\texttt{not\_pointwise\_bound} certify the counterexamples in
+Section~5 (the latter is the $r>64a$ implication, not a
+scale-invariant physical statement).
+
+\subsection{Summary of exported statements}
+In the following list the short prefixes are within
+\texttt{ReyesMath}. The correspondence is to the specific
+statement, not to a claim that every algebraic line is separately
+exported.
+\begin{itemize}\raggedright
+\item Theorem~\ref{thm:E58}: \texttt{E58Cert.theorem\_e58}.
+\item Proposition~\ref{prop:L2} and norm attainment:
+\texttt{E58Cert.resolvent}, \texttt{near\_shell},
+\texttt{not\_attained}, \texttt{attained\_of\_a\_zero}.
+\item Equation~\eqref{eq:coercivity}:
+\texttt{E58Cert.coercivity}.
+\item Detuning and equation~\eqref{eq:periodic}:
+\texttt{E58Cert.band\_selectivity}, \texttt{periodic\_box}.
+\item Equation~\eqref{eq:physicalgreen}, sign change and
+equation~\eqref{eq:origin}: \texttt{E58Green.fourier\_g},
+\texttt{inversion}, \texttt{distrib}, \texttt{ode},
+\texttt{sign\_change}, \texttt{not\_pointwise\_bound}.
+\item Parameter failure cases: \texttt{E58Cert.scope}.
+\end{itemize}
+The formalized one-dimensional kernel has $k_\star=0$ only;
+the continuum and torus multiplier statements allow
+$k_\star\geq0$. No nonzero-shell physical-space kernel theorem,
+nonlinear PDE theorem, or novelty of the classical mathematical
+identities is asserted.
+
 \section{Scope and conclusion}
 
 The assumptions $r>0$ and $a\geq0$ are essential to the
 unconditional bound. If $r=0$ and $a>0$, the Fourier symbol
 vanishes on the selected shell. If $a<0$, it is not globally
 bounded below by $r$ and can vanish at real frequencies. The
-result establishes a bounded \emph{linear} spectral response;
+classical identities reproduced here establish a bounded
+\emph{linear} spectral response;
 it does not, by itself, establish nonlinear pattern stability,
 spatial localization, or physical wavelength selection.
 
@@ -288,9 +500,9 @@ spatial localization, or physical wavelength selection.
 \end{equation*}
 
 
-\paragraph{Reference context.}
-For background, see the classical pattern-forming model~\cite{bgSH}; Fourier-analysis background~\cite{bgFourier}.
-The repository registry~\cite{bgregistry} records the scope of formalization and associated code; the mathematical arguments and limitations above remain as stated.
+The contribution is the reusable machine-checked realization of these
+classical results and the explicit accounting of analytic hypotheses,
+normalizations, and verification scope.
 
 \begin{thebibliography}{9}
 \bibitem{bgSH}
@@ -299,9 +511,12 @@ J.~Swift and P.~C. Hohenberg, \emph{Hydrodynamic fluctuations at the convective 
 \bibitem{bgFourier}
 L.~Grafakos, \emph{Classical Fourier Analysis}, 3rd ed., Graduate Texts in Mathematics 249, Springer, 2014, \href{https://doi.org/10.1007/978-1-4939-1194-3}{doi:10.1007/978-1-4939-1194-3}.
 
+\bibitem{bgHetenyi}
+M.~Het\'enyi, \emph{Beams on Elastic Foundation: Theory with Applications in the Fields of Civil and Mechanical Engineering},
+University of Michigan Press, 1946, discussion of beams of unlimited length.
+
 \bibitem{bgregistry}
 R.~J. Reyes, \emph{Mathematical Manuscripts and Formal Proof Artifacts}, formalization registry, pinned Git revision \texttt{603b13fd7e92}, \href{https://github.com/rickyjreyes/math/blob/603b13fd7e92a8f29f0180aa2d053e561e3d129e/lean/formalization.yaml}{repository record}.
 \end{thebibliography}
 
 \end{document}
-

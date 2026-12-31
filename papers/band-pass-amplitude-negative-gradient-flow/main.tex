@@ -4,7 +4,9 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{hyperref}
-\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,
+  pdftitle={The Complex Swift\unichar{"2013}Hohenberg Equation on a Flat Torus: A Variational Exposition and Lean 4 Verification},
+  pdfauthor={Richard J. Reyes}}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}{Corollary}
@@ -16,30 +18,51 @@
 \newcommand{\Real}{\operatorname{Re}}
 \newcommand{\Lp}[1]{L^{#1}(\Om)}
 
-\title{E13: The Band-Pass Amplitude Equation as a Negative Gradient Flow\\
-\large A Complete Variational and Dissipation Proof}
+\title{The Complex Swift--Hohenberg Equation on a Flat Torus\\
+\large A Variational Exposition and Lean 4 Verification}
 \author{Richard J. Reyes}
-\date{October 26, 2026\\\small Bibliographic revision: December 30, 2026}
+\date{October 26, 2026\\\small Revised December 30, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We prove that the complex band-pass amplitude equation
+The Lyapunov structure of the Swift--Hohenberg equation is classical.
+We give a self-contained exposition of its complex-amplitude form
 \(
 \partial_t A=(r-a\Delta-b\Delta^2)A-\beta|A|^2A
 \)
-is the negative Wirtinger gradient flow of the associated Swift--Hohenberg
-energy.  We compute the first variation, establish an exact energy--dissipation
-identity, identify the normalization relative to the real $L^2$ gradient,
-and recover the preferred Fourier shell.  The claim is made under explicit
-periodic boundary and regularity assumptions; it does not imply global
-well-posedness or convergence to a unique pattern.
+on a flat periodic torus, with explicit Sobolev regularity hypotheses.
+The negative-gradient-flow identity, energy dissipation, centered
+representation, continuum dispersion relation and energy lower bound
+are known identities, not claims of new mathematics. The contribution
+is an explicit treatment of real versus Wirtinger normalization,
+a precise account of torus Fourier-shell qualifications, and a
+reproducible Lean 4 formalization of the stated identities with
+declaration-level correspondence. We distinguish a conditional
+energy identity from global well-posedness and convergence, neither
+of which is asserted.
 \end{abstract}
 
 \section{Setting and statement}
-Let $\Om=\mathbb T^d$ be a flat periodic torus, with $1\leq d\leq3$,
-and let $r\in\mathbb R$, $a,b>0$, and $\beta\in\mathbb R$.  Complex
+The Swift--Hohenberg model originated in the study of convective
+instability~\cite{bgSH}. Its variational and pattern-formation context
+is classical; see Cross and Hohenberg~\cite{bgCross} and the
+Swift--Hohenberg chapter of Peletier and Troy~\cite{bgPeletier}.
+Theorem~\ref{thm:e13}, the centered identities of Section~\ref{sec:centered},
+the linear dispersion relation and Corollary~\ref{cor:bound} are
+expository derivations of that established structure, not novelty claims.
+Our purpose is to make the complex periodic formulation, regularity
+requirements and normalization explicit, and document the corresponding
+machine-checked declarations. The earlier project identifier E13 is
+retained only as an internal artifact identifier in the repository.
+
+Let $\Om=\mathbb T_L^d=(\mathbb R/L\mathbb Z)^d$ with Lebesgue measure,
+$L>0$ and $1\leq d\leq3$. Thus $|\Om|=L^d$.
+For Theorem~\ref{thm:e13} take arbitrary real $r,a,b,\beta$ and $T>0$.
+The centered identities require $b\ne0$; the positive preferred shell
+requires $a,b>0$; the energy lower bound requires $b,\beta>0$.
+  Complex
 $L^2$ is viewed as a real Hilbert space with inner product
 \begin{equation}\label{eq:realinner}
  (u,v)_{\mathbb R}=\Real\int_\Om u\overline v\,\dd x.
@@ -50,9 +73,9 @@ Define the real-valued energy for $A\in H^2(\Om;\mathbb C)$ by
              +b|\Delta A|^2+\frac\beta2|A|^4\right)\dd x.
 \end{equation}
 This energy is well defined for $d\leq3$ because $H^2(\Om)$ embeds
-continuously into $L^\infty(\Om)$.
+continuously into $L^\infty(\Om)$; see also~\cite{bgSobolev}.
 
-\begin{theorem}[E13 negative-gradient-flow identity]\label{thm:e13}
+\begin{theorem}[Classical negative-gradient-flow identity, periodic complex formulation]\label{thm:e13}
 Suppose
 \begin{equation}\label{eq:regularity}
  A\in C^1([0,T];H^2(\Om;\mathbb C))\cap
@@ -194,7 +217,7 @@ Consequently the equation can also be written
 \[
  \partial_t A=-\tfrac12\nabla_{\mathbb R}\E[A].
 \]
-If $\F[A]=\E[A]/2$, then E13 is a literal negative real $L^2$
+If $\F[A]=\E[A]/2$, then the equation is a literal negative real $L^2$
 gradient flow:
 \begin{equation}\label{eq:realflow}
  \partial_t A=-\nabla_{\mathbb R}\F[A],\qquad
@@ -203,8 +226,11 @@ gradient flow:
 \end{equation}
 The factor of two is a convention and does not change the dynamics.
 
-\section{Centered Swift--Hohenberg representation}
-Define
+\section{Centered Swift--Hohenberg representation}\label{sec:centered}
+The following completion of the square gives the standard form of the
+Swift--Hohenberg model~\cite{bgSH,bgCross,bgPeletier}. Assume $b\ne0$.
+The symbol $k_\star^2$ denotes the real shift below; it is the square
+of a positive physical wavenumber when $a,b>0$. Define
 \begin{equation}\label{eq:kmu}
  k_\star^2=\frac{a}{2b},\qquad
  \mu=r+\frac{a^2}{4b}.
@@ -242,7 +268,9 @@ Thus the centered and uncentered energy descriptions are identical,
 not merely equivalent up to an additive constant.
 
 \section{Preferred Fourier shell}
-Linearizing \eqref{eq:e13} at $A=0$ and substituting a Fourier
+Assume $a,b>0$ in this section. The standard linear spectral
+calculation~\cite{bgCross} is distinguished from the discrete-torus
+and nonlinear qualifications below. Linearizing \eqref{eq:e13} at $A=0$ and substituting a Fourier
 mode $e^{ik\cdot x}$ gives
 \[
  \partial_t\widehat A_k=\lambda(k)\widehat A_k,
@@ -263,21 +291,48 @@ When $\mu>0$, the linearly growing modes satisfy
 \begin{equation}\label{eq:unstableband}
  \bigl||k|^2-k_\star^2\bigr|<\sqrt{\mu/b}.
 \end{equation}
-On the torus, only discrete lattice wavenumbers occur; the actual
-fastest available modes maximize \eqref{eq:dispersion} over that lattice.
-The nonlinear equation does not in general preserve a finite Fourier
-shell exactly.
+If $\mu\leq0$, no mode grows. On $\mathbb T_L^d$, the lattice is
+$k_n=2\pi n/L$ for $n\in\mathbb Z^d$. Since $\lambda(k_n)\to-\infty$
+as $|n|\to\infty$, a fastest available lattice mode exists; it need not
+attain the continuum maximum.
 
-\section{Lower bound when $\beta>0$}
+\paragraph{A shell with no lattice mode.}
+For $d=1$, $L=2\pi$, $a=4$ and $b=1$, the preferred squared radius
+is $k_\star^2=2$, whereas $|k_n|^2=n^2$ for $n\in\mathbb Z$.
+No integer square is $2$; the continuum maximizing shell is missed.
+
+\paragraph{Nonlinear non-invariance of a finite shell.}
+Let $n\ne0$, $\beta\ne0$, and put $A_0=e^{ik_n\cdot x}+e^{-ik_n\cdot x}$.
+Its Fourier support lies in the finite shell
+$\{m\in\mathbb Z^d:|k_m|^2=|k_n|^2\}$. The cubic term expands to
+\[
+ |A_0|^2A_0=e^{3ik_n\cdot x}+3e^{ik_n\cdot x}
+              +3e^{-ik_n\cdot x}+e^{-3ik_n\cdot x}.
+\]
+The linear operator is diagonal, so the Fourier coefficient of the
+right-hand side of \eqref{eq:e13} at $3n$ is $-\beta\ne0$.
+If a regular solution starts at $A_0$, its coefficient at $3n$ is
+initially zero with nonzero right derivative. Thus it is nonzero at
+sufficiently small positive times. Since $|k_{3n}|^2=9|k_n|^2$,
+the solution leaves that shell. This proves non-invariance of each
+nonzero-radius lattice shell as a subspace, not that every initial
+datum leaves its shell, and it is conditional on the existence of
+such a regular solution.
+
+\section{Classical lower bound when $b,\beta>0$}
+The energy estimate is the elementary square-completion bound for
+the potential functional; it is included for completeness.
 \begin{corollary}\label{cor:bound}
-If $\beta>0$ and $\Om$ has finite volume, then
+If $b,\beta>0$ and $A\in H^2(\Om;\mathbb C)$, then
 \begin{equation}\label{eq:lowerbound}
  \E[A]\geq-\frac{|\Om|}{2\beta}(\max\{\mu,0\})^2.
 \end{equation}
 If a solution satisfying the theorem's regularity assumptions exists
 globally forward in time, then
 \begin{equation}\label{eq:integrateddissipation}
- \int_0^\infty\|\partial_t A(t)\|_2^2\,\dd t<\infty.
+ \int_0^\infty\|\partial_t A(t)\|_2^2\,\dd t
+ \leq \frac12\left(\E[A(0)]+\frac{|\Om|}{2\beta}
+ (\max\{\mu,0\})^2\right)<\infty.
 \end{equation}
 \end{corollary}
 \begin{proof}
@@ -295,8 +350,12 @@ apply the lower bound, and let $T\to\infty$ to obtain
 \end{proof}
 
 \begin{remark}[Scope]
-The algebraic first-variation identity does not require $\beta>0$;
-positivity is used only for the lower-bound corollary.  The proof
+The first variation, gradient identity and dissipation law require no
+sign restrictions on $r,a,b,\beta$. Positivity of $b$ and $\beta$ is
+used for the lower-bound corollary, while $a,b>0$ gives a positive
+preferred radius. The nonlinear shell counterexample requires
+$\beta\ne0$ (and a nonzero lattice mode), with no sign restrictions
+on the linear coefficients.  The proof
 establishes monotone energy descent for regular solutions, but does
 not by itself prove global well-posedness, convergence to a unique
 steady state, nonlinear Fourier-shell invariance, or derivation of the
@@ -305,6 +364,69 @@ domains the same computation holds when boundary conditions eliminate
 all boundary terms and give the required self-adjoint operator.
 \end{remark}
 
+\section{Formal verification and correspondence}\label{sec:lean}
+The formal proof artifact uses Lean 4.23.0 and Mathlib v4.23.0.
+The certified Git revision is
+\href{https://github.com/rickyjreyes/math/commit/a9a5c32f86c6d417c24fedd9863e2f9b0402d009}{\texttt{a9a5c32f86c6d417c24fedd9863e2f9b0402d009}}.
+The \href{https://github.com/rickyjreyes/math/actions/runs/40994057031}{focused}
+and \href{https://github.com/rickyjreyes/math/actions/runs/40994056837}{full}
+Lean builds at that exact commit completed successfully.
+The two modules are
+\href{https://github.com/rickyjreyes/math/blob/a9a5c32f86c6d417c24fedd9863e2f9b0402d009/lean/MathProofs/BandPassFlow.lean}{\texttt{MathProofs/BandPassFlow.lean}}
+and
+\href{https://github.com/rickyjreyes/math/blob/a9a5c32f86c6d417c24fedd9863e2f9b0402d009/lean/MathProofs/TorusFourier.lean}{\texttt{MathProofs/TorusFourier.lean}}.
+The repository registry~\cite{bgregistry} records the certification
+scope. The proof code is unchanged in this revision; the cited builds
+are historical build evidence, not a new kernel run.
+
+The formal Sobolev space $H^{2j}$ is
+\texttt{BandPass.InH j}, defined by
+$\sum_n(1+|k_n|^2)^{2j}|\widehat A_n|^2<\infty$ and represented
+using \texttt{BandPass.iota} on $\ell^2$. 
+The Fourier module supplies the basis, coefficient identities,
+Parseval's formula and volume conversion. In the formal statements,
+the normalized Haar $L^2$ norm is converted to Lebesgue integration
+by the factor $L^d$. The embedding used in Section~1 is supplied by
+\texttt{BandPass.Phi}, \texttt{summable\_wt\_inv\_sq} and
+\texttt{norm\_Phi\_le}. The hypothesis of a $C^1$ coefficient curve
+in the $H^2$ model, with $A(t)\in H^4$ and the $L^2$ PDE,
+is the explicit hypothesis of \texttt{BandPass.e13}; the
+manuscript assumes the slightly stronger continuity into $H^4$.
+
+\paragraph{Declaration map.}
+The declarations below belong to the namespace
+\texttt{ReyesMath.BandPass}.
+\begin{itemize}\raggedright
+\item Theorem~\ref{thm:e13}, including \eqref{eq:negative},
+\eqref{eq:dissip}, \eqref{eq:balance} and the equality criterion:
+\texttt{e13}, \texttt{rhs\_eq\_neg\_wirt}, and \texttt{balance\_interval}.
+The first-variation components \eqref{eq:var1}--\eqref{eq:var4}
+(in particular equations \eqref{eq:var1} and \eqref{eq:var3})
+are combined in \texttt{DE\_eq} and the energy chain-rule proof
+\texttt{hasDerivWithinAt\_Ec}; the manuscript's individual
+integration-by-parts lines are not claimed to be separately exported
+theorems.
+\item Real-gradient factor \eqref{eq:gradientfactor} and half-energy
+flow \eqref{eq:realflow}: \texttt{real\_gradient},
+\texttt{half\_gradient}, \texttt{half\_flow}.
+\item Centered operator and exact energy equality
+\eqref{eq:equalenergy}: \texttt{centred\_operator},
+\texttt{rhs\_centred}, \texttt{norm\_shiftOp\_sq},
+\texttt{energySH\_eq}, \texttt{centred\_first\_variation}.
+\item Section~5: \texttt{linearization}, \texttt{coef\_linear},
+\texttt{lamq\_eq}, \texttt{preferred\_shell}, \texttt{growing\_band},
+\texttt{lattice\_maximiser}, \texttt{shell\_not\_attained}.
+The two-mode computation is \texttt{coef\_rhs\_two\_mode};
+\texttt{shell\_not\_invariant} proves non-invariance for the
+specified datum via its initial derivative, not existence of a solution.
+\item Corollary~\ref{cor:bound}: \texttt{energy\_lower} and
+\texttt{finite\_dissipation}; the latter is conditional on a
+global regular solution.
+\end{itemize}
+The verification is of these mathematical statements under the
+specified hypotheses, not of novelty, physical derivation or existence
+of global solutions.
+
 \section*{Conclusion}
 Under the hypotheses of Theorem~\ref{thm:e13},
 \begin{equation*}
@@ -312,20 +434,26 @@ Under the hypotheses of Theorem~\ref{thm:e13},
  \partial_t A=-\frac{\delta\E}{\delta\overline A},\qquad
  \frac{\dd}{\dd t}\E[A(t)]=-2\|\partial_t A(t)\|_2^2\leq0.}
 \end{equation*}
-This is the complete E13 negative-gradient-flow and Lyapunov-dissipation
-identity for the specified periodic Swift--Hohenberg amplitude model.
-
-\paragraph{Equation registry.}
-\url{https://github.com/rickyjreyes/geometry_of_resonance/blob/main/WCT_FULL_EQUATION_LIST_CORRECTED.md}
-
-
-\paragraph{Reference context.}
-For background, see the classical pattern-forming model~\cite{bgSH}; Sobolev-space background~\cite{bgSobolev}.
-The repository registry~\cite{bgregistry} records the scope of formalization and associated code; the mathematical arguments and limitations above remain as stated.
+This recovers the classical Lyapunov identity of the periodic
+Swift--Hohenberg model with explicit complex normalization.
+The contribution of this exposition is the reproducible Lean 4
+verification and precise correspondence between the analytic
+hypotheses and formal declarations, rather than novelty of the
+variational structure or dispersion law.
 
 \begin{thebibliography}{9}
 \bibitem{bgSH}
 J.~Swift and P.~C. Hohenberg, \emph{Hydrodynamic fluctuations at the convective instability}, Physical Review A \textbf{15} (1977), 319, \href{https://doi.org/10.1103/PhysRevA.15.319}{doi:10.1103/PhysRevA.15.319}.
+
+\bibitem{bgCross}
+M.~C. Cross and P.~C. Hohenberg, \emph{Pattern formation outside of equilibrium},
+Reviews of Modern Physics \textbf{65} (1993), 851--1112,
+\href{https://doi.org/10.1103/RevModPhys.65.851}{doi:10.1103/RevModPhys.65.851}.
+
+\bibitem{bgPeletier}
+L.~A. Peletier and W.~C. Troy, \emph{Spatial Patterns: Higher Order Models in Physics and Mechanics},
+Birkh\"auser, Boston, 2001, chapter on the Swift--Hohenberg equation, pp.~275--305,
+\href{https://doi.org/10.1007/978-1-4612-0135-9}{doi:10.1007/978-1-4612-0135-9}.
 
 \bibitem{bgSobolev}
 R.~A. Adams and J.~J.~F. Fournier, \emph{Sobolev Spaces}, 2nd ed., Academic Press, 2003.
