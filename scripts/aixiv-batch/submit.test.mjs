@@ -1,8 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { quickFields, validateDry, possibleDuplicates, publishOne, rows, known } from './submit.mjs';
-const p=rows.find(x=>x.id==='band-selective-green-kernel-bound');
-const hold=rows.find(x=>x.id==='e59-dominant-annulus-projection');
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { pdfAsset, payload, quickFields, validateDry, possibleDuplicates, publishOne, rows, known } from './submit.mjs';
+const p=rows.find(x=>x.id==='localized-gradient-energy-e68');
+const hold=rows.find(x=>x.id==='spectral-energy-concentration-e62');
 const unknown=rows.find(x=>x.id==='exact-positive-wavenumber-minimum');
 const fields=quickFields(p);
 const validDry = {ok:true,dry_run:true,resolved:{title:p.title,authors:p.authors,abstract:p.abstract},sessions_would_attach:[]};

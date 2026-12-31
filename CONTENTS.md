@@ -1,6 +1,6 @@
 # Mathematics manuscript catalogue
 
-**Manuscripts and supplementary proofs organized below.** [Research direction](RESEARCH_DIRECTION.md) · [Overview PDF](overview.pdf) · [Lean formalization status](lean/formalization.yaml) · [History](history.md)
+**Manuscripts and supplementary proofs organized below.** [Research direction](RESEARCH_DIRECTION.md) · [Overview PDF](overview.pdf) · [Published preprints](preprints/README.md) · [Submission-ready PDFs](submission/README.md) · [Lean formalization status](lean/formalization.yaml) · [History](history.md)
 
 A PDF here is an analytic manuscript, **not** a claim of peer review or Lean kernel certification. This catalogue supports an ongoing foundational WCT research program: exact mathematical results, whether affirmative or obstructive, must not be generalized beyond their hypotheses or mistaken for physical validation. See [research direction](RESEARCH_DIRECTION.md).
 
@@ -16,121 +16,121 @@ Twenty-five corrected WCT registry IDs: Sobolev embeddings, entropy and counting
 
 ![Illustrated summary of existence, strict binding and orbital stability](docs/figures/research-posts/existence-binding-stability.png)
 
-**Strict binding for a fourth-order cubic–quintic Hamiltonian** — [PDF](preprints/strict-subadditivity-fourth-order-cubic-quintic/paper.pdf) · [LaTeX source](papers/strict-subadditivity-fourth-order-cubic-quintic/main.tex) · [Notes](preprints/strict-subadditivity-fourth-order-cubic-quintic/README.md) · [Figure](docs/figures/research-posts/strict-binding.png)
+**Strict Subadditivity for a Fourth-Order Cubic–Quintic Hamiltonian in Two Dimensions** — PDF: [build artifact](submission/README.md) · [LaTeX source](papers/strict-subadditivity-fourth-order-cubic-quintic/main.tex) · [Notes](papers/strict-subadditivity-fourth-order-cubic-quintic/README.md) · [Figure](docs/figures/research-posts/strict-binding.png)
 
-**Whole-space constrained minimizer existence** — [PDF](preprints/whole-space-fourth-order-cubic-quintic-minimizers/paper.pdf) · [LaTeX source](papers/whole-space-fourth-order-cubic-quintic-minimizers/main.tex) · [Notes](preprints/whole-space-fourth-order-cubic-quintic-minimizers/README.md) · [Figure](docs/figures/research-posts/wave-without-walls.png)
+**Whole-Space Constrained Minimizers for a Two-Dimensional Fourth-Order Cubic–Quintic Hamiltonian** — PDF: [build artifact](submission/README.md) · [LaTeX source](papers/whole-space-fourth-order-cubic-quintic-minimizers/main.tex) · [Notes](papers/whole-space-fourth-order-cubic-quintic-minimizers/README.md) · [Figure](docs/figures/research-posts/wave-without-walls.png)
 
-**Orbital stability of the complete minimizing set** — [PDF](preprints/orbital-stability-fourth-order-cubic-quintic/paper.pdf) · [LaTeX source](papers/orbital-stability-fourth-order-cubic-quintic/main.tex) · [Notes](preprints/orbital-stability-fourth-order-cubic-quintic/README.md) · [Figure](docs/figures/research-posts/orbital-stability.png)
+**Orbital Stability of the Complete Minimizing Set for a Fourth-Order Cubic–Quintic Schrödinger Equation** — [PDF, local revision](preprints/orbital-stability-fourth-order-cubic-quintic.pdf) · [aiXiv 2612.13233](https://aixiv.online/abs/2612.13233) · [LaTeX source](papers/orbital-stability-fourth-order-cubic-quintic/main.tex) · [Notes](papers/orbital-stability-fourth-order-cubic-quintic/README.md) · [Figure](docs/figures/research-posts/orbital-stability.png)
 
-**Negative constrained energy at all positive masses** — [PDF](preprints/negative-constrained-energy-cubic-quintic/paper.pdf) · [LaTeX source](papers/negative-constrained-energy-cubic-quintic/main.tex) · [Notes](preprints/negative-constrained-energy-cubic-quintic/README.md)
+**Negative Constrained Energy at Every Positive Mass for a Fourth-Order Cubic–Quintic Hamiltonian on ℝ²** — PDF: [build artifact](submission/README.md) · [LaTeX source](papers/negative-constrained-energy-cubic-quintic/main.tex) · [Notes](papers/negative-constrained-energy-cubic-quintic/README.md)
 
 ## F02 — Higher-derivative field obstructions
 
-**Ultraviolet Sobolev ill-posedness** — [PDF](preprints/uv-sobolev-ill-posedness-fourth-order-wave/paper.pdf) · [LaTeX source](papers/uv-sobolev-ill-posedness-fourth-order-wave/main.tex) · [Notes](preprints/uv-sobolev-ill-posedness-fourth-order-wave/README.md)
+**Ultraviolet Sobolev Ill-Posedness for a Fourth-Order Wave Equation** — PDF: [build artifact](submission/README.md) · [LaTeX source](papers/uv-sobolev-ill-posedness-fourth-order-wave/main.tex) · [Notes](papers/uv-sobolev-ill-posedness-fourth-order-wave/README.md)
 
-**Canonical S004 constraint count** — [PDF](preprints/s004-complex-scalar-constraint-count/paper.pdf) · [LaTeX source](papers/s004-complex-scalar-constraint-count/main.tex) · [Notes](preprints/s004-complex-scalar-constraint-count/README.md)
+**A Complete Constraint Count for a Regular Higher-Derivative Complex Scalar on a Fixed Flat Background** (S004) — PDF: [build artifact](submission/README.md) · [LaTeX source](papers/s004-complex-scalar-constraint-count/main.tex) · [Notes](papers/s004-complex-scalar-constraint-count/README.md)
 
 ## F03 — Spectral–phase geometry
 
-**Spectral-phase identity and geometric counterexample** — [PDF](preprints/spectral-rms-averaged-curvature/paper.pdf) · [LaTeX source](papers/spectral-rms-averaged-curvature/main.tex) · [Notes](preprints/spectral-rms-averaged-curvature/README.md)
+**Spectral RMS Is Not Generally Equal to Averaged Curvature: An Exact Spectral–Phase Identity and a Closed-Curve Counterexample** — PDF: [build artifact](submission/README.md) · [LaTeX source](papers/spectral-rms-averaged-curvature/main.tex) · [Notes](papers/spectral-rms-averaged-curvature/README.md)
 
 ## F04 — Finite-mode nonlinear dynamics
 
-**Nonlinear finite Fourier-mode leakage** — [PDF](preprints/finite-fourier-coordinate-subspace-noninvariance/paper.pdf) · [LaTeX source](papers/finite-fourier-coordinate-subspace-noninvariance/main.tex) · [Notes](preprints/finite-fourier-coordinate-subspace-noninvariance/README.md)
+**Non-invariance of finite Fourier coordinate subspaces under cubic–quintic Schrödinger evolution** — [PDF, local revision](preprints/finite-fourier-coordinate-subspace-noninvariance.pdf) · [aiXiv 2612.13264](https://aixiv.online/abs/2612.13264) · [LaTeX source](papers/finite-fourier-coordinate-subspace-noninvariance/main.tex) · [Notes](papers/finite-fourier-coordinate-subspace-noninvariance/README.md)
 
 ## F05 — Positive curvature energy
 
-**Positive-curvature nonattainment** — [PDF](preprints/positive-curvature-whole-space-nonattainment/paper.pdf) · [LaTeX source](papers/positive-curvature-whole-space-nonattainment/main.tex) · [Notes](preprints/positive-curvature-whole-space-nonattainment/README.md)
+**Whole-Space Nonattainment and Strict Spreading for a Positive Curvature Functional** — PDF: [build artifact](submission/README.md) · [LaTeX source](papers/positive-curvature-whole-space-nonattainment/main.tex) · [Notes](papers/positive-curvature-whole-space-nonattainment/README.md)
 
 ## F06 — Dispersion scale selection
 
-**Exact finite-wavenumber dispersion minimum** — [PDF](preprints/exact-positive-wavenumber-minimum/paper.pdf) · [LaTeX source](papers/exact-positive-wavenumber-minimum/main.tex) · [Notes](preprints/exact-positive-wavenumber-minimum/README.md)
+**An Exact Positive-Wavenumber Minimum in a Higher-Derivative Dispersion Relation** — PDF: [build artifact](submission/README.md) · [LaTeX source](papers/exact-positive-wavenumber-minimum/main.tex) · [Notes](papers/exact-positive-wavenumber-minimum/README.md)
 
 ## F07 — Geometric phase locking
 
-**Exact weighted phase-locking minimum** — [PDF](preprints/weighted-closed-loop-phase-locking/paper.pdf) · [LaTeX source](papers/weighted-closed-loop-phase-locking/main.tex) · [Notes](preprints/weighted-closed-loop-phase-locking/README.md)
+**An Exact Minimum for Weighted Closed-Loop Phase Locking** — PDF: [build artifact](submission/README.md) · [LaTeX source](papers/weighted-closed-loop-phase-locking/main.tex) · [Notes](papers/weighted-closed-loop-phase-locking/README.md)
 
 ## F08 — Rank and signature of scalar tensors
 
-**Scalar-gradient rank and signature obstruction** — [PDF](preprints/scalar-gradient-lorentzian-no-go/paper.pdf) · [LaTeX source](papers/scalar-gradient-lorentzian-no-go/main.tex) · [Notes](preprints/scalar-gradient-lorentzian-no-go/README.md)
+**A Rank and Signature Obstruction to Lorentzian Metric Emergence from Positive-Sign Scalar Gradients** — PDF: [build artifact](submission/README.md) · [LaTeX source](papers/scalar-gradient-lorentzian-no-go/main.tex) · [Notes](papers/scalar-gradient-lorentzian-no-go/README.md)
 
 **F08 scope:** the positive-sign scalar-gradient construction is ruled out as a standalone Lorentzian metric, not every possible field geometry. A revised construction requires its own mathematical and physical tests.
 
 ## F09 — Spectral inverse problems
 
-**Spectral parameter-identifiability obstruction** — [PDF](preprints/sm-v18-local-identifiability-obstruction/paper.pdf) · [LaTeX source](papers/sm-v18-local-identifiability-obstruction/main.tex) · [Notes](preprints/sm-v18-local-identifiability-obstruction/README.md)
+**A Structural Local Identifiability Obstruction for a 31-Coefficient Spectral Model** (v18 model) — PDF: [build artifact](submission/README.md) · [LaTeX source](papers/sm-v18-local-identifiability-obstruction/main.tex) · [Notes](papers/sm-v18-local-identifiability-obstruction/README.md)
 
 ## F10 — Whole-space Fourier spectra
 
-**Fourier-shell L² nonexistence** — [PDF](preprints/isolated-fourier-shell-no-l2-bound-state/paper.pdf) · [LaTeX source](papers/isolated-fourier-shell-no-l2-bound-state/main.tex) · [Notes](preprints/isolated-fourier-shell-no-l2-bound-state/README.md)
+**An Isolated Fourier Shell Cannot Support a Nonzero L² Bound State** — PDF: [build artifact](submission/README.md) · [LaTeX source](papers/isolated-fourier-shell-no-l2-bound-state/main.tex) · [Notes](papers/isolated-fourier-shell-no-l2-bound-state/README.md)
 
 
 ## F11 — Fourier-band dynamics and concentration
 
-**E13/E14: classical Swift–Hohenberg variational structure and Lean verification** — [PDF](preprints/band-pass-amplitude-negative-gradient-flow/paper.pdf) · [LaTeX source](papers/band-pass-amplitude-negative-gradient-flow/main.tex) · [Notes](preprints/band-pass-amplitude-negative-gradient-flow/README.md)
+**The Complex Swift–Hohenberg Equation on a Flat Torus: A Variational Exposition and Lean 4 Verification** (E13 (companion proof: E14)) — [PDF, local revision](preprints/band-pass-amplitude-negative-gradient-flow.pdf) · [aiXiv 2612.13256](https://aixiv.online/abs/2612.13256) · [LaTeX source](papers/band-pass-amplitude-negative-gradient-flow/main.tex) · [Notes](papers/band-pass-amplitude-negative-gradient-flow/README.md)
 
 
-**E16: Linear spectral concentration and dominant-wavenumber convergence** — [PDF](preprints/e16-linear-spectral-concentration/paper.pdf) · [LaTeX source](papers/e16-linear-spectral-concentration/main.tex) · [Notes](preprints/e16-linear-spectral-concentration/README.md)
+**Linear Spectral Concentration and Convergence of the Dominant Fourier Wavenumber** (E16) — [PDF, local revision](preprints/linear-spectral-concentration.pdf) · [aiXiv 2612.13258](https://aixiv.online/abs/2612.13258) · [LaTeX source](papers/e16-linear-spectral-concentration/main.tex) · [Notes](papers/e16-linear-spectral-concentration/README.md)
 
 For the linear fourth-order band-pass flow, proves exact Fourier-power evolution and normalized spectral concentration near the preferred shell under the spectral-access hypothesis. Pointwise argmax convergence additionally requires continuous spectral power vanishing at infinity. This does not establish nonlinear confinement.
 
-**E59: A Lean 4 Formalization of Sharp Fourier Projections on the Flat Torus** — [PDF](preprints/e59-dominant-annulus-projection/paper.pdf) · [LaTeX source](papers/e59-dominant-annulus-projection/main.tex) · [Notes](preprints/e59-dominant-annulus-projection/README.md)
+**A Lean 4 Formalization of Sharp Fourier Projections on the Flat Torus** (E59) — [PDF, local revision](preprints/dominant-annulus-projection.pdf) · [aiXiv 2612.13263](https://aixiv.online/abs/2612.13263) · [LaTeX source](papers/e59-dominant-annulus-projection/main.tex) · [Notes](papers/e59-dominant-annulus-projection/README.md)
 
 Documents a Lean 4 formalization of classical orthogonal projection, energy decomposition, best approximation, and the discrete matrix identity. Arbitrary fixed masks include a fixed annulus. No claim of a new classical theorem or nonlinear invariance is made.
 
-**E62: Spectral energy concentration fraction** — [PDF](preprints/spectral-energy-concentration-e62/paper.pdf) · [LaTeX source](papers/spectral-energy-concentration-e62/main.tex) · [Notes](preprints/spectral-energy-concentration-e62/README.md)
+**Bounds for the Spectral Energy Concentration Fraction** (E62) — PDF: [build artifact](submission/README.md) · [LaTeX source](papers/spectral-energy-concentration-e62/main.tex) · [Notes](papers/spectral-energy-concentration-e62/README.md)
 
 For nonzero L² data, the Fourier energy fraction within any chosen band is between zero and one. Includes equality cases, projector formulation, and continuous spectra. This is a normalization result, not a proof of dynamical concentration or shell attraction.
 
 ## Supplementary WCT operator proofs
 
-**M2 + E17 — Strict positivity and reciprocal consistency of the regularized curvature operator** — [PDF](preprints/regularized-curvature-operator/paper.pdf) · [LaTeX source](papers/regularized-curvature-operator/main.tex) · [Notes](preprints/regularized-curvature-operator/README.md)
+**Positivity and Singular-Limit Consistency of the Regularized Curvature Operator** (M2, E17) — PDF: [build artifact](submission/README.md) · [LaTeX source](papers/regularized-curvature-operator/main.tex) · [Notes](papers/regularized-curvature-operator/README.md)
 
 The corrected modulus-squared regularization is smooth and bounded for each ε > 0, tends to 1/ψ away from zeros, and obeys explicit convergence estimates; it does not establish nonlinear evolution well-posedness or stability.
 
 ## F12 — Conditional curvature multiplier estimate
 
-**E26: Conditional $L^2$ estimate for the historical additive-denominator curvature operator** — [PDF](preprints/regularized-curvature-l2-bound/paper.pdf) · [LaTeX source](papers/regularized-curvature-l2-bound/main.tex) · [Notes](preprints/regularized-curvature-l2-bound/README.md)
+**A Conditional L² Estimate for the Regularized Curvature Operator** (E26) — PDF: [build artifact](submission/README.md) · [LaTeX source](papers/regularized-curvature-l2-bound/main.tex) · [Notes](papers/regularized-curvature-l2-bound/README.md)
 
 This E26 manuscript analyzes the historical additive denominator; the corrected phase-covariant operator and its different fixed-$\varepsilon$ bound appear in M2/E17 above.
 
 
-## WCT E18 — Corrected curvature-energy Lyapunov descent
+## Corrected curvature-energy Lyapunov descent
 
-**E18: Exact Lyapunov descent for the corrected WCT curvature energy** — [PDF](preprints/wct-e18-exact-gradient-lyapunov/paper.pdf) · [LaTeX source](papers/wct-e18-exact-gradient-lyapunov/main.tex) · [Notes](preprints/wct-e18-exact-gradient-lyapunov/README.md)
+**Exact Lyapunov Descent for the Regularized WCT Curvature Energy** (E18) — PDF: [build artifact](submission/README.md) · [LaTeX source](papers/wct-e18-exact-gradient-lyapunov/main.tex) · [Notes](papers/wct-e18-exact-gradient-lyapunov/README.md)
 
 For sufficiently regular solutions of the **specified exact negative-gradient flow** on a torus, the energy is nonnegative and satisfies an exact energy-dissipation identity. Lean-formalized in full on the Fourier space $H^2(\mathbb T^d)$, $d\le3$: the $C^1$ Fréchet derivative of the nonlinear energy, its $L^2$ representative on $H^4$, and the dissipation identities ([E18Certification](lean/MathProofs/E18Certification.lean), [mapping](docs/E18_LEAN_MANUSCRIPT_MAPPING.md)). This is not a proof of global existence, free-space confinement, or a derivation from separate physical-time WCT dynamics.
 
-## E69 — High-regularity WCT curvature bound
+## High-regularity WCT curvature bound
 
-**E69: Bounded corrected regularized curvature** — [PDF](preprints/high-regularity-bounded-curvature-e69/paper.pdf) · [LaTeX source](papers/high-regularity-bounded-curvature-e69/main.tex) · [Notes](preprints/high-regularity-bounded-curvature-e69/README.md)
+**High-Regularity L∞ Bound for the Corrected Regularized Curvature Operator** (E69) — [PDF, local revision](preprints/high-regularity-bounded-curvature.pdf) · [aiXiv 2612.13265](https://aixiv.online/abs/2612.13265) · [LaTeX source](papers/high-regularity-bounded-curvature-e69/main.tex) · [Notes](papers/high-regularity-bounded-curvature-e69/README.md)
 
 If $\psi\in H^s(\mathbb R^n)$, $s>n/2+2$, and $\varepsilon>0$, the corrected regularized curvature lies in $L^\infty$. Lean-formalized in full over the Fourier-defined Sobolev spaces $H^s(\mathbb R^n)$ of real order, in every dimension ([E69Certification](lean/MathProofs/E69Certification.lean), [mapping](docs/E69_LEAN_MANUSCRIPT_MAPPING.md)). Not a uniform-in-$\varepsilon$ or PDE well-posedness claim.
 
-## WCT E58 — Band-selective Green multiplier
+## Band-selective Green multiplier
 
-**E58: Sharp band-selective Green multiplier bound** — [PDF](preprints/band-selective-green-kernel-bound/paper.pdf) · [LaTeX](papers/band-selective-green-kernel-bound/main.tex) · [Notes](preprints/band-selective-green-kernel-bound/README.md)
+**Formalizing Band-Selective Fourth-Order Resolvents and Green Functions in Lean 4** (E58) — [PDF, local revision](preprints/band-selective-green-kernel-bound.pdf) · [aiXiv 2612.13257](https://aixiv.online/abs/2612.13257) · [LaTeX](papers/band-selective-green-kernel-bound/main.tex) · [Notes](papers/band-selective-green-kernel-bound/README.md)
 
 For `r>0, a≥0`, proves `0<G(k)≤1/r`, shell equality, sharp continuum `L²` resolvent norm and a sign-changing physical-space example. Lean-formalized in full ([E58Certification](lean/MathProofs/E58Certification.lean), [E58GreenFunction](lean/MathProofs/E58GreenFunction.lean)).
 
-## E61 — Linear Swift--Hohenberg spectral threshold
+## Linear Swift--Hohenberg spectral threshold
 
-**Exact continuum pattern-formation threshold** — [PDF](preprints/e61-pattern-formation-threshold/paper.pdf) · [LaTeX source](papers/e61-pattern-formation-threshold/main.tex) · [Notes](preprints/e61-pattern-formation-threshold/README.md)
+**Exact Pattern-Formation Threshold in the Continuum** (E61) — [PDF, local revision](preprints/pattern-formation-threshold.pdf) · [aiXiv 2612.13259](https://aixiv.online/abs/2612.13259) · [LaTeX source](papers/e61-pattern-formation-threshold/main.tex) · [Notes](papers/e61-pattern-formation-threshold/README.md)
 
-## M6B — Nonlinear curvature closure and stationary inverse nonuniqueness
+## Nonlinear curvature closure and stationary inverse nonuniqueness
 
-**M6B: Two exact nonlinear-curvature nonuniqueness counterexamples** — [PDF](preprints/m6b-nonlinear-curvature-nonuniqueness/paper.pdf) · [LaTeX source](papers/m6b-nonlinear-curvature-nonuniqueness/main.tex) · [Notes](preprints/m6b-nonlinear-curvature-nonuniqueness/README.md)
+**Nonuniqueness of the Regularized Nonlinear Curvature Closure: Two Exact Counterexamples and Their Scope** (M6B) — PDF: [build artifact](submission/README.md) · [LaTeX source](papers/m6b-nonlinear-curvature-nonuniqueness/main.tex) · [Notes](papers/m6b-nonlinear-curvature-nonuniqueness/README.md)
 
 Analytical counterexamples show (i) the standard node-safe, phase-invariant, unregularized-limit properties do not determine a unique closure; and (ii) even with fixed mass and Dirichlet data the canonical map is not injective modulo global phase. Neither result demonstrates nonuniqueness of an M7 initial-value evolution.
 
-## M3 + E57 — Swift--Hohenberg Fourier-shell operator
+## Swift--Hohenberg Fourier-shell operator
 
-**Fourier symbol and quantitative off-shell damping** — [PDF](preprints/swift-hohenberg-fourier-shell-damping/paper.pdf) · [LaTeX source](papers/swift-hohenberg-fourier-shell-damping/main.tex) · [Notes](preprints/swift-hohenberg-fourier-shell-damping/README.md)
+**Fourier-Shell Symbol and Off-Shell Damping for the Swift–Hohenberg Operator** (M3, E57) — PDF: [build artifact](submission/README.md) · [LaTeX source](papers/swift-hohenberg-fourier-shell-damping/main.tex) · [Notes](papers/swift-hohenberg-fourier-shell-damping/README.md)
 
 The linear dissipative spectral estimate does not establish nonlinear WCT confinement or physical pattern persistence.
 
-## WCT E68 — Localized gradient-energy estimate
+## Localized gradient-energy estimate
 
-**E68: Counterexamples and corrected local energy estimate** — [PDF](preprints/localized-gradient-energy-e68/paper.pdf) · [LaTeX source](papers/localized-gradient-energy-e68/main.tex) · [Notes](preprints/localized-gradient-energy-e68/README.md)
+**Localized Gradient-Energy Estimate: Counterexamples, Dimensional Classification, and Corrected Theorems** (E68) — PDF: [build artifact](submission/README.md) · [LaTeX source](papers/localized-gradient-energy-e68/main.tex) · [Notes](papers/localized-gradient-energy-e68/README.md)
 
 Unrestricted $H^1$ estimate refuted for $n>2$; the corrected $R^{n-2}$ bound follows if $\nabla\psi\in L^n$. Includes an $H^2$ result for spatial dimensions three and four and counterexamples beyond four. Lean-formalized in full over $H^1$ and $H^2$ defined by weak derivatives ([E68Certification](lean/MathProofs/E68Certification.lean), [mapping](docs/E68_LEAN_MANUSCRIPT_MAPPING.md)). Not a PDE stability claim.

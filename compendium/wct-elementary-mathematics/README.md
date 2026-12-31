@@ -28,4 +28,4 @@ pdflatex -halt-on-error -interaction=nonstopmode main.tex
 pdflatex -halt-on-error -interaction=nonstopmode main.tex
 ```
 
-Or from the repository root, run `bash scripts/build_pdfs.sh`. GitHub Actions builds and publishes `paper.pdf` alongside this source.
+Or from the repository root, run `bash scripts/build_pdfs.sh`. That writes `dist/submission-ready/wct-elementary-mathematics.pdf`; `python3 scripts/manuscripts.py sync` then updates the tracked `paper.pdf` beside this source. GitHub Actions checks that `paper.pdf` is up to date.

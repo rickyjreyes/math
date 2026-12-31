@@ -6,6 +6,7 @@
     {
       "id": "orbital-stability-fourth-order-cubic-quintic",
       "title": "Orbital Stability of the Complete Minimizing Set for a Fourth-Order Cubic–Quintic Schrödinger Equation",
+      "previous_title": "Orbital Stability of the Complete Minimizing Set for a Fourth-Order Cubic–Quintic Schrödinger Equation",
       "category": "math.AP",
       "authors": "Richard J. Reyes",
       "orcid": "0009-0005-5975-8718",
@@ -45,7 +46,8 @@
     },
     {
       "id": "band-pass-amplitude-negative-gradient-flow",
-      "title": "E13: The Band-Pass Amplitude Equation as a Negative Gradient Flow: A Complete Variational and Dissipation Proof",
+      "title": "The Complex Swift–Hohenberg Equation on a Flat Torus: A Variational Exposition and Lean 4 Verification",
+      "previous_title": "E13: The Band-Pass Amplitude Equation as a Negative Gradient Flow: A Complete Variational and Dissipation Proof",
       "category": "math.AP",
       "authors": "Richard J. Reyes",
       "orcid": "0009-0005-5975-8718",
@@ -55,8 +57,8 @@
       "source_sha": "bb3abe5c61d0ed8e0cc3a6f19f5ddcbb94b800b0",
       "pdf": "papers/band-pass-amplitude-negative-gradient-flow/main.pdf",
       "pdf_sha": "02a58f93ab54e6f8a13875897f239e16ddf3d271",
-      "abstract": "We prove that the complex band-pass amplitude equation \\( \\partial_t A=(r-a\\Delta-b\\Delta^2)A-\\beta|A|^2A \\) is the negative Wirtinger gradient flow of the associated Swift--Hohenberg energy. We compute the first variation, establish an exact energy--dissipation identity, identify the normalization relative to the real $L^2$ gradient, and recover the preferred Fourier shell. The claim is made under explicit periodic boundary and regularity assumptions; it does not imply global well-posedness or convergence to a unique pattern.",
-      "original_abstract_tex": "We prove that the complex band-pass amplitude equation\n\\(\n\\partial_t A=(r-a\\Delta-b\\Delta^2)A-\\beta|A|^2A\n\\)\nis the negative Wirtinger gradient flow of the associated Swift--Hohenberg\nenergy.  We compute the first variation, establish an exact energy--dissipation\nidentity, identify the normalization relative to the real $L^2$ gradient,\nand recover the preferred Fourier shell.  The claim is made under explicit\nperiodic boundary and regularity assumptions; it does not imply global\nwell-posedness or convergence to a unique pattern.",
+      "abstract": "The Lyapunov structure of the Swift--Hohenberg equation is classical. We give a self-contained exposition of its complex-amplitude form $ \\partial_t A=(r-a\\Delta-b\\Delta^2)A-\\beta|A|^2A $ on a flat periodic torus, with explicit Sobolev regularity hypotheses. The negative-gradient-flow identity, energy dissipation, centered representation, continuum dispersion relation and energy lower bound are known identities, not claims of new mathematics. The contribution is an explicit treatment of real versus Wirtinger normalization, a precise account of torus Fourier-shell qualifications, and a reproducible Lean 4 formalization of the stated identities with declaration-level correspondence. We distinguish a conditional energy identity from global well-posedness and convergence, neither of which is asserted.",
+      "original_abstract_tex": "The Lyapunov structure of the Swift--Hohenberg equation is classical.\nWe give a self-contained exposition of its complex-amplitude form\n\\(\n\\partial_t A=(r-a\\Delta-b\\Delta^2)A-\\beta|A|^2A\n\\)\non a flat periodic torus, with explicit Sobolev regularity hypotheses.\nThe negative-gradient-flow identity, energy dissipation, centered\nrepresentation, continuum dispersion relation and energy lower bound\nare known identities, not claims of new mathematics. The contribution\nis an explicit treatment of real versus Wirtinger normalization,\na precise account of torus Fourier-shell qualifications, and a\nreproducible Lean 4 formalization of the stated identities with\ndeclaration-level correspondence. We distinguish a conditional\nenergy identity from global well-posedness and convergence, neither\nof which is asserted.",
       "models": [
         "Claude Opus 5.5",
         "OpenAI GPT-6.2 (PDF preparation and bibliographic editing)"
@@ -79,12 +81,13 @@
       "kind": "primary",
       "manuscript_date": "2026-10-26",
       "manuscript_date_basis": "Existing LaTeX date retained.",
-      "reference_count": 3,
+      "reference_count": 5,
       "bibliographic_revision": "2026-12-30"
     },
     {
       "id": "band-selective-green-kernel-bound",
-      "title": "E58: Sharp Bound for the Band-Selective Green Multiplier",
+      "title": "Formalizing Band-Selective Fourth-Order Resolvents and Green Functions in Lean 4",
+      "previous_title": "E58: Sharp Bound for the Band-Selective Green Multiplier",
       "category": "math.FA",
       "authors": "Richard J. Reyes",
       "orcid": "0009-0005-5975-8718",
@@ -94,8 +97,8 @@
       "source_sha": "f743deea70bc41e793ba8a7a29f9975af0862b6e",
       "pdf": "papers/band-selective-green-kernel-bound/main.pdf",
       "pdf_sha": "df1e4012944e2d5c5c195dade2577fd2c92fa727",
-      "abstract": "For the fourth-order band-selective operator $\\mathcal L=r+a(\\Delta+k_\\star^2)^2$ on $\\mathbb{R}^d$, with $r>0$, $a\\geq0$, and $k_\\star\\geq0$, we prove the pointwise Fourier-multiplier bound $0<G(k)\\leq 1/r$. For $a>0$, the bound is sharp exactly on the selected shell $|k|=k_\\star$. We further prove the exact $L^2$ resolvent norm, identify the discrete-spectrum qualification, and distinguish positivity of the Fourier multiplier from positivity of the physical-space Green function.",
-      "original_abstract_tex": "For the fourth-order band-selective operator\n$\\mathcal L=r+a(\\Delta+k_\\star^2)^2$ on $\\R^d$, with $r>0$, $a\\geq0$,\nand $k_\\star\\geq0$, we prove the pointwise Fourier-multiplier bound\n$0<G(k)\\leq 1/r$. For $a>0$, the bound is sharp exactly on the selected\nshell $|k|=k_\\star$. We further prove the exact $L^2$ resolvent norm,\nidentify the discrete-spectrum qualification, and distinguish positivity\nof the Fourier multiplier from positivity of the physical-space Green\nfunction.",
+      "abstract": "We report a Lean 4/Mathlib formalization of the classical resolvent and Green-function theory for the band-selective fourth-order operator $\\mathcal L=r+a(\\Delta+k_\\star^2)^2$ on $\\R^d$. For $r>0$, $a\\geq0$, and $k_\\star\\geq0$, the reciprocal symbol has sharp bound $0<G\\leq1/r$, and the continuum $L^2$ inverse has norm $1/r$. These are standard Fourier-multiplier facts, not new bounds. Our contribution is the reusable formal construction of bounded and partially defined Fourier multipliers, the connection between Schwartz-test-function equations and $L^2$ Fourier identities, the sharp norm and nonattainment proofs, a lattice maximum argument on a periodic box, and a distributional verification of the classical one-dimensional elastic-foundation Green kernel. We document the precise Lean declarations, normalization choices, and proof obligations, with links to the certified source and builds.",
+      "original_abstract_tex": "We report a Lean 4/Mathlib formalization of the classical resolvent\nand Green-function theory for the band-selective fourth-order operator\n$\\mathcal L=r+a(\\Delta+k_\\star^2)^2$ on $\\R^d$.\nFor $r>0$, $a\\geq0$, and $k_\\star\\geq0$, the reciprocal symbol\nhas sharp bound $0<G\\leq1/r$, and the continuum $L^2$ inverse\nhas norm $1/r$. These are standard Fourier-multiplier facts, not\nnew bounds. Our contribution is the reusable formal construction\nof bounded and partially defined Fourier multipliers, the connection\nbetween Schwartz-test-function equations and $L^2$ Fourier\nidentities, the sharp norm and nonattainment proofs, a lattice\nmaximum argument on a periodic box, and a distributional verification\nof the classical one-dimensional elastic-foundation Green kernel.\nWe document the precise Lean declarations, normalization choices,\nand proof obligations, with links to the certified source and builds.",
       "models": [
         "Claude Opus 5.5",
         "OpenAI GPT-6.2 (PDF preparation and bibliographic editing)"
@@ -118,12 +121,13 @@
       "kind": "primary",
       "manuscript_date": "2026-10-26",
       "manuscript_date_basis": "Existing LaTeX date retained.",
-      "reference_count": 3,
+      "reference_count": 4,
       "bibliographic_revision": "2026-12-30"
     },
     {
       "id": "E14-full-proof",
-      "title": "E14: The Band-Pass Lyapunov Functional Generates the E13 Flow: A Complete Variational and Energy-Dissipation Proof",
+      "title": "The Band-Pass Lyapunov Functional Generates the Band-Pass Amplitude Equation: A Complete Variational and Energy-Dissipation Proof",
+      "previous_title": "E14: The Band-Pass Lyapunov Functional Generates the E13 Flow: A Complete Variational and Energy-Dissipation Proof",
       "category": "math.AP",
       "authors": "Richard J. Reyes",
       "orcid": "0009-0005-5975-8718",
@@ -164,7 +168,8 @@
     },
     {
       "id": "e16-linear-spectral-concentration",
-      "title": "E16: Linear Spectral Concentration and Convergence of the Dominant Fourier Wavenumber",
+      "title": "Linear Spectral Concentration and Convergence of the Dominant Fourier Wavenumber",
+      "previous_title": "E16: Linear Spectral Concentration and Convergence of the Dominant Fourier Wavenumber",
       "category": "math.AP",
       "authors": "Richard J. Reyes",
       "orcid": "0009-0005-5975-8718",
@@ -203,7 +208,8 @@
     },
     {
       "id": "e59-dominant-annulus-projection",
-      "title": "E59: A Lean 4 Formalization of Sharp Fourier Projections on the Flat Torus",
+      "title": "A Lean 4 Formalization of Sharp Fourier Projections on the Flat Torus",
+      "previous_title": "E59: Idempotence and Orthogonality of the Dominant-Annulus Fourier Projection",
       "category": "math.FA",
       "authors": "Richard J. Reyes",
       "orcid": "0009-0005-5975-8718",
@@ -247,7 +253,8 @@
     },
     {
       "id": "e61-pattern-formation-threshold",
-      "title": "E61: Exact Pattern-Formation Threshold in the Continuum",
+      "title": "Exact Pattern-Formation Threshold in the Continuum",
+      "previous_title": "E61: Exact Pattern-Formation Threshold in the Continuum",
       "category": "math.AP",
       "authors": "Richard J. Reyes",
       "orcid": "0009-0005-5975-8718",
@@ -287,6 +294,7 @@
     {
       "id": "exact-positive-wavenumber-minimum",
       "title": "An Exact Positive-Wavenumber Minimum in a Higher-Derivative Dispersion Relation",
+      "previous_title": "An Exact Positive-Wavenumber Minimum in a Higher-Derivative Dispersion Relation",
       "category": "math-ph",
       "authors": "Richard J. Reyes",
       "orcid": "0009-0005-5975-8718",
@@ -316,6 +324,7 @@
     {
       "id": "finite-fourier-coordinate-subspace-noninvariance",
       "title": "Non-invariance of finite Fourier coordinate subspaces under cubic–quintic Schrödinger evolution",
+      "previous_title": "Non-invariance of finite Fourier coordinate subspaces under cubic–quintic Schrödinger evolution",
       "category": "math.AP",
       "authors": "Richard J. Reyes",
       "orcid": "0009-0005-5975-8718",
@@ -354,7 +363,8 @@
     },
     {
       "id": "high-regularity-bounded-curvature-e69",
-      "title": "E69: High-Regularity L∞ Bound for the Corrected Regularized Curvature Operator",
+      "title": "High-Regularity L∞ Bound for the Corrected Regularized Curvature Operator",
+      "previous_title": "E69: High-Regularity L∞ Bound for the Corrected Regularized Curvature Operator",
       "category": "math.AP",
       "authors": "Richard J. Reyes",
       "orcid": "0009-0005-5975-8718",
@@ -394,6 +404,7 @@
     {
       "id": "isolated-fourier-shell-no-l2-bound-state",
       "title": "An Isolated Fourier Shell Cannot Support a Nonzero L² Bound State",
+      "previous_title": "An Isolated Fourier Shell Cannot Support a Nonzero L² Bound State",
       "category": "math.FA",
       "authors": "Richard J. Reyes",
       "orcid": "0009-0005-5975-8718",
@@ -430,7 +441,8 @@
     },
     {
       "id": "localized-gradient-energy-e68",
-      "title": "E68: Localized Gradient-Energy Estimate: Counterexamples, Dimensional Classification, and Corrected Theorems",
+      "title": "Localized Gradient-Energy Estimate: Counterexamples, Dimensional Classification, and Corrected Theorems",
+      "previous_title": "E68: Localized Gradient-Energy Estimate: Counterexamples, Dimensional Classification, and Corrected Theorems",
       "category": "math.AP",
       "authors": "Richard J. Reyes",
       "orcid": "0009-0005-5975-8718",
@@ -468,7 +480,8 @@
     },
     {
       "id": "m6b-nonlinear-curvature-nonuniqueness",
-      "title": "M6B: Nonuniqueness of the Regularized Nonlinear Curvature Closure: Two Exact Counterexamples and Their Scope",
+      "title": "Nonuniqueness of the Regularized Nonlinear Curvature Closure: Two Exact Counterexamples and Their Scope",
+      "previous_title": "M6B: Nonuniqueness of the Regularized Nonlinear Curvature Closure: Two Exact Counterexamples and Their Scope",
       "category": "math.AP",
       "authors": "Richard J. Reyes",
       "orcid": "0009-0005-5975-8718",
@@ -499,6 +512,7 @@
     {
       "id": "negative-constrained-energy-cubic-quintic",
       "title": "Negative Constrained Energy at Every Positive Mass for a Fourth-Order Cubic–Quintic Hamiltonian on ℝ²",
+      "previous_title": "Negative Constrained Energy at Every Positive Mass for a Fourth-Order Cubic–Quintic Hamiltonian on ℝ²",
       "category": "math.AP",
       "authors": "Richard J. Reyes",
       "orcid": "0009-0005-5975-8718",
@@ -529,6 +543,7 @@
     {
       "id": "overview",
       "title": "Mathematical Manuscripts: Overview and Verification Guide",
+      "previous_title": "Mathematical Manuscripts: Overview and Verification Guide",
       "category": "math.HO",
       "authors": "Richard J. Reyes",
       "orcid": "0009-0005-5975-8718",
@@ -560,6 +575,7 @@
     {
       "id": "positive-curvature-whole-space-nonattainment",
       "title": "Whole-Space Nonattainment and Strict Spreading for a Positive Curvature Functional",
+      "previous_title": "Whole-Space Nonattainment and Strict Spreading for a Positive Curvature Functional",
       "category": "math.AP",
       "authors": "Richard J. Reyes",
       "orcid": "0009-0005-5975-8718",
@@ -598,7 +614,8 @@
     },
     {
       "id": "regularized-curvature-l2-bound",
-      "title": "E26: A Conditional L² Estimate for the Regularized Curvature Operator",
+      "title": "A Conditional L² Estimate for the Regularized Curvature Operator",
+      "previous_title": "E26: A Conditional L² Estimate for the Regularized Curvature Operator",
       "category": "math.AP",
       "authors": "Richard J. Reyes",
       "orcid": "0009-0005-5975-8718",
@@ -637,7 +654,8 @@
     },
     {
       "id": "regularized-curvature-operator",
-      "title": "M2 + E17: Positivity and Singular-Limit Consistency of the Regularized Curvature Operator",
+      "title": "Positivity and Singular-Limit Consistency of the Regularized Curvature Operator",
+      "previous_title": "M2 + E17: Positivity and Singular-Limit Consistency of the Regularized Curvature Operator",
       "category": "math.CA",
       "authors": "Richard J. Reyes",
       "orcid": "0009-0005-5975-8718",
@@ -676,7 +694,8 @@
     },
     {
       "id": "s004-complex-scalar-constraint-count",
-      "title": "A Complete Constraint Count for the Regular Higher-Derivative S004 Complex Scalar",
+      "title": "A Complete Constraint Count for a Regular Higher-Derivative Complex Scalar on a Fixed Flat Background",
+      "previous_title": "A Complete Constraint Count for the Regular Higher-Derivative S004 Complex Scalar",
       "category": "math-ph",
       "authors": "Richard J. Reyes",
       "orcid": "0009-0005-5975-8718",
@@ -705,6 +724,7 @@
     {
       "id": "scalar-gradient-lorentzian-no-go",
       "title": "A Rank and Signature Obstruction to Lorentzian Metric Emergence from Positive-Sign Scalar Gradients",
+      "previous_title": "A Rank and Signature Obstruction to Lorentzian Metric Emergence from Positive-Sign Scalar Gradients",
       "category": "math.DG",
       "authors": "Richard J. Reyes",
       "orcid": "0009-0005-5975-8718",
@@ -733,7 +753,8 @@
     },
     {
       "id": "sm-v18-local-identifiability-obstruction",
-      "title": "A Structural Local Identifiability Obstruction for the 31-Coefficient v18 Spectral Model",
+      "title": "A Structural Local Identifiability Obstruction for a 31-Coefficient Spectral Model",
+      "previous_title": "A Structural Local Identifiability Obstruction for the 31-Coefficient v18 Spectral Model",
       "category": "math.DS",
       "authors": "Richard J. Reyes",
       "orcid": "0009-0005-5975-8718",
@@ -762,7 +783,8 @@
     },
     {
       "id": "spectral-energy-concentration-e62",
-      "title": "E62: Bounds for the Spectral Energy Concentration Fraction",
+      "title": "Bounds for the Spectral Energy Concentration Fraction",
+      "previous_title": "E62: Bounds for the Spectral Energy Concentration Fraction",
       "category": "math.FA",
       "authors": "Richard J. Reyes",
       "orcid": "0009-0005-5975-8718",
@@ -804,6 +826,7 @@
     {
       "id": "spectral-rms-averaged-curvature",
       "title": "Spectral RMS Is Not Generally Equal to Averaged Curvature: An Exact Spectral–Phase Identity and a Closed-Curve Counterexample",
+      "previous_title": "Spectral RMS Is Not Generally Equal to Averaged Curvature: An Exact Spectral–Phase Identity and a Closed-Curve Counterexample",
       "category": "math.DG",
       "authors": "Richard J. Reyes",
       "orcid": "0009-0005-5975-8718",
@@ -833,6 +856,7 @@
     {
       "id": "strict-subadditivity-fourth-order-cubic-quintic",
       "title": "Strict Subadditivity for a Fourth-Order Cubic–Quintic Hamiltonian in Two Dimensions",
+      "previous_title": "Strict Subadditivity for a Fourth-Order Cubic–Quintic Hamiltonian in Two Dimensions",
       "category": "math.AP",
       "authors": "Richard J. Reyes",
       "orcid": "0009-0005-5975-8718",
@@ -861,6 +885,7 @@
     {
       "id": "swift-hohenberg-fourier-shell-damping",
       "title": "Fourier-Shell Symbol and Off-Shell Damping for the Swift–Hohenberg Operator",
+      "previous_title": "Fourier-Shell Symbol and Off-Shell Damping for the Swift–Hohenberg Operator",
       "category": "math.AP",
       "authors": "Richard J. Reyes",
       "orcid": "0009-0005-5975-8718",
@@ -902,6 +927,7 @@
     {
       "id": "uv-sobolev-ill-posedness-fourth-order-wave",
       "title": "Ultraviolet Sobolev Ill-Posedness for a Fourth-Order Wave Equation",
+      "previous_title": "Ultraviolet Sobolev Ill-Posedness for a Fourth-Order Wave Equation",
       "category": "math.AP",
       "authors": "Richard J. Reyes",
       "orcid": "0009-0005-5975-8718",
@@ -930,7 +956,8 @@
     },
     {
       "id": "wct-e18-exact-gradient-lyapunov",
-      "title": "E18: Exact Lyapunov Descent for the Regularized WCT Curvature Energy",
+      "title": "Exact Lyapunov Descent for the Regularized WCT Curvature Energy",
+      "previous_title": "E18: Exact Lyapunov Descent for the Regularized WCT Curvature Energy",
       "category": "math.AP",
       "authors": "Richard J. Reyes",
       "orcid": "0009-0005-5975-8718",
@@ -969,6 +996,7 @@
     {
       "id": "wct-elementary-mathematics",
       "title": "Elementary Mathematical Foundations of Wave Confinement Theory: Proof Compendium for the Corrected WCT Equation Registry",
+      "previous_title": "Elementary Mathematical Foundations of Wave Confinement Theory: Proof Compendium for the Corrected WCT Equation Registry",
       "category": "math.HO",
       "authors": "Richard J. Reyes",
       "orcid": "0009-0005-5975-8718",
@@ -999,6 +1027,7 @@
     {
       "id": "weighted-closed-loop-phase-locking",
       "title": "An Exact Minimum for Weighted Closed-Loop Phase Locking",
+      "previous_title": "An Exact Minimum for Weighted Closed-Loop Phase Locking",
       "category": "math.CA",
       "authors": "Richard J. Reyes",
       "orcid": "0009-0005-5975-8718",
@@ -1028,6 +1057,7 @@
     {
       "id": "whole-space-fourth-order-cubic-quintic-minimizers",
       "title": "Whole-Space Constrained Minimizers for a Two-Dimensional Fourth-Order Cubic–Quintic Hamiltonian",
+      "previous_title": "Whole-Space Constrained Minimizers for a Two-Dimensional Fourth-Order Cubic–Quintic Hamiltonian",
       "category": "math.AP",
       "authors": "Richard J. Reyes",
       "orcid": "0009-0005-5975-8718",

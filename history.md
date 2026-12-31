@@ -1,5 +1,12 @@
 # Version history
 
+## 2026-12-31 — Public titles and one PDF per manuscript
+
+- Removed internal identifiers from public manuscript titles, embedded PDF metadata and PDF filenames. Identifiers remain in theorem labels, manuscript bodies, Lean declarations and catalogue notes. Mathematical content is unchanged.
+- Merged the latest author revisions of the band-pass flow, band-selective Green function and Fourier projection manuscripts (PRs #133, #134 and #136).
+- `papers/` now holds sources and notes, `preprints/` holds one PDF for each manuscript with a verified aiXiv record, and all other PDFs are build artifacts. Removed 56 redundant tracked PDFs. The PDF workflow no longer commits or publishes.
+- Recorded the nine existing aiXiv publications and prepared [submission/](submission/README.md) for manual uploads.
+
 ## 2026-10-30 — Foundational WCT research framing
 
 - Clarified the purpose of mathematical formalization and adversarial testing as advancing the continuing foundational WCT program, without a compulsory engineering-only pivot.

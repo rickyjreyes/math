@@ -22,7 +22,7 @@ Results are organized by mathematical subject so exact claims can be assessed wi
 
 **Open research invitation:** [The Reyes Problem Repository](reyes-problem-repository/README.md) welcomes rigorous proofs, counterexamples, and criticism, with contributor attribution. Existing Lean and manuscript sources remain authoritative; the [verification contract](reyes-problem-repository/WORKFLOW.md) explains the correspondence and review requirements.
 
-**Explore:** [**300-question roadmap**](reyes-problem-repository/ROADMAP_300.md) · [Problem Repository](reyes-problem-repository/README.md) · [Manuscript catalogue](CONTENTS.md) · [Compiled PDFs](preprints/) · [Lean verification status](lean/formalization.yaml) · [Revision history](history.md)
+**Explore:** [**300-question roadmap**](reyes-problem-repository/ROADMAP_300.md) · [Problem Repository](reyes-problem-repository/README.md) · [Manuscript catalogue](CONTENTS.md) · [Published preprints](preprints/README.md) · [Submission-ready PDFs](submission/README.md) · [Lean verification status](lean/formalization.yaml) · [Revision history](history.md)
 
 ## Research purpose and interpretation
 
@@ -34,19 +34,19 @@ The objective is to **advance and critically test WCT's foundational physics res
 
 ## Selected mathematical results
 
-The table is a starting point, not an exhaustive list. Each link opens an individual compiled manuscript; the [catalogue](CONTENTS.md) links every manuscript to its PDF, LaTeX source, and notes.
+The table is a starting point, not an exhaustive list. Links open the PDF of a published preprint, or the notes and LaTeX source of a manuscript that is not yet published; the [catalogue](CONTENTS.md) covers every manuscript.
 
-| Area | Result and precise scope | Manuscript PDFs |
+| Area | Result and precise scope | Manuscripts |
 | :--- | :--- | :--- |
-| **Fourth-order variational PDE** | Strict binding, minimizer existence, and orbital stability for a focusing-cubic/defocusing-quintic Hamiltonian on ℝ², within an explicit sufficient mass range. | [Strict binding](preprints/strict-subadditivity-fourth-order-cubic-quintic/paper.pdf) · [Existence](preprints/whole-space-fourth-order-cubic-quintic-minimizers/paper.pdf) · [Stability](preprints/orbital-stability-fourth-order-cubic-quintic/paper.pdf) |
-| **Higher-derivative fields** | Constraint counting in a specified nonzero fixed-background complex-scalar sector; a separate linear homogeneous-sector ultraviolet Sobolev obstruction. | [Constraint analysis](preprints/s004-complex-scalar-constraint-count/paper.pdf) · [UV obstruction](preprints/uv-sobolev-ill-posedness-fourth-order-wave/paper.pdf) |
-| **Scalar-gradient geometry (F08)** | A real-part scalar-gradient Gram tensor has rank at most two and is positive semidefinite; by itself, it cannot produce a Lorentzian metric. | [Rank and signature proof](preprints/scalar-gradient-lorentzian-no-go/paper.pdf) |
-| **Spectral inverse problems (F09)** | Any 11 × 31 sensitivity matrix has nullity at least 20. This is a linearized local identifiability bound, not a global inverse theorem. | [Identifiability proof](preprints/sm-v18-local-identifiability-obstruction/paper.pdf) |
-| **Fourier-band selection (E16)** | Exact linear modal-power evolution and conditional spectral concentration near the preferred shell, with additional hypotheses for dominant-wavenumber convergence. | [Spectral concentration proof](preprints/e16-linear-spectral-concentration/paper.pdf) |
-| **Fourier projection formalization (E59)** | Documents the Lean implementation of classical sharp-mask projection identities on the physical flat torus, including arbitrary fixed masks. | [Sharp Fourier projections](preprints/e59-dominant-annulus-projection/paper.pdf) |
-| **Geometric phase locking (F07)** | Exact weighted closed-loop energy minimum at fixed winding and geometry, including its equality condition. | [Phase-locking proof](preprints/weighted-closed-loop-phase-locking/paper.pdf) |
-| **Whole-space Fourier spectra (F10)** | An L² function supported in Fourier space on a measure-zero isolated frequency shell must vanish. | [Fourier-shell proof](preprints/isolated-fourier-shell-no-l2-bound-state/paper.pdf) |
-| **Curvature energy and local estimates** | Whole-space nonattainment for a positive curvature energy; separate counterexamples and corrected hypotheses for localized-energy bounds. | [Nonattainment](preprints/positive-curvature-whole-space-nonattainment/paper.pdf) · [Localized estimates (E68)](preprints/localized-gradient-energy-e68/paper.pdf) |
+| **Fourth-order variational PDE** | Strict binding, minimizer existence, and orbital stability for a focusing-cubic/defocusing-quintic Hamiltonian on ℝ², within an explicit sufficient mass range. | [Strict binding](papers/strict-subadditivity-fourth-order-cubic-quintic/README.md) · [Existence](papers/whole-space-fourth-order-cubic-quintic-minimizers/README.md) · [Stability](preprints/orbital-stability-fourth-order-cubic-quintic.pdf) |
+| **Higher-derivative fields** | Constraint counting in a specified nonzero fixed-background complex-scalar sector; a separate linear homogeneous-sector ultraviolet Sobolev obstruction. | [Constraint analysis](papers/s004-complex-scalar-constraint-count/README.md) · [UV obstruction](papers/uv-sobolev-ill-posedness-fourth-order-wave/README.md) |
+| **Scalar-gradient geometry (F08)** | A real-part scalar-gradient Gram tensor has rank at most two and is positive semidefinite; by itself, it cannot produce a Lorentzian metric. | [Rank and signature proof](papers/scalar-gradient-lorentzian-no-go/README.md) |
+| **Spectral inverse problems (F09)** | Any 11 × 31 sensitivity matrix has nullity at least 20. This is a linearized local identifiability bound, not a global inverse theorem. | [Identifiability proof](papers/sm-v18-local-identifiability-obstruction/README.md) |
+| **Fourier-band selection (E16)** | Exact linear modal-power evolution and conditional spectral concentration near the preferred shell, with additional hypotheses for dominant-wavenumber convergence. | [Spectral concentration proof](preprints/linear-spectral-concentration.pdf) |
+| **Fourier projection formalization (E59)** | Documents the Lean implementation of classical sharp-mask projection identities on the physical flat torus, including arbitrary fixed masks. | [Sharp Fourier projections](preprints/dominant-annulus-projection.pdf) |
+| **Geometric phase locking (F07)** | Exact weighted closed-loop energy minimum at fixed winding and geometry, including its equality condition. | [Phase-locking proof](papers/weighted-closed-loop-phase-locking/README.md) |
+| **Whole-space Fourier spectra (F10)** | An L² function supported in Fourier space on a measure-zero isolated frequency shell must vanish. | [Fourier-shell proof](papers/isolated-fourier-shell-no-l2-bound-state/README.md) |
+| **Curvature energy and local estimates** | Whole-space nonattainment for a positive curvature energy; separate counterexamples and corrected hypotheses for localized-energy bounds. | [Nonattainment](papers/positive-curvature-whole-space-nonattainment/README.md) · [Localized estimates (E68)](papers/localized-gradient-energy-e68/README.md) |
 
 ### Illustrated F01 results
 
@@ -54,12 +54,12 @@ The four images below are **conceptual research illustrations**, not computed PD
 
 | Whole-space localization | Strict binding |
 | :---: | :---: |
-| [<img src="docs/figures/research-posts/wave-without-walls.png" alt="Conceptual depiction of a localized wave without cavity walls" width="400">](preprints/whole-space-fourth-order-cubic-quintic-minimizers/README.md) | [<img src="docs/figures/research-posts/strict-binding.png" alt="Conceptual comparison of one localized field and separated fields" width="400">](preprints/strict-subadditivity-fourth-order-cubic-quintic/README.md) |
+| [<img src="docs/figures/research-posts/wave-without-walls.png" alt="Conceptual depiction of a localized wave without cavity walls" width="400">](papers/whole-space-fourth-order-cubic-quintic-minimizers/README.md) | [<img src="docs/figures/research-posts/strict-binding.png" alt="Conceptual comparison of one localized field and separated fields" width="400">](papers/strict-subadditivity-fourth-order-cubic-quintic/README.md) |
 | [Existence and compactness](lean/MathProofs/WholeSpaceMinimizers.lean) | [Strict subadditivity](lean/MathProofs/StrictBinding.lean) |
 
 | Orbital stability | One model, three results |
 | :---: | :---: |
-| [<img src="docs/figures/research-posts/orbital-stability.png" alt="Conceptual illustration of set stability during evolution" width="400">](preprints/orbital-stability-fourth-order-cubic-quintic/README.md) | [<img src="docs/figures/research-posts/existence-binding-stability.png" alt="Illustrated guide to existence, strict binding, and orbital stability" width="400">](docs/figures/research-posts/README.md) |
+| [<img src="docs/figures/research-posts/orbital-stability.png" alt="Conceptual illustration of set stability during evolution" width="400">](papers/orbital-stability-fourth-order-cubic-quintic/README.md) | [<img src="docs/figures/research-posts/existence-binding-stability.png" alt="Illustrated guide to existence, strict binding, and orbital stability" width="400">](docs/figures/research-posts/README.md) |
 | [Full-set orbital stability](lean/MathProofs/OrbitalStability.lean) | [Proof correspondence and assumptions](docs/figures/research-posts/README.md) |
 
 **Interpretation:** Existence is not a claim about a specific plotted shape; binding compares constrained infima rather than plotted energy values; orbital stability is closeness to the entire minimizing set and does not imply attraction.
@@ -116,7 +116,7 @@ To reproduce the PDF compilation (with a compatible LaTeX installation) and the 
 git clone https://github.com/rickyjreyes/math.git
 cd math
 
-# Build manuscript PDFs and overview
+# Compile every manuscript into dist/submission-ready/
 bash scripts/build_pdfs.sh
 
 # Check Lean declarations
@@ -126,7 +126,7 @@ lake exe cache get
 lake build
 ```
 
-GitHub Actions also runs the [PDF compilation workflow](.github/workflows/pdfs.yml) and [Lean checking workflow](.github/workflows/lean.yml). The PDF workflow publishes compiled manuscripts under `preprints/` after a successful main-branch run.
+GitHub Actions also runs the [PDF compilation workflow](.github/workflows/pdfs.yml) and [Lean checking workflow](.github/workflows/lean.yml). The PDF workflow compiles and validates every manuscript and attaches the PDFs as a build artifact. It never publishes: `papers/` holds the sources and `preprints/` holds only manuscripts with a [verified aiXiv record](scripts/aixiv-batch/known-publications.json). See [the submission guide](submission/README.md).
 
 ## Scope and prior work
 

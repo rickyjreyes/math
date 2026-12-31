@@ -1,6 +1,6 @@
 # aiXiv.online submission preparation — Richard J. Reyes
 
-Inventory: 30 LaTeX documents (27 primary manuscripts, E14 companion, WCT elementary compendium, overview), all with corresponding committed PDFs at the pinned source revision in manifest.json. All proposed submission metadata names **Richard J. Reyes**, ORCID 0009-0005-5975-8718, Independent Researcher. No AI system is listed as a human author.
+Inventory: 30 LaTeX documents (27 primary manuscripts, E14 companion, WCT elementary compendium, overview), with sources pinned by Git revision and PDFs pinned by SHA-256 in manifest.json. **Nine are already on aiXiv** (see [known-publications.json](known-publications.json)); revise those records rather than submitting them again. The current worklist, with titles, checksums and required actions, is [submission/README.md](../../submission/README.md). All proposed submission metadata names **Richard J. Reyes**, ORCID 0009-0005-5975-8718, Independent Researcher. No AI system is listed as a human author.
 
 ## Setup (WSL / Linux)
 
@@ -10,6 +10,7 @@ Use your existing math clone, or clone it:
     git clone https://github.com/rickyjreyes/math.git ~/math
     cd ~/math
     git fetch origin
+    bash scripts/build_pdfs.sh
 
 After the branch is merged (using a merge commit to retain the pinned revision), run from the repository root:
 
@@ -22,7 +23,7 @@ Set MATH_REPO to the full path of your clone. From the directory containing subm
     node submit.mjs check
     node submit.mjs list
 
-The check reads the exact source and PDF from Git's pinned commit, verifies both Git blob hashes, and does not contact aiXiv.
+PDFs are no longer kept in Git for unpublished manuscripts. The check reads each source from Git's pinned commit, reads each PDF from `dist/submission-ready/`, verifies both hashes, and does not contact aiXiv. A PDF built with a different TeX release will not match its checksum: in that case download the `submission-ready-manuscripts` artifact from the [PDF workflow](https://github.com/rickyjreyes/math/actions/workflows/pdfs.yml) and set `MATH_PDF_DIR` to its `dist/submission-ready` folder. This is the usual route on Windows.
 
 ## Windows CMD (existing clone)
 
@@ -48,7 +49,7 @@ Approve the login in your browser. The batch tool reads the official CLI's store
     node submit.mjs review orbital-stability-fourth-order-cubic-quintic
     node submit.mjs publish orbital-stability-fourth-order-cubic-quintic
 
-The publish command requires interactive approval. It checks the account, source/PDF hashes, flags, and exact-title corpus matches; displays the metadata; asks for the AI-use label, model list, author clarification, category and license; sends a validation-only request only on typed approval; then requires an exact, paper-specific PUBLISH phrase. No sessions or traces are uploaded. The exact existing PDF and LaTeX source are both sent, without silently recompiling or swapping versions.
+The publish command requires interactive approval. It checks the account, source/PDF hashes, flags, and exact-title corpus matches; displays the metadata; asks for the AI-use label, model list, author clarification, category and license; sends a validation-only request only on typed approval; then requires an exact, paper-specific PUBLISH phrase. No sessions or traces are uploaded. The exact validated PDF and pinned LaTeX source are both sent, under identifier-free filenames, without silently recompiling or swapping versions. The duplicate search covers both the corrected and the previous title.
 
 To go through the unflagged primary papers:
 
@@ -68,7 +69,7 @@ After account confirmation, the quick workflow displays the exact proposed field
 
 After the successful dry run, inspect the resolved metadata and warnings, then type the exact PUBLISH phrase for that paper. The server may omit license from validation; a warning is printed and the posted record is checked after publication when accessible. If the server actually reports a different license or author before publication, the script stops. A missing license echo is not license verification. You can always decline the final publication.
 
-The script skips the two known existing publications even without local receipts (see known-publications.json), preserves all scientific holds, and stops after one successful publication. Wait ten minutes. Never delete receipts to retry. Check your existing papers with `npx --yes aixiv@0.5.0 papers` first. Read [AUDIT.md](AUDIT.md) for the full 30-document evidence and limitations. Original `batch` and `publish ID` remain available.
+The script skips the nine known existing publications even without local receipts (see known-publications.json), preserves all scientific holds, and stops after one successful publication. Wait ten minutes. Never delete receipts to retry. Check your existing papers with `npx --yes aixiv@0.5.0 papers` first. Read [AUDIT.md](AUDIT.md) for the full 30-document evidence and limitations. Original `batch` and `publish ID` remain available.
 
 ### Reuse established settings (one publication confirmation)
 
@@ -80,13 +81,13 @@ Or select a particular eligible manuscript:
 
 These explicit commands authorize validation-only upload of the pinned public source/PDF after account confirmation. They reuse the manuscript-specific category, AI attribution, author and preferred CC BY-NC-ND 4.0 license without the preliminary per-paper review or DRY RUN prompts. After successful validation, confirm permanent publication by typing the exact displayed `PUBLISH ID` phrase. Enter skips; quit stops. Full metadata remains available via `node submit.mjs review ID`. Confirm publication rights, prior grants and the factual accuracy of the recorded attribution; no model history is invented. Scientific holds, unverified AI declarations, known publications, duplicate matches and pending receipts are skipped, and the batch still stops after one successful publication. Wait at least ten minutes before the next run. No live submission occurs during the tests.
 
-## Authorship correction for 12 manuscripts
+## Authorship correction for 12 manuscripts (December 30, 2026)
 
 All 30 entries name Richard J. Reyes. The pinned source revision includes 12 author-field corrections (previously blank, absent or project labels), 12 recompiled PDFs and 11 updated preprint mirrors. No mathematical body was edited. All 55 pages of the regenerated PDFs rendered successfully; the first-page author was checked for each. Minor pre-existing typesetting warnings remain.
 
 The manifest pins the exact Git revision containing these corrections and the corresponding source/PDF blob hashes. Review any scientific scope flags before publication.
 
-All 30 manuscripts now have explicit dates and bibliographies. The five restored dates are supported by earliest GitHub source commits. Twenty previously bibliography-free manuscripts have background/provenance references; 21 affected PDFs carry a separate December 30, 2026 bibliographic revision date. The manifest records date basis and bibliography count. See AUDIT.md for per-document evidence. Previously published aiXiv records are unchanged, including E13; the script continues to skip them.
+All 30 manuscripts now have explicit dates and bibliographies. The five restored dates are supported by earliest GitHub source commits. Twenty previously bibliography-free manuscripts have background/provenance references; 21 affected PDFs carry a separate December 30, 2026 bibliographic revision date. The manifest records date basis and bibliography count. See AUDIT.md for per-document evidence. Published aiXiv records are never changed by this toolkit; the script skips them.
 
 ## Attribution and scientific scope
 
@@ -94,7 +95,7 @@ All 30 manuscripts now have explicit dates and bibliographies. The five restored
 
 The process summaries are drafts based on the manuscript, repository formalization registry and selected file histories; original private model sessions and decisive discovery chronology were not available. Amend the manifest before publishing to accurately describe the actual research process and AI contribution. No claim of independent peer review or fresh Lean kernel verification is made. The M6B README and registry disagree about formalization; resolve that before publishing. Later GC01 extensions must not be represented as covered by the original F01 theorem. Some elementary/review documents are held because they may not qualify as separate research contributions.
 
-The script uses the documented multipart API rather than the CLI publish command to preserve exact source+PDF bytes, enforce review and keep durable local receipts. The CLI help and open category endpoint were verified on December 30, 2026; no authenticated dry run or real submission was performed by the toolkit audit. Two successful author-initiated publications are documented separately. A publication creates a permanent public record, so review licensing and existing submissions first.
+The script uses the documented multipart API rather than the CLI publish command to preserve exact source+PDF bytes, enforce review and keep durable local receipts. The CLI help and open category endpoint were verified on December 30, 2026; no authenticated dry run or real submission was performed by the toolkit audit. The author's nine publications are recorded in known-publications.json. A publication creates a permanent public record, so review licensing and existing submissions first.
 
 Official resources:
 - https://aixiv.online/submit
