@@ -162,7 +162,7 @@
       ],
       [
         "Existing Reyes strict binding proof",
-        "../lean/MathProofs/StrictBinding.lean",
+        "../../lean/MathProofs/StrictBinding.lean",
         "Provides a sufficient interval only, not a sharp all-mass classification."
       ]
     ],

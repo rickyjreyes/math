@@ -525,7 +525,7 @@
       "flagship": false,
       "dossier": null,
       "claimed_kernel_verified_resolution": false,
-      "note": "Ambient exact v18 non-injectivity, all-point non-isolation and range verified by owner-reported exact-head Lean audit in merged PR #105. Historical rectangle classified analytically with verified supporting lemmas; assembled relative neighborhood theorem and hosted CI pending. See docs/GC26_CORRESPONDENCE_AUDIT_2026-11-24.md. Generic topology #112 and observation design #113 are separate extensions.",
+      "note": "Ambient exact v18 non-injectivity, all-point non-isolation and range verified by owner-reported exact-head Lean audit in merged PR #105. Historical rectangle completely classified by historical_complete_classification (merged PR #117); hosted Lean build and axiom audit passed on 2026-12-31. Independent correspondence review and an accepted completion record pending. See docs/GC26_CORRESPONDENCE_AUDIT_2026-11-24.md. Generic topology #112 and observation design #113 are separate extensions.",
       "file_path": "problems/06-inverse-observation-control/GC26.md",
       "research_area": "Inverse problems, observability and control",
       "source_class": "original_formal_statement",
