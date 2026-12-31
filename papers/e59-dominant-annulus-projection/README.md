@@ -2,7 +2,7 @@
 
 Repository identifier: E59.
 
-[PDF, local revision](../../preprints/dominant-annulus-projection.pdf) · [aiXiv 2612.13263](https://aixiv.online/abs/2612.13263) · [LaTeX source](main.tex) · [Manuscript catalogue](../../CONTENTS.md)
+[PDF](dominant-annulus-projection.pdf) · [aiXiv 2612.13263](https://aixiv.online/abs/2612.13263) · [LaTeX source](main.tex) · [Manuscript catalogue](../../CONTENTS.md)
 
 **Family:** F11 — Fourier-band dynamics and concentration.  
 **Source identifier:** E59 (Manuscript 1 — Self-Emergent Fourier Cymatics).
@@ -31,4 +31,4 @@ The canonical manuscript includes the exact definitions and theorem statements f
 
 A smooth tapered Fourier multiplier is generally **not** an idempotent projection. Re-selecting an adaptive "dominant band" between applications is a different operation. Idempotence does **not** establish invariance under an unprojected nonlinear PDE, nonzero bound states, localization, confinement, or orbital stability.
 
-**Verification:** Analytical proof, Lean-formalized in [TorusFourier](../../lean/MathProofs/TorusFourier.lean) (`ReyesMath.TorusL2.e59`; see the [certification report](../../docs/ANALYTIC_CERTIFICATION_2026-10-30.md) and [lean/formalization.yaml](../../lean/formalization.yaml)). The [PDF workflow](../../.github/workflows/pdfs.yml) recompiles the LaTeX source and attaches the PDF as a build artifact.
+**Verification:** Analytical proof, Lean-formalized in [TorusFourier](../../lean/MathProofs/TorusFourier.lean) (`ReyesMath.TorusL2.e59`; see the [certification report](../../docs/ANALYTIC_CERTIFICATION_2026-10-30.md) and [lean/formalization.yaml](../../lean/formalization.yaml)). The [PDF workflow](../../.github/workflows/pdfs.yml) recompiles the LaTeX source and checks that the tracked PDF is current.

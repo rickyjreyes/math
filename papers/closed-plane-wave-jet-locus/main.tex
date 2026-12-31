@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+symbols.map}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={Polynomial Characterization of the Closed Complex Plane-Wave Jet Locus},
+  pdfauthor={Richard J. Reyes}}
+\title{Polynomial Characterization of the Closed Complex Plane-Wave Jet Locus}
+\author{Richard J. Reyes\\{\small Independent Researcher}\\{\small ORCID: \href{https://orcid.org/0009-0005-5975-8718}{0009-0005-5975-8718}}}
+\date{December 30, 2026\\\small Verification record updated December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the Euclidean closure of the nonzero complex plane-wave second jets in a fixed finite number of spatial dimensions. A finite system of real polynomial equations describes the closure exactly. At a zero of the field, the gradient must vanish and the Hessian is a complex scalar times the square of a real vector. Every such nodal Hessian is attained as a limit along an explicit plane-wave path. Continuous scalar laws calibrated to vanish on nonzero plane-wave jets therefore vanish on this entire closed locus. We present a self-contained proof and identify its Lean 4 realization. The result concerns finite-dimensional jet data.
+\end{abstract}
+\noindent\textbf{Keywords:} complex jets, plane waves, rank-one matrices, polynomial constraints, Lean 4.\\
+\textbf{MSC 2020:} 15A03, 54A20, 68V15.
+
+\section{Introduction}
+Local differential expressions can be calibrated by testing them on plane waves. Calibration at nonzero amplitude does not immediately specify the allowed jets when the field itself is zero. Division by the field value is inadequate for identifying the limiting nodal stratum. Classical rank-one matrix identities (see \cite{horn}) and elementary continuity give a division-free characterization in this setting. This note presents the exact polynomial test, its nodal path, and the formalization in \cite{source}. No priority claim is made for the underlying linear algebra.
+
+\section{Finite-dimensional setting}
+Fix $d\in\mathbb N$, including $d=0$. Write
+\[
+\mathcal J_d=\mathbb C\times\mathbb C^d\times\mathbb C^{d\times d}.
+\]
+It has the ordinary finite product topology. Denote its elements by $(z,g,H)$, where $z$ is a value, $g$ a first-derivative vector and $H$ a second-derivative matrix. Define
+\[
+P(z,k)=(z,izk,-zkk^{\mathsf T}),\qquad
+\mathcal P_d=\{P(z,k):z\ne0,\ k\in\mathbb R^d\}.
+\]
+These are the jets at $x=0$ of $x\mapsto z e^{ik\cdot x}$. Consider the equations, with all indices ranging from $1$ to $d$:
+\begin{align}
+\operatorname{Re}(\overline z g_i)&=0, \label{eq:orth}\\
+zH_{ij}&=g_i g_j,\label{eq:hess}\\
+H_{ij}H_{kl}&=H_{il}H_{kj},\label{eq:minors}\\
+\operatorname{Im}(\overline{H_{ij}}H_{kl})&=0,\label{eq:align}\\
+H_{ij}&=H_{ji}.\label{eq:symm}
+\end{align}
+Let $\mathcal E_d$ be their common zero set. These are real polynomial conditions in real and imaginary coordinates, so $\mathcal E_d$ is closed.
+
+\begin{lemma}\label{lem:real}
+For $c,w\in\mathbb C$ with $c\ne0$, $\operatorname{Im}(\bar c w)=0$ if and only if $w=ct$ for some real $t$.
+\end{lemma}
+\begin{proof}
+The quotient $w/c=\bar c w/|c|^2$ is real exactly under the stated condition. Conversely, for $w=ct$ the product $\bar c w=|c|^2 t$ is real.
+\end{proof}
+\begin{lemma}\label{lem:nonzero}
+The subset of $\mathcal E_d$ with $z\ne0$ equals $\mathcal P_d$.
+\end{lemma}
+\begin{proof}
+Substitution of $P(z,k)$ verifies all five equations: $\bar z g_i=i|z|^2 k_i$, $g_i g_j=-z^2 k_i k_j$, and every Hessian entry is a real multiple of $-z$, with the minors zero and the Hessian symmetric. Conversely, \eqref{eq:orth} implies $\operatorname{Re}(g_i/z)=0$, so $g_i=iz k_i$ for real $k_i$. Dividing \eqref{eq:hess} by $z$ gives $H_{ij}=-zk_i k_j$. This is exactly $P(z,k)$.
+\end{proof}
+
+\section{Nodal factorization and closure}
+\begin{theorem}\label{thm:node}
+The points in $\mathcal E_d$ with $z=0$ are precisely the triples
+\[
+(0,0,cvv^{\mathsf T}),\qquad c\in\mathbb C\setminus\{0\},\ v\in\mathbb R^d.
+\]
+The zero matrix is included by taking $v=0$.
+\end{theorem}
+\begin{proof}
+By \eqref{eq:hess} at $i=j$, $g_i^2=0$ and thus $g_i=0$. If $H=0$, take $c=1$ and $v=0$. Otherwise there is a nonzero diagonal entry: if all $H_{ii}=0$, then \eqref{eq:minors} and \eqref{eq:symm} yield $H_{ij}^2=H_{ii}H_{jj}=0$ for every $i,j$, contrary to $H\ne0$. Pick $p$ with $c=H_{pp}\ne0$. By \eqref{eq:align} and Lemma~\ref{lem:real}, $H_{pj}=c v_j$ for real $v_j$. Then
+\[
+c H_{jk}=H_{pk}H_{jp}=c^2 v_k v_j
+\]
+by \eqref{eq:minors} and symmetry. Cancel $c$. Conversely, the stated triples obey all five equations directly; all entries are real multiples of a common scalar.
+\end{proof}
+
+\begin{theorem}\label{thm:closed}
+The topological closure of $\mathcal P_d$ in $\mathcal J_d$ equals $\mathcal E_d$.
+\end{theorem}
+\begin{proof}
+Closedness of $\mathcal E_d$ and Lemma~\ref{lem:nonzero} imply $\overline{\mathcal P_d}\subseteq\mathcal E_d$. For the reverse inclusion, nonzero values are already in $\mathcal P_d$. At a nodal triple use Theorem~\ref{thm:node} and the path
+\[
+J(t)=(-ct^2,-ictv,cvv^{\mathsf T}),\qquad t\in\mathbb R.
+\]
+For $t\ne0$, this equals $P(-ct^2,v/t)$ and has nonzero field value. The three components are polynomial in $t$, so $J(t)\to J(0)$ in the finite product topology. All nodal triples therefore belong to the closure. This covers $d=0$ as well.
+\end{proof}
+
+\begin{corollary}\label{cor:cal}
+Let $F:\mathcal J_d\to\mathbb R$ be continuous. If $F(P(z,k))=0$ for every $z\ne0$ and real $k$, then $F=0$ at every point of $\mathcal E_d$.
+\end{corollary}
+\begin{proof}
+The set $F^{-1}(\{0\})$ is closed, contains $\mathcal P_d$ and hence contains its closure. Apply Theorem~\ref{thm:closed}.
+\end{proof}
+
+\section{Examples and exclusions}
+For $d=2$, $c=1+i$ and $v=(1,2)$ the nodal Hessian
+$(1+i)\left(\begin{smallmatrix}1&2\\2&4\end{smallmatrix}\right)$
+belongs to the closure despite having nonzero entries. The identity matrix at $z=g=0$ does not, since its determinant is one. The complex symmetric rank-one matrix $\left(\begin{smallmatrix}1&i\\i&-1\end{smallmatrix}\right)$ also fails the test because $\operatorname{Im}(\bar H_{11}H_{12})=1$. Thus symmetry and complex rank alone are insufficient. These examples are analytic illustrations, not separate exported declarations.
+
+The path may have $|v/t|\to\infty$. It gives convergence of jets at a point, with no claim of convergence in a topology controlling derivatives on a spatial domain. Corollary~\ref{cor:cal} assumes continuity on the entire jet space. No gauge-factorization, differential equation, confinement or physical stability claim follows.
+
+
+\appendix
+\section{Formal statement correspondence and reproducibility}
+The source snapshot is \cite{source}. Lean and Mathlib versions are v4.23.0.
+The list below names the exported theorem declarations supporting the
+numbered statements. Supplementary observations and human-readable
+rearrangements are distinguished in the text. The formal result
+is the precise Lean statement with its premises.
+
+The maintained Lean workflow succeeded at an earlier revision with identical Lean source files, toolchain and Lean workflow files. Successful run: \url{https://github.com/rickyjreyes/math/actions/runs/52151780014}. Source: \url{https://github.com/rickyjreyes/math/tree/e280ef3aecaeafabf639f54bff6c322ff5422523}. A root-specific run on the manuscript branch then built this module and reported, for each of the nine declarations below, only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}: \url{https://github.com/rickyjreyes/math/actions/runs/52868289108}.
+
+\paragraph{Module} \url{MathProofs.GC08ClosedPlane}.
+\begin{itemize}
+\item \url{ReyesMath.GC08.aligned_real_multiple}: statement~\ref{lem:real}. Forward direction; converse direct algebra.
+\item \url{ReyesMath.GC08.complexPlane_equations}: statement~\ref{lem:nonzero}. Plane inclusion. Reverse direction is the private nonzero-plane lemma.
+\item \url{ReyesMath.GC08.nodal_factorization}: statement~\ref{thm:node}. Nodal factorization; converse by substitution.
+\item \url{ReyesMath.GC08.nodalPath_continuous}: statement~\ref{thm:closed}. Continuity of polynomial path.
+\item \url{ReyesMath.GC08.nodalPath_mem_plane}: statement~\ref{thm:closed}. Membership for nonzero parameter.
+\item \url{ReyesMath.GC08.nodal_mem_closure}: statement~\ref{thm:closed}. Nodal inclusion.
+\item \url{ReyesMath.GC08.closedEquations_isClosed}: statement~\ref{thm:closed}. Closedness of the test.
+\item \url{ReyesMath.GC08.closed_plane_iff_equations}: statement~\ref{thm:closed}. Exact equivalence.
+\item \url{ReyesMath.GC08.vanishes_on_closed_plane}: statement~\ref{cor:cal}. Continuous calibrated scalar law.
+\end{itemize}
+
+\paragraph{Verification commands.}
+From the repository root, using the pinned toolchain (the cache download
+requires network access):
+\begin{verbatim}
+cd lean
+lake update
+lake exe cache get
+lake build
+lake env lean \
+  ../papers/closed-plane-wave-jet-locus/verify.lean
+\end{verbatim}
+Inspect all reported transitive axiom sets. Standard permitted dependencies
+are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound};
+unresolved or extra axioms must be reported. The run covers the listed
+declarations only, not the analytic supplements identified in the text.
+
+\paragraph{Attribution and review.}
+The mathematical results originate in the cited repository and are attributed
+to Richard J. Reyes. OpenAI ChatGPT (GPT-6.2) assisted with the present
+manuscript exposition, source comparison and typesetting. Earlier research
+model provenance is not asserted without additional records. This draft is
+prepared for author review and has not undergone independent peer review.
+\begin{thebibliography}{1}
+
+\bibitem{horn}
+Roger~A. Horn and Charles~R. Johnson.
+\newblock {\em Matrix Analysis}.
+\newblock Cambridge University Press, 2 edition, 2013.
+\newblock \url{https://doi.org/10.1017/CBO9781139020411}.
+
+\bibitem{source}
+Richard~J. Reyes.
+\newblock math: Lean source repository.
+\newblock
+  \url{https://github.com/rickyjreyes/math/tree/e280ef3aecaeafabf639f54bff6c322ff5422523},
+  2026.
+\newblock Pinned source revision.
+
+\end{thebibliography}
+\end{document}

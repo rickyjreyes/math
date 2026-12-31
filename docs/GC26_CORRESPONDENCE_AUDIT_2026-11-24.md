@@ -1,5 +1,7 @@
 # GC26 correspondence and scoped resolution audit (2026-11-24)
 
+> **Update, December 31, 2026.** The dated audit below predates [PR 117](https://github.com/rickyjreyes/math/pull/117). The assembled classification of the historical rectangle is now the declaration `ReyesMath.V18Forward.historical_complete_classification` in [GC26HistoricalCompletion.lean](../lean/MathProofs/GC26HistoricalCompletion.lean). A [hosted Lean run](https://github.com/rickyjreyes/math/actions/runs/53032117283) built the whole project and reported only `propext`, `Classical.choice` and `Quot.sound` for it and for the ambient results. Statements below that this theorem or hosted CI is pending are historical. Independent correspondence review and an accepted completion record are still outstanding, so GC26 stays partially resolved.
+
 ## Decision
 
 The fixed exact-real 31-to-11 ambient model is **resolved negatively**: no parameter is locally identifiable, no fiber point is isolated, and global injectivity fails. The original GC26 wording in FORMAL_PROBLEMS.md leaves Theta and N unspecified, and calls the clipped model analytic; the actual map is continuous and piecewise analytic, not globally analytic across floors. No 31-coordinate optimizer box or arbitrary augmented observation family is supplied. Do not replace these unspecified hypotheses with invented ones.

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Compile every manuscript to dist/submission-ready/. This only compiles: it never changes a
-# tracked PDF or the published catalogue. See scripts/manuscripts.py for those steps.
+# tracked PDF. Run scripts/manuscripts.py sync to update those.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 export ROOT DIST="$ROOT/dist/submission-ready"

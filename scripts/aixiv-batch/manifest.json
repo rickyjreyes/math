@@ -1,6 +1,6 @@
 {
   "repo": "rickyjreyes/math",
-  "commit": "62ee5b1dcf7bf4abaea72819ba423099088154e1",
+  "commit": "30c05792eae90a061826c0783feab6b453d98df2",
   "username": "rickyjreyes",
   "papers": [
     {
@@ -42,6 +42,7 @@
       "manuscript_date_basis": "Existing LaTeX date retained.",
       "reference_count": 4,
       "public_name": "orbital-stability-fourth-order-cubic-quintic",
+      "pdf": "papers/orbital-stability-fourth-order-cubic-quintic/orbital-stability-fourth-order-cubic-quintic.pdf",
       "pdf_sha256": "c0ec1ac9baaff77f2f9c7d7dee94f86774fe11b1e42e32830dab3847c49a207e"
     },
     {
@@ -82,6 +83,7 @@
       "reference_count": 5,
       "bibliographic_revision": "2026-12-30",
       "public_name": "band-pass-amplitude-negative-gradient-flow",
+      "pdf": "papers/band-pass-amplitude-negative-gradient-flow/band-pass-amplitude-negative-gradient-flow.pdf",
       "pdf_sha256": "1ce941f18213003e9b604ff0b1d98af3b8b475cbdb6a06081f44f73881852468"
     },
     {
@@ -122,6 +124,7 @@
       "reference_count": 4,
       "bibliographic_revision": "2026-12-30",
       "public_name": "band-selective-green-kernel-bound",
+      "pdf": "papers/band-selective-green-kernel-bound/band-selective-green-kernel-bound.pdf",
       "pdf_sha256": "95702e2ce6f500b7c70e98396a0acd5da30a332fe3c4c704dcb85df0dd35e0ee"
     },
     {
@@ -164,7 +167,42 @@
       "reference_count": 3,
       "bibliographic_revision": "2026-12-30",
       "public_name": "band-pass-amplitude-negative-gradient-flow-full-proof",
+      "pdf": "papers/band-pass-amplitude-negative-gradient-flow/band-pass-amplitude-negative-gradient-flow-full-proof.pdf",
       "pdf_sha256": "e836445fa01b8df377dc9642b0c85e2f0a8c1ba79b0a0f1373bf39aa311b27db"
+    },
+    {
+      "id": "closed-plane-wave-jet-locus",
+      "title": "Polynomial Characterization of the Closed Complex Plane-Wave Jet Locus",
+      "previous_title": "Polynomial Characterization of the Closed Complex Plane-Wave Jet Locus",
+      "category": "math.RA",
+      "authors": "Richard J. Reyes",
+      "orcid": "0009-0005-5975-8718",
+      "affiliation": "Independent Researcher",
+      "source_author": "Richard J. Reyes; Independent Researcher; ORCID: 0009-0005-5975-8718",
+      "source": "papers/closed-plane-wave-jet-locus/main.tex",
+      "source_sha": "9c24d9d121bdf90f67dc6c3c44d04ab9bc8b750f",
+      "abstract": "We determine the Euclidean closure of the nonzero complex plane-wave second jets in a fixed finite number of spatial dimensions. A finite system of real polynomial equations describes the closure exactly. At a zero of the field, the gradient must vanish and the Hessian is a complex scalar times the square of a real vector. Every such nodal Hessian is attained as a limit along an explicit plane-wave path. Continuous scalar laws calibrated to vanish on nonzero plane-wave jets therefore vanish on this entire closed locus. We present a self-contained proof and identify its Lean 4 realization. The result concerns finite-dimensional jet data.",
+      "original_abstract_tex": "We determine the Euclidean closure of the nonzero complex plane-wave second jets in a fixed finite number of spatial dimensions. A finite system of real polynomial equations describes the closure exactly. At a zero of the field, the gradient must vanish and the Hessian is a complex scalar times the square of a real vector. Every such nodal Hessian is attained as a limit along an explicit plane-wave path. Continuous scalar laws calibrated to vanish on nonzero plane-wave jets therefore vanish on this entire closed locus. We present a self-contained proof and identify its Lean 4 realization. The result concerns finite-dimensional jet data.",
+      "models": [
+        "OpenAI GPT-6.2 (exposition, source comparison and typesetting)"
+      ],
+      "ai_contribution_proposed": null,
+      "ai_statement": "OpenAI ChatGPT (GPT-6.2) assisted with manuscript exposition, source comparison and typesetting. Earlier research model provenance is not established by the inspected records. Confirm original model(s) and roles before publication.",
+      "process_summary": "Research summary reconstructed from the manuscript, its declaration map and the public repository history, not from original private AI conversations. The author must review it and add the actual research instructions, decisive ideas and model contributions if known.\n\nVerification: Lean 4 / Mathlib v4.23.0, module MathProofs/GC08ClosedPlane.lean. A root-specific hosted run built the module and checked the 9 mapped declarations; each depends only on propext, Classical.choice and Quot.sound (https://github.com/rickyjreyes/math/actions/runs/52868289108). The declaration map is papers/closed-plane-wave-jet-locus/theorem-map.json. The worked examples are analytic illustrations. Not independently peer-reviewed.\n\nAI provenance: OpenAI ChatGPT (GPT-6.2) assisted with manuscript exposition, source comparison and typesetting. Earlier research model provenance is not established by the inspected records. Confirm original model(s) and roles before publication.",
+      "verification_notes": "Lean 4 / Mathlib v4.23.0, module MathProofs/GC08ClosedPlane.lean. A root-specific hosted run built the module and checked the 9 mapped declarations; each depends only on propext, Classical.choice and Quot.sound (https://github.com/rickyjreyes/math/actions/runs/52868289108). The declaration map is papers/closed-plane-wave-jet-locus/theorem-map.json. The worked examples are analytic illustrations. Not independently peer-reviewed.",
+      "hold_reasons": [
+        "Author review and confirmation of earlier research model provenance are pending, as the manuscript states.",
+        "Duplicate and prior-publication check in other repositories and archives (including Zenodo) is pending.",
+        "Classical linear algebra and continuity; the manuscript makes no priority claim. Confirm the research contribution and the proposed category (math.RA, for linear algebra)."
+      ],
+      "provenance_commits": [],
+      "kind": "primary",
+      "manuscript_date": "2026-12-30",
+      "manuscript_date_basis": "Existing LaTeX date retained; verification record updated December 31, 2026.",
+      "reference_count": 2,
+      "public_name": "closed-plane-wave-jet-locus",
+      "pdf": "papers/closed-plane-wave-jet-locus/closed-plane-wave-jet-locus.pdf",
+      "pdf_sha256": "bf5d00a71b9d712edaca6ad896bb12282d3582737f0cb44647565a264a061b92"
     },
     {
       "id": "e16-linear-spectral-concentration",
@@ -204,6 +242,7 @@
       "reference_count": 3,
       "bibliographic_revision": "2026-12-30",
       "public_name": "linear-spectral-concentration",
+      "pdf": "papers/e16-linear-spectral-concentration/linear-spectral-concentration.pdf",
       "pdf_sha256": "669941e2d5c9f37c1749aff0c12cae4544518af70c1660faa0333b9c55d48557"
     },
     {
@@ -249,6 +288,7 @@
       "revision_note": "papers/e59-dominant-annulus-projection/aixiv-version-note.md",
       "research_summary_file": "papers/e59-dominant-annulus-projection/research-summary.md",
       "public_name": "dominant-annulus-projection",
+      "pdf": "papers/e59-dominant-annulus-projection/dominant-annulus-projection.pdf",
       "pdf_sha256": "be8f48d6ed894e3f5df8abc6c122bdc69868772723793040a6d95ef961c7684c"
     },
     {
@@ -289,6 +329,7 @@
       "reference_count": 3,
       "bibliographic_revision": "2026-12-30",
       "public_name": "pattern-formation-threshold",
+      "pdf": "papers/e61-pattern-formation-threshold/pattern-formation-threshold.pdf",
       "pdf_sha256": "476e2ddc745606ed339c2642fa55cb36c44c14239b2e56abde45023c9e621ddd"
     },
     {
@@ -319,6 +360,7 @@
       "reference_count": 2,
       "bibliographic_revision": "2026-12-30",
       "public_name": "exact-positive-wavenumber-minimum",
+      "pdf": "papers/exact-positive-wavenumber-minimum/exact-positive-wavenumber-minimum.pdf",
       "pdf_sha256": "399d82593568dfcb3106367d2f77b2b7d3e063cddb6da5374e5c379251fb6076"
     },
     {
@@ -359,6 +401,7 @@
       "reference_count": 3,
       "bibliographic_revision": "2026-12-30",
       "public_name": "finite-fourier-coordinate-subspace-noninvariance",
+      "pdf": "papers/finite-fourier-coordinate-subspace-noninvariance/finite-fourier-coordinate-subspace-noninvariance.pdf",
       "pdf_sha256": "56d0bf0263d34f49340a2249e7597f05689ee40feb4c54033fecb84dbf5961ab"
     },
     {
@@ -399,6 +442,7 @@
       "reference_count": 3,
       "bibliographic_revision": "2026-12-30",
       "public_name": "high-regularity-bounded-curvature",
+      "pdf": "papers/high-regularity-bounded-curvature-e69/high-regularity-bounded-curvature.pdf",
       "pdf_sha256": "54294b42c8023bb9ea618ecad6174b18b72b58c7db7bce359adc3ec017620799"
     },
     {
@@ -437,6 +481,7 @@
       "reference_count": 2,
       "bibliographic_revision": "2026-12-30",
       "public_name": "isolated-fourier-shell-no-l2-bound-state",
+      "pdf": "papers/isolated-fourier-shell-no-l2-bound-state/isolated-fourier-shell-no-l2-bound-state.pdf",
       "pdf_sha256": "80a20b5dce09a16ff7b4ff3d0c7d4277faf659b1bda79a282eb026a24fa20d32"
     },
     {
@@ -476,6 +521,7 @@
       "manuscript_date_basis": "Existing LaTeX date retained.",
       "reference_count": 2,
       "public_name": "localized-gradient-energy",
+      "pdf": "papers/localized-gradient-energy-e68/localized-gradient-energy.pdf",
       "pdf_sha256": "f5e79ed0523f03b0c752b704b9fb982cca3c58d81bd3955254d6ad3b7574ce61"
     },
     {
@@ -496,17 +542,16 @@
       ],
       "ai_contribution_proposed": null,
       "ai_statement": "Original analytic research model(s) are not identified in the inspected file-specific history. Repository-wide AI attribution does not establish contribution to this specific paper. Confirm original model(s) and roles before publication. OpenAI GPT-6.2 assisted with PDF compilation and archive preparation; that is not proof discovery.",
-      "process_summary": "Research summary reconstructed from the public manuscript, repository registry and file-level Git history, not the original private AI conversations. The author must review it and add the actual research instructions, decisive ideas, model contributions and failed attempts if known. The mathematical aim and method are described in the manuscript's abstract: We examine the proposed nonlinear curvature operator \\[ \\mathcal{N}_{\\varepsilon}[\\psi] =-\\frac{(\\Delta\\psi)\\overline{\\psi}} {|\\psi|^2+\\varepsilon^2e^{-2\\alpha|\\psi|^2}}, \\qquad \\varepsilon>0,\\quad\\alpha\\in\\mathbb{R}. \\] Two distinct uniqueness statements fail. First, positivity, smoothness at nodes, invariance under constant phase rotations, and recovery of the unregularized curvature quotient do not characterize the closure uniquely: we construct an infinite family of different operators with all these properties. Second, on a bounded square with homogeneous Dirichlet data, we construct two smooth complex fields having the same prescribed positive mass and the same nonlinear curvature image, although they are not related by any constant phase. These are counterexamples to uniqueness of the closure and injectivity of the stationary curvature map, respectively. They do not imply nonuniqueness of solutions of the time-dependent curvature--wavefield initial-value problem.\n\nVerification: Repository registry reports formalization in Lean 4 / Mathlib v4.23.0. Modules: MathProofs/M6BCurvature.lean, MathProofs/M6BStationary.lean, MathProofs/M6BDirichletLaplacian.lean, MathProofs/M6BLimit.lean, MathProofs/M6BMass.lean, MathProofs/M6BSmooth.lean, MathProofs/M6BSquareMass.lean, MathProofs/M6BStationaryTheorem.lean, MathProofs/M6BForcing.lean, MathProofs/M6BJetSmooth.lean, MathProofs/M6BClosureTheorem.lean, MathProofs/M6BFubini.lean, MathProofs/M6BManuscript.lean, MathProofs/M6BPhaseNonEquivariance.lean, MathProofs/M6BClosureFieldWitness.lean, MathProofs/M6BDimensionalField.lean. Declarations (selected): ReyesMath.M6B.denominator_pos, ReyesMath.M6B.curvature_phase_invariant, ReyesMath.M6B.curvature_family_pairwise_distinct, ReyesMath.M6B.square_intensity_eq. Scope: All 16 M6B modules kernel-checked with pinned Lean 4.23.0 / Mathlib 4.23.0; Fubini product Lebesgue L2 mass on open square; all-dimension d>=1 five-axiom closure family and real Cartesian Laplacian phase covariance on C2 fields, quadratic smooth distinguishing witness; arbitrary positive mass smooth Dirichlet stationary noninjectivity with common smooth forcing; phase-invariance/non-equivariance distinction. Exact manuscript contains two theorems and two propositions, all mapped and checked. No time-dependent PDE evolution nonuniqueness is asserted.. This is a source/provenance inspection, not a fresh kernel build or independent peer review.\n\nAI provenance: Original analytic research model(s) are not identified in the inspected file-specific history. Repository-wide AI attribution does not establish contribution to this specific paper. Confirm original model(s) and roles before publication. OpenAI GPT-6.2 assisted with PDF compilation and archive preparation; that is not proof discovery.",
-      "verification_notes": "Repository registry reports formalization in Lean 4 / Mathlib v4.23.0. Modules: MathProofs/M6BCurvature.lean, MathProofs/M6BStationary.lean, MathProofs/M6BDirichletLaplacian.lean, MathProofs/M6BLimit.lean, MathProofs/M6BMass.lean, MathProofs/M6BSmooth.lean, MathProofs/M6BSquareMass.lean, MathProofs/M6BStationaryTheorem.lean, MathProofs/M6BForcing.lean, MathProofs/M6BJetSmooth.lean, MathProofs/M6BClosureTheorem.lean, MathProofs/M6BFubini.lean, MathProofs/M6BManuscript.lean, MathProofs/M6BPhaseNonEquivariance.lean, MathProofs/M6BClosureFieldWitness.lean, MathProofs/M6BDimensionalField.lean. Declarations (selected): ReyesMath.M6B.denominator_pos, ReyesMath.M6B.curvature_phase_invariant, ReyesMath.M6B.curvature_family_pairwise_distinct, ReyesMath.M6B.square_intensity_eq. Scope: All 16 M6B modules kernel-checked with pinned Lean 4.23.0 / Mathlib 4.23.0; Fubini product Lebesgue L2 mass on open square; all-dimension d>=1 five-axiom closure family and real Cartesian Laplacian phase covariance on C2 fields, quadratic smooth distinguishing witness; arbitrary positive mass smooth Dirichlet stationary noninjectivity with common smooth forcing; phase-invariance/non-equivariance distinction. Exact manuscript contains two theorems and two propositions, all mapped and checked. No time-dependent PDE evolution nonuniqueness is asserted.. This is a source/provenance inspection, not a fresh kernel build or independent peer review.",
-      "hold_reasons": [
-        "Preprint README says not Lean-formalized, whereas current registry reports kernel checks. Reconcile documentation before publishing."
-      ],
+      "process_summary": "Research summary reconstructed from the public manuscript, repository registry and file-level Git history, not the original private AI conversations. The author must review it and add the actual research instructions, decisive ideas, model contributions and failed attempts if known. The mathematical aim and method are described in the manuscript's abstract: We examine the proposed nonlinear curvature operator \\[ \\mathcal{N}_{\\varepsilon}[\\psi] =-\\frac{(\\Delta\\psi)\\overline{\\psi}} {|\\psi|^2+\\varepsilon^2e^{-2\\alpha|\\psi|^2}}, \\qquad \\varepsilon>0,\\quad\\alpha\\in\\mathbb{R}. \\] Two distinct uniqueness statements fail. First, positivity, smoothness at nodes, invariance under constant phase rotations, and recovery of the unregularized curvature quotient do not characterize the closure uniquely: we construct an infinite family of different operators with all these properties. Second, on a bounded square with homogeneous Dirichlet data, we construct two smooth complex fields having the same prescribed positive mass and the same nonlinear curvature image, although they are not related by any constant phase. These are counterexamples to uniqueness of the closure and injectivity of the stationary curvature map, respectively. They do not imply nonuniqueness of solutions of the time-dependent curvature--wavefield initial-value problem.\n\nVerification: Repository registry reports formalization in Lean 4 / Mathlib v4.23.0. Modules: MathProofs/M6BCurvature.lean, MathProofs/M6BStationary.lean, MathProofs/M6BDirichletLaplacian.lean, MathProofs/M6BLimit.lean, MathProofs/M6BMass.lean, MathProofs/M6BSmooth.lean, MathProofs/M6BSquareMass.lean, MathProofs/M6BStationaryTheorem.lean, MathProofs/M6BForcing.lean, MathProofs/M6BJetSmooth.lean, MathProofs/M6BClosureTheorem.lean, MathProofs/M6BFubini.lean, MathProofs/M6BManuscript.lean, MathProofs/M6BPhaseNonEquivariance.lean, MathProofs/M6BClosureFieldWitness.lean, MathProofs/M6BDimensionalField.lean. Declarations (selected): ReyesMath.M6B.denominator_pos, ReyesMath.M6B.curvature_phase_invariant, ReyesMath.M6B.curvature_family_pairwise_distinct, ReyesMath.M6B.square_intensity_eq. Scope: All 16 M6B modules kernel-checked with pinned Lean 4.23.0 / Mathlib 4.23.0; Fubini product Lebesgue L2 mass on open square; all-dimension d>=1 five-axiom closure family and real Cartesian Laplacian phase covariance on C2 fields, quadratic smooth distinguishing witness; arbitrary positive mass smooth Dirichlet stationary noninjectivity with common smooth forcing; phase-invariance/non-equivariance distinction. Exact manuscript contains two theorems and two propositions, all mapped and checked. No time-dependent PDE evolution nonuniqueness is asserted.. A hosted Lean build of all 16 modules and the whole project succeeded on December 31, 2026 (https://github.com/rickyjreyes/math/actions/runs/53032117313). One presentational difference: failure of phase equivariance is formalized at the explicit jet (1, 1), while the manuscript evaluates the field 1 + |x|^2. Not independently peer-reviewed.\n\nAI provenance: Original analytic research model(s) are not identified in the inspected file-specific history. Repository-wide AI attribution does not establish contribution to this specific paper. Confirm original model(s) and roles before publication. OpenAI GPT-6.2 assisted with PDF compilation and archive preparation; that is not proof discovery.",
+      "verification_notes": "Repository registry reports formalization in Lean 4 / Mathlib v4.23.0. Modules: MathProofs/M6BCurvature.lean, MathProofs/M6BStationary.lean, MathProofs/M6BDirichletLaplacian.lean, MathProofs/M6BLimit.lean, MathProofs/M6BMass.lean, MathProofs/M6BSmooth.lean, MathProofs/M6BSquareMass.lean, MathProofs/M6BStationaryTheorem.lean, MathProofs/M6BForcing.lean, MathProofs/M6BJetSmooth.lean, MathProofs/M6BClosureTheorem.lean, MathProofs/M6BFubini.lean, MathProofs/M6BManuscript.lean, MathProofs/M6BPhaseNonEquivariance.lean, MathProofs/M6BClosureFieldWitness.lean, MathProofs/M6BDimensionalField.lean. Declarations (selected): ReyesMath.M6B.denominator_pos, ReyesMath.M6B.curvature_phase_invariant, ReyesMath.M6B.curvature_family_pairwise_distinct, ReyesMath.M6B.square_intensity_eq. Scope: All 16 M6B modules kernel-checked with pinned Lean 4.23.0 / Mathlib 4.23.0; Fubini product Lebesgue L2 mass on open square; all-dimension d>=1 five-axiom closure family and real Cartesian Laplacian phase covariance on C2 fields, quadratic smooth distinguishing witness; arbitrary positive mass smooth Dirichlet stationary noninjectivity with common smooth forcing; phase-invariance/non-equivariance distinction. Exact manuscript contains two theorems and two propositions, all mapped and checked. No time-dependent PDE evolution nonuniqueness is asserted.. A hosted Lean build of all 16 modules and the whole project succeeded on December 31, 2026 (https://github.com/rickyjreyes/math/actions/runs/53032117313). One presentational difference: failure of phase equivariance is formalized at the explicit jet (1, 1), while the manuscript evaluates the field 1 + |x|^2. Not independently peer-reviewed.",
+      "hold_reasons": [],
       "provenance_commits": [],
       "kind": "primary",
       "manuscript_date": "2026-10-26",
       "manuscript_date_basis": "Existing LaTeX date retained.",
       "reference_count": 2,
       "public_name": "nonlinear-curvature-nonuniqueness",
+      "pdf": "papers/m6b-nonlinear-curvature-nonuniqueness/nonlinear-curvature-nonuniqueness.pdf",
       "pdf_sha256": "f899d1b24bb3b8dd33371cca4f4e82e23dba71bb20dfa0cbce4879bc3820c8e5"
     },
     {
@@ -538,6 +583,7 @@
       "manuscript_date_basis": "Existing LaTeX date retained.",
       "reference_count": 1,
       "public_name": "negative-constrained-energy-cubic-quintic",
+      "pdf": "papers/negative-constrained-energy-cubic-quintic/negative-constrained-energy-cubic-quintic.pdf",
       "pdf_sha256": "680f313039a5bf03f6d674302339a6816cb16b6c2231bf1a61cc498e9d165ec1"
     },
     {
@@ -570,6 +616,7 @@
       "reference_count": 2,
       "bibliographic_revision": "2026-12-30",
       "public_name": "overview",
+      "pdf": "overview.pdf",
       "pdf_sha256": "2b3cc4c2cbaaa45378db4e8be5c1081e5b0ae4f9e39ec3ff55464ff379df7175"
     },
     {
@@ -610,6 +657,7 @@
       "reference_count": 3,
       "bibliographic_revision": "2026-12-30",
       "public_name": "positive-curvature-whole-space-nonattainment",
+      "pdf": "papers/positive-curvature-whole-space-nonattainment/positive-curvature-whole-space-nonattainment.pdf",
       "pdf_sha256": "7948656e771b9bb22302742ad7b8dd9edc7503dd84106bb7fdade6da5f102d87"
     },
     {
@@ -650,6 +698,7 @@
       "reference_count": 2,
       "bibliographic_revision": "2026-12-30",
       "public_name": "regularized-curvature-l2-bound",
+      "pdf": "papers/regularized-curvature-l2-bound/regularized-curvature-l2-bound.pdf",
       "pdf_sha256": "2357986401d03aaf19d06e3b3704096ea55ef5f29eb5ddb5d65ef66abba0bb14"
     },
     {
@@ -690,6 +739,7 @@
       "reference_count": 3,
       "bibliographic_revision": "2026-12-30",
       "public_name": "regularized-curvature-operator",
+      "pdf": "papers/regularized-curvature-operator/regularized-curvature-operator.pdf",
       "pdf_sha256": "97143610bc57a345cdcc1b936cb0affd1dddb7b8cff9ea9503ad270d7649ed0f"
     },
     {
@@ -719,6 +769,7 @@
       "manuscript_date_basis": "Existing LaTeX date retained.",
       "reference_count": 2,
       "public_name": "complex-scalar-constraint-count",
+      "pdf": "papers/s004-complex-scalar-constraint-count/complex-scalar-constraint-count.pdf",
       "pdf_sha256": "9ceace539e50cb1b9861aeb941cfb9f12b1bef9698845ebf81624f2b67cb65e3"
     },
     {
@@ -749,7 +800,42 @@
       "reference_count": 3,
       "bibliographic_revision": "2026-12-30",
       "public_name": "scalar-gradient-lorentzian-no-go",
+      "pdf": "papers/scalar-gradient-lorentzian-no-go/scalar-gradient-lorentzian-no-go.pdf",
       "pdf_sha256": "7a8a42da16a22995ce6234158fb04d97b6de6e0bf6d829d11bd0d25b838f7045"
+    },
+    {
+      "id": "shifted-shell-sobolev-estimate",
+      "title": "A Uniform Two-Dimensional Shifted-Shell Fourier Estimate",
+      "previous_title": "A Uniform Two-Dimensional Shifted-Shell Fourier Estimate",
+      "category": "math.FA",
+      "authors": "Richard J. Reyes",
+      "orcid": "0009-0005-5975-8718",
+      "affiliation": "Independent Researcher",
+      "source_author": "Richard J. Reyes; Independent Researcher; ORCID: 0009-0005-5975-8718",
+      "source": "papers/shifted-shell-sobolev-estimate/main.tex",
+      "source_sha": "c634ec1f53fd6afd075adce0240154e32fd0245a",
+      "abstract": "For the shifted Laplacian \\(\\Delta+k^2\\) on \\(\\mathbb R^2\\) we derive a Fourier-weight estimate uniform in \\(k\\in\\mathbb R\\). With Fourier phase \\(e^{-2\\pi i x\\cdot\\xi}\\), the integral of the inverse weight \\([(4\\pi^2|\\xi|^2-k^2)^2+\\eta]^{-1}\\) is at most \\(1/(4\\sqrt\\eta)\\) for every \\(\\eta>0\\). Weighted Cauchy–Schwarz yields an explicit pointwise bound on Schwartz functions, and approximation supplies the corresponding almost-everywhere bound on the repository's \\(H^2\\) space. We explain these classical techniques in the particular shifted-shell normalization used in the Lean implementation. This is a quadratic estimate.",
+      "original_abstract_tex": "For the shifted Laplacian $\\Delta+k^2$ on $\\mathbb R^2$ we derive a Fourier-weight estimate uniform in $k\\in\\mathbb R$. With Fourier phase $e^{-2\\pi i x\\cdot\\xi}$, the integral of the inverse weight $[(4\\pi^2|\\xi|^2-k^2)^2+\\eta]^{-1}$ is at most $1/(4\\sqrt\\eta)$ for every $\\eta>0$. Weighted Cauchy--Schwarz yields an explicit pointwise bound on Schwartz functions, and approximation supplies the corresponding almost-everywhere bound on the repository's $H^2$ space. We explain these classical techniques in the particular shifted-shell normalization used in the Lean implementation. This is a quadratic estimate.",
+      "models": [
+        "OpenAI GPT-6.2 (exposition, source comparison and typesetting)"
+      ],
+      "ai_contribution_proposed": null,
+      "ai_statement": "OpenAI ChatGPT (GPT-6.2) assisted with manuscript exposition, source comparison and typesetting. Earlier research model provenance is not established by the inspected records. Confirm original model(s) and roles before publication.",
+      "process_summary": "Research summary reconstructed from the manuscript, its declaration map and the public repository history, not from original private AI conversations. The author must review it and add the actual research instructions, decisive ideas and model contributions if known.\n\nVerification: Lean 4 / Mathlib v4.23.0, module MathProofs/GC16ShellFourier.lean. A root-specific hosted run built the module and checked the 7 mapped declarations; each depends only on propext, Classical.choice and Quot.sound (https://github.com/rickyjreyes/math/actions/runs/52868289108). The declaration map is papers/shifted-shell-sobolev-estimate/theorem-map.json. The exact value of the inverse-weight integral, its sharpness in k, and the optimized corollary are analytic supplements, not Lean declarations. Not independently peer-reviewed.\n\nAI provenance: OpenAI ChatGPT (GPT-6.2) assisted with manuscript exposition, source comparison and typesetting. Earlier research model provenance is not established by the inspected records. Confirm original model(s) and roles before publication.",
+      "verification_notes": "Lean 4 / Mathlib v4.23.0, module MathProofs/GC16ShellFourier.lean. A root-specific hosted run built the module and checked the 7 mapped declarations; each depends only on propext, Classical.choice and Quot.sound (https://github.com/rickyjreyes/math/actions/runs/52868289108). The declaration map is papers/shifted-shell-sobolev-estimate/theorem-map.json. The exact value of the inverse-weight integral, its sharpness in k, and the optimized corollary are analytic supplements, not Lean declarations. Not independently peer-reviewed.",
+      "hold_reasons": [
+        "Author review and confirmation of earlier research model provenance are pending, as the manuscript states.",
+        "Duplicate and prior-publication check in other repositories and archives (including Zenodo) is pending.",
+        "Classical Fourier and Cauchy-Schwarz techniques in a specific normalization. Confirm the research contribution and the proposed category (math.FA)."
+      ],
+      "provenance_commits": [],
+      "kind": "primary",
+      "manuscript_date": "2026-12-30",
+      "manuscript_date_basis": "Existing LaTeX date retained; verification record updated December 31, 2026.",
+      "reference_count": 2,
+      "public_name": "shifted-shell-sobolev-estimate",
+      "pdf": "papers/shifted-shell-sobolev-estimate/shifted-shell-sobolev-estimate.pdf",
+      "pdf_sha256": "e23f3c25cc813feab7a85b366b1a0685d86b5eefb1a79107e8f37870844dc413"
     },
     {
       "id": "sm-v18-local-identifiability-obstruction",
@@ -779,6 +865,7 @@
       "reference_count": 4,
       "bibliographic_revision": "2026-12-30",
       "public_name": "sm-local-identifiability-obstruction",
+      "pdf": "papers/sm-v18-local-identifiability-obstruction/sm-local-identifiability-obstruction.pdf",
       "pdf_sha256": "5bb1916e0b99bf29826a13084c579e35764fb49f8ecc1d6e06984cf38f1ee645"
     },
     {
@@ -791,7 +878,7 @@
       "affiliation": "Independent Researcher",
       "source_author": "Richard J. Reyes\\\\\\small Manuscript 1 --- Self-Emergent Fourier Cymatics",
       "source": "papers/spectral-energy-concentration-e62/main.tex",
-      "source_sha": "d8563b726c741c4ebbf40060b3dec261e23b226c",
+      "source_sha": "b72087d01f4c7d2748ae1399859d16760e853e32",
       "abstract": "For a nonzero square-integrable field, the fraction of Fourier energy contained in a selected set of modes lies between zero and one. We prove the bound and its equality cases for discrete Fourier series, give an independent proof using orthogonal spectral projection, and establish the continuous-spectrum analogue. The assertion is kinematic: it does not imply dynamical concentration, mode selection, or monotonicity in time.",
       "original_abstract_tex": "For a nonzero square-integrable field, the fraction of Fourier energy contained in a selected set of modes lies between zero and one. We prove the bound and its equality cases for discrete Fourier series, give an independent proof using orthogonal spectral projection, and establish the continuous-spectrum analogue. The assertion is kinematic: it does not imply dynamical concentration, mode selection, or monotonicity in time.",
       "models": [
@@ -821,7 +908,8 @@
       "reference_count": 2,
       "bibliographic_revision": "2026-12-30",
       "public_name": "spectral-energy-concentration",
-      "pdf_sha256": "66ea8f538bf642c0200fb68c8b2cc8e2b3a705955f74bff66b60f1089cfcda1d"
+      "pdf": "papers/spectral-energy-concentration-e62/spectral-energy-concentration.pdf",
+      "pdf_sha256": "76c828c9acdb1d3fc1c194381b5823471a6dfc95120b2744da7a45b36aa790d5"
     },
     {
       "id": "spectral-rms-averaged-curvature",
@@ -851,6 +939,7 @@
       "reference_count": 3,
       "bibliographic_revision": "2026-12-30",
       "public_name": "spectral-rms-averaged-curvature",
+      "pdf": "papers/spectral-rms-averaged-curvature/spectral-rms-averaged-curvature.pdf",
       "pdf_sha256": "0c14452efb19243b3c5e5a68e56d5c4d4376c6abbacc704b032a004d4898f833"
     },
     {
@@ -880,6 +969,7 @@
       "manuscript_date_basis": "Existing LaTeX date retained.",
       "reference_count": 2,
       "public_name": "strict-subadditivity-fourth-order-cubic-quintic",
+      "pdf": "papers/strict-subadditivity-fourth-order-cubic-quintic/strict-subadditivity-fourth-order-cubic-quintic.pdf",
       "pdf_sha256": "0a3438dfc7a85fae7ecdb3fd42205d907ec0faf2a4e5d47612ba5ff0e50d9b76"
     },
     {
@@ -922,6 +1012,7 @@
       "reference_count": 3,
       "bibliographic_revision": "2026-12-30",
       "public_name": "swift-hohenberg-fourier-shell-damping",
+      "pdf": "papers/swift-hohenberg-fourier-shell-damping/swift-hohenberg-fourier-shell-damping.pdf",
       "pdf_sha256": "04c7d435da87dc4a95c14822a1f7163c07c07a779ec50cc52e18eba2c273a1a5"
     },
     {
@@ -952,6 +1043,7 @@
       "reference_count": 4,
       "bibliographic_revision": "2026-12-30",
       "public_name": "uv-sobolev-ill-posedness-fourth-order-wave",
+      "pdf": "papers/uv-sobolev-ill-posedness-fourth-order-wave/uv-sobolev-ill-posedness-fourth-order-wave.pdf",
       "pdf_sha256": "a33b85f371b246b09d8d7ed116004974a853fa7e35738d06efbddefed791fa5e"
     },
     {
@@ -991,6 +1083,7 @@
       "manuscript_date_basis": "Existing LaTeX date retained.",
       "reference_count": 2,
       "public_name": "wct-exact-gradient-lyapunov",
+      "pdf": "papers/wct-e18-exact-gradient-lyapunov/wct-exact-gradient-lyapunov.pdf",
       "pdf_sha256": "ef5c9344ed3056316ca65994279b7a0ae6548be0486b61d9270c55c024500079"
     },
     {
@@ -1022,6 +1115,7 @@
       "manuscript_date_basis": "Existing LaTeX date retained.",
       "reference_count": 11,
       "public_name": "wct-elementary-mathematics",
+      "pdf": "compendium/wct-elementary-mathematics/paper.pdf",
       "pdf_sha256": "5d9e2cecef22f3d7a37f3e456a5149e7de06878acda686851b9e8454c760828c"
     },
     {
@@ -1052,6 +1146,7 @@
       "reference_count": 3,
       "bibliographic_revision": "2026-12-30",
       "public_name": "weighted-closed-loop-phase-locking",
+      "pdf": "papers/weighted-closed-loop-phase-locking/weighted-closed-loop-phase-locking.pdf",
       "pdf_sha256": "11d492501ed022d3a1bb1e2e88d1ad0ac5e19e4788aa4c0b796476e81f31cec8"
     },
     {
@@ -1091,6 +1186,7 @@
       "manuscript_date_basis": "Existing LaTeX date retained.",
       "reference_count": 3,
       "public_name": "whole-space-fourth-order-cubic-quintic-minimizers",
+      "pdf": "papers/whole-space-fourth-order-cubic-quintic-minimizers/whole-space-fourth-order-cubic-quintic-minimizers.pdf",
       "pdf_sha256": "775105c25124a2194cef36e8b31f61e806e10613cbbce098f064cd9bf465c418"
     }
   ]

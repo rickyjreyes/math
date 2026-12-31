@@ -1,0 +1,42 @@
+name: Manuscript formal roots
+on:
+  pull_request:
+    paths:
+      - 'papers/*/main.tex'
+      - 'papers/*/verify.lean'
+      - 'papers/*/theorem-map.json'
+      - 'lean/MathProofs/GC08ClosedPlane.lean'
+      - 'lean/MathProofs/GC16ShellFourier.lean'
+      - 'lean/MathProofs/M6B*.lean'
+      - 'docs/manuscript-coverage/**'
+      - 'scripts/lean_nonregression.py'
+      - '.github/workflows/manuscript-verification.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  roots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the non-regression audit reads the base revision
+      - name: Check theorem maps against manuscripts and Lean sources
+        run: python3 docs/manuscript-coverage/check_manuscript_roots.py maps
+      - name: Compare Lean statements and proofs with the base revision
+        if: github.event_name == 'pull_request'
+        continue-on-error: true # reported for review; intended proof changes are not an error
+        run: python3 scripts/lean_nonregression.py "${{ github.event.pull_request.base.sha }}"
+      - name: Install pinned Lean
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build formal roots
+        working-directory: lean
+        run: |
+          lake update
+          lake exe cache get
+          lake build $(python3 ../docs/manuscript-coverage/check_manuscript_roots.py modules)
+      - name: Check transitive axioms
+        run: python3 docs/manuscript-coverage/check_manuscript_roots.py lean

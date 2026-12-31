@@ -1,0 +1,83 @@
+[
+  {
+    "module": "MathProofs.GC08ClosedPlane",
+    "name": "ReyesMath.GC08.aligned_real_multiple",
+    "label": "lem:real",
+    "scope": "Forward direction; converse direct algebra.",
+    "file": "lean/MathProofs/GC08ClosedPlane.lean",
+    "manuscript": "papers/closed-plane-wave-jet-locus/main.tex",
+    "source_commit": "e280ef3aecaeafabf639f54bff6c322ff5422523"
+  },
+  {
+    "module": "MathProofs.GC08ClosedPlane",
+    "name": "ReyesMath.GC08.complexPlane_equations",
+    "label": "lem:nonzero",
+    "scope": "Plane inclusion. Reverse direction is the private nonzero-plane lemma.",
+    "file": "lean/MathProofs/GC08ClosedPlane.lean",
+    "manuscript": "papers/closed-plane-wave-jet-locus/main.tex",
+    "source_commit": "e280ef3aecaeafabf639f54bff6c322ff5422523"
+  },
+  {
+    "module": "MathProofs.GC08ClosedPlane",
+    "name": "ReyesMath.GC08.nodal_factorization",
+    "label": "thm:node",
+    "scope": "Nodal factorization; converse by substitution.",
+    "file": "lean/MathProofs/GC08ClosedPlane.lean",
+    "manuscript": "papers/closed-plane-wave-jet-locus/main.tex",
+    "source_commit": "e280ef3aecaeafabf639f54bff6c322ff5422523"
+  },
+  {
+    "module": "MathProofs.GC08ClosedPlane",
+    "name": "ReyesMath.GC08.nodalPath_continuous",
+    "label": "thm:closed",
+    "scope": "Continuity of polynomial path.",
+    "file": "lean/MathProofs/GC08ClosedPlane.lean",
+    "manuscript": "papers/closed-plane-wave-jet-locus/main.tex",
+    "source_commit": "e280ef3aecaeafabf639f54bff6c322ff5422523"
+  },
+  {
+    "module": "MathProofs.GC08ClosedPlane",
+    "name": "ReyesMath.GC08.nodalPath_mem_plane",
+    "label": "thm:closed",
+    "scope": "Membership for nonzero parameter.",
+    "file": "lean/MathProofs/GC08ClosedPlane.lean",
+    "manuscript": "papers/closed-plane-wave-jet-locus/main.tex",
+    "source_commit": "e280ef3aecaeafabf639f54bff6c322ff5422523"
+  },
+  {
+    "module": "MathProofs.GC08ClosedPlane",
+    "name": "ReyesMath.GC08.nodal_mem_closure",
+    "label": "thm:closed",
+    "scope": "Nodal inclusion.",
+    "file": "lean/MathProofs/GC08ClosedPlane.lean",
+    "manuscript": "papers/closed-plane-wave-jet-locus/main.tex",
+    "source_commit": "e280ef3aecaeafabf639f54bff6c322ff5422523"
+  },
+  {
+    "module": "MathProofs.GC08ClosedPlane",
+    "name": "ReyesMath.GC08.closedEquations_isClosed",
+    "label": "thm:closed",
+    "scope": "Closedness of the test.",
+    "file": "lean/MathProofs/GC08ClosedPlane.lean",
+    "manuscript": "papers/closed-plane-wave-jet-locus/main.tex",
+    "source_commit": "e280ef3aecaeafabf639f54bff6c322ff5422523"
+  },
+  {
+    "module": "MathProofs.GC08ClosedPlane",
+    "name": "ReyesMath.GC08.closed_plane_iff_equations",
+    "label": "thm:closed",
+    "scope": "Exact equivalence.",
+    "file": "lean/MathProofs/GC08ClosedPlane.lean",
+    "manuscript": "papers/closed-plane-wave-jet-locus/main.tex",
+    "source_commit": "e280ef3aecaeafabf639f54bff6c322ff5422523"
+  },
+  {
+    "module": "MathProofs.GC08ClosedPlane",
+    "name": "ReyesMath.GC08.vanishes_on_closed_plane",
+    "label": "cor:cal",
+    "scope": "Continuous calibrated scalar law.",
+    "file": "lean/MathProofs/GC08ClosedPlane.lean",
+    "manuscript": "papers/closed-plane-wave-jet-locus/main.tex",
+    "source_commit": "e280ef3aecaeafabf639f54bff6c322ff5422523"
+  }
+]

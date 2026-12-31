@@ -2,7 +2,7 @@
 
 Repository identifier: E16.
 
-[PDF, local revision](../../preprints/linear-spectral-concentration.pdf) · [aiXiv 2612.13258](https://aixiv.online/abs/2612.13258) · [LaTeX source](main.tex) · [Manuscript catalogue](../../CONTENTS.md)
+[PDF](linear-spectral-concentration.pdf) · [aiXiv 2612.13258](https://aixiv.online/abs/2612.13258) · [LaTeX source](main.tex) · [Manuscript catalogue](../../CONTENTS.md)
 
 Family: F11. Manuscript 1 — Self-Emergent Fourier Cymatics. October 26, 2026.
 
@@ -12,4 +12,4 @@ Family: F11. Manuscript 1 — Self-Emergent Fourier Cymatics. October 26, 2026.
 
 **Verification:** Lean-formalized in full ([SpectralConcentration](../../lean/MathProofs/SpectralConcentration.lean), [E16TorusRemark](../../lean/MathProofs/E16TorusRemark.lean); see the [certification report](../../docs/ANALYTIC_CERTIFICATION_2026-10-30.md) and [lean/formalization.yaml](../../lean/formalization.yaml)).
 
-[Build workflow](../../.github/workflows/pdfs.yml) compiles `main.tex` and attaches the PDF as a build artifact.
+[Build workflow](../../.github/workflows/pdfs.yml) compiles `main.tex` and checks that the tracked PDF is current.

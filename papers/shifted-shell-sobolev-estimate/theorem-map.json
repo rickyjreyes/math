@@ -1,0 +1,65 @@
+[
+  {
+    "module": "MathProofs.GC16ShellFourier",
+    "name": "ReyesMath.Sobolev.integrable_inv_shell",
+    "label": "thm:inverse",
+    "scope": "Integrability.",
+    "file": "lean/MathProofs/GC16ShellFourier.lean",
+    "manuscript": "papers/shifted-shell-sobolev-estimate/main.tex",
+    "source_commit": "e280ef3aecaeafabf639f54bff6c322ff5422523"
+  },
+  {
+    "module": "MathProofs.GC16ShellFourier",
+    "name": "ReyesMath.Sobolev.integral_halfline_shell_le",
+    "label": "lem:half",
+    "scope": "Half-line integral bound.",
+    "file": "lean/MathProofs/GC16ShellFourier.lean",
+    "manuscript": "papers/shifted-shell-sobolev-estimate/main.tex",
+    "source_commit": "e280ef3aecaeafabf639f54bff6c322ff5422523"
+  },
+  {
+    "module": "MathProofs.GC16ShellFourier",
+    "name": "ReyesMath.Sobolev.integral_inv_shell_le",
+    "label": "thm:inverse",
+    "scope": "Two-dimensional uniform constant.",
+    "file": "lean/MathProofs/GC16ShellFourier.lean",
+    "manuscript": "papers/shifted-shell-sobolev-estimate/main.tex",
+    "source_commit": "e280ef3aecaeafabf639f54bff6c322ff5422523"
+  },
+  {
+    "module": "MathProofs.GC16ShellFourier",
+    "name": "ReyesMath.Sobolev.integrable_weight_shell",
+    "label": "thm:schwartz",
+    "scope": "Weighted integrability.",
+    "file": "lean/MathProofs/GC16ShellFourier.lean",
+    "manuscript": "papers/shifted-shell-sobolev-estimate/main.tex",
+    "source_commit": "e280ef3aecaeafabf639f54bff6c322ff5422523"
+  },
+  {
+    "module": "MathProofs.GC16ShellFourier",
+    "name": "ReyesMath.Sobolev.integral_weight_shell",
+    "label": "thm:schwartz",
+    "scope": "Exact Plancherel identity.",
+    "file": "lean/MathProofs/GC16ShellFourier.lean",
+    "manuscript": "papers/shifted-shell-sobolev-estimate/main.tex",
+    "source_commit": "e280ef3aecaeafabf639f54bff6c322ff5422523"
+  },
+  {
+    "module": "MathProofs.GC16ShellFourier",
+    "name": "ReyesMath.Sobolev.sup_bound_shell_schwartz",
+    "label": "thm:schwartz",
+    "scope": "Schwartz estimate.",
+    "file": "lean/MathProofs/GC16ShellFourier.lean",
+    "manuscript": "papers/shifted-shell-sobolev-estimate/main.tex",
+    "source_commit": "e280ef3aecaeafabf639f54bff6c322ff5422523"
+  },
+  {
+    "module": "MathProofs.GC16ShellFourier",
+    "name": "ReyesMath.Sobolev.H2.ae_sup_bound_shell",
+    "label": "thm:h2",
+    "scope": "Graph closure, a.e. estimate.",
+    "file": "lean/MathProofs/GC16ShellFourier.lean",
+    "manuscript": "papers/shifted-shell-sobolev-estimate/main.tex",
+    "source_commit": "e280ef3aecaeafabf639f54bff6c322ff5422523"
+  }
+]

@@ -1,0 +1,171 @@
+\documentclass[11pt]{article}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+symbols.map}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={A Uniform Two-Dimensional Shifted-Shell Fourier Estimate},
+  pdfauthor={Richard J. Reyes}}
+\title{A Uniform Two-Dimensional Shifted-Shell Fourier Estimate}
+\author{Richard J. Reyes\\{\small Independent Researcher}\\{\small ORCID: \href{https://orcid.org/0009-0005-5975-8718}{0009-0005-5975-8718}}}
+\date{December 30, 2026\\\small Verification record updated December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the shifted Laplacian $\Delta+k^2$ on $\mathbb R^2$ we derive a Fourier-weight estimate uniform in $k\in\mathbb R$. With Fourier phase $e^{-2\pi i x\cdot\xi}$, the integral of the inverse weight $[(4\pi^2|\xi|^2-k^2)^2+\eta]^{-1}$ is at most $1/(4\sqrt\eta)$ for every $\eta>0$. Weighted Cauchy--Schwarz yields an explicit pointwise bound on Schwartz functions, and approximation supplies the corresponding almost-everywhere bound on the repository's $H^2$ space. We explain these classical techniques in the particular shifted-shell normalization used in the Lean implementation. This is a quadratic estimate.
+\end{abstract}
+\noindent\textbf{Keywords:} Fourier inversion, shifted Laplacian, Sobolev estimate, spectral shell, Lean 4.\\
+\textbf{MSC 2020:} 42B35, 46E35, 68V15.
+
+\section{Setup}
+The fourth-order quadratic form associated with $|\Delta u+k^2u|^2$ is small on frequencies near $|\xi|=|k|/(2\pi)$. To control the pointwise size of $u$, a positive mass weight is useful even when the shifted quadratic form has a spectral zero. We use standard Fourier inversion, Plancherel and density \cite{stein} to derive an explicit constant in the convention of \cite{source}. Put
+\[
+q(\xi)=4\pi^2|\xi|^2,\quad
+w(\xi)=(q(\xi)-k^2)^2+\eta,\quad \eta>0,
+\]
+\[
+M(u)=\|u\|_2^2,\qquad T_k(u)=\|(\Delta+k^2)u\|_2^2.
+\]
+All norms are over the whole plane with ordinary Lebesgue measure. The Fourier transform is $\hat u(\xi)=\int_{\mathbb R^2}u(x)e^{-2\pi i x\cdot\xi}\,dx$, extended unitarily to $L^2$. In this convention the symbol of $\Delta$ is $-q$.
+
+\section{Inverse weight}
+\begin{lemma}\label{lem:half}
+If $c,\eta>0$ and $k\in\mathbb R$, then
+\[
+\int_0^\infty\frac{ds}{(cs-k^2)^2+\eta}
+\le\frac{\pi}{c\sqrt\eta}.
+\]
+\end{lemma}
+\begin{proof}
+Substitute $y=(cs-k^2)/\sqrt\eta$, giving
+\[
+\frac{1}{c\sqrt\eta}\int_{-k^2/\sqrt\eta}^{\infty}
+\frac{dy}{1+y^2}\le \frac{1}{c\sqrt\eta}\int_{\mathbb R}\frac{dy}{1+y^2}.
+\]
+The antiderivative $\arctan y$ evaluates the last integral to $\pi$. This substitution also proves integrability on the real line.
+\end{proof}
+
+\begin{theorem}\label{thm:inverse}
+The reciprocal $w^{-1}$ is integrable, with
+\[
+I(k,\eta):=\int_{\mathbb R^2}w(\xi)^{-1}\,d\xi
+\le \frac{1}{4\sqrt\eta}.
+\]
+\end{theorem}
+\begin{proof}
+Polar coordinates for the nonnegative measurable integrand, followed by $s=r^2$, yield
+\[
+I(k,\eta)=2\pi\int_0^\infty
+\frac{r\,dr}{(4\pi^2r^2-k^2)^2+\eta}
+=\pi\int_0^\infty\frac{ds}{(4\pi^2s-k^2)^2+\eta}.
+\]
+Apply Lemma~\ref{lem:half} with $c=4\pi^2$. Finiteness proves integrability.
+\end{proof}
+The same substitution gives the exact expression
+\begin{equation}\label{eq:exact}
+I(k,\eta)=\frac{\pi/2+\arctan(k^2/\sqrt\eta)}{4\pi\sqrt\eta}.
+\end{equation}
+In particular $I(0,\eta)=1/(8\sqrt\eta)$, while the upper bound is approached as $|k|\to\infty$ at fixed $\eta$. The constant for the inverse-weight integral is thus optimal uniformly in $k$. Equation~\eqref{eq:exact} and this observation are analytic supplements; the cited Lean roots certify integrability and the inequality.
+
+\section{Schwartz estimate}
+\begin{theorem}\label{thm:schwartz}
+If $u\in\mathcal S(\mathbb R^2;\mathbb C)$ then for every $x\in\mathbb R^2$
+\[
+|u(x)|^2\le\frac{T_k(u)+\eta M(u)}{4\sqrt\eta}.
+\]
+\end{theorem}
+\begin{proof}
+Schwartz Fourier inversion gives $|u(x)|\le\int|\hat u(\xi)|\,d\xi$. Apply Cauchy--Schwarz to $w^{-1/2}$ and $w^{1/2}|\hat u|$, square integrable by Theorem~\ref{thm:inverse} and Schwartz decay:
+\[
+|u(x)|^2\le I(k,\eta)\int w|\hat u|^2.
+\]
+Integration by parts gives $\widehat{\Delta u}=-q\hat u$. Plancherel identifies the weighted integral with $T_k(u)+\eta M(u)$. Substituting the bound for $I$ completes the proof.
+\end{proof}
+
+\section{Passage to the Sobolev class}
+Use $H^2$ in its graph-norm realization as the closure of the triples $(u,\nabla u,\Delta u)$ for Schwartz $u$, inside the relevant product of $L^2$ spaces. Each element has an $L^2$ value and an $L^2$ Laplacian component. This is the realization used by \texttt{MathProofs.SobolevH2} in the source. The estimate only needs convergence of the value and Laplacian components.
+
+\begin{theorem}\label{thm:h2}
+For $u$ in that $H^2$ space,
+\[
+|u(x)|^2\le \frac{T_k(u)+\eta M(u)}{4\sqrt\eta}
+\quad\text{for a.e. } x.
+\]
+\end{theorem}
+\begin{proof}
+Choose Schwartz $u_j$ converging to $u$ in graph norm. Then $u_j\to u$ and $\Delta u_j\to\Delta u$ in $L^2$. Thus $\Delta u_j+k^2u_j\to\Delta u+k^2u$ in $L^2$ and both squared norms on the right of Theorem~\ref{thm:schwartz} converge. An almost-everywhere convergent subsequence exists: select $j_\ell$ with $\|u_{j_\ell}-u\|_2^2\le 2^{-3\ell}$, apply Chebyshev at threshold $2^{-\ell}$ and use summability of the resulting exceptional measures. Outside a null set, pass to the limit in the pointwise inequality.
+\end{proof}
+
+\section{Implication and limits}
+For each fixed $\eta>0$, the inequality controls the essential supremum. Where $M,T_k>0$, optimizing the displayed upper bound over $\eta$ gives $\eta=T_k/M$ and hence $\|u\|_\infty^2\le\frac12\sqrt{MT_k}$. This optimization is an analytic corollary, without a separate Lean root assigned here. The estimate uses the two-dimensional volume element and does not assert the same constant in other dimensions. Strict subadditivity, compactness and uniqueness for a nonlinear energy require additional arguments.
+
+
+\appendix
+\section{Formal statement correspondence and reproducibility}
+The source snapshot is \cite{source}. Lean and Mathlib versions are v4.23.0.
+The list below names the exported theorem declarations supporting the
+numbered statements. Supplementary observations and human-readable
+rearrangements are distinguished in the text. The formal result
+is the precise Lean statement with its premises.
+
+The maintained Lean workflow succeeded at an earlier revision with identical Lean source files, toolchain and Lean workflow files. Successful run: \url{https://github.com/rickyjreyes/math/actions/runs/52151780014}. Source: \url{https://github.com/rickyjreyes/math/tree/e280ef3aecaeafabf639f54bff6c322ff5422523}. A root-specific run on the manuscript branch then built this module and reported, for each of the seven declarations below, only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}: \url{https://github.com/rickyjreyes/math/actions/runs/52868289108}.
+
+\paragraph{Module} \url{MathProofs.GC16ShellFourier}.
+\begin{itemize}
+\item \url{ReyesMath.Sobolev.integrable_inv_shell}: statement~\ref{thm:inverse}. Integrability.
+\item \url{ReyesMath.Sobolev.integral_halfline_shell_le}: statement~\ref{lem:half}. Half-line integral bound.
+\item \url{ReyesMath.Sobolev.integral_inv_shell_le}: statement~\ref{thm:inverse}. Two-dimensional uniform constant.
+\item \url{ReyesMath.Sobolev.integrable_weight_shell}: statement~\ref{thm:schwartz}. Weighted integrability.
+\item \url{ReyesMath.Sobolev.integral_weight_shell}: statement~\ref{thm:schwartz}. Exact Plancherel identity.
+\item \url{ReyesMath.Sobolev.sup_bound_shell_schwartz}: statement~\ref{thm:schwartz}. Schwartz estimate.
+\item \url{ReyesMath.Sobolev.H2.ae_sup_bound_shell}: statement~\ref{thm:h2}. Graph closure, a.e. estimate.
+\end{itemize}
+
+\paragraph{Verification commands.}
+From the repository root, using the pinned toolchain (the cache download
+requires network access):
+\begin{verbatim}
+cd lean
+lake update
+lake exe cache get
+lake build
+lake env lean \
+  ../papers/shifted-shell-sobolev-estimate/verify.lean
+\end{verbatim}
+Inspect all reported transitive axiom sets. Standard permitted dependencies
+are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound};
+unresolved or extra axioms must be reported. The run covers the listed
+declarations only, not the analytic supplements identified in the text.
+
+\paragraph{Attribution and review.}
+The mathematical results originate in the cited repository and are attributed
+to Richard J. Reyes. OpenAI ChatGPT (GPT-6.2) assisted with the present
+manuscript exposition, source comparison and typesetting. Earlier research
+model provenance is not asserted without additional records. This draft is
+prepared for author review and has not undergone independent peer review.
+\begin{thebibliography}{1}
+
+\bibitem{source}
+Richard~J. Reyes.
+\newblock math: Lean source repository.
+\newblock
+  \url{https://github.com/rickyjreyes/math/tree/e280ef3aecaeafabf639f54bff6c322ff5422523},
+  2026.
+\newblock Pinned source revision.
+
+\bibitem{stein}
+Elias~M. Stein and Rami Shakarchi.
+\newblock {\em Fourier Analysis: An Introduction}.
+\newblock Princeton University Press, 2003.
+\newblock
+  \url{https://press.princeton.edu/books/hardcover/9780691113845/fourier-analysis}.
+
+\end{thebibliography}
+\end{document}

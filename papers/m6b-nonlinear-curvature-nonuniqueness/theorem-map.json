@@ -1,0 +1,66 @@
+[
+  {
+    "module": "MathProofs.M6BCurvature",
+    "name": "ReyesMath.M6B.denominator_pos",
+    "label": "prop:basic",
+    "scope": "Strict positivity of the regularized denominator.",
+    "file": "lean/MathProofs/M6BCurvature.lean",
+    "manuscript": "papers/m6b-nonlinear-curvature-nonuniqueness/main.tex",
+    "source_commit": "faca51bfd8b4d3d8f29f022028ee3841f603d47a"
+  },
+  {
+    "module": "MathProofs.M6BDimensionalField",
+    "name": "ReyesMath.M6B.fieldCurvatureD_at_node",
+    "label": "prop:basic",
+    "scope": "The curvature vanishes at field nodes in every dimension.",
+    "file": "lean/MathProofs/M6BDimensionalField.lean",
+    "manuscript": "papers/m6b-nonlinear-curvature-nonuniqueness/main.tex",
+    "source_commit": "faca51bfd8b4d3d8f29f022028ee3841f603d47a"
+  },
+  {
+    "module": "MathProofs.M6BDimensionalField",
+    "name": "ReyesMath.M6B.fieldCurvatureD_downarrow_zero",
+    "label": "prop:basic",
+    "scope": "Unregularized limit at a nonzero field value.",
+    "file": "lean/MathProofs/M6BDimensionalField.lean",
+    "manuscript": "papers/m6b-nonlinear-curvature-nonuniqueness/main.tex",
+    "source_commit": "faca51bfd8b4d3d8f29f022028ee3841f603d47a"
+  },
+  {
+    "module": "MathProofs.M6BDimensionalField",
+    "name": "ReyesMath.M6B.fieldCurvatureD_phase_invariant_on_open",
+    "label": "prop:basic",
+    "scope": "Constant-phase invariance for fields that are C2 on an open domain. Also the first identity of the last proposition.",
+    "file": "lean/MathProofs/M6BDimensionalField.lean",
+    "manuscript": "papers/m6b-nonlinear-curvature-nonuniqueness/main.tex",
+    "source_commit": "faca51bfd8b4d3d8f29f022028ee3841f603d47a"
+  },
+  {
+    "module": "MathProofs.M6BDimensionalField",
+    "name": "ReyesMath.M6B.manuscript_closure_nonuniqueness_all_dimensions",
+    "label": "thm:closure",
+    "scope": "All five listed properties for every nonnegative parameter, an infinite family, and pairwise distinctness on a smooth field in every dimension d >= 1.",
+    "file": "lean/MathProofs/M6BDimensionalField.lean",
+    "manuscript": "papers/m6b-nonlinear-curvature-nonuniqueness/main.tex",
+    "source_commit": "faca51bfd8b4d3d8f29f022028ee3841f603d47a"
+  },
+  {
+    "module": "MathProofs.M6BManuscript",
+    "name": "ReyesMath.M6B.manuscript_stationary_noninjectivity",
+    "label": "thm:stationary",
+    "scope": "Every epsilon > 0, real alpha and mass m > 0: common smooth real source, planar Lebesgue mass on the open square, zero boundary values, and no constant phase relating the fields on the square. The Laplacian is the sum of iterated one-variable derivatives of globally smooth fields.",
+    "file": "lean/MathProofs/M6BManuscript.lean",
+    "manuscript": "papers/m6b-nonlinear-curvature-nonuniqueness/main.tex",
+    "source_commit": "faca51bfd8b4d3d8f29f022028ee3841f603d47a"
+  },
+  {
+    "module": "MathProofs.M6BPhaseNonEquivariance",
+    "name": "ReyesMath.M6B.phase_invariant_not_equivariant",
+    "label": null,
+    "scope": "Failure of equivariance at the explicit jet (1, 1) with phase -1. The manuscript instead evaluates the field 1 + |x|^2; that field-level evaluation is not a separate declaration.",
+    "file": "lean/MathProofs/M6BPhaseNonEquivariance.lean",
+    "manuscript": "papers/m6b-nonlinear-curvature-nonuniqueness/main.tex",
+    "source_commit": "faca51bfd8b4d3d8f29f022028ee3841f603d47a",
+    "heading": "Phase invariance is not phase equivariance"
+  }
+]

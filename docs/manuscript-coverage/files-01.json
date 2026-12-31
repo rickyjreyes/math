@@ -1,0 +1,973 @@
+[
+  {
+    "file": "lean/AnalyticCertificationAudit.lean",
+    "blob_sha": "33abdf5cd0d6bcda0b9d43e93f87379b65c18904",
+    "imports": [
+      "MathProofs.E62Certification",
+      "MathProofs.E58Certification",
+      "MathProofs.E58GreenFunction",
+      "MathProofs.E17Certification",
+      "MathProofs.E26QuotientDomain",
+      "MathProofs.E57Certification",
+      "MathProofs.BandPassFlow"
+    ],
+    "lexical_declarations": 0,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/E18CertificationAudit.lean",
+    "blob_sha": "480e0be4b082f6fa75f01122e46b1dccb2d80c0c",
+    "imports": [
+      "MathProofs.E18Certification"
+    ],
+    "lexical_declarations": 0,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/E68CertificationAudit.lean",
+    "blob_sha": "ea9f6000353725dfbdb123f704f7293e8b4c4835",
+    "imports": [
+      "MathProofs.E68Certification"
+    ],
+    "lexical_declarations": 0,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/E69CertificationAudit.lean",
+    "blob_sha": "2d774da3d8aa6cc1ee56d9453d294e5b9b5081e8",
+    "imports": [
+      "MathProofs.E69Certification"
+    ],
+    "lexical_declarations": 0,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/F09Audit.lean",
+    "blob_sha": "e3a7e9c2e97b15aa616edb8172693215767d7ce3",
+    "imports": [
+      "MathProofs.GC26HistoricalCompletion"
+    ],
+    "lexical_declarations": 0,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/GC01IndividualOrbitAudit.lean",
+    "blob_sha": "47951fd1106008ec2d3d4ca5da90808be15e110a",
+    "imports": [
+      "MathProofs.GC01IndividualOrbit"
+    ],
+    "lexical_declarations": 0,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/GC01SpectralAudit.lean",
+    "blob_sha": "9c32bce390679fe5bbba1eff7c15d7004bf1a9bb",
+    "imports": [
+      "MathProofs.GC01SpectralReduction"
+    ],
+    "lexical_declarations": 0,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/GC01VortexAudit.lean",
+    "blob_sha": "7f79ad2dd2da55fbb41bb40bd7eec7dec7431c37",
+    "imports": [
+      "MathProofs.GC01VortexEstimates"
+    ],
+    "lexical_declarations": 0,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/GC06GC16GC01ContinuationAudit.lean",
+    "blob_sha": "f74470cdd049d01fbc5cc1fc14e956403c0d90b1",
+    "imports": [
+      "MathProofs.GC16BulkBinding",
+      "MathProofs.GC01ExpandedOrbits",
+      "MathProofs.GC16InterfaceBinding",
+      "MathProofs.GC06SpectralMerging"
+    ],
+    "lexical_declarations": 0,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/GC06ShellAudit.lean",
+    "blob_sha": "5ca1184fbf9427f011a7fa4eb1da778b0bf6ddb0",
+    "imports": [
+      "MathProofs.GC06VirialBinding"
+    ],
+    "lexical_declarations": 0,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/GC08Audit.lean",
+    "blob_sha": "87e02b1d99d7c3354abecef953ba40df682dbff6",
+    "imports": [
+      "MathProofs.GC08Cartesian",
+      "MathProofs.GC08Gauge",
+      "MathProofs.GC08Field",
+      "MathProofs.GC08PlaneLocus",
+      "MathProofs.GC08ClosedPlane",
+      "MathProofs.GC08Spatial",
+      "MathProofs.GC08Hadamard"
+    ],
+    "lexical_declarations": 0,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs.lean",
+    "blob_sha": "ea14a743407e8b67cd8f410fedc3258fb17dc118",
+    "imports": [
+      "MathProofs.Elementary",
+      "MathProofs.Structural",
+      "MathProofs.PhaseLocking",
+      "MathProofs.FourierSupport",
+      "MathProofs.PhaseMinimizer",
+      "MathProofs.StructuralExtensions",
+      "MathProofs.ModelAlgebra",
+      "MathProofs.DispersionMinimizer",
+      "MathProofs.UVDispersion",
+      "MathProofs.LocalIdentifiability",
+      "MathProofs.ComplexMetric",
+      "MathProofs.SphereNull",
+      "MathProofs.ScalarGradientFields",
+      "MathProofs.SchwartzShell",
+      "MathProofs.ChartedScalarMetric",
+      "MathProofs.MetricQuadratic",
+      "MathProofs.ContinuousPhaseIntegral",
+      "MathProofs.DispersionCriticalPoint",
+      "MathProofs.ContinuousPhaseOptimizer",
+      "MathProofs.PhysicalDispersionMinimum",
+      "MathProofs.VariationalBinding",
+      "MathProofs.GaussianTrialAlgebra",
+      "MathProofs.S004DiracBracket",
+      "MathProofs.UVGrowthBound",
+      "MathProofs.ContinuousSpectralVariance",
+      "MathProofs.QuinticConvolution",
+      "MathProofs.CurvatureNonattainment",
+      "MathProofs.DispersionBranchPositivity",
+      "MathProofs.CurvatureUniformBound",
+      "MathProofs.DispersionRealDomain",
+      "MathProofs.DispersionMinimum",
+      "MathProofs.PhaseLockingContinuous",
+      "MathProofs.SpectralPhaseIdentity",
+      "MathProofs.S004ConstraintCount",
+      "MathProofs.FourierLeakage",
+      "MathProofs.UVExponentialObstruction",
+      "MathProofs.SobolevH2",
+      "MathProofs.UVIllPosedness",
+      "MathProofs.UVWholeSpace",
+      "MathProofs.NegativeEnergy",
+      "MathProofs.StrictBinding",
+      "MathProofs.FourierLeakageWellPosed",
+      "MathProofs.WholeSpaceMinimizers",
+      "MathProofs.IntrinsicScalarMetric",
+      "MathProofs.OrbitalStabilityCriterion",
+      "MathProofs.MinimizerNonvanishing",
+      "MathProofs.L2FourierShellBridge",
+      "MathProofs.CurvatureLegacy",
+      "MathProofs.FreeEvolution",
+      "MathProofs.H2Algebra",
+      "MathProofs.CubicQuinticFlow",
+      "MathProofs.OrbitalStability",
+      "MathProofs.ManifoldScalarMetric",
+      "MathProofs.L2Fourier",
+      "MathProofs.ExactSensitivityNullity",
+      "MathProofs.FourierShellL2",
+      "MathProofs.V18LightJacobian",
+      "MathProofs.V18HeavyJacobian",
+      "MathProofs.V18BlockJacobian",
+      "MathProofs.V18MiddleJacobian",
+      "MathProofs.V18MiddleDerivatives",
+      "MathProofs.V18FullForward",
+      "MathProofs.V18MiddleFloor",
+      "MathProofs.V18MiddleClipped",
+      "MathProofs.V18MiddleDeterminant",
+      "MathProofs.M6BCurvature",
+      "MathProofs.M6BStationary",
+      "MathProofs.M6BDirichletLaplacian",
+      "MathProofs.M6BLimit",
+      "MathProofs.M6BMass",
+      "MathProofs.M6BSmooth",
+      "MathProofs.M6BSquareMass",
+      "MathProofs.M6BStationaryTheorem",
+      "MathProofs.M6BForcing",
+      "MathProofs.M6BJetSmooth",
+      "MathProofs.M6BClosureTheorem",
+      "MathProofs.M6BFubini",
+      "MathProofs.M6BManuscript",
+      "MathProofs.M6BPhaseNonEquivariance",
+      "MathProofs.M6BClosureFieldWitness",
+      "MathProofs.M6BDimensionalField",
+      "MathProofs.V18BranchBounds",
+      "MathProofs.V18Regularity",
+      "MathProofs.V18Frechet",
+      "MathProofs.V18SelectedJacobian",
+      "MathProofs.V18Rank",
+      "MathProofs.LocalLevelSet",
+      "MathProofs.V18Identifiability",
+      "MathProofs.GC26GlobalIdentifiability",
+      "MathProofs.GC26HistoricalCompletion",
+      "MathProofs.RemainingCores",
+      "MathProofs.E16SpectralCore",
+      "MathProofs.E62Discrete",
+      "MathProofs.E58Sharpness",
+      "MathProofs.E62Projector",
+      "MathProofs.SpectralSharpness",
+      "MathProofs.E62Continuous",
+      "MathProofs.E26L2",
+      "MathProofs.E62Torus1D",
+      "MathProofs.E62TorusND",
+      "MathProofs.E62ContinuumL2",
+      "MathProofs.E58WholeSpaceL2",
+      "MathProofs.E62ProjectorL2",
+      "MathProofs.E26HistoricalCounterexample",
+      "MathProofs.E17Canonical",
+      "MathProofs.E17PhaseRegularizer",
+      "MathProofs.E26SeparatedL2",
+      "MathProofs.E57WholeSpaceDamping",
+      "MathProofs.E57SemigroupSymbol",
+      "MathProofs.E16ModalPower",
+      "MathProofs.E61WholeSpaceGrowth",
+      "MathProofs.E62ProjectionOperator",
+      "MathProofs.E62ParsevalProjectorBridge",
+      "MathProofs.E62TorusSharpness",
+      "MathProofs.E62TorusPhysicalProjector",
+      "MathProofs.E62TrigonometricScope",
+      "MathProofs.E62TorusProjectorTheorem",
+      "MathProofs.E62LebesgueFraction",
+      "MathProofs.TorusFourier",
+      "MathProofs.SpectralConcentration",
+      "MathProofs.RegularizedCurvatureL2",
+      "MathProofs.FourierMultiplierL2",
+      "MathProofs.E62Certification",
+      "MathProofs.E16TorusRemark",
+      "MathProofs.E58Certification",
+      "MathProofs.E58GreenFunction",
+      "MathProofs.E57L2Semigroup",
+      "MathProofs.E26Certification",
+      "MathProofs.E17GlobalBound",
+      "MathProofs.E61ExactNorm",
+      "MathProofs.BandPassFlow",
+      "MathProofs.SwiftHohenbergL2",
+      "MathProofs.E61Certification",
+      "MathProofs.E57Certification",
+      "MathProofs.E17Certification",
+      "MathProofs.E26QuotientDomain",
+      "MathProofs.E68Scaling",
+      "MathProofs.E68CriticalGradient",
+      "MathProofs.E68SmoothProfiles",
+      "MathProofs.E68WeakH1",
+      "MathProofs.E68OneDimEnergy",
+      "MathProofs.E68HigherDimEnergy",
+      "MathProofs.E68ChangeVariables",
+      "MathProofs.E68ScaledGradient",
+      "MathProofs.E68SmoothCounterexample",
+      "MathProofs.E68SmoothClassification",
+      "MathProofs.E68Sobolev",
+      "MathProofs.E68Classification",
+      "MathProofs.E68Radial",
+      "MathProofs.E68Singular",
+      "MathProofs.E68Corrected",
+      "MathProofs.E68SobolevEmbedding",
+      "MathProofs.E68H2",
+      "MathProofs.E68Certification",
+      "MathProofs.E69Sobolev",
+      "MathProofs.E69Curvature",
+      "MathProofs.E69Remarks",
+      "MathProofs.E69Torus",
+      "MathProofs.E69Certification",
+      "MathProofs.E18FourierEnergy",
+      "MathProofs.E18WeightDerivative",
+      "MathProofs.E18VariationAlgebra",
+      "MathProofs.E18EnergyGradient",
+      "MathProofs.E18FlowChainRule",
+      "MathProofs.E18IntegratedBalance",
+      "MathProofs.E18WeightBounds",
+      "MathProofs.E18Frechet",
+      "MathProofs.E18TorusCalculus",
+      "MathProofs.E18Leibniz",
+      "MathProofs.E18Regularity",
+      "MathProofs.E18Representative",
+      "MathProofs.E18Lyapunov",
+      "MathProofs.E18Certification",
+      "MathProofs.D4FrozenWholeSpace",
+      "MathProofs.GC16ZeroShell",
+      "MathProofs.GC01IndividualOrbit",
+      "MathProofs.GC01VortexEstimates",
+      "MathProofs.GC06ShellBinding",
+      "MathProofs.GC06NearZeroShell",
+      "MathProofs.GC06VirialBinding",
+      "MathProofs.GC16BulkBinding",
+      "MathProofs.GC01ExpandedOrbits",
+      "MathProofs.GC16InterfaceBinding",
+      "MathProofs.GC06SpectralMerging",
+      "MathProofs.GC08Cartesian",
+      "MathProofs.GC08Gauge",
+      "MathProofs.GC08Field",
+      "MathProofs.GC08PlaneLocus",
+      "MathProofs.GC08ClosedPlane",
+      "MathProofs.GC08Spatial",
+      "MathProofs.GC08Hadamard",
+      "MathProofs.GC01SpectralReduction"
+    ],
+    "lexical_declarations": 0,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/BandPassFlow.lean",
+    "blob_sha": "7cbfb27ad173db99051e305683d28ac9c3f2ee28",
+    "imports": [
+      "Mathlib",
+      "MathProofs.TorusFourier"
+    ],
+    "lexical_declarations": 171,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/ChartedScalarMetric.lean",
+    "blob_sha": "aa8c114c936afa840ac31c6fc853935ee5c18f0c",
+    "imports": [
+      "Mathlib.Geometry.Manifold.MFDeriv.Basic",
+      "MathProofs.ScalarGradientFields",
+      "MathProofs.MetricQuadratic"
+    ],
+    "lexical_declarations": 6,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/ComplexMetric.lean",
+    "blob_sha": "445a3cc01a38779e638a7b94a48742cd729ddca2",
+    "imports": [
+      "Mathlib",
+      "MathProofs.Structural"
+    ],
+    "lexical_declarations": 4,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/ContinuousPhaseIntegral.lean",
+    "blob_sha": "fa7b1ed24aa54dbe84a2bebd8de0928e430817d0",
+    "imports": [
+      "Mathlib"
+    ],
+    "lexical_declarations": 4,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/ContinuousPhaseOptimizer.lean",
+    "blob_sha": "14ec67edf47d1165facfa67f1dc72d72e1dd71b8",
+    "imports": [
+      "Mathlib",
+      "MathProofs.ContinuousPhaseIntegral"
+    ],
+    "lexical_declarations": 2,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/ContinuousSpectralVariance.lean",
+    "blob_sha": "9a50f077c0825c8dedbb5e87104cd63772a29987",
+    "imports": [
+      "Mathlib"
+    ],
+    "lexical_declarations": 1,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/CubicQuinticFlow.lean",
+    "blob_sha": "fefad461c6c057764e8cf85498ad31e471d58d9c",
+    "imports": [
+      "Mathlib",
+      "MathProofs.H2Algebra"
+    ],
+    "lexical_declarations": 91,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/CurvatureLegacy.lean",
+    "blob_sha": "a9508135ad77935c1395622f3714eb9f971e99b5",
+    "imports": [
+      "Mathlib"
+    ],
+    "lexical_declarations": 5,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/CurvatureNonattainment.lean",
+    "blob_sha": "efe1fc0a993f89854fe6abb6b2ebbaf4e77e0bab",
+    "imports": [
+      "Mathlib",
+      "MathProofs.StrictBinding"
+    ],
+    "lexical_declarations": 84,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/CurvatureUniformBound.lean",
+    "blob_sha": "b024f3ed4507fdc6ec6b859b9495e70cb563dc01",
+    "imports": [
+      "Mathlib",
+      "MathProofs.CurvatureLegacy"
+    ],
+    "lexical_declarations": 1,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/D4FrozenWholeSpace.lean",
+    "blob_sha": "456ff5cac5eb4bfe19092cc2c80b52e36806beb0",
+    "imports": [
+      "Mathlib",
+      "MathProofs.OrbitalStability"
+    ],
+    "lexical_declarations": 8,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/DispersionBranchPositivity.lean",
+    "blob_sha": "ddb1ff864b58e1073d529a68611ae9f97e470f13",
+    "imports": [
+      "Mathlib",
+      "MathProofs.PhysicalDispersionMinimum",
+      "MathProofs.ModelAlgebra"
+    ],
+    "lexical_declarations": 2,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/DispersionCriticalPoint.lean",
+    "blob_sha": "2a5e413471175212c0ce31cdd53cc3147933c8fe",
+    "imports": [
+      "Mathlib",
+      "MathProofs.DispersionMinimizer"
+    ],
+    "lexical_declarations": 3,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/DispersionMinimizer.lean",
+    "blob_sha": "26511719fbcbc59fbf7d029398b25dfb7b8a0227",
+    "imports": [
+      "Mathlib"
+    ],
+    "lexical_declarations": 4,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/DispersionMinimum.lean",
+    "blob_sha": "f2ab3d3a93100d8dc9d58452d4e3dcc443a10f72",
+    "imports": [
+      "Mathlib"
+    ],
+    "lexical_declarations": 65,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/DispersionRealDomain.lean",
+    "blob_sha": "98d3f1635d37a5a210906a8d0805b6fd137691c5",
+    "imports": [
+      "Mathlib",
+      "MathProofs.DispersionMinimizer"
+    ],
+    "lexical_declarations": 1,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E16ModalPower.lean",
+    "blob_sha": "000fb103d206c929d4ec13f22098bf5b77418157",
+    "imports": [
+      "MathProofs.E16SpectralCore"
+    ],
+    "lexical_declarations": 4,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E16SpectralCore.lean",
+    "blob_sha": "78e31cf669c66e17202bf8fc25448ecd7b575072",
+    "imports": [
+      "Mathlib"
+    ],
+    "lexical_declarations": 6,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E16TorusRemark.lean",
+    "blob_sha": "05e0bcdf484c23095bd7b765d44c549f9ebaca19",
+    "imports": [
+      "MathProofs.TorusFourier"
+    ],
+    "lexical_declarations": 21,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E17Canonical.lean",
+    "blob_sha": "95e46641340a518d73b986b9a54ce13157833cc4",
+    "imports": [
+      "MathProofs.M6BClosureTheorem",
+      "MathProofs.M6BDimensionalField",
+      "MathProofs.RemainingCores"
+    ],
+    "lexical_declarations": 12,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E17Certification.lean",
+    "blob_sha": "f4c7cced963083345e4ceb7d6d130f34eb6014a3",
+    "imports": [
+      "MathProofs.E17Canonical",
+      "MathProofs.E17GlobalBound",
+      "MathProofs.RegularizedCurvatureL2",
+      "MathProofs.E26HistoricalCounterexample"
+    ],
+    "lexical_declarations": 22,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E17GlobalBound.lean",
+    "blob_sha": "da93ad15a70c0f49b7c9429559ec2a0499215ea0",
+    "imports": [
+      "MathProofs.RegularizedCurvatureL2",
+      "MathProofs.E17Canonical"
+    ],
+    "lexical_declarations": 1,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E17PhaseRegularizer.lean",
+    "blob_sha": "00cf127ab0d225e8a49dc75815a575ca1e45e26b",
+    "imports": [
+      "MathProofs.RemainingCores"
+    ],
+    "lexical_declarations": 5,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E18Certification.lean",
+    "blob_sha": "44a5cef4f05ee21fb5637294297dfb887c53e663",
+    "imports": [
+      "MathProofs.E18Lyapunov"
+    ],
+    "lexical_declarations": 12,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E18EnergyGradient.lean",
+    "blob_sha": "59b1faafece2687c44bb187b2b9341dba4e92fe7",
+    "imports": [
+      "MathProofs.E18VariationAlgebra"
+    ],
+    "lexical_declarations": 2,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E18FlowChainRule.lean",
+    "blob_sha": "2e70eeb886b0e34330e748f40b83ff74f2099d72",
+    "imports": [
+      "MathProofs.E18EnergyGradient"
+    ],
+    "lexical_declarations": 4,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E18FourierEnergy.lean",
+    "blob_sha": "cc31819ac70266390fda7b95c03121b239f7d512",
+    "imports": [
+      "MathProofs.BandPassFlow"
+    ],
+    "lexical_declarations": 7,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E18Frechet.lean",
+    "blob_sha": "7b0f8adc1ef3448917221508ec10e392e7324422",
+    "imports": [
+      "MathProofs.E18WeightBounds",
+      "MathProofs.E18VariationAlgebra"
+    ],
+    "lexical_declarations": 53,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E18IntegratedBalance.lean",
+    "blob_sha": "923de9239544b5bfe0968433e2f300701e341a99",
+    "imports": [
+      "MathProofs.E18FlowChainRule"
+    ],
+    "lexical_declarations": 2,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E18Leibniz.lean",
+    "blob_sha": "4d4b1156cf19059eeb45fe865c77d62377549fa0",
+    "imports": [
+      "MathProofs.E18TorusCalculus",
+      "MathProofs.E18Frechet"
+    ],
+    "lexical_declarations": 14,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E18Lyapunov.lean",
+    "blob_sha": "7398128314336a9401e854f8ed3f4ae5f9ce76a8",
+    "imports": [
+      "MathProofs.E18Representative",
+      "MathProofs.E18IntegratedBalance"
+    ],
+    "lexical_declarations": 8,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E18Regularity.lean",
+    "blob_sha": "2186a6ac9a84abd82201f982d805b7911996c523",
+    "imports": [
+      "MathProofs.E18Leibniz"
+    ],
+    "lexical_declarations": 18,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E18Representative.lean",
+    "blob_sha": "68a6c16c13bb7617e25c14db6a6eee9042e327b8",
+    "imports": [
+      "MathProofs.E18Regularity"
+    ],
+    "lexical_declarations": 9,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E18TorusCalculus.lean",
+    "blob_sha": "dd3deb199c7b5f4570700e3fb04ff17a879be99d",
+    "imports": [
+      "MathProofs.BandPassFlow"
+    ],
+    "lexical_declarations": 45,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E18VariationAlgebra.lean",
+    "blob_sha": "da1c076d77d77fad2c1235ab9b64e25b8360564d",
+    "imports": [
+      "MathProofs.E18WeightDerivative"
+    ],
+    "lexical_declarations": 4,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E18WeightBounds.lean",
+    "blob_sha": "51553382ed7975e78d397279d0a4fd3075186d53",
+    "imports": [
+      "MathProofs.E18WeightDerivative",
+      "MathProofs.E17Certification"
+    ],
+    "lexical_declarations": 22,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E18WeightDerivative.lean",
+    "blob_sha": "be6b480b3a23b04a8ad980a9552afb442dbdbaa4",
+    "imports": [
+      "MathProofs.E18FourierEnergy"
+    ],
+    "lexical_declarations": 7,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E26Certification.lean",
+    "blob_sha": "7b343adf985e69f530deb72fb113e0db7f1cd5dc",
+    "imports": [
+      "MathProofs.RegularizedCurvatureL2",
+      "MathProofs.E26SeparatedL2",
+      "MathProofs.E26HistoricalCounterexample"
+    ],
+    "lexical_declarations": 5,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E26HistoricalCounterexample.lean",
+    "blob_sha": "37f18bfff27f9de0b6f21f6d9ab23d4ca2172c75",
+    "imports": [
+      "MathProofs.RemainingCores"
+    ],
+    "lexical_declarations": 6,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E26L2.lean",
+    "blob_sha": "5ff5e3095f9051c50a21c0187bc55137eb51062e",
+    "imports": [
+      "MathProofs.RemainingCores"
+    ],
+    "lexical_declarations": 1,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E26QuotientDomain.lean",
+    "blob_sha": "e59646e41d62dd1c6094466a2648dbe3f90cb22a",
+    "imports": [
+      "MathProofs.E26Certification"
+    ],
+    "lexical_declarations": 2,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E26SeparatedL2.lean",
+    "blob_sha": "74a0b6612cf19731c83c0e86e7a172c80c047a0c",
+    "imports": [
+      "MathProofs.E26L2"
+    ],
+    "lexical_declarations": 2,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E57Certification.lean",
+    "blob_sha": "f9beced8df3d3d34749ec8dc41518b6cb924ea94",
+    "imports": [
+      "MathProofs.SwiftHohenbergL2",
+      "MathProofs.E57L2Semigroup",
+      "MathProofs.E61Certification"
+    ],
+    "lexical_declarations": 50,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E57L2Semigroup.lean",
+    "blob_sha": "fb70b53ad0ac513f2842d7216751e4e4e33faee8",
+    "imports": [
+      "MathProofs.FourierMultiplierL2",
+      "MathProofs.E57WholeSpaceDamping",
+      "MathProofs.E57SemigroupSymbol"
+    ],
+    "lexical_declarations": 8,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E57SemigroupSymbol.lean",
+    "blob_sha": "0f4d87d09cb3f54d33a38d4192e04059fe987f24",
+    "imports": [
+      "MathProofs.RemainingCores"
+    ],
+    "lexical_declarations": 3,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E57WholeSpaceDamping.lean",
+    "blob_sha": "28d76ecc5c808aaecaff2565e03ceb5b0dbad99e",
+    "imports": [
+      "MathProofs.FourierShellL2",
+      "MathProofs.SpectralSharpness"
+    ],
+    "lexical_declarations": 6,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E58Certification.lean",
+    "blob_sha": "ccc73104a0fe9efb126431d6b774e6c04e1b1d14",
+    "imports": [
+      "MathProofs.FourierMultiplierL2",
+      "MathProofs.E16TorusRemark"
+    ],
+    "lexical_declarations": 50,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E58GreenFunction.lean",
+    "blob_sha": "a18d6cb28830731c86576f4601bc4aadfb8fed1e",
+    "imports": [
+      "Mathlib"
+    ],
+    "lexical_declarations": 54,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E58Sharpness.lean",
+    "blob_sha": "25ee696aec33594c90e5009b44200a5088eee43f",
+    "imports": [
+      "MathProofs.RemainingCores"
+    ],
+    "lexical_declarations": 6,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E58WholeSpaceL2.lean",
+    "blob_sha": "7bc97baab4963b28917e86e2e66f3a80447246a7",
+    "imports": [
+      "MathProofs.FourierShellL2",
+      "MathProofs.E58Sharpness"
+    ],
+    "lexical_declarations": 6,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E61Certification.lean",
+    "blob_sha": "5eee6506b2bf5a77472026aa2e783e143140fe82",
+    "imports": [
+      "MathProofs.SwiftHohenbergL2",
+      "MathProofs.E16TorusRemark",
+      "MathProofs.E61ExactNorm"
+    ],
+    "lexical_declarations": 16,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E61ExactNorm.lean",
+    "blob_sha": "aae53518a1fbec0d0b3303dd6a85b137c6528d9f",
+    "imports": [
+      "MathProofs.FourierMultiplierL2",
+      "MathProofs.E58Certification"
+    ],
+    "lexical_declarations": 10,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E61WholeSpaceGrowth.lean",
+    "blob_sha": "5836a1ab71ae467dd9854fa78ce38fc867b30709",
+    "imports": [
+      "MathProofs.FourierShellL2",
+      "MathProofs.RemainingCores"
+    ],
+    "lexical_declarations": 7,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E62Certification.lean",
+    "blob_sha": "9dbdec63c259e259546637e0c18a0edf43b05708",
+    "imports": [
+      "MathProofs.TorusFourier",
+      "MathProofs.SpectralConcentration",
+      "MathProofs.E62LebesgueFraction"
+    ],
+    "lexical_declarations": 10,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E62Continuous.lean",
+    "blob_sha": "d22a742e37b30cf009ad5600de51eb47db127eb5",
+    "imports": [
+      "MathProofs.FourierShellL2"
+    ],
+    "lexical_declarations": 3,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E62ContinuumL2.lean",
+    "blob_sha": "35e8ac155964aed2a628fbaeed7ace0493d2b015",
+    "imports": [
+      "MathProofs.E62Continuous",
+      "MathProofs.RemainingCores"
+    ],
+    "lexical_declarations": 9,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E62Discrete.lean",
+    "blob_sha": "2808139e76c018f478ba2b17686cff4233a272ed",
+    "imports": [
+      "MathProofs.RemainingCores"
+    ],
+    "lexical_declarations": 15,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E62LebesgueFraction.lean",
+    "blob_sha": "6f0e46266b96cca0a65e6581de7f4a812a484faf",
+    "imports": [
+      "MathProofs.E62ProjectorL2"
+    ],
+    "lexical_declarations": 13,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E62ParsevalProjectorBridge.lean",
+    "blob_sha": "4641da704a182e7a5be6078c395fafb4ee206a79",
+    "imports": [
+      "MathProofs.E62TorusND",
+      "MathProofs.E62Projector"
+    ],
+    "lexical_declarations": 5,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E62ProjectionOperator.lean",
+    "blob_sha": "50ac6a009c768c1ddd028d50b204d98b21788287",
+    "imports": [
+      "MathProofs.E62ProjectorL2"
+    ],
+    "lexical_declarations": 6,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E62Projector.lean",
+    "blob_sha": "3f154285931281d6483ec894e40cd26b751cde0f",
+    "imports": [
+      "MathProofs.E62Discrete"
+    ],
+    "lexical_declarations": 12,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E62ProjectorL2.lean",
+    "blob_sha": "2b1d3eba00574fd7f2dc6a903a63da0ee6d31bc9",
+    "imports": [
+      "MathProofs.E62ContinuumL2"
+    ],
+    "lexical_declarations": 5,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E62Torus1D.lean",
+    "blob_sha": "afe834486b0d45896c3ffd26ae5c8e7e13c45c6e",
+    "imports": [
+      "Mathlib.Analysis.Fourier.AddCircle",
+      "MathProofs.E62Discrete"
+    ],
+    "lexical_declarations": 9,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E62TorusND.lean",
+    "blob_sha": "1cbdbf4122221327288c57167356c7834c7bcc2a",
+    "imports": [
+      "Mathlib.Analysis.Fourier.AddCircleMulti",
+      "MathProofs.E62Discrete"
+    ],
+    "lexical_declarations": 12,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E62TorusPhysicalProjector.lean",
+    "blob_sha": "42ec8f5468b3614a72c5665d627a02bc9f924a42",
+    "imports": [
+      "MathProofs.E62TorusND",
+      "MathProofs.E62ParsevalProjectorBridge",
+      "MathProofs.E62Projector"
+    ],
+    "lexical_declarations": 19,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E62TorusProjectorTheorem.lean",
+    "blob_sha": "6672b72ec45dfe1ad16b4d59fedcd3fc1d114050",
+    "imports": [
+      "MathProofs.E62TorusPhysicalProjector"
+    ],
+    "lexical_declarations": 12,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E62TorusSharpness.lean",
+    "blob_sha": "ad49cb3bbf92e47a79211b192c5da64569c5f091",
+    "imports": [
+      "MathProofs.E62TorusND",
+      "MathProofs.E62ParsevalProjectorBridge"
+    ],
+    "lexical_declarations": 7,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/MathProofs/E62TrigonometricScope.lean",
+    "blob_sha": "57067416c8c4ce0e76cdf576b2b2faaed600e567",
+    "imports": [
+      "MathProofs.E62Projector"
+    ],
+    "lexical_declarations": 7,
+    "lexical_proof_markers": []
+  }
+]

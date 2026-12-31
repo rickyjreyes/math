@@ -34,7 +34,7 @@ class Names(unittest.TestCase):
 
 
 class Publication(unittest.TestCase):
-    def test_new_manuscript_is_compiled_but_not_published(self):
+    def test_new_manuscript_gets_a_pdf_beside_its_source(self):
         with tempfile.TemporaryDirectory() as tmp:
             paper = Path(tmp) / "papers/e99-new-result"
             paper.mkdir(parents=True)
@@ -42,13 +42,22 @@ class Publication(unittest.TestCase):
             (paper / "section.tex").write_text("an included fragment")
             docs = m.discover(Path(tmp))
         self.assertEqual([d["name"] for d in docs], ["new-result"])
-        self.assertIsNone(m.tracked_target(docs[0], {}, m.publications()))
+        self.assertEqual(m.canonical_pdf(docs[0]), "papers/e99-new-result/new-result.pdf")
 
-    def test_only_published_manuscripts_get_a_preprint(self):
+    def test_every_document_has_its_own_pdf_beside_its_source(self):
+        docs = m.discover()
+        pdfs = [m.canonical_pdf(d) for d in docs]
+        self.assertEqual(len(set(pdfs)), len(docs))
+        for d, pdf in zip(docs, pdfs):
+            self.assertEqual(Path(pdf).parent, Path(d["source"]).parent)
+            self.assertNotRegex(Path(pdf).stem, m.IDENT_SLUG)
+
+    def test_a_pdf_in_git_does_not_imply_publication(self):
         meta, pubs = m.entries(), m.publications()
-        for d in m.discover():
-            target = m.tracked_target(d, meta, pubs) or ""
-            self.assertEqual(target.startswith("preprints/"), meta[d["source"]]["id"] in pubs)
+        unpublished = [d for d in m.discover() if meta[d["source"]]["id"] not in pubs]
+        self.assertTrue(unpublished)
+        for d in unpublished:
+            self.assertNotIn("existing publication", m.action(d, None, "x"))
 
     def test_incomplete_publication_record_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp, mock.patch.object(m, "BATCH", Path(tmp)):

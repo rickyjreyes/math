@@ -25,10 +25,10 @@ function setup(answers, {dry=validDry, duplicates=[], rejectPublish=false, ledge
  return {rl,opts,calls,writes};
 }
 test('quick selection and known publications',()=>{
- assert.equal(rows.length,30);
- assert.ok(rows.every(x=>x.manuscript_date==='2026-10-26'&&x.reference_count>0&&x.manuscript_date_basis));
+ assert.equal(rows.length,32);
+ assert.ok(rows.every(x=>['2026-10-26','2026-12-30'].includes(x.manuscript_date)&&x.reference_count>0&&x.manuscript_date_basis));
  assert.equal(rows.filter(x=>x.bibliographic_revision==='2026-12-30').length,21);
- assert.equal(rows.filter(x=>x.hold_reasons.length).length,9);
+ assert.equal(rows.filter(x=>x.hold_reasons.length).length,10);
  assert.equal(fields.authors,'Richard J. Reyes');
  assert.equal(fields.license,'CC BY-NC-ND 4.0');
  assert.equal(quickFields(hold),null);assert.equal(quickFields(unknown),null);
@@ -106,7 +106,7 @@ test('public titles and upload filenames carry no internal identifiers',()=>{
 });
 test('a PDF is accepted only when it matches the pinned SHA-256',()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'aixiv-')),bytes=Buffer.from('%PDF-example');
- const paper={public_name:'example',pdf_sha256:createHash('sha256').update(bytes).digest('hex')};
+ const paper={public_name:'example',pdf:'example.pdf',pdf_sha256:createHash('sha256').update(bytes).digest('hex')};
  try{
   assert.throws(()=>pdfAsset(paper,dir),/Missing/);
   fs.writeFileSync(path.join(dir,'example.pdf'),bytes);assert.deepEqual(pdfAsset(paper,dir),bytes);

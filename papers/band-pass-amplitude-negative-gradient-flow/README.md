@@ -2,7 +2,7 @@
 
 Repository identifier: E13 (companion proof: E14).
 
-[PDF, local revision](../../preprints/band-pass-amplitude-negative-gradient-flow.pdf) · [aiXiv 2612.13256](https://aixiv.online/abs/2612.13256) · [LaTeX](main.tex) · [Companion E14 full proof](E14_full_proof.tex)
+[PDF](band-pass-amplitude-negative-gradient-flow.pdf) · [aiXiv 2612.13256](https://aixiv.online/abs/2612.13256) · [LaTeX](main.tex) · Companion E14 full proof: [PDF](band-pass-amplitude-negative-gradient-flow-full-proof.pdf), [LaTeX](E14_full_proof.tex), [aiXiv 2612.13260](https://aixiv.online/abs/2612.13260)
 
 Family: F11 (E13/E14). This is a self-contained exposition of the classical Lyapunov structure of the complex Swift–Hohenberg amplitude equation on the periodic torus. It explicitly credits the classical literature, distinguishes Wirtinger from real-gradient normalization, sets out the regularity and sign assumptions, and documents the Lean declarations. The variational identity, dispersion relation and energy lower bound are not claimed as new results. The two Fourier-shell examples distinguish continuum selection from lattice mode availability and give a conditional two-mode counterexample to nonlinear shell invariance; neither asserts global existence or convergence.
 
@@ -10,4 +10,4 @@ The Lean 4.23.0 / Mathlib v4.23.0 [certified revision](https://github.com/rickyj
 
 The original aiXiv record is [2612.13256](https://aixiv.online/abs/2612.13256). This repository revision responds to its listing feedback; use the existing record's new-version workflow, not a new paper. See [version note and revised metadata](../../scripts/aixiv-batch/revisions/2612.13256.md).
 
-The companion E14 file is a separate exposition of the same identity and is not a separate primary manuscript.
+The companion proof is published separately as [aiXiv 2612.13260](https://aixiv.online/abs/2612.13260). It proves the same core identities and should not be counted as an additional result. See [how the two papers relate](RELATIONSHIP.md).

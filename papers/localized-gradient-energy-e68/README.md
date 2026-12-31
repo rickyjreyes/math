@@ -2,7 +2,7 @@
 
 Repository identifier: E68.
 
-PDF: [build artifact](../../submission/README.md) · [LaTeX source](main.tex) · [Lean certification](../../lean/MathProofs/E68Certification.lean) · [Lean mapping](../../docs/E68_LEAN_MANUSCRIPT_MAPPING.md)
+[PDF](localized-gradient-energy.pdf) · [LaTeX source](main.tex) · [Lean certification](../../lean/MathProofs/E68Certification.lean) · [Lean mapping](../../docs/E68_LEAN_MANUSCRIPT_MAPPING.md)
 
 Manuscript 4 — WCT energy estimate audit. Complete counterexamples and conditional theorems.
 
