@@ -1,9 +1,9 @@
-# E58 — Sharp band-selective Green multiplier
+# Formalizing Band-Selective Fourth-Order Resolvents and Green Functions in Lean 4
 
-[LaTeX source](../../papers/band-selective-green-kernel-bound/main.tex) · [PDF (published by build workflow)](paper.pdf)
+[LaTeX source](../../papers/band-selective-green-kernel-bound/main.tex) · [PDF](paper.pdf)
 
-**Manuscript 1 · Self-Emergent Fourier Cymatics.** For `r>0` and `a≥0`, the Fourier multiplier `G(k)=1/[r+a(|k|²−k⋆²)²]` satisfies `0<G(k)≤1/r`. The manuscript includes equality cases, the exact continuum `L²` resolvent norm, a discrete-spectrum qualification, and an explicit sign-changing real-space Green kernel.
+The mathematical statements are classical Fourier multiplier and elastic-foundation kernel identities. E58 is the internal repository identifier. The manuscript reports the Lean formalization: explicit weighted domains and bounded Fourier multipliers, Schwartz-test-function characterization, exact norm and nonattainment, torus lattice maximum, and the classical one-dimensional Green function's Fourier inversion and distributional equation. The revised exposition includes the periodic norm proof and the fixed-unit origin comparison with its dimensional qualification.
 
-This is a self-contained analytic draft, not peer-reviewed. Every statement, including the exact continuum resolvent norm, is Lean-formalized here ([E58Certification](../../lean/MathProofs/E58Certification.lean), [E58GreenFunction](../../lean/MathProofs/E58GreenFunction.lean); see the [certification report](../../docs/ANALYTIC_CERTIFICATION_2026-10-30.md) and [lean/formalization.yaml](../../lean/formalization.yaml)). Scalar E58 bounds also have separate Lean counterparts in [wct-lean](https://github.com/rickyjreyes/wct-lean/blob/main/WCTLean/DerivedAudit.lean).
+Lean v4.23.0 / Mathlib v4.23.0. The [certified revision](https://github.com/rickyjreyes/math/commit/a9a5c32f86c6d417c24fedd9863e2f9b0402d009) has successful [focused](https://github.com/rickyjreyes/math/actions/runs/40994057031) and [full](https://github.com/rickyjreyes/math/actions/runs/40994056837) build records. The four main modules are unchanged in the revision: [FourierMultiplierL2](../../lean/MathProofs/FourierMultiplierL2.lean), [E16TorusRemark](../../lean/MathProofs/E16TorusRemark.lean), [E58Certification](../../lean/MathProofs/E58Certification.lean), [E58GreenFunction](../../lean/MathProofs/E58GreenFunction.lean). Not independently peer-reviewed.
 
-The repository's [PDF workflow](../../.github/workflows/pdfs.yml) compiles `papers/*/main.tex` and publishes `preprints/*/paper.pdf`.
+The original aiXiv record is [2612.13257](https://aixiv.online/abs/2612.13257). This repository revision responds to its listing feedback; use the existing record's new-version workflow. See the [proposed revision metadata and response](../../scripts/aixiv-batch/revisions/2612.13257.md).
