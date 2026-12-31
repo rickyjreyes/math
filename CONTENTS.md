@@ -127,7 +127,7 @@ Analytical counterexamples show (i) the standard node-safe, phase-invariant, unr
 
 **Polynomial Characterization of the Closed Complex Plane-Wave Jet Locus** — [PDF](papers/closed-plane-wave-jet-locus/closed-plane-wave-jet-locus.pdf) · [LaTeX source](papers/closed-plane-wave-jet-locus/main.tex) · [Notes](papers/closed-plane-wave-jet-locus/README.md)
 
-A finite system of real polynomial equations describes the closure of the nonzero complex plane-wave second jets exactly, including the limiting jets at a zero of the field. Its nine mapped declarations are kernel-checked ([GC08ClosedPlane](lean/MathProofs/GC08ClosedPlane.lean)). The result concerns finite-dimensional jet data only. Author review pending.
+A finite system of real polynomial equations describes the closure of the nonzero complex plane-wave second jets exactly, including the limiting jets at a zero of the field. Its nine mapped declarations are kernel-checked ([GC08ClosedPlane](lean/MathProofs/GC08ClosedPlane.lean)). The result concerns finite-dimensional jet data only. On aiXiv as [2612.13864](https://aixiv.online/abs/2612.13864); version 2 is prepared.
 
 **A Uniform Two-Dimensional Shifted-Shell Fourier Estimate** — [PDF](papers/shifted-shell-sobolev-estimate/shifted-shell-sobolev-estimate.pdf) · [LaTeX source](papers/shifted-shell-sobolev-estimate/main.tex) · [Notes](papers/shifted-shell-sobolev-estimate/README.md)
 

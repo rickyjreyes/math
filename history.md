@@ -1,5 +1,10 @@
 # Version history
 
+## 2026-12-31 — Plane-wave jet locus, version 2 prepared
+
+- Revised the manuscript behind [aiXiv:2612.13864](https://aixiv.online/abs/2612.13864) after review: documented AI roles and their gaps, explained the cited revisions, and replaced a general textbook citation with the specific classical characterization. See the [response](scripts/aixiv-batch/revisions/2612.13864.md) and the [provenance record](papers/closed-plane-wave-jet-locus/PROVENANCE.md).
+- Corrected the outdated header of `GC08ClosedPlane.lean`. No statement or proof changed, and GC08 stays partially resolved.
+
 ## 2026-12-31 — Two new manuscripts and record reconciliation
 
 - Added the plane-wave jet locus and shifted-shell estimate manuscripts from [PR #135](https://github.com/rickyjreyes/math/pull/135), with their theorem maps, axiom checks and the declaration coverage inventory. Both await author review.
