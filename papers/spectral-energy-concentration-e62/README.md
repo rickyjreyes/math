@@ -2,7 +2,7 @@
 
 Repository identifier: E62.
 
-PDF: [build artifact](../../submission/README.md) · [LaTeX source](main.tex)
+[PDF](spectral-energy-concentration.pdf) · [LaTeX source](main.tex)
 
 Family: F11. Manuscript 1 — Self-Emergent Fourier Cymatics.
 

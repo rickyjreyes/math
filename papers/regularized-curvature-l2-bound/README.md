@@ -2,7 +2,7 @@
 
 Repository identifier: E26.
 
-PDF: [build artifact](../../submission/README.md) · [LaTeX](main.tex)
+[PDF](regularized-curvature-l2-bound.pdf) · [LaTeX](main.tex)
 
 Family: **F12** (E26; manuscript 2). This proof concerns the **historical additive-denominator operator**, distinct from the corrected phase-covariant M2/E17 regularization. For $\psi\in H^2(\Omega;\mathbb C)$, the regularized curvature operator
 $$

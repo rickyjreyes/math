@@ -2,7 +2,7 @@
 
 Repository identifier: E58.
 
-[LaTeX source](main.tex) · [PDF, local revision](../../preprints/band-selective-green-kernel-bound.pdf) · [aiXiv 2612.13257](https://aixiv.online/abs/2612.13257)
+[LaTeX source](main.tex) · [PDF](band-selective-green-kernel-bound.pdf) · [aiXiv 2612.13257](https://aixiv.online/abs/2612.13257)
 
 The mathematical statements are classical Fourier multiplier and elastic-foundation kernel identities. E58 is the internal repository identifier. The manuscript reports the Lean formalization: explicit weighted domains and bounded Fourier multipliers, Schwartz-test-function characterization, exact norm and nonattainment, torus lattice maximum, and the classical one-dimensional Green function's Fourier inversion and distributional equation. The revised exposition includes the periodic norm proof and the fixed-unit origin comparison with its dimensional qualification.
 

@@ -2,7 +2,7 @@
 
 Richard J. Reyes · ORCID 0009-0005-5975-8718 · Independent Researcher · December 30, 2026
 
-PDF: [build artifact](../../submission/README.md) · [LaTeX source](main.tex) · [References](references.bib) · [Lean statement map](theorem-map.json) · [Axiom audit file](verify.lean)
+[PDF](closed-plane-wave-jet-locus.pdf) · [LaTeX source](main.tex) · [References](references.bib) · [Lean statement map](theorem-map.json) · [Axiom audit file](verify.lean)
 
 **Lean source:** [GC08ClosedPlane.lean](../../lean/MathProofs/GC08ClosedPlane.lean), Lean and Mathlib v4.23.0, pinned at `e280ef3aecaeafabf639f54bff6c322ff5422523`.
 

@@ -106,7 +106,7 @@ test('public titles and upload filenames carry no internal identifiers',()=>{
 });
 test('a PDF is accepted only when it matches the pinned SHA-256',()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'aixiv-')),bytes=Buffer.from('%PDF-example');
- const paper={public_name:'example',pdf_sha256:createHash('sha256').update(bytes).digest('hex')};
+ const paper={public_name:'example',pdf:'example.pdf',pdf_sha256:createHash('sha256').update(bytes).digest('hex')};
  try{
   assert.throws(()=>pdfAsset(paper,dir),/Missing/);
   fs.writeFileSync(path.join(dir,'example.pdf'),bytes);assert.deepEqual(pdfAsset(paper,dir),bytes);

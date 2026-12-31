@@ -1,6 +1,6 @@
 # Whole-Space Constrained Minimizers for a Two-Dimensional Fourth-Order Cubic–Quintic Hamiltonian
 
-PDF: [build artifact](../../submission/README.md) · [LaTeX](main.tex)
+[PDF](whole-space-fourth-order-cubic-quintic-minimizers.pdf) · [LaTeX](main.tex)
 
 Family: F01. Research manuscript; not independently peer-reviewed. PDFs are compiled reproducibly by the repository's [build script](../../scripts/build_pdfs.sh) and [workflow](../../.github/workflows/pdfs.yml).
 

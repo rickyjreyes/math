@@ -2,7 +2,7 @@
 
 Repository identifier: v18 model.
 
-PDF: [build artifact](../../submission/README.md) · [LaTeX](main.tex)
+[PDF](sm-local-identifiability-obstruction.pdf) · [LaTeX](main.tex)
 
 Family: F09. Research manuscript; not independently peer-reviewed. PDFs are compiled reproducibly by the repository's [build script](../../scripts/build_pdfs.sh) and [workflow](../../.github/workflows/pdfs.yml).
 

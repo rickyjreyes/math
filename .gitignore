@@ -6,7 +6,9 @@
 *.synctex.gz
 lean/.lake/
 
-# Compiled manuscripts are build artifacts; published PDFs live in preprints/
+# Local build output; the canonical PDFs beside the sources have descriptive names
 dist/
-papers/**/*.pdf
+papers/*/main.pdf
+papers/*/E14_full_proof.pdf
+compendium/*/main.pdf
 __pycache__/

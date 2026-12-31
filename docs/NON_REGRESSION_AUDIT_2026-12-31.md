@@ -37,3 +37,5 @@ LaTeX text from `\begin{document}` onward was compared byte for byte.
 - No registry status was promoted. GC26 remains partially resolved.
 - PR #120's second list of nine GC06 candidate declarations was not merged. The same nine names were already registered in `lean/formalization.yaml` with a newer status.
 - One review flag was removed, for the nonlinear curvature nonuniqueness paper, because the disagreement it described has been resolved. All other flags are kept.
+- Each of the 32 documents has exactly one tracked PDF beside its LaTeX source. `python3 scripts/manuscripts.py check` enforces this, compares every PDF with both manifests, and rejects any other tracked PDF or duplicate copy.
+- The publication records in `known-publications.json` are unchanged.

@@ -13,7 +13,6 @@ import {stdin, stdout} from 'node:process';
 const here=path.dirname(fileURLToPath(import.meta.url));
 const manifest=JSON.parse(fs.readFileSync(path.join(here,'manifest.json'),'utf8'));
 const repo=path.resolve(process.env.MATH_REPO || process.cwd());
-const pdfDir=path.resolve(process.env.MATH_PDF_DIR || path.join(repo,'dist','submission-ready'));
 const ledgerFile=path.join(here,'receipts.json');
 const base='https://aixiv.online/api/v1';
 const user=manifest.username;
@@ -36,13 +35,13 @@ const get=(id)=>{const p=rows.find(x=>x.id===id);if(!p)throw Error('Unknown manu
 function readLedger(){if(!fs.existsSync(ledgerFile))return {};return JSON.parse(fs.readFileSync(ledgerFile,'utf8'));}
 function writeLedger(ledger){const tmp=ledgerFile+'.tmp';fs.writeFileSync(tmp,JSON.stringify(ledger,null,2)+'\n',{mode:0o600});fs.renameSync(tmp,ledgerFile);}
 const sha256=(bytes)=>createHash('sha256').update(bytes).digest('hex');
-// The source comes from the pinned commit. PDFs are build artifacts, checked against the pinned SHA-256.
-function pdfAsset(p,dir=pdfDir){
-  const file=path.join(dir,p.public_name+'.pdf');
-  if(!fs.existsSync(file))throw Error('Missing '+file+'. Run bash scripts/build_pdfs.sh, or download the submission-ready-manuscripts artifact and set MATH_PDF_DIR to its PDF folder.');
+// The source comes from the pinned commit. The canonical PDF beside it is checked against the pinned SHA-256.
+function pdfAsset(p,root=repo){
+  const file=path.join(root,p.pdf);
+  if(!fs.existsSync(file))throw Error('Missing '+file+'. Set MATH_REPO to an up-to-date clone.');
   const bytes=fs.readFileSync(file);
   if(!bytes.subarray(0,5).equals(Buffer.from('%PDF-')))throw Error('Not a PDF: '+file);
-  if(sha256(bytes)!==p.pdf_sha256)throw Error('PDF differs from the validated build: '+file+'. Use the submission-ready-manuscripts artifact from CI.');
+  if(sha256(bytes)!==p.pdf_sha256)throw Error('PDF differs from the validated build: '+file+'. Restore the tracked file with git restore.');
   return bytes;
 }
 function sourceAsset(rel,sha){
@@ -85,12 +84,12 @@ function list(){
  rows.forEach((p,i)=>console.log(String(i+1).padStart(2),p.id,'|',p.category,'|',pendingOrPublished(p,ledger)?'ALREADY RECORDED':p.hold_reasons.length?'REVIEW FLAGS':p.ai_contribution_proposed?'candidate (quick review)':'candidate (manual AI declaration)','|',p.title));
  console.log('All entries require individual confirmation. Non-primary documents default to hold.');
 }
-function review(p){console.log(JSON.stringify(p,null,2));console.log('\nSource: https://github.com/'+manifest.repo+'/blob/'+manifest.commit+'/'+p.source+'\nPDF: '+path.join(pdfDir,p.public_name+'.pdf')+' (SHA-256 '+p.pdf_sha256+')');}
+function review(p){console.log(JSON.stringify(p,null,2));console.log('\nSource: https://github.com/'+manifest.repo+'/blob/'+manifest.commit+'/'+p.source+'\nPDF: '+path.join(repo,p.pdf)+' (SHA-256 '+p.pdf_sha256+')');}
 const internalId=/\b(?:E\d{1,3}|F\d{2}|M\d{1,2}[A-Z]?|S\d{3}|GC\d{1,3}|v\d+)\b/i;
 function validateManifest(){
  if(!rows.length||new Set(rows.map(p=>p.id)).size!==rows.length||new Set(rows.map(p=>p.public_name)).size!==rows.length)throw Error('Unexpected manuscript inventory.');
  for(const p of rows){
-  if(!p.title||!p.previous_title||!p.public_name||!p.abstract||!p.source||!p.category||p.authors!=='Richard J. Reyes'||p.orcid!=='0009-0005-5975-8718'||!p.source_author.startsWith('Richard J. Reyes')||!Array.isArray(p.hold_reasons)||!Array.isArray(p.models))throw Error('Invalid metadata: '+p.id);
+  if(!p.title||!p.previous_title||!p.public_name||!p.abstract||!p.source||!p.pdf||!p.category||p.authors!=='Richard J. Reyes'||p.orcid!=='0009-0005-5975-8718'||!p.source_author.startsWith('Richard J. Reyes')||!Array.isArray(p.hold_reasons)||!Array.isArray(p.models))throw Error('Invalid metadata: '+p.id);
   if(!/^[0-9a-f]{40}$/.test(p.source_sha)||!/^[0-9a-f]{64}$/.test(p.pdf_sha256))throw Error('Invalid pinned SHA: '+p.id);
   if(internalId.test(p.title)||internalId.test(p.public_name.replaceAll('-',' ')))throw Error('Internal identifier in public title or filename: '+p.id);
   if(!/^\d{4}-\d{2}-\d{2}$/.test(p.manuscript_date)||!p.manuscript_date_basis||!Number.isInteger(p.reference_count)||p.reference_count<1)throw Error('Invalid manuscript date/reference metadata: '+p.id);
@@ -184,7 +183,7 @@ async function publishOne(p,rl,{batch=false,quick=false,defaults=false,requestFn
   console.log('\n--- PREPARED METADATA: review every field ---');
   console.log(JSON.stringify(fields,null,2));
   console.log('Source:', 'https://github.com/'+manifest.repo+'/blob/'+manifest.commit+'/'+p.source);
-  console.log('PDF:', path.join(pdfDir,p.public_name+'.pdf'));
+  console.log('PDF:', path.join(repo,p.pdf));
   console.log('License terms:',term,'\nConfirm no broader prior grant conflicts, you have publication rights, and the process/AI statement accurately describes your research. No private sessions. Check your account papers for duplicates.');
   console.log('PDF and source SHA verified:',p.pdf_sha256,p.source_sha);
   const choice=(await rl.question('Approve these exact fields and send for validation only [DRY RUN / EDIT / Enter to skip]: ')).trim();

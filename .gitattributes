@@ -1,0 +1,2 @@
+# PDFs are pinned by checksum: never convert line endings
+*.pdf binary

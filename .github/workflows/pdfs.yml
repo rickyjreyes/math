@@ -14,15 +14,18 @@ on:
       - 'scripts/aixiv-batch/**'
       - '.github/workflows/pdfs.yml'
   pull_request:
-  workflow_dispatch:
+  workflow_dispatch: # rebuilds the tracked PDFs and commits them to the selected branch
 concurrency:
   group: pdf-build-${{ github.ref }}
   cancel-in-progress: true
-# Read-only by design: compiling a manuscript never commits, publishes or reclassifies it.
+# Every canonical PDF is tracked beside its source. Pushes and pull requests only verify them;
+# the refresh job, started by hand on a branch other than main, commits rebuilt ones.
+# Neither job publishes or reclassifies a manuscript.
 permissions:
   contents: read
 jobs:
   build:
+    if: github.event_name != 'workflow_dispatch'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -32,13 +35,13 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended lmodern poppler-utils
-      - name: Check titles, PDF layout and the published catalogue
+      - name: Check titles, PDF layout and checksums
         run: |
           python3 -m unittest discover -s scripts -p 'test_manuscripts.py' -v
           python3 scripts/manuscripts.py check
       - name: Compile all manuscripts
         run: bash scripts/build_pdfs.sh
-      - name: Validate every compiled PDF
+      - name: Validate every compiled PDF and compare it with the tracked one
         run: python3 scripts/manuscripts.py verify
       - name: Upload compiled PDFs
         uses: actions/upload-artifact@v4
@@ -62,3 +65,47 @@ jobs:
           node --test scripts/aixiv-batch/submit.test.mjs
           node scripts/aixiv-batch/submit.mjs self-test
           node scripts/aixiv-batch/submit.mjs check
+  refresh:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Refuse to commit to main
+        if: github.ref_type != 'branch' || github.ref_name == github.event.repository.default_branch
+        run: |
+          echo "::error::Run this on a working branch, then merge it with a merge commit."
+          exit 1
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended lmodern poppler-utils
+      - name: Rebuild the canonical PDFs, checksums and indexes
+        run: |
+          bash scripts/build_pdfs.sh
+          python3 scripts/manuscripts.py sync
+          # Keep the pinned commit unless a source or a PDF really changed.
+          git add -A papers compendium overview.pdf
+          if git diff --cached --quiet && python3 scripts/manuscripts.py verify-manifest; then
+            echo "Everything is already current."
+          else
+            python3 scripts/manuscripts.py manifest HEAD
+            git add -A preprints submission scripts/aixiv-batch/manifest.json
+          fi
+      - name: Validate the result
+        run: |
+          python3 scripts/manuscripts.py check
+          python3 scripts/manuscripts.py verify
+          python3 scripts/manuscripts.py verify-manifest
+          MATH_REPO="$GITHUB_WORKSPACE" node scripts/aixiv-batch/submit.mjs check
+      - name: Commit to the branch
+        run: |
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh canonical PDFs and checksums"
+          git push origin "HEAD:$GITHUB_REF_NAME"

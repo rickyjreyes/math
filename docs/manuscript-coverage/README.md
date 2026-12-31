@@ -3,7 +3,7 @@
 **Update, December 31, 2026.** The inventory below is a fixed snapshot of the pinned commit and is kept unchanged, including the PDF paths that existed then. Since it was written:
 
 - The 16 new roots passed their [root-specific check](https://github.com/rickyjreyes/math/actions/runs/52868289108) on the manuscript branch.
-- PDFs are now [build artifacts](../../submission/README.md), so the paths under `existing_pdf_paths_including_mirrors` in `summary.json` are historical.
+- Each manuscript now has one PDF, beside its LaTeX source, with a descriptive name. The paths under `existing_pdf_paths_including_mirrors` in `summary.json` are historical.
 - [check_manuscript_roots.py](check_manuscript_roots.py) checks every manuscript that has a `theorem-map.json`. The nonlinear curvature nonuniqueness paper now has one as well.
 - [lean_nonregression.py](../../scripts/lean_nonregression.py) compares all Lean code with a baseline revision.
 

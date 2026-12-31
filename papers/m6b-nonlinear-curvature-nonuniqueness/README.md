@@ -4,7 +4,7 @@ Repository identifier: M6B.
 
 **Status:** Exact analytic counterexamples, independent of any numerical computation. Lean-formalized and kernel-checked in full at the scope below. Not peer-reviewed.
 
-PDF: [build artifact](../../submission/README.md) · [LaTeX source](main.tex) · [M6B registry](https://github.com/rickyjreyes/geometry_of_resonance/blob/main/WCT_FULL_EQUATION_LIST_CORRECTED.md#m6b-nonlinear-curvature-operator)
+[PDF](nonlinear-curvature-nonuniqueness.pdf) · [LaTeX source](main.tex) · [M6B registry](https://github.com/rickyjreyes/geometry_of_resonance/blob/main/WCT_FULL_EQUATION_LIST_CORRECTED.md#m6b-nonlinear-curvature-operator)
 
 The manuscript proves:
 

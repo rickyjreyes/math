@@ -2,7 +2,7 @@
 
 Repository identifier: M3, E57.
 
-PDF: [build artifact](../../submission/README.md) · [LaTeX source](main.tex)
+[PDF](swift-hohenberg-fourier-shell-damping.pdf) · [LaTeX source](main.tex)
 
 **Manuscript:** 1 · **Result IDs:** M3, E57
 

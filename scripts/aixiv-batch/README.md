@@ -23,18 +23,16 @@ Set MATH_REPO to the full path of your clone. From the directory containing subm
     node submit.mjs check
     node submit.mjs list
 
-PDFs are no longer kept in Git for unpublished manuscripts. The check reads each source from Git's pinned commit, reads each PDF from `dist/submission-ready/`, verifies both hashes, and does not contact aiXiv. A PDF built with a different TeX release will not match its checksum: in that case download the `submission-ready-manuscripts` artifact from the [PDF workflow](https://github.com/rickyjreyes/math/actions/workflows/pdfs.yml) and set `MATH_PDF_DIR` to its `dist/submission-ready` folder. This is the usual route on Windows.
+The check reads each source from Git's pinned commit and each PDF from its place beside that source in `papers/`, verifies both hashes, and does not contact aiXiv. All PDFs come with the clone. Do not replace them with a local build: a different TeX release produces different bytes, which the check rejects. If a PDF was changed by accident, restore it with `git restore papers`.
 
 ## Windows CMD (existing clone)
 
-Unpublished PDFs are not in Git, so download the checked PDFs once per release. Open the latest successful run of the [PDF workflow](https://github.com/rickyjreyes/math/actions/workflows/pdfs.yml) on `main` and download the `submission-ready-manuscripts` artifact to your Downloads folder. Then run, in one CMD window:
+All PDFs are in Git, so there is nothing else to download. Run in one CMD window:
 
     cd /d R:\RESEARCH\math-github
     git switch main
     git pull --ff-only origin main
-    tar -xf "%USERPROFILE%\Downloads\submission-ready-manuscripts.zip" dist
     set "MATH_REPO=%CD%"
-    set "MATH_PDF_DIR=%CD%\dist\submission-ready"
     cd scripts\aixiv-batch
     node submit.mjs self-test
     node submit.mjs check

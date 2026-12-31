@@ -1,6 +1,6 @@
 # Mathematical compendia
 
-This directory contains **reference compendia**, distinct from the original research manuscripts under [`papers/`](../papers/) and the published preprints under [`preprints/`](../preprints/).
+This directory contains **reference compendia**, distinct from the original research manuscripts under [`papers/`](../papers/) and the [index of published preprints](../preprints/README.md).
 
 A compendium collects standard mathematical results, reusable lemmas, conventions, and cross-references. Its inclusion does **not** imply that the underlying statements are original discoveries, that WCT's physical hypotheses are established, or that the complete document is Lean-formalized.
 

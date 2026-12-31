@@ -2,7 +2,7 @@
 
 Repository identifier: E61.
 
-[PDF, local revision](../../preprints/pattern-formation-threshold.pdf) · [aiXiv 2612.13259](https://aixiv.online/abs/2612.13259) · [LaTeX source](main.tex)
+[PDF](pattern-formation-threshold.pdf) · [aiXiv 2612.13259](https://aixiv.online/abs/2612.13259) · [LaTeX source](main.tex)
 
 Proves the centered linear Swift--Hohenberg threshold $r_c=0$ on $\mathbb{R}^d$, including the spectral and semigroup stability classification, unstable Fourier band, and finite-periodic-domain threshold. Distinguishes the centered parameter from the uncentered E12 parameter.
 

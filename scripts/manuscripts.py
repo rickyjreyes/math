@@ -8,8 +8,9 @@
   manifest COMMIT [DIR]  regenerate submission/ from verified builds and a source commit
   verify-manifest [DIR]  compare submission/manifest.json with the sources and builds
 
-Compilation and publication are separate: a manuscript enters preprints/ only when
-scripts/aixiv-batch/known-publications.json holds a verified publication record for it.
+Every manuscript, published or not, has exactly one tracked PDF beside its LaTeX source.
+preprints/ is only an index of the verified records in scripts/aixiv-batch/known-publications.json;
+having a PDF in Git never marks a manuscript as published.
 """
 import hashlib
 import json
@@ -112,16 +113,12 @@ def entries():
     return {p["source"]: p for p in load(BATCH / "manifest.json")["papers"]}
 
 
-def tracked_target(doc, meta, pubs):
-    """The one tracked location allowed for a document's PDF, or None."""
+def canonical_pdf(doc):
+    """The one tracked PDF of a document, beside its source."""
     if doc["kind"] == "overview":
         return "overview.pdf"
-    if doc["kind"] == "compendium":
-        return str(Path(doc["source"]).parent / "paper.pdf")
-    entry = meta.get(doc["source"])
-    if entry and entry["id"] in pubs:
-        return f"preprints/{doc['name']}.pdf"
-    return None
+    folder = Path(doc["source"]).parent.as_posix()
+    return f"{folder}/paper.pdf" if doc["kind"] == "compendium" else f"{folder}/{doc['name']}.pdf"
 
 
 def git(*args):
@@ -148,18 +145,24 @@ def check():
         errors.append(f"manifest names a missing source: {s}")
     ids = {e["id"] for e in meta.values()}
     errors += [f"publication record without manuscript: {k}" for k in pubs if k not in ids]
-    allowed = {t for d in docs if (t := tracked_target(d, meta, pubs))}
-    # Only these trees hold manuscript PDFs; unrelated PDFs elsewhere are not policed.
+    allowed = {canonical_pdf(d): d for d in docs}
     tracked = {f for f in git("ls-files", "-z").decode().split("\0")
-               if f.endswith(".pdf") and (ROOT / f).exists()
-               and (f.startswith(("papers/", "preprints/", "compendium/")) or "/" not in f)}
+               if f.lower().endswith(".pdf") and (ROOT / f).exists()}
     # A supplementary PDF with no LaTeX source must be listed here to be kept.
     listed = set(load(ROOT / "papers/supplementary-pdfs.json"))
-    for f in sorted(tracked - allowed - listed):
-        errors.append(f"redundant or unpublished PDF is tracked: {f}")
-    for f in sorted(allowed - tracked):
-        errors.append(f"canonical PDF missing from Git: {f}")
-    return errors, f"{len(docs)} documents, {len(allowed)} tracked PDFs, {len(pubs)} publication records"
+    errors += [f"tracked PDF is not a canonical manuscript PDF: {f}" for f in sorted(tracked - set(allowed) - listed)]
+    errors += [f"canonical PDF missing from Git: {f}" for f in sorted(set(allowed) - tracked)]
+    copies = {}
+    for f in sorted(tracked):
+        copies.setdefault(sha256(ROOT / f), []).append(f)
+    errors += [f"identical PDFs: {fs}" for fs in copies.values() if len(fs) > 1]
+    pinned = {r["source"]: r for r in load(ROOT / "submission/manifest.json")["manuscripts"]}
+    for f in sorted(set(allowed) & tracked):
+        src = allowed[f]["source"]
+        for where, r in (("submission", pinned.get(src)), ("toolkit", meta.get(src))):
+            if r and r["pdf_sha256"] != sha256(ROOT / f):
+                errors.append(f"{f}: differs from the {where} manifest checksum")
+    return errors, f"{len(docs)} documents, {len(tracked)} tracked PDFs, {len(pubs)} publication records"
 
 
 def words(s):
@@ -177,8 +180,7 @@ def pdf_info(path):
 
 
 def verify(build):
-    errors, meta, pubs = [], entries(), publications()
-    docs = discover()
+    errors, docs = [], discover()
     for d in docs:
         pdf, src = build / f"{d['name']}.pdf", d["source"]
         if not pdf.is_file():
@@ -207,22 +209,19 @@ def verify(build):
             errors.append(f"{src}: {bad.strip()}")
         if "??" in pdf_text(pdf):
             errors.append(f"{src}: unresolved reference marker")
-        target = tracked_target(d, meta, pubs)
-        if target and (ROOT / target).is_file() and pdf_text(ROOT / target) != pdf_text(pdf):
-            errors.append(f"{target}: out of date; run scripts/build_pdfs.sh, then manuscripts.py sync")
+        target = ROOT / canonical_pdf(d)
+        if not target.is_file() or sha256(target) != sha256(pdf):
+            errors.append(f"{canonical_pdf(d)}: missing or out of date; run the PDF workflow on this branch"
+                          " to refresh it, or build_pdfs.sh and manuscripts.py sync")
     extra = {p.stem for p in build.glob("*.pdf")} - {d["name"] for d in docs}
     errors += [f"unexpected build output: {n}.pdf" for n in sorted(extra)]
     return errors, f"{len(docs)} compiled PDFs"
 
 
 def sync(build):
-    meta, pubs = entries(), publications()
-    (ROOT / "preprints").mkdir(exist_ok=True)
     for d in discover():
-        target = tracked_target(d, meta, pubs)
-        if target:
-            shutil.copyfile(build / f"{d['name']}.pdf", ROOT / target)
-            print("updated", target)
+        shutil.copyfile(build / f"{d['name']}.pdf", ROOT / canonical_pdf(d))
+        print("updated", canonical_pdf(d))
 
 
 def sha256(path):
@@ -250,7 +249,7 @@ def rows(commit, build):
         out.append({
             "id": e["id"], "kind": d["kind"],
             "previous_title": e["previous_title"], "corrected_title": e["title"],
-            "canonical_pdf": tracked_target(d, meta, pubs) or f"dist/submission-ready/{d['name']}.pdf",
+            "canonical_pdf": canonical_pdf(d),
             "submission_pdf": f"{d['name']}.pdf", "source": d["source"],
             "aixiv_id": pub and pub["aixiv_id"],
             "external_version": pub and pub["version"], "external_title": pub and pub["title"],
@@ -272,9 +271,7 @@ def render(data):
              " every aiXiv submission and revision is made manually by the author.", "",
              f"Corrected source commit: `{data['source_commit']}`. Full records, including review flags, are in"
              " [manifest.json](manifest.json).", "",
-             "Download every PDF from the `submission-ready-manuscripts` artifact of the"
-             " [PDF workflow](https://github.com/rickyjreyes/math/actions/workflows/pdfs.yml),"
-             " or build them with `bash scripts/build_pdfs.sh`.", ""]
+             "Each PDF is kept in Git beside its LaTeX source; the links below open it.", ""]
     heads = (("Revise an existing publication", "revision of existing publication:"),
              ("Optional revisions (title already correct)", "revision of existing publication, optional"), ("New submissions", "new"), ("Supporting documents", "none"))
     for head, key in heads:
@@ -286,9 +283,7 @@ def render(data):
                 continue
             same = r["previous_title"] == r["corrected_title"]
             ext = f"[{r['aixiv_id']}]({r['external_url']}), version {r['external_version']}" if r["aixiv_id"] else "none recorded"
-            name = f"`{r['submission_pdf']}`"
-            if not r["canonical_pdf"].startswith("dist/"):
-                name = f"[{name}](../{r['canonical_pdf']})"
+            name = f"[`{r['submission_pdf']}`](../{r['canonical_pdf']})"
             flag = " (review flag)" if r["author_review_flags"] else ""
             lines.append(f"| {cell(r['corrected_title'])}{flag} | {'unchanged' if same else cell(r['previous_title'])} |"
                          f" {name} | {ext} | `{r['pdf_sha256']}` |")
@@ -299,16 +294,16 @@ def render(data):
 def render_preprints(data):
     lines = ["# Published preprints", "",
              "Generated by `scripts/manuscripts.py manifest`; do not edit by hand.", "",
-             "This directory holds one PDF for each manuscript with a verified aiXiv publication record, and nothing else."
-             " Each PDF is the **locally revised version**, prepared for a manual revision. It is **not** the file"
-             " currently on aiXiv: follow the aiXiv link for that. PDFs of unpublished manuscripts are"
-             " [build artifacts](../submission/README.md).", "",
+             "This is an index of the manuscripts with a verified aiXiv publication record. It holds no PDFs: each"
+             " link opens the canonical PDF beside its LaTeX source in `papers/`. That PDF is the **latest local"
+             " version** and may differ from the file on aiXiv; follow the aiXiv link for the published one. All"
+             " manuscripts, published or not, are listed in the [catalogue](../CONTENTS.md) and the"
+             " [submission guide](../submission/README.md).", "",
              "| Manuscript (local revision) | Currently on aiXiv | Title on aiXiv | Notes |", "|---|---|---|---|"]
     for r in data["manuscripts"]:
         if r["aixiv_id"]:
-            pdf = Path(r["canonical_pdf"]).name
             title = "same" if r["external_title"] == r["corrected_title"] else f"`{cell(r['external_title'])}`"
-            lines.append(f"| [{cell(r['corrected_title'])}]({pdf}) | [{r['aixiv_id']}]({r['external_url']}),"
+            lines.append(f"| [{cell(r['corrected_title'])}](../{r['canonical_pdf']}) | [{r['aixiv_id']}]({r['external_url']}),"
                          f" version {r['external_version']} | {title} |"
                          f" [notes](../{Path(r['source']).parent}/README.md) |")
     return "\n".join(lines) + "\n"
@@ -324,7 +319,8 @@ def pin_toolkit(commit, build):
         p["source_sha"] = git("rev-parse", f"{commit}:{p['source']}").decode().strip()
         for old in ("pdf", "pdf_sha", "public_name", "pdf_sha256"):
             p.pop(old, None)
-        p["public_name"], p["pdf_sha256"] = name, sha256(build / f"{name}.pdf")
+        p["public_name"], p["pdf"] = name, canonical_pdf(docs[p["source"]])
+        p["pdf_sha256"] = sha256(build / f"{name}.pdf")
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
@@ -350,7 +346,8 @@ def verify_manifest(build):
     if toolkit["commit"] != data["source_commit"]:
         errors.append("the toolkit manifest pins a different commit")
     for r, p in ((r, p) for r in data["manuscripts"] for p in toolkit["papers"] if p["id"] == r["id"]):
-        if p["pdf_sha256"] != r["pdf_sha256"] or f"{p['public_name']}.pdf" != r["submission_pdf"]:
+        if p["pdf_sha256"] != r["pdf_sha256"] or p["pdf"] != r["canonical_pdf"] \
+                or f"{p['public_name']}.pdf" != r["submission_pdf"]:
             errors.append(f"{r['id']}: the toolkit manifest pins a different PDF")
     if len(data["manuscripts"]) != len(fresh):
         errors.append("manuscript count differs")
