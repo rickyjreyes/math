@@ -67,7 +67,7 @@ Twenty-five corrected WCT registry IDs: Sobolev embeddings, entropy and counting
 
 ## F11 — Fourier-band dynamics and concentration
 
-**E13/E14: negative-gradient-flow structure and exact dissipation identity** — [PDF](preprints/band-pass-amplitude-negative-gradient-flow/paper.pdf) · [LaTeX source](papers/band-pass-amplitude-negative-gradient-flow/main.tex) · [Notes](preprints/band-pass-amplitude-negative-gradient-flow/README.md)
+**E13/E14: classical Swift–Hohenberg variational structure and Lean verification** — [PDF](preprints/band-pass-amplitude-negative-gradient-flow/paper.pdf) · [LaTeX source](papers/band-pass-amplitude-negative-gradient-flow/main.tex) · [Notes](preprints/band-pass-amplitude-negative-gradient-flow/README.md)
 
 
 **E16: Linear spectral concentration and dominant-wavenumber convergence** — [PDF](preprints/e16-linear-spectral-concentration/paper.pdf) · [LaTeX source](papers/e16-linear-spectral-concentration/main.tex) · [Notes](preprints/e16-linear-spectral-concentration/README.md)
