@@ -1,6 +1,6 @@
 {
   "repo": "rickyjreyes/math",
-  "commit": "238b62ee9929e0cfe2d485d2cc9320d031228a59",
+  "commit": "62ee5b1dcf7bf4abaea72819ba423099088154e1",
   "username": "rickyjreyes",
   "papers": [
     {
@@ -13,9 +13,7 @@
       "affiliation": "Independent Researcher",
       "source_author": "Richard J. Reyes",
       "source": "papers/orbital-stability-fourth-order-cubic-quintic/main.tex",
-      "source_sha": "6b3f366c0e711ff9d7e0c44b9f5f62832ebd611e",
-      "pdf": "papers/orbital-stability-fourth-order-cubic-quintic/main.pdf",
-      "pdf_sha": "e4ebb375d1f16dbe9ea793a15696deb6f349d4ac",
+      "source_sha": "bce46db0df6be171cfd4e04cb8e699fc8ee5ae7a",
       "abstract": "For the Hamiltonian flow \\(i\\partial_tu=(\\Delta+k^2)^2u-\\beta |u|^2u+\\gamma |u|^4u\\) on \\(\\mathbb{R}^2\\), with \\(\\beta,\\gamma,k>0\\), we give a complete variational proof that the full mass-constrained minimizing set is orbitally stable in \\(H^2\\) for \\(0<m\\le m_B\\), where \\(m_B=3\\beta/[\\gamma\\sqrt{k^4+3\\beta^2/(32\\gamma)}]\\). The argument proves negativity of the infimum, strict binding, compactness modulo translations, and global well-posedness, then applies conservation of mass and energy. Perturbations are not required to preserve mass exactly. This concerns the entire minimizing set, without uniqueness, attraction, or spectral nondegeneracy.",
       "original_abstract_tex": "For the Hamiltonian flow\n\\(i\\partial_tu=(\\Delta+k^2)^2u-\\beta |u|^2u+\\gamma |u|^4u\\)\non \\(\\RR^2\\), with \\(\\beta,\\gamma,k>0\\), we give a complete\nvariational proof that the full mass-constrained minimizing set is orbitally\nstable in \\(H^2\\) for \\(0<m\\le m_B\\), where\n\\(m_B=3\\beta/[\\gamma\\sqrt{k^4+3\\beta^2/(32\\gamma)}]\\).\nThe argument proves negativity of the infimum, strict binding, compactness\nmodulo translations, and global well-posedness, then applies conservation\nof mass and energy. Perturbations are not required to preserve mass exactly.\nThis concerns the entire minimizing set, without uniqueness, attraction,\nor spectral nondegeneracy.",
       "models": [
@@ -42,7 +40,9 @@
       "kind": "primary",
       "manuscript_date": "2026-10-26",
       "manuscript_date_basis": "Existing LaTeX date retained.",
-      "reference_count": 4
+      "reference_count": 4,
+      "public_name": "orbital-stability-fourth-order-cubic-quintic",
+      "pdf_sha256": "c0ec1ac9baaff77f2f9c7d7dee94f86774fe11b1e42e32830dab3847c49a207e"
     },
     {
       "id": "band-pass-amplitude-negative-gradient-flow",
@@ -54,9 +54,7 @@
       "affiliation": "Independent Researcher",
       "source_author": "Richard J. Reyes",
       "source": "papers/band-pass-amplitude-negative-gradient-flow/main.tex",
-      "source_sha": "bb3abe5c61d0ed8e0cc3a6f19f5ddcbb94b800b0",
-      "pdf": "papers/band-pass-amplitude-negative-gradient-flow/main.pdf",
-      "pdf_sha": "02a58f93ab54e6f8a13875897f239e16ddf3d271",
+      "source_sha": "7112a3c935a49cc80afe1a400be731231976170d",
       "abstract": "The Lyapunov structure of the Swift--Hohenberg equation is classical. We give a self-contained exposition of its complex-amplitude form $ \\partial_t A=(r-a\\Delta-b\\Delta^2)A-\\beta|A|^2A $ on a flat periodic torus, with explicit Sobolev regularity hypotheses. The negative-gradient-flow identity, energy dissipation, centered representation, continuum dispersion relation and energy lower bound are known identities, not claims of new mathematics. The contribution is an explicit treatment of real versus Wirtinger normalization, a precise account of torus Fourier-shell qualifications, and a reproducible Lean 4 formalization of the stated identities with declaration-level correspondence. We distinguish a conditional energy identity from global well-posedness and convergence, neither of which is asserted.",
       "original_abstract_tex": "The Lyapunov structure of the Swift--Hohenberg equation is classical.\nWe give a self-contained exposition of its complex-amplitude form\n\\(\n\\partial_t A=(r-a\\Delta-b\\Delta^2)A-\\beta|A|^2A\n\\)\non a flat periodic torus, with explicit Sobolev regularity hypotheses.\nThe negative-gradient-flow identity, energy dissipation, centered\nrepresentation, continuum dispersion relation and energy lower bound\nare known identities, not claims of new mathematics. The contribution\nis an explicit treatment of real versus Wirtinger normalization,\na precise account of torus Fourier-shell qualifications, and a\nreproducible Lean 4 formalization of the stated identities with\ndeclaration-level correspondence. We distinguish a conditional\nenergy identity from global well-posedness and convergence, neither\nof which is asserted.",
       "models": [
@@ -82,7 +80,9 @@
       "manuscript_date": "2026-10-26",
       "manuscript_date_basis": "Existing LaTeX date retained.",
       "reference_count": 5,
-      "bibliographic_revision": "2026-12-30"
+      "bibliographic_revision": "2026-12-30",
+      "public_name": "band-pass-amplitude-negative-gradient-flow",
+      "pdf_sha256": "1ce941f18213003e9b604ff0b1d98af3b8b475cbdb6a06081f44f73881852468"
     },
     {
       "id": "band-selective-green-kernel-bound",
@@ -94,9 +94,7 @@
       "affiliation": "Independent Researcher",
       "source_author": "Richard J. Reyes\\\\Independent Researcher",
       "source": "papers/band-selective-green-kernel-bound/main.tex",
-      "source_sha": "f743deea70bc41e793ba8a7a29f9975af0862b6e",
-      "pdf": "papers/band-selective-green-kernel-bound/main.pdf",
-      "pdf_sha": "df1e4012944e2d5c5c195dade2577fd2c92fa727",
+      "source_sha": "105b1ad047e5df82c1e99d443709509270a52f1e",
       "abstract": "We report a Lean 4/Mathlib formalization of the classical resolvent and Green-function theory for the band-selective fourth-order operator $\\mathcal L=r+a(\\Delta+k_\\star^2)^2$ on $\\R^d$. For $r>0$, $a\\geq0$, and $k_\\star\\geq0$, the reciprocal symbol has sharp bound $0<G\\leq1/r$, and the continuum $L^2$ inverse has norm $1/r$. These are standard Fourier-multiplier facts, not new bounds. Our contribution is the reusable formal construction of bounded and partially defined Fourier multipliers, the connection between Schwartz-test-function equations and $L^2$ Fourier identities, the sharp norm and nonattainment proofs, a lattice maximum argument on a periodic box, and a distributional verification of the classical one-dimensional elastic-foundation Green kernel. We document the precise Lean declarations, normalization choices, and proof obligations, with links to the certified source and builds.",
       "original_abstract_tex": "We report a Lean 4/Mathlib formalization of the classical resolvent\nand Green-function theory for the band-selective fourth-order operator\n$\\mathcal L=r+a(\\Delta+k_\\star^2)^2$ on $\\R^d$.\nFor $r>0$, $a\\geq0$, and $k_\\star\\geq0$, the reciprocal symbol\nhas sharp bound $0<G\\leq1/r$, and the continuum $L^2$ inverse\nhas norm $1/r$. These are standard Fourier-multiplier facts, not\nnew bounds. Our contribution is the reusable formal construction\nof bounded and partially defined Fourier multipliers, the connection\nbetween Schwartz-test-function equations and $L^2$ Fourier\nidentities, the sharp norm and nonattainment proofs, a lattice\nmaximum argument on a periodic box, and a distributional verification\nof the classical one-dimensional elastic-foundation Green kernel.\nWe document the precise Lean declarations, normalization choices,\nand proof obligations, with links to the certified source and builds.",
       "models": [
@@ -122,7 +120,9 @@
       "manuscript_date": "2026-10-26",
       "manuscript_date_basis": "Existing LaTeX date retained.",
       "reference_count": 4,
-      "bibliographic_revision": "2026-12-30"
+      "bibliographic_revision": "2026-12-30",
+      "public_name": "band-selective-green-kernel-bound",
+      "pdf_sha256": "95702e2ce6f500b7c70e98396a0acd5da30a332fe3c4c704dcb85df0dd35e0ee"
     },
     {
       "id": "E14-full-proof",
@@ -134,9 +134,7 @@
       "affiliation": "Independent Researcher",
       "source_author": "Richard J. Reyes",
       "source": "papers/band-pass-amplitude-negative-gradient-flow/E14_full_proof.tex",
-      "source_sha": "32777ff5844e62c07911865bcfeb2bc8157014a3",
-      "pdf": "papers/band-pass-amplitude-negative-gradient-flow/E14_full_proof.pdf",
-      "pdf_sha": "c915ca3be637c97fb8396cf82b40c0c3cd413b07",
+      "source_sha": "68a923649f68bd7d7e986086d6b796090f5cce06",
       "abstract": "We prove that the band-pass energy \\[ \\mathcal{E}[A]=\\int_\\Omega\\left( -r|A|^2-a|\\nabla A|^2+b|\\Delta A|^2 +\\frac{\\beta}{2}|A|^4 \\right)\\,\\mathrm{d} x \\] generates the nonlinear band-pass amplitude equation \\[ \\partial_tA=(r-a\\Delta-b\\Delta^2)A-\\beta|A|^2A \\] as its negative complex $L^2$ gradient flow. Along every sufficiently regular solution, the exact identity \\[ \\frac{\\,\\mathrm{d}}{\\,\\mathrm{d} t}\\mathcal{E}[A(t)]=-2\\left\\lVert \\partial_t A(t)\\right\\rVert_{L^2}^2 \\] holds. We establish the exact equivalence with the centered Swift--Hohenberg energy, identify the linear band-pass symbol, and state the conditions for lower boundedness. The theorem concerns the declared dissipative amplitude model; it does not derive that model from a separate higher-time physical action.",
       "original_abstract_tex": "We prove that the band-pass energy\n\\[\n\\E[A]=\\int_\\Om\\left(\n-r|A|^2-a|\\nabla A|^2+b|\\Delta A|^2\n+\\frac{\\beta}{2}|A|^4\n\\right)\\dd x\n\\]\ngenerates the nonlinear band-pass amplitude equation\n\\[\n\\partial_tA=(r-a\\Delta-b\\Delta^2)A-\\beta|A|^2A\n\\]\nas its negative complex $L^2$ gradient flow. Along every sufficiently\nregular solution, the exact identity\n\\[\n\\frac{\\dd}{\\dd t}\\E[A(t)]=-2\\norm{\\partial_t A(t)}_{L^2}^2\n\\]\nholds. We establish the exact equivalence with the centered\nSwift--Hohenberg energy, identify the linear band-pass symbol, and\nstate the conditions for lower boundedness. The theorem concerns the\ndeclared dissipative amplitude model; it does not derive that model\nfrom a separate higher-time physical action.",
       "models": [
@@ -164,7 +162,9 @@
       "manuscript_date": "2026-10-26",
       "manuscript_date_basis": "Earliest GitHub source-file commit (date previously blank); not a claim about research completion or publication.",
       "reference_count": 3,
-      "bibliographic_revision": "2026-12-30"
+      "bibliographic_revision": "2026-12-30",
+      "public_name": "band-pass-amplitude-negative-gradient-flow-full-proof",
+      "pdf_sha256": "e836445fa01b8df377dc9642b0c85e2f0a8c1ba79b0a0f1373bf39aa311b27db"
     },
     {
       "id": "e16-linear-spectral-concentration",
@@ -176,9 +176,7 @@
       "affiliation": "Independent Researcher",
       "source_author": "Richard J. Reyes",
       "source": "papers/e16-linear-spectral-concentration/main.tex",
-      "source_sha": "95e760dd9510769e660a72237b62caa0972b5527",
-      "pdf": "papers/e16-linear-spectral-concentration/main.pdf",
-      "pdf_sha": "a8341009418ce9bd047595a957d2d7c375b7506c",
+      "source_sha": "f3944b0d4753bd9b438da7d331c4bc5bdb8ab730",
       "abstract": "For the linearized finite-band evolution $\\partial_t A=(r-a\\Delta-b\\Delta^2)A$ on $\\mathbb{R}^d$, with $a,b>0$, we establish the exact spectral-power law $P(\\xi,t)=P(\\xi,0)e^{2\\lambda(\\xi)t}$, where $\\lambda(\\xi)=r+a\\left\\lvert \\xi\\right\\rvert^2-b\\left\\lvert \\xi\\right\\rvert^4$. Its unique maximizing radius is $k_\\star=\\sqrt{a/(2b)}$. If the initial Fourier power has positive mass in every neighborhood of $\\{\\abs\\xi=k_\\star\\}$, the normalized spectral measure concentrates exponentially in any fixed tubular neighborhood of that shell. Under an additional continuous, vanishing-at-infinity hypothesis on the initial spectral power, every maximizing Fourier wavenumber tends radially to $k_\\star$. We also give a quantitative $O(t^{-1/2})$ bound when a shell frequency is initially populated, a radial-spectrum formulation, a torus qualification, and a counterexample showing why the initial-support hypothesis is necessary. The result is linear spectral selection, not a nonlinear localization or confinement theorem.",
       "original_abstract_tex": "For the linearized finite-band evolution\n$\\partial_t A=(r-a\\Delta-b\\Delta^2)A$ on $\\R^d$, with $a,b>0$,\nwe establish the exact spectral-power law\n$P(\\xi,t)=P(\\xi,0)e^{2\\lambda(\\xi)t}$, where\n$\\lambda(\\xi)=r+a\\abs{\\xi}^2-b\\abs{\\xi}^4$.\nIts unique maximizing \\emph{radius} is\n$k_\\star=\\sqrt{a/(2b)}$. If the initial Fourier power has positive\nmass in every neighborhood of $\\{\\abs\\xi=k_\\star\\}$, the normalized\nspectral measure concentrates exponentially in any fixed tubular\nneighborhood of that shell. Under an additional continuous,\nvanishing-at-infinity hypothesis on the initial spectral power,\nevery maximizing Fourier wavenumber tends radially to $k_\\star$.\nWe also give a quantitative $O(t^{-1/2})$ bound when a shell frequency\nis initially populated, a radial-spectrum formulation, a torus\nqualification, and a counterexample showing why the initial-support\nhypothesis is necessary. The result is linear spectral selection,\nnot a nonlinear localization or confinement theorem.",
       "models": [
@@ -204,7 +202,9 @@
       "manuscript_date": "2026-10-26",
       "manuscript_date_basis": "Existing LaTeX date retained.",
       "reference_count": 3,
-      "bibliographic_revision": "2026-12-30"
+      "bibliographic_revision": "2026-12-30",
+      "public_name": "linear-spectral-concentration",
+      "pdf_sha256": "669941e2d5c9f37c1749aff0c12cae4544518af70c1660faa0333b9c55d48557"
     },
     {
       "id": "e59-dominant-annulus-projection",
@@ -216,9 +216,7 @@
       "affiliation": "Independent Researcher",
       "source_author": "Richard J. Reyes",
       "source": "papers/e59-dominant-annulus-projection/main.tex",
-      "source_sha": "a5fd208824e33bfc2cb68681d0b5d5c2802d0b63",
-      "pdf": "papers/e59-dominant-annulus-projection/main.pdf",
-      "pdf_sha": "9055efbc3d114d41c8193f9ec237985a69e2ca1f",
+      "source_sha": "99f1296a0e1965372aee6cb516d10d0a0016ebd8",
       "abstract": "Restriction to a fixed subset of an orthonormal Fourier basis is the classical orthogonal projection onto its closed span. This paper documents a Lean 4 formalization of that fact on the actual complex $L^2$ space of a flat torus. The development transports Mathlib's multivariate Fourier Hilbert basis from the unit torus to arbitrary positive periods, constructs bounded Fourier multipliers, identifies sharp masks with the orthogonal projection onto the corresponding closed submodule, and certifies Parseval energy splitting, unique best approximation, energy fractions, and the finite unitary-matrix analogue. We give the exact main declaration statements, their correspondence to the classical mathematics, and pinned reproduction instructions. A fixed annulus is one instance of the arbitrary mask construction. No novelty is claimed for the classical mathematical identities, or for nonlinear confinement or invariance.",
       "original_abstract_tex": "Restriction to a fixed subset of an orthonormal Fourier basis is the\nclassical orthogonal projection onto its closed span. This paper documents\na Lean 4 formalization of that fact on the actual complex $L^2$ space of\na flat torus. The development transports Mathlib's multivariate Fourier\nHilbert basis from the unit torus to arbitrary positive periods, constructs\nbounded Fourier multipliers, identifies sharp masks with the orthogonal\nprojection onto the corresponding closed submodule, and certifies Parseval\nenergy splitting, unique best approximation, energy fractions, and the\nfinite unitary-matrix analogue. We give the exact main declaration\nstatements, their correspondence to the classical mathematics, and pinned\nreproduction instructions. A fixed annulus is one instance of the arbitrary\nmask construction. No novelty is claimed for the classical mathematical\nidentities, or for nonlinear confinement or invariance.",
       "models": [
@@ -249,7 +247,9 @@
       "reference_count": 5,
       "bibliographic_revision": "2026-12-30",
       "revision_note": "papers/e59-dominant-annulus-projection/aixiv-version-note.md",
-      "research_summary_file": "papers/e59-dominant-annulus-projection/research-summary.md"
+      "research_summary_file": "papers/e59-dominant-annulus-projection/research-summary.md",
+      "public_name": "dominant-annulus-projection",
+      "pdf_sha256": "be8f48d6ed894e3f5df8abc6c122bdc69868772723793040a6d95ef961c7684c"
     },
     {
       "id": "e61-pattern-formation-threshold",
@@ -261,9 +261,7 @@
       "affiliation": "Independent Researcher",
       "source_author": "Richard J. Reyes",
       "source": "papers/e61-pattern-formation-threshold/main.tex",
-      "source_sha": "80dbb17f2c5216cd051e09d93bcf976310b441ce",
-      "pdf": "papers/e61-pattern-formation-threshold/main.pdf",
-      "pdf_sha": "70b129553f6ac35969e4d35cd18790978d3f3338",
+      "source_sha": "3cefaceaa416b16a2ac2a08bb9511a71649c050b",
       "abstract": "For the centered Swift--Hohenberg linear evolution on $\\mathbb{R}^d$, we prove that its spectral-instability threshold is exactly zero. We determine the spectrum and semigroup norm, distinguish strong stability from uniform exponential stability at criticality, characterize the unstable Fourier annulus, and derive the corresponding finite-periodic-domain threshold. The distinction between centered and uncentered control parameters is made explicit. The theorem concerns linear instability, not nonlinear pattern existence or localization.",
       "original_abstract_tex": "For the centered Swift--Hohenberg linear evolution on $\\R^d$, we prove that\nits spectral-instability threshold is exactly zero. We determine the\nspectrum and semigroup norm, distinguish strong stability from uniform\nexponential stability at criticality, characterize the unstable Fourier\nannulus, and derive the corresponding finite-periodic-domain threshold.\nThe distinction between centered and uncentered control parameters is made\nexplicit. The theorem concerns linear instability, not nonlinear pattern\nexistence or localization.",
       "models": [
@@ -289,7 +287,9 @@
       "manuscript_date": "2026-10-26",
       "manuscript_date_basis": "Earliest GitHub source-file commit (date previously blank); not a claim about research completion or publication.",
       "reference_count": 3,
-      "bibliographic_revision": "2026-12-30"
+      "bibliographic_revision": "2026-12-30",
+      "public_name": "pattern-formation-threshold",
+      "pdf_sha256": "476e2ddc745606ed339c2642fa55cb36c44c14239b2e56abde45023c9e621ddd"
     },
     {
       "id": "exact-positive-wavenumber-minimum",
@@ -301,9 +301,7 @@
       "affiliation": "Independent Researcher",
       "source_author": "Richard J. Reyes",
       "source": "papers/exact-positive-wavenumber-minimum/main.tex",
-      "source_sha": "fbad6df9f95876864373d70aded0da5502067301",
-      "pdf": "papers/exact-positive-wavenumber-minimum/main.pdf",
-      "pdf_sha": "6a0612bfb0ad9e19b09e8dba8f71d9cad12fc294",
+      "source_sha": "16687a5ea75dad6c1cf891ffa3cbc992ecad3638",
       "abstract": "We give an exact algebraic criterion for the lower real-frequency branch of a quadratic higher-derivative dispersion relation to attain its unique minimum at nonzero wavenumber. The proof establishes strict convexity in squared wavenumber, the explicit minimizer, and positivity of both squared-frequency roots throughout the real-pole interval. The result is parameter dependent: an oscillatory-frequency minimum does not remove higher-derivative ghost or high-wavenumber obstructions.",
       "original_abstract_tex": "We give an exact algebraic criterion for the lower real-frequency branch\nof a quadratic higher-derivative dispersion relation to attain its unique\nminimum at nonzero wavenumber.  The proof establishes strict convexity in\nsquared wavenumber, the explicit minimizer, and positivity of both\nsquared-frequency roots throughout the real-pole interval.  The result is\nparameter dependent: an oscillatory-frequency minimum does not remove\nhigher-derivative ghost or high-wavenumber obstructions.",
       "models": [
@@ -319,7 +317,9 @@
       "manuscript_date": "2026-10-26",
       "manuscript_date_basis": "Existing LaTeX date retained.",
       "reference_count": 2,
-      "bibliographic_revision": "2026-12-30"
+      "bibliographic_revision": "2026-12-30",
+      "public_name": "exact-positive-wavenumber-minimum",
+      "pdf_sha256": "399d82593568dfcb3106367d2f77b2b7d3e063cddb6da5374e5c379251fb6076"
     },
     {
       "id": "finite-fourier-coordinate-subspace-noninvariance",
@@ -331,9 +331,7 @@
       "affiliation": "Independent Researcher",
       "source_author": "Richard J. Reyes",
       "source": "papers/finite-fourier-coordinate-subspace-noninvariance/main.tex",
-      "source_sha": "52fdc3636e2a3eaa872efce0da17cccd6a5153a6",
-      "pdf": "papers/finite-fourier-coordinate-subspace-noninvariance/main.pdf",
-      "pdf_sha": "83df37e86a64f3c063d58008418fa0091f7d47d5",
+      "source_sha": "14c289d615156c616b450f65040bc92eb430c935",
       "abstract": "For the unprojected fourth-order cubic--quintic Schr\\\"odinger flow on a flat periodic torus, we prove that no finite Fourier coordinate subspace with at least two frequencies is invariant. In fact, every trigonometric polynomial with at least two nonzero Fourier coefficients has an initially absent Fourier mode with nonzero time derivative. The proof isolates an extremal quintic interaction that cannot be canceled by the cubic nonlinearity or the diagonal linear propagator. We also classify the invariant finite Fourier coordinate subspaces and distinguish the result from claims about approximate Galerkin models or general nonlinear invariant manifolds.",
       "original_abstract_tex": "For the unprojected fourth-order cubic--quintic Schr\\\"odinger flow on a flat\nperiodic torus, we prove that no finite Fourier coordinate subspace with at\nleast two frequencies is invariant.  In fact, every trigonometric polynomial\nwith at least two nonzero Fourier coefficients has an initially absent Fourier\nmode with nonzero time derivative.  The proof isolates an extremal quintic\ninteraction that cannot be canceled by the cubic nonlinearity or the diagonal\nlinear propagator.  We also classify the invariant finite Fourier coordinate\nsubspaces and distinguish the result from claims about approximate Galerkin\nmodels or general nonlinear invariant manifolds.",
       "models": [
@@ -359,7 +357,9 @@
       "manuscript_date": "2026-10-26",
       "manuscript_date_basis": "Existing LaTeX date retained.",
       "reference_count": 3,
-      "bibliographic_revision": "2026-12-30"
+      "bibliographic_revision": "2026-12-30",
+      "public_name": "finite-fourier-coordinate-subspace-noninvariance",
+      "pdf_sha256": "56d0bf0263d34f49340a2249e7597f05689ee40feb4c54033fecb84dbf5961ab"
     },
     {
       "id": "high-regularity-bounded-curvature-e69",
@@ -371,9 +371,7 @@
       "affiliation": "Independent Researcher",
       "source_author": "Richard J. Reyes",
       "source": "papers/high-regularity-bounded-curvature-e69/main.tex",
-      "source_sha": "fcbdbe27bc9942bc1981ef88520be7accdbaa824",
-      "pdf": "papers/high-regularity-bounded-curvature-e69/main.pdf",
-      "pdf_sha": "61cb207ae52edc4cfd2cd2d84513943ee173eda1",
+      "source_sha": "25640a876b1d1b0490934f25baf78890578f341c",
       "abstract": "We prove that the corrected complex curvature operator is essentially bounded whenever its input lies in $H^s(\\mathbb{R}^n)$ with $s>n/2+2$ and the regularization parameter $\\varepsilon$ is positive. The regularized reciprocal is bounded globally, including at zeros of the field. The estimate is explicit up to the Sobolev embedding constant and does not require the spatial dimension to be at most three.",
       "original_abstract_tex": "We prove that the corrected complex curvature operator is essentially bounded\nwhenever its input lies in $H^s(\\R^n)$ with $s>n/2+2$ and the regularization\nparameter $\\eps$ is positive. The regularized reciprocal is bounded globally,\nincluding at zeros of the field. The estimate is explicit up to the Sobolev\nembedding constant and does not require the spatial dimension to be at most three.",
       "models": [
@@ -399,7 +397,9 @@
       "manuscript_date": "2026-10-26",
       "manuscript_date_basis": "Existing LaTeX date retained.",
       "reference_count": 3,
-      "bibliographic_revision": "2026-12-30"
+      "bibliographic_revision": "2026-12-30",
+      "public_name": "high-regularity-bounded-curvature",
+      "pdf_sha256": "54294b42c8023bb9ea618ecad6174b18b72b58c7db7bce359adc3ec017620799"
     },
     {
       "id": "isolated-fourier-shell-no-l2-bound-state",
@@ -411,9 +411,7 @@
       "affiliation": "Independent Researcher",
       "source_author": "Richard J. Reyes",
       "source": "papers/isolated-fourier-shell-no-l2-bound-state/main.tex",
-      "source_sha": "f4f3810458ad6ddc75e7d21c30f87a65939f3a54",
-      "pdf": "papers/isolated-fourier-shell-no-l2-bound-state/main.pdf",
-      "pdf_sha": "60016650bee293f4aa50557fb982d2e4c4fbf3e4",
+      "source_sha": "9ff1404e83f52827bb153f812b7d4889b45dcb35",
       "abstract": "We prove that a square-integrable function on $\\mathbb{R}^d$ whose Fourier transform is supported on a single wavenumber shell must vanish. The argument uses Plancherel's theorem and the zero $d$-dimensional Lebesgue measure of the shell. It gives a direct obstruction to nonzero $L^2$ eigenfunctions of the free-space Helmholtz operator and, more generally, of nonconstant polynomial functions of the Laplacian. A family of modulated wave packets then exhibits the separate freedom in envelope scale: fixing a carrier wavenumber alone does not select localization. The result concerns homogeneous, linear, whole-space spectral equations; it is not a no-go theorem for nonlinear bound states or bounded-domain modes.",
       "original_abstract_tex": "We prove that a square-integrable function on $\\R^d$ whose Fourier\ntransform is supported on a single wavenumber shell must vanish.  The\nargument uses Plancherel's theorem and the zero $d$-dimensional Lebesgue\nmeasure of the shell.  It gives a direct obstruction to nonzero\n$L^2$ eigenfunctions of the free-space Helmholtz operator and, more\ngenerally, of nonconstant polynomial functions of the Laplacian.  A\nfamily of modulated wave packets then exhibits the separate freedom\nin envelope scale: fixing a carrier wavenumber alone does not select\nlocalization.  The result concerns homogeneous, linear, whole-space\nspectral equations; it is not a no-go theorem for nonlinear bound\nstates or bounded-domain modes.",
       "models": [
@@ -437,7 +435,9 @@
       "manuscript_date": "2026-10-26",
       "manuscript_date_basis": "Existing LaTeX date retained.",
       "reference_count": 2,
-      "bibliographic_revision": "2026-12-30"
+      "bibliographic_revision": "2026-12-30",
+      "public_name": "isolated-fourier-shell-no-l2-bound-state",
+      "pdf_sha256": "80a20b5dce09a16ff7b4ff3d0c7d4277faf659b1bda79a282eb026a24fa20d32"
     },
     {
       "id": "localized-gradient-energy-e68",
@@ -449,9 +449,7 @@
       "affiliation": "Independent Researcher",
       "source_author": "Richard J. Reyes",
       "source": "papers/localized-gradient-energy-e68/main.tex",
-      "source_sha": "9955cd9f40a87bd4ff1f7449c192e8e895ce5f0b",
-      "pdf": "papers/localized-gradient-energy-e68/main.pdf",
-      "pdf_sha": "14591bead0d861b207ee4ff16d47f25ac6bea22e",
+      "source_sha": "8c397fbdc11d65766f1de9e989aaea8b0d1fcf3a",
       "abstract": "The proposed E68 estimate bounds the gradient energy inside a ball by $CR^{n-2}\\left\\lVert \\psi\\right\\rVert_{H^1(\\mathbb{R}^{n})}^2$. We prove that, with a constant independent of radius and field, this assertion holds for all $H^1$ fields and all radii exactly when $n=2$. For every $n>2$, a single compactly supported, singular $H^1$ field violates the estimate at arbitrarily small radii; a family of smooth compactly supported fields also rules out a universal constant. In dimension $n=1$ the proposed estimate fails at large radii. We then prove a corrected inequality under the assumption $\\nabla\\psi\\in L^n$ and obtain its $H^2$ consequence in dimensions three and four. These results concern analytic energy estimates, not the existence or dynamical stability of confined wave solutions.",
       "original_abstract_tex": "The proposed E68 estimate bounds the gradient energy inside a ball by\n$CR^{n-2}\\norm{\\psi}_{H^1(\\Rn)}^2$. We prove that, with a constant\nindependent of radius and field, this assertion holds for all $H^1$ fields\nand all radii exactly when $n=2$. For every $n>2$, a single compactly\nsupported, singular $H^1$ field violates the estimate at arbitrarily small\nradii; a family of smooth compactly supported fields also rules out a\nuniversal constant. In dimension $n=1$ the proposed estimate fails at\nlarge radii. We then prove a corrected inequality under the assumption\n$\\nabla\\psi\\in L^n$ and obtain its $H^2$ consequence in dimensions three\nand four. These results concern analytic energy estimates, not the\nexistence or dynamical stability of confined wave solutions.",
       "models": [
@@ -476,7 +474,9 @@
       "kind": "primary",
       "manuscript_date": "2026-10-26",
       "manuscript_date_basis": "Existing LaTeX date retained.",
-      "reference_count": 2
+      "reference_count": 2,
+      "public_name": "localized-gradient-energy",
+      "pdf_sha256": "f5e79ed0523f03b0c752b704b9fb982cca3c58d81bd3955254d6ad3b7574ce61"
     },
     {
       "id": "m6b-nonlinear-curvature-nonuniqueness",
@@ -488,9 +488,7 @@
       "affiliation": "Independent Researcher",
       "source_author": "Richard J. Reyes",
       "source": "papers/m6b-nonlinear-curvature-nonuniqueness/main.tex",
-      "source_sha": "eae83e07fdaa7db78ffd1077aacb3effcf2f5289",
-      "pdf": "papers/m6b-nonlinear-curvature-nonuniqueness/main.pdf",
-      "pdf_sha": "22a0b2384b7f5c5c057152d10fa34a4c403cadbf",
+      "source_sha": "9f0019e0f60a277d3e0544a970c0fc6708be7f72",
       "abstract": "We examine the proposed nonlinear curvature operator \\[ \\mathcal{N}_{\\varepsilon}[\\psi] =-\\frac{(\\Delta\\psi)\\overline{\\psi}} {|\\psi|^2+\\varepsilon^2e^{-2\\alpha|\\psi|^2}}, \\qquad \\varepsilon>0,\\quad\\alpha\\in\\mathbb{R}. \\] Two distinct uniqueness statements fail. First, positivity, smoothness at nodes, invariance under constant phase rotations, and recovery of the unregularized curvature quotient do not characterize the closure uniquely: we construct an infinite family of different operators with all these properties. Second, on a bounded square with homogeneous Dirichlet data, we construct two smooth complex fields having the same prescribed positive mass and the same nonlinear curvature image, although they are not related by any constant phase. These are counterexamples to uniqueness of the closure and injectivity of the stationary curvature map, respectively. They do not imply nonuniqueness of solutions of the time-dependent curvature--wavefield initial-value problem.",
       "original_abstract_tex": "We examine the proposed nonlinear curvature operator\n\\[\n\\mathcal{N}_{\\varepsilon}[\\psi]\n=-\\frac{(\\Delta\\psi)\\overline{\\psi}}\n       {|\\psi|^2+\\varepsilon^2e^{-2\\alpha|\\psi|^2}},\n\\qquad \\varepsilon>0,\\quad\\alpha\\in\\R.\n\\]\nTwo distinct uniqueness statements fail. First, positivity, smoothness at\nnodes, invariance under constant phase rotations, and recovery of the\nunregularized curvature quotient do not characterize the closure uniquely:\nwe construct an infinite family of different operators with all these\nproperties. Second, on a bounded square with homogeneous Dirichlet data,\nwe construct two smooth complex fields having the same prescribed positive\nmass and the same nonlinear curvature image, although they are not related\nby any constant phase. These are counterexamples to uniqueness of the\nclosure and injectivity of the stationary curvature map, respectively.\nThey do not imply nonuniqueness of solutions of the time-dependent\ncurvature--wavefield initial-value problem.",
       "models": [
@@ -507,7 +505,9 @@
       "kind": "primary",
       "manuscript_date": "2026-10-26",
       "manuscript_date_basis": "Existing LaTeX date retained.",
-      "reference_count": 2
+      "reference_count": 2,
+      "public_name": "nonlinear-curvature-nonuniqueness",
+      "pdf_sha256": "f899d1b24bb3b8dd33371cca4f4e82e23dba71bb20dfa0cbce4879bc3820c8e5"
     },
     {
       "id": "negative-constrained-energy-cubic-quintic",
@@ -519,9 +519,7 @@
       "affiliation": "Independent Researcher",
       "source_author": "Richard J. Reyes",
       "source": "papers/negative-constrained-energy-cubic-quintic/main.tex",
-      "source_sha": "f0c05c158bd7d5b6f48f380d3caec72f817b4fc5",
-      "pdf": "papers/negative-constrained-energy-cubic-quintic/main.pdf",
-      "pdf_sha": "c7d5cda43ae83a6e7afbf49b24a870c52cf080b5",
+      "source_sha": "f090d93423dec0a2cbf4534dfd0ab22f778577f2",
       "abstract": "We prove that the constrained energy infimum of a fourth-order focusing-cubic/defocusing-quintic Hamiltonian on $\\mathbb{R}^2$ is strictly negative at every positive mass. An anisotropic Gaussian modulated by a plane-wave carrier yields an exact two-term expression in the spatial scale. Choosing sufficient anisotropy makes the leading coefficient negative. A pointwise square-completion identity also provides a uniform lower bound. This is a variational infimum result; it does not by itself prove existence of minimizers or orbital stability.",
       "original_abstract_tex": "We prove that the constrained energy infimum of a fourth-order\nfocusing-cubic/defocusing-quintic Hamiltonian on $\\R^2$ is strictly\nnegative at every positive mass. An anisotropic Gaussian modulated by\na plane-wave carrier yields an exact two-term expression in the\nspatial scale. Choosing sufficient anisotropy makes the leading\ncoefficient negative. A pointwise square-completion identity also\nprovides a uniform lower bound. This is a variational infimum result;\nit does not by itself prove existence of minimizers or orbital stability.",
       "models": [
@@ -538,7 +536,9 @@
       "kind": "primary",
       "manuscript_date": "2026-10-26",
       "manuscript_date_basis": "Existing LaTeX date retained.",
-      "reference_count": 1
+      "reference_count": 1,
+      "public_name": "negative-constrained-energy-cubic-quintic",
+      "pdf_sha256": "680f313039a5bf03f6d674302339a6816cb16b6c2231bf1a61cc498e9d165ec1"
     },
     {
       "id": "overview",
@@ -550,9 +550,7 @@
       "affiliation": "Independent Researcher",
       "source_author": "Richard J. Reyes\\\\Independent Researcher",
       "source": "overview.tex",
-      "source_sha": "3a2dc343cdfcb9a0b5f06c6cd8ee256d18416051",
-      "pdf": "overview.pdf",
-      "pdf_sha": "3b4182240378124c1456040265d2f3bead8c192e",
+      "source_sha": "0712c92afb28f8791a59461db71d84cbf44a8d1d",
       "abstract": "Mathematical manuscripts contributing to an ongoing Wave Confinement Theory (WCT) research program. Formal verification is used for rigorous development and correction, not abandonment of foundational physical objectives. Analytic arguments, Lean declarations, numerical evidence and physical interpretations remain distinct. External peer review is not implied.",
       "original_abstract_tex": "Mathematical manuscripts contributing to an ongoing Wave Confinement Theory\n(WCT) research program. Formal verification is used for rigorous development\nand correction, not abandonment of foundational physical objectives.\nAnalytic arguments, Lean declarations, numerical evidence and physical\ninterpretations remain distinct. External peer review is not implied.",
       "models": [
@@ -570,7 +568,9 @@
       "manuscript_date": "2026-10-26",
       "manuscript_date_basis": "Existing LaTeX date retained.",
       "reference_count": 2,
-      "bibliographic_revision": "2026-12-30"
+      "bibliographic_revision": "2026-12-30",
+      "public_name": "overview",
+      "pdf_sha256": "2b3cc4c2cbaaa45378db4e8be5c1081e5b0ae4f9e39ec3ff55464ff379df7175"
     },
     {
       "id": "positive-curvature-whole-space-nonattainment",
@@ -582,9 +582,7 @@
       "affiliation": "Independent Researcher",
       "source_author": "Richard J. Reyes",
       "source": "papers/positive-curvature-whole-space-nonattainment/main.tex",
-      "source_sha": "142b8175c602411dc13caac1096c704f5b5f0876",
-      "pdf": "papers/positive-curvature-whole-space-nonattainment/main.pdf",
-      "pdf_sha": "d5b19d94b2ff928466a11c12e64c719945b3dd96",
+      "source_sha": "02f28a2de961c68d178f79679387aba3ed5be84f",
       "abstract": "For a nonnegative energy comprising a Dirichlet term and a bounded, nonlinear weight multiplying the squared Laplacian, we show that the fixed-positive-mass infimum on $H^2(\\mathbb{R}^d;\\mathbb{C})$ is zero and is not attained in any finite spatial dimension $d\\ge 1$. For $1\\le d\\le4$, the energy is strictly increasing along the mass-preserving dilation parameter, so no positive-mass local constrained minimizer exists in the strong $H^2$ topology. The conclusions are variational and do not exclude stationary saddle points or localization supplied by other terms or boundary conditions.",
       "original_abstract_tex": "For a nonnegative energy comprising a Dirichlet term and a bounded,\nnonlinear weight multiplying the squared Laplacian, we show that the\nfixed-positive-mass infimum on $H^2(\\R^d;\\C)$ is zero and is not attained\nin any finite spatial dimension $d\\ge 1$. For $1\\le d\\le4$, the energy\nis strictly increasing along the mass-preserving dilation parameter,\nso no positive-mass local constrained minimizer exists in the strong\n$H^2$ topology. The conclusions are variational and do not exclude\nstationary saddle points or localization supplied by other terms or\nboundary conditions.",
       "models": [
@@ -610,7 +608,9 @@
       "manuscript_date": "2026-10-26",
       "manuscript_date_basis": "Existing LaTeX date retained.",
       "reference_count": 3,
-      "bibliographic_revision": "2026-12-30"
+      "bibliographic_revision": "2026-12-30",
+      "public_name": "positive-curvature-whole-space-nonattainment",
+      "pdf_sha256": "7948656e771b9bb22302742ad7b8dd9edc7503dd84106bb7fdade6da5f102d87"
     },
     {
       "id": "regularized-curvature-l2-bound",
@@ -622,9 +622,7 @@
       "affiliation": "Independent Researcher",
       "source_author": "Richard J. Reyes",
       "source": "papers/regularized-curvature-l2-bound/main.tex",
-      "source_sha": "08fa437716f86bbed2f87b3444e7e9ac4b50c001",
-      "pdf": "papers/regularized-curvature-l2-bound/main.pdf",
-      "pdf_sha": "3b31b439c73bdde8c23da51acf3c6398a790e168",
+      "source_sha": "9f0bcc1520fda402373f9000e938c6524b93c85b",
       "abstract": "For $\\varepsilon>0$ and $\\alpha\\geq0$, consider the curvature expression \\[ \\Theta_\\varepsilon[\\psi] =-\\frac{\\Delta\\psi} {\\psi+\\varepsilon e^{-\\alpha|\\psi|^2}}. \\] We prove the conditional $L^2$ bound for the historical additive-denominator version of E26 under a precise, uniform lower bound on the modulus of the denominator. We also establish two explicit sufficient conditions and exhibit a smooth counterexample to the unconditional version of the estimate. In particular, $\\varepsilon>0$ alone does not prevent denominator zeros for signed real or complex fields.",
       "original_abstract_tex": "For $\\varepsilon>0$ and $\\alpha\\geq0$, consider the curvature\nexpression\n\\[\n\\Theta_\\varepsilon[\\psi]\n=-\\frac{\\Delta\\psi}\n{\\psi+\\varepsilon e^{-\\alpha|\\psi|^2}}.\n\\]\nWe prove the conditional $L^2$ bound for the historical\nadditive-denominator version of E26 under a precise,\nuniform lower bound on the modulus of the denominator. We also establish\ntwo explicit sufficient conditions and exhibit a smooth counterexample\nto the unconditional version of the estimate. In particular,\n$\\varepsilon>0$ alone does not prevent denominator zeros for signed\nreal or complex fields.",
       "models": [
@@ -650,7 +648,9 @@
       "manuscript_date": "2026-10-26",
       "manuscript_date_basis": "Earliest GitHub source-file commit (date previously blank); not a claim about research completion or publication.",
       "reference_count": 2,
-      "bibliographic_revision": "2026-12-30"
+      "bibliographic_revision": "2026-12-30",
+      "public_name": "regularized-curvature-l2-bound",
+      "pdf_sha256": "2357986401d03aaf19d06e3b3704096ea55ef5f29eb5ddb5d65ef66abba0bb14"
     },
     {
       "id": "regularized-curvature-operator",
@@ -662,9 +662,7 @@
       "affiliation": "Independent Researcher",
       "source_author": "Richard J. Reyes",
       "source": "papers/regularized-curvature-operator/main.tex",
-      "source_sha": "5f2d0fde6d52504301e742ed6400d22b67c499bf",
-      "pdf": "papers/regularized-curvature-operator/main.pdf",
-      "pdf_sha": "7cd3115b56364fed8b482010d0444796a4da3431",
+      "source_sha": "85fcdd4be3030bc433acc9460e25c10f44bd0412",
       "abstract": "We prove that the corrected modulus-squared regularization of the WCT curvature-feedback operator is well-defined for all finite complex field values at every fixed regularization scale $\\varepsilon>0$. The regularized reciprocal is smooth and globally bounded, converges to the ordinary reciprocal at every nonzero field value, and admits quantitative uniform and $L^2$ convergence estimates away from field nodes. We also verify global $U(1)$ phase invariance and exhibit a counterexample to the historical, uncorrected denominator. These algebraic and analytic properties do not by themselves imply well-posedness or stability of a nonlinear evolution equation.",
       "original_abstract_tex": "We prove that the corrected modulus-squared regularization of the WCT\ncurvature-feedback operator is well-defined for all finite complex field\nvalues at every fixed regularization scale $\\eps>0$. The regularized\nreciprocal is smooth and globally bounded, converges to the ordinary\nreciprocal at every nonzero field value, and admits quantitative uniform\nand $L^2$ convergence estimates away from field nodes. We also verify\nglobal $U(1)$ phase invariance and exhibit a counterexample to the\nhistorical, uncorrected denominator. These algebraic and analytic\nproperties do not by themselves imply well-posedness or stability of a\nnonlinear evolution equation.",
       "models": [
@@ -690,7 +688,9 @@
       "manuscript_date": "2026-10-26",
       "manuscript_date_basis": "Earliest GitHub source-file commit (date previously blank); not a claim about research completion or publication.",
       "reference_count": 3,
-      "bibliographic_revision": "2026-12-30"
+      "bibliographic_revision": "2026-12-30",
+      "public_name": "regularized-curvature-operator",
+      "pdf_sha256": "97143610bc57a345cdcc1b936cb0affd1dddb7b8cff9ea9503ad270d7649ed0f"
     },
     {
       "id": "s004-complex-scalar-constraint-count",
@@ -702,9 +702,7 @@
       "affiliation": "Independent Researcher",
       "source_author": "Richard J. Reyes",
       "source": "papers/s004-complex-scalar-constraint-count/main.tex",
-      "source_sha": "a7a57b634080ec0d37d387f3fc5e347114392d4e",
-      "pdf": "papers/s004-complex-scalar-constraint-count/main.pdf",
-      "pdf_sha": "955912219a16667e4654294f8ce5dc4087347b60",
+      "source_sha": "0c4abfb280f0ccb7d42385756aeb4e27129affb5",
       "abstract": "For the specified nonzero-field, fixed-flat-background sector of the corrected S004 complex-scalar action, the Hessian with respect to the two real accelerations is $-2\\kappa F I_2$, with nonzero determinant $4\\kappa^2F^2$. An explicit first-order Dirac reduction produces four second-class primary constraints and no secondary or first-class scalar constraints. Starting from twelve first-order canonical variables, the reduced phase space therefore has eight real dimensions per spatial point, corresponding to four real configuration degrees of freedom. Two degrees are additional to those of an ordinary complex scalar. The conserved global $U(1)$ charge is not a local gauge constraint. The result applies only to the specified regular fixed-background sector; it does not analyze an unspecified metric or gauge completion or the degenerate vacuum.",
       "original_abstract_tex": "For the specified nonzero-field, fixed-flat-background sector of the corrected\nS004 complex-scalar action, the Hessian with respect to the two real\naccelerations is $-2\\kappa F I_2$, with nonzero determinant\n$4\\kappa^2F^2$. An explicit first-order Dirac reduction produces four\nsecond-class primary constraints and no secondary or first-class scalar\nconstraints. Starting from twelve first-order canonical variables, the\nreduced phase space therefore has eight real dimensions per spatial point,\ncorresponding to four real configuration degrees of freedom. Two degrees\nare additional to those of an ordinary complex scalar. The conserved\nglobal $U(1)$ charge is not a local gauge constraint. The result applies\nonly to the specified regular fixed-background sector; it does not\nanalyze an unspecified metric or gauge completion or the degenerate vacuum.",
       "models": [
@@ -719,7 +717,9 @@
       "kind": "primary",
       "manuscript_date": "2026-10-26",
       "manuscript_date_basis": "Existing LaTeX date retained.",
-      "reference_count": 2
+      "reference_count": 2,
+      "public_name": "complex-scalar-constraint-count",
+      "pdf_sha256": "9ceace539e50cb1b9861aeb941cfb9f12b1bef9698845ebf81624f2b67cb65e3"
     },
     {
       "id": "scalar-gradient-lorentzian-no-go",
@@ -731,9 +731,7 @@
       "affiliation": "Independent Researcher",
       "source_author": "Richard J. Reyes",
       "source": "papers/scalar-gradient-lorentzian-no-go/main.tex",
-      "source_sha": "8b2f24c4f88cb9158a1699d8e8217b61d93b9bc9",
-      "pdf": "papers/scalar-gradient-lorentzian-no-go/main.pdf",
-      "pdf_sha": "e1a064efc6fea3156ec500465ee82aca2a10d6bf",
+      "source_sha": "ac610b663edd2c0e11cd049b49cc85d3a3f28602",
       "abstract": "We establish a pointwise algebraic obstruction to constructing a four-dimensional Lorentzian metric from the real part of the derivative product of a single complex scalar field. Writing the scalar as two real components shows that its proposed symmetric tensor is a Gram form with rank at most two and is positive semidefinite. Consequently, the tensor is degenerate and cannot have Lorentzian signature. More generally, any finite sum of real scalar-gradient outer products with nonnegative weights is positive semidefinite, regardless of how many gradient directions are supplied. The conclusion is specific to this positive-sign gradient construction; it does not exclude composite or effective metrics involving different tensorial ingredients or independent geometric structure.",
       "original_abstract_tex": "We establish a pointwise algebraic obstruction to constructing a four-dimensional\nLorentzian metric from the real part of the derivative product of a single\ncomplex scalar field.  Writing the scalar as two real components shows that\nits proposed symmetric tensor is a Gram form with rank at most two and is\npositive semidefinite.  Consequently, the tensor is degenerate and cannot\nhave Lorentzian signature.  More generally, any finite sum of real\nscalar-gradient outer products with nonnegative weights is positive\nsemidefinite, regardless of how many gradient directions are supplied.\nThe conclusion is specific to this positive-sign gradient construction;\nit does not exclude composite or effective metrics involving different\ntensorial ingredients or independent geometric structure.",
       "models": [
@@ -749,7 +747,9 @@
       "manuscript_date": "2026-10-26",
       "manuscript_date_basis": "Existing LaTeX date retained.",
       "reference_count": 3,
-      "bibliographic_revision": "2026-12-30"
+      "bibliographic_revision": "2026-12-30",
+      "public_name": "scalar-gradient-lorentzian-no-go",
+      "pdf_sha256": "7a8a42da16a22995ce6234158fb04d97b6de6e0bf6d829d11bd0d25b838f7045"
     },
     {
       "id": "sm-v18-local-identifiability-obstruction",
@@ -761,9 +761,7 @@
       "affiliation": "Independent Researcher",
       "source_author": "Richard J. Reyes",
       "source": "papers/sm-v18-local-identifiability-obstruction/main.tex",
-      "source_sha": "90cbff40f386b6b68c3af6ca7c1e598dd6271502",
-      "pdf": "papers/sm-v18-local-identifiability-obstruction/main.pdf",
-      "pdf_sha": "0f3140bf687b623875538643f8679fe41de173e5",
+      "source_sha": "e90456be3556a859e5684da3f24937509d706bd0",
       "abstract": "We consider the eleven-nonzero-observable map of the v18 spectral model with twenty-nine stored scalar coefficients and two historically optimized parameters. At every differentiability point, rank--nullity implies at least twenty first-order null directions. For the exact-decimal frozen coefficients, $\\epsilon=5$, and $\\alpha\\in[5.172,5.173]$, we additionally prove that the actual clipped 31-parameter map is $C^1$ near the frozen vector, its derivative has rank exactly eleven and nullity exactly twenty, and its local equal-output fiber is a twenty-dimensional $C^1$ embedded submanifold. The proof uses a selected minor of the full Fr\\'echet derivative, a kernel-checked trigonometric determinant enclosure, and the implicit-function theorem. The theorem, proposition, and corollary statements below are formalized in Lean 4 with Mathlib v4.23.0. The historical finite-difference SVD remains a separate numerical diagnostic. This is an audit of parameter identifiability, not an independent physical prediction of particle masses.",
       "original_abstract_tex": "We consider the eleven-nonzero-observable map of the v18 spectral\nmodel with twenty-nine stored scalar coefficients and two historically\noptimized parameters. At every differentiability point, rank--nullity\nimplies at least twenty first-order null directions. For the exact-decimal\nfrozen coefficients, $\\epsilon=5$, and\n$\\alpha\\in[5.172,5.173]$, we additionally prove that the actual clipped\n31-parameter map is $C^1$ near the frozen vector, its derivative has rank\nexactly eleven and nullity exactly twenty, and its local equal-output\nfiber is a twenty-dimensional $C^1$ embedded submanifold. The proof uses\na selected minor of the full Fr\\'echet derivative, a kernel-checked\ntrigonometric determinant enclosure, and the implicit-function theorem.\nThe theorem, proposition, and corollary statements below are formalized\nin Lean 4 with Mathlib v4.23.0.\nThe historical finite-difference SVD remains a separate numerical\ndiagnostic. This is an audit of parameter identifiability, not an\nindependent physical prediction of particle masses.",
       "models": [
@@ -779,7 +777,9 @@
       "manuscript_date": "2026-10-26",
       "manuscript_date_basis": "Existing LaTeX date retained.",
       "reference_count": 4,
-      "bibliographic_revision": "2026-12-30"
+      "bibliographic_revision": "2026-12-30",
+      "public_name": "sm-local-identifiability-obstruction",
+      "pdf_sha256": "5bb1916e0b99bf29826a13084c579e35764fb49f8ecc1d6e06984cf38f1ee645"
     },
     {
       "id": "spectral-energy-concentration-e62",
@@ -791,9 +791,7 @@
       "affiliation": "Independent Researcher",
       "source_author": "Richard J. Reyes\\\\\\small Manuscript 1 --- Self-Emergent Fourier Cymatics",
       "source": "papers/spectral-energy-concentration-e62/main.tex",
-      "source_sha": "824d17367f678cf85531cdaf547bb5409b7f5dc9",
-      "pdf": "papers/spectral-energy-concentration-e62/main.pdf",
-      "pdf_sha": "a2f04900b0089ad293dcb8a550b73ec1e2697b20",
+      "source_sha": "d8563b726c741c4ebbf40060b3dec261e23b226c",
       "abstract": "For a nonzero square-integrable field, the fraction of Fourier energy contained in a selected set of modes lies between zero and one. We prove the bound and its equality cases for discrete Fourier series, give an independent proof using orthogonal spectral projection, and establish the continuous-spectrum analogue. The assertion is kinematic: it does not imply dynamical concentration, mode selection, or monotonicity in time.",
       "original_abstract_tex": "For a nonzero square-integrable field, the fraction of Fourier energy contained in a selected set of modes lies between zero and one. We prove the bound and its equality cases for discrete Fourier series, give an independent proof using orthogonal spectral projection, and establish the continuous-spectrum analogue. The assertion is kinematic: it does not imply dynamical concentration, mode selection, or monotonicity in time.",
       "models": [
@@ -821,7 +819,9 @@
       "manuscript_date": "2026-10-26",
       "manuscript_date_basis": "Existing LaTeX date retained.",
       "reference_count": 2,
-      "bibliographic_revision": "2026-12-30"
+      "bibliographic_revision": "2026-12-30",
+      "public_name": "spectral-energy-concentration",
+      "pdf_sha256": "66ea8f538bf642c0200fb68c8b2cc8e2b3a705955f74bff66b60f1089cfcda1d"
     },
     {
       "id": "spectral-rms-averaged-curvature",
@@ -833,9 +833,7 @@
       "affiliation": "Independent Researcher",
       "source_author": "Richard J. Reyes",
       "source": "papers/spectral-rms-averaged-curvature/main.tex",
-      "source_sha": "8ea4c4be71e7a3b660a3f3f393c7e7baa49b2a2d",
-      "pdf": "papers/spectral-rms-averaged-curvature/main.pdf",
-      "pdf_sha": "fc21d45b2b112bec084907961677b3f60e317a30",
+      "source_sha": "7e3e2938b579c621269291047d82fd320beb9150",
       "abstract": "For a smooth, nonvanishing eigenmode of the periodic operator $-\\partial_s^2$, we establish an exact decomposition of its eigenvalue into squared weighted mean phase gradient, weighted phase variance, and normalized amplitude-gradient energy. The decomposition yields sharp equality conditions and does not require a nonnegative phase gradient. An explicit eigenmode with $\\sqrt{\\lambda}=1$ and weighted mean phase gradient $4/5$ can moreover be realized as the unit tangent of a smooth closed planar curve, where the phase gradient equals its curvature. The conclusion applies to the declared free periodic operator, without assuming a derived physical confinement or mass operator.",
       "original_abstract_tex": "For a smooth, nonvanishing eigenmode of the periodic operator\n$-\\partial_s^2$, we establish an exact decomposition of its eigenvalue\ninto squared weighted mean phase gradient, weighted phase variance, and\nnormalized amplitude-gradient energy.  The decomposition yields sharp\nequality conditions and does not require a nonnegative phase gradient.\nAn explicit eigenmode with $\\sqrt{\\lambda}=1$ and weighted mean phase\ngradient $4/5$ can moreover be realized as the unit tangent of a smooth\nclosed planar curve, where the phase gradient equals its curvature.\nThe conclusion applies to the declared free periodic operator, without\nassuming a derived physical confinement or mass operator.",
       "models": [
@@ -851,7 +849,9 @@
       "manuscript_date": "2026-10-26",
       "manuscript_date_basis": "Existing LaTeX date retained.",
       "reference_count": 3,
-      "bibliographic_revision": "2026-12-30"
+      "bibliographic_revision": "2026-12-30",
+      "public_name": "spectral-rms-averaged-curvature",
+      "pdf_sha256": "0c14452efb19243b3c5e5a68e56d5c4d4376c6abbacc704b032a004d4898f833"
     },
     {
       "id": "strict-subadditivity-fourth-order-cubic-quintic",
@@ -863,9 +863,7 @@
       "affiliation": "Independent Researcher",
       "source_author": "Richard J. Reyes",
       "source": "papers/strict-subadditivity-fourth-order-cubic-quintic/main.tex",
-      "source_sha": "38eea7ba1c10d03bf91c0c23df875680dd5d3efd",
-      "pdf": "papers/strict-subadditivity-fourth-order-cubic-quintic/main.pdf",
-      "pdf_sha": "fd7d4b62e797eb71447ed634bfaadfb1612b0504",
+      "source_sha": "2d9081d152ba84204546ad36e5927ce8469b4946",
       "abstract": "We consider the mass-constrained infimum of a fourth-order Hamiltonian with a focusing quartic energy term and a defocusing sextic energy term on $H^2(\\mathbb{R}^2;\\mathbb{C})$. We establish strict subadditivity for every interior splitting of each mass $0<m\\le m_B$, where \\[ m_B=\\frac{3\\beta}{\\gamma\\sqrt{k^4+3\\beta^2/(32\\gamma)}} \\qquad (\\beta,\\gamma,k>0). \\] The proof first constructs negative-energy trials at every positive mass, then uses an exact mass-preserving dilation to replace arbitrary minimizing sequences by sequences satisfying a scalar stationarity identity. A Fourier $L^\\infty$ estimate and a square-completion identity control the sextic-to-quartic ratio and yield a quantitative strict decrease of energy per unit mass. No attainment of the constrained infimum is assumed. An exact-arithmetic corollary verifies the sufficient condition for a specified frozen parameter set. The result is confined to this two-dimensional combined-power variational problem and does not assert a sharp critical mass or conclusions about physical confinement lifetimes.",
       "original_abstract_tex": "We consider the mass-constrained infimum of a fourth-order Hamiltonian with a focusing quartic energy term and a defocusing sextic energy term on $H^2(\\RR^2;\\CC)$. We establish strict subadditivity for every interior splitting of each mass $0<m\\le m_B$, where\n\\[\n  m_B=\\frac{3\\beta}{\\gamma\\sqrt{k^4+3\\beta^2/(32\\gamma)}}\n  \\qquad (\\beta,\\gamma,k>0).\n\\]\nThe proof first constructs negative-energy trials at every positive mass, then uses an exact mass-preserving dilation to replace arbitrary minimizing sequences by sequences satisfying a scalar stationarity identity. A Fourier $L^\\infty$ estimate and a square-completion identity control the sextic-to-quartic ratio and yield a quantitative strict decrease of energy per unit mass. No attainment of the constrained infimum is assumed. An exact-arithmetic corollary verifies the sufficient condition for a specified frozen parameter set. The result is confined to this two-dimensional combined-power variational problem and does not assert a sharp critical mass or conclusions about physical confinement lifetimes.",
       "models": [
@@ -880,7 +878,9 @@
       "kind": "primary",
       "manuscript_date": "2026-10-26",
       "manuscript_date_basis": "Existing LaTeX date retained.",
-      "reference_count": 2
+      "reference_count": 2,
+      "public_name": "strict-subadditivity-fourth-order-cubic-quintic",
+      "pdf_sha256": "0a3438dfc7a85fae7ecdb3fd42205d907ec0faf2a4e5d47612ba5ff0e50d9b76"
     },
     {
       "id": "swift-hohenberg-fourier-shell-damping",
@@ -892,9 +892,7 @@
       "affiliation": "Independent Researcher",
       "source_author": "Richard J. Reyes",
       "source": "papers/swift-hohenberg-fourier-shell-damping/main.tex",
-      "source_sha": "17f178153b64d89798e7e4098982ba3502f68587",
-      "pdf": "papers/swift-hohenberg-fourier-shell-damping/main.pdf",
-      "pdf_sha": "c803e033aeccf85779411854f6276bd0285cf9ed",
+      "source_sha": "16b9204a57ec7fbbd839426f9e17406b08fa579b",
       "abstract": "We show that the Swift--Hohenberg shell operator $\\mathcal{A}=(\\Delta+k_\\star^2)^2$ has the exact Fourier multiplier $p(\\xi)=(\\left\\lvert \\xi\\right\\rvert^2-k_\\star^2)^2$. For the dissipative linear equation $\\partial_tu=-a\\mathcal{A} u$, $a>0$, its $L^2$ solution is given by the multiplier $e^{-atp(\\xi)}$, and all frequencies separated from the preferred shell $\\left\\lvert \\xi\\right\\rvert=k_\\star$ decay at a uniform exponential rate. We prove self-adjointness, an energy identity, whole-space strong decay, and the periodic-domain analogue. We distinguish shell selection from nonlinear pattern selection and localized bound-state existence.",
       "original_abstract_tex": "We show that the Swift--Hohenberg shell operator\n$\\sA=(\\Delta+k_\\star^2)^2$ has the exact Fourier multiplier\n$p(\\xi)=(\\abs{\\xi}^2-k_\\star^2)^2$.  For the dissipative linear equation\n$\\partial_tu=-a\\sA u$, $a>0$, its $L^2$ solution is given by the multiplier\n$e^{-atp(\\xi)}$, and all frequencies separated from the preferred shell\n$\\abs{\\xi}=k_\\star$ decay at a uniform exponential rate.  We prove\nself-adjointness, an energy identity, whole-space strong decay, and the\nperiodic-domain analogue.  We distinguish shell selection from nonlinear\npattern selection and localized bound-state existence.",
       "models": [
@@ -922,7 +920,9 @@
       "manuscript_date": "2026-10-26",
       "manuscript_date_basis": "Existing LaTeX date retained.",
       "reference_count": 3,
-      "bibliographic_revision": "2026-12-30"
+      "bibliographic_revision": "2026-12-30",
+      "public_name": "swift-hohenberg-fourier-shell-damping",
+      "pdf_sha256": "04c7d435da87dc4a95c14822a1f7163c07c07a779ec50cc52e18eba2c273a1a5"
     },
     {
       "id": "uv-sobolev-ill-posedness-fourth-order-wave",
@@ -934,9 +934,7 @@
       "affiliation": "Independent Researcher",
       "source_author": "Richard J. Reyes",
       "source": "papers/uv-sobolev-ill-posedness-fourth-order-wave/main.tex",
-      "source_sha": "043452590007a1f04382980ed8555fdf3f0f6c6d",
-      "pdf": "papers/uv-sobolev-ill-posedness-fourth-order-wave/main.pdf",
-      "pdf_sha": "10b093604d16887b3ac0480a5aa0e799e7197d5b",
+      "source_sha": "4811c1d50ee6954d2be570f203041ad0cd78e05b",
       "abstract": "We prove that the constant-coefficient fourth-order wave equation \\( (\\Box-\\Box^2-\\Delta^2)u=0 \\), with \\(\\Box=-\\partial_t^2+\\Delta\\), has no bounded positive-time evolution operator on any finite-order Sobolev four-jet space, even with arbitrary fixed finite loss of spatial derivatives. The proof derives the exact temporal roots from the dispersion relation \\(D(z,q)=(z-q)-(z-q)^2-q^2\\), establishes high-frequency growth \\(\\operatorname{Re}s(k)=\\sqrt{(\\sqrt2-1)/2}\\,|k|+O(|k|^{-1})\\), and constructs exact solution sequences on both a flat torus and the whole space. We also state the extension to the strict positive-curvature coefficient regime of the homogeneous S004 linearization. These are linear, constant-background conclusions, not nonlinear norm-inflation or finite-lifetime theorems.",
       "original_abstract_tex": "We prove that the constant-coefficient fourth-order wave equation\n\\(\n(\\Box-\\Box^2-\\Delta^2)u=0\n\\), with \\(\\Box=-\\partial_t^2+\\Delta\\), has no bounded positive-time evolution operator on any finite-order Sobolev four-jet space, even with arbitrary fixed finite loss of spatial derivatives. The proof derives the exact temporal roots from the dispersion relation \\(D(z,q)=(z-q)-(z-q)^2-q^2\\), establishes high-frequency growth \\(\\operatorname{Re}s(k)=\\sqrt{(\\sqrt2-1)/2}\\,|k|+O(|k|^{-1})\\), and constructs exact solution sequences on both a flat torus and the whole space. We also state the extension to the strict positive-curvature coefficient regime of the homogeneous S004 linearization. These are linear, constant-background conclusions, not nonlinear norm-inflation or finite-lifetime theorems.",
       "models": [
@@ -952,7 +950,9 @@
       "manuscript_date": "2026-10-26",
       "manuscript_date_basis": "Existing LaTeX date retained.",
       "reference_count": 4,
-      "bibliographic_revision": "2026-12-30"
+      "bibliographic_revision": "2026-12-30",
+      "public_name": "uv-sobolev-ill-posedness-fourth-order-wave",
+      "pdf_sha256": "a33b85f371b246b09d8d7ed116004974a853fa7e35738d06efbddefed791fa5e"
     },
     {
       "id": "wct-e18-exact-gradient-lyapunov",
@@ -964,9 +964,7 @@
       "affiliation": "Independent Researcher",
       "source_author": "Richard J. Reyes",
       "source": "papers/wct-e18-exact-gradient-lyapunov/main.tex",
-      "source_sha": "1cf25f69ae54120042e4dd1482c1691fdb8ef347",
-      "pdf": "papers/wct-e18-exact-gradient-lyapunov/main.pdf",
-      "pdf_sha": "f8ba62080fd7afad88a635481d7f3c56fe709120",
+      "source_sha": "456357b4b74d3bfd8baa953713177bada0bd322c",
       "abstract": "We prove a precise conditional version of E18: the regularized Wave Confinement Theory (WCT) curvature-plus-gradient energy is nonnegative and nonincreasing along its exact negative $L^2$ gradient flow. We compute the full complex variational derivative, including differentiation of the nonlinear curvature weight, and obtain an exact energy--dissipation identity. Periodic boundary conditions and classical solution regularity are imposed to make every integration by parts and chain rule legitimate. The theorem does not establish global existence of the flow or identify it with the independently proposed physical-time WCT dynamics.",
       "original_abstract_tex": "We prove a precise conditional version of E18: the regularized Wave\nConfinement Theory (WCT) curvature-plus-gradient energy is nonnegative and\nnonincreasing along its exact negative $L^2$ gradient flow.  We compute the\nfull complex variational derivative, including differentiation of the\nnonlinear curvature weight, and obtain an exact energy--dissipation\nidentity.  Periodic boundary conditions and classical solution regularity\nare imposed to make every integration by parts and chain rule legitimate.\nThe theorem does not establish global existence of the flow or identify it\nwith the independently proposed physical-time WCT dynamics.",
       "models": [
@@ -991,7 +989,9 @@
       "kind": "primary",
       "manuscript_date": "2026-10-26",
       "manuscript_date_basis": "Existing LaTeX date retained.",
-      "reference_count": 2
+      "reference_count": 2,
+      "public_name": "wct-exact-gradient-lyapunov",
+      "pdf_sha256": "ef5c9344ed3056316ca65994279b7a0ae6548be0486b61d9270c55c024500079"
     },
     {
       "id": "wct-elementary-mathematics",
@@ -1003,9 +1003,7 @@
       "affiliation": "Independent Researcher",
       "source_author": "Richard J. Reyes",
       "source": "compendium/wct-elementary-mathematics/main.tex",
-      "source_sha": "38fade9805bf340f47a3f97c5e7364862151835a",
-      "pdf": "compendium/wct-elementary-mathematics/main.pdf",
-      "pdf_sha": "b1f38e5dbf5d655ebb359e15af0697c4fa34f178",
+      "source_sha": "1c1cd19b1d5f831ea75b7c4e40ae4145ee9a2a2a",
       "abstract": "This note collects complete proofs of standard or elementary statements associated with 25 identifiers in the corrected Wave Confinement Theory (WCT) equation registry: Sobolev embeddings and counterexamples; finite entropy and counting bounds; operator and logarithmic-flow identities; calculus of variations, dissipation, and phase-coherence estimates; and flat-torus spectral computations. Some counting and physical interpretations require independent hypotheses. Canonical statements are distinguished from auxiliary identities and the historical uncorrected formulas. The note proves neither a generic physical confinement theorem, any standard complexity-class separation, nor absence of higher-derivative ghosts.",
       "original_abstract_tex": "This note collects complete proofs of standard or elementary statements associated with\n25 identifiers in the corrected Wave Confinement Theory (WCT) equation registry:\nSobolev embeddings and counterexamples; finite entropy and counting bounds;\noperator and logarithmic-flow identities; calculus of variations, dissipation,\nand phase-coherence estimates; and flat-torus spectral computations.\nSome counting and physical interpretations require independent hypotheses.\nCanonical statements are distinguished from auxiliary identities and the historical\nuncorrected formulas. The note proves neither a generic physical confinement theorem,\nany standard complexity-class separation, nor absence of higher-derivative ghosts.",
       "models": [
@@ -1022,7 +1020,9 @@
       "kind": "compendium",
       "manuscript_date": "2026-10-26",
       "manuscript_date_basis": "Existing LaTeX date retained.",
-      "reference_count": 11
+      "reference_count": 11,
+      "public_name": "wct-elementary-mathematics",
+      "pdf_sha256": "5d9e2cecef22f3d7a37f3e456a5149e7de06878acda686851b9e8454c760828c"
     },
     {
       "id": "weighted-closed-loop-phase-locking",
@@ -1034,9 +1034,7 @@
       "affiliation": "Independent Researcher",
       "source_author": "Richard J. Reyes",
       "source": "papers/weighted-closed-loop-phase-locking/main.tex",
-      "source_sha": "46c6f6654493d1f9fe9bae2e8cfe3e9300ae2504",
-      "pdf": "papers/weighted-closed-loop-phase-locking/main.pdf",
-      "pdf_sha": "c618dbef6050afa8eb81aaef9131be1bf073a6a8",
+      "source_sha": "59dce226476c0dd3d6851b576ad10c88b90ced5f",
       "abstract": "For a prescribed closed loop, positive weight, geometric phase target, connection, and winding number, we determine the exact minimum of a weighted quadratic phase-mismatch functional. A sharp Cauchy--Schwarz inequality, together with an explicit admissible phase, gives the minimum and a unique minimizing covariant phase gradient. An exact remainder identity establishes strict minimality modulo constant-phase symmetry. Comparison between different winding sectors is conditional on the locking functional accounting for all sector-dependent contributions and does not itself provide a transition mechanism.",
       "original_abstract_tex": "For a prescribed closed loop, positive weight, geometric phase target, connection,\nand winding number, we determine the exact minimum of a weighted quadratic\nphase-mismatch functional.  A sharp Cauchy--Schwarz inequality, together with\nan explicit admissible phase, gives the minimum and a unique minimizing\ncovariant phase gradient.  An exact remainder identity establishes strict\nminimality modulo constant-phase symmetry.  Comparison between different\nwinding sectors is conditional on the locking functional accounting for all\nsector-dependent contributions and does not itself provide a transition\nmechanism.",
       "models": [
@@ -1052,7 +1050,9 @@
       "manuscript_date": "2026-10-26",
       "manuscript_date_basis": "Earliest GitHub source-file commit (date previously blank); not a claim about research completion or publication.",
       "reference_count": 3,
-      "bibliographic_revision": "2026-12-30"
+      "bibliographic_revision": "2026-12-30",
+      "public_name": "weighted-closed-loop-phase-locking",
+      "pdf_sha256": "11d492501ed022d3a1bb1e2e88d1ad0ac5e19e4788aa4c0b796476e81f31cec8"
     },
     {
       "id": "whole-space-fourth-order-cubic-quintic-minimizers",
@@ -1064,9 +1064,7 @@
       "affiliation": "Independent Researcher",
       "source_author": "Richard J. Reyes",
       "source": "papers/whole-space-fourth-order-cubic-quintic-minimizers/main.tex",
-      "source_sha": "9ddbf159142d9da714bf8400b1337b32bd46402e",
-      "pdf": "papers/whole-space-fourth-order-cubic-quintic-minimizers/main.pdf",
-      "pdf_sha": "6c79534a9a1e8ab5ca6bc5e7e8578c0b4efdfb19",
+      "source_sha": "e8b4d9bbcf2ebc6b4a56614eb6ff7373c8b7e990",
       "abstract": "We consider the mass-constrained variational problem for the mixed-dispersion fourth-order Hamiltonian \\[ H(u)=\\left\\lVert (\\Delta+k^2)u\\right\\rVert_{2}^{2} -\\frac{\\beta}{2}\\left\\lVert u\\right\\rVert_{4}^{4} +\\frac{\\gamma}{3}\\left\\lVert u\\right\\rVert_{6}^{6} \\quad\\text{on }H^2(\\mathbb{R}^2;\\mathbb{C}), \\] where $k,\\beta,\\gamma>0$. We give a self-contained sufficient condition for strict subadditivity and compactness: if \\[ 0<m\\le m_B:=\\frac{3\\beta} {\\gamma\\sqrt{k^4+3\\beta^2/(32\\gamma)}}, \\] then the constrained infimum $I(m)$ is negative, strictly subadditive at every positive split, and attained. More precisely, every minimizing sequence possesses a subsequence converging strongly in $H^2$ after spatial translations. The argument uses anisotropic oscillatory Gaussian trials, an exact mass-preserving dilation identity, an $H^2\\!\\to L^\\infty$ estimate, and a concentration--compactness splitting argument. No radial, periodic, or finite-cavity restriction is imposed. The threshold is a sufficient one; its sharpness and uniqueness or symmetry of minimizers are not asserted.",
       "original_abstract_tex": "We consider the mass-constrained variational problem for the mixed-dispersion\nfourth-order Hamiltonian\n\\[\nH(u)=\\norm{(\\Delta+k^2)u}_{2}^{2}\n-\\frac{\\beta}{2}\\norm{u}_{4}^{4}\n+\\frac{\\gamma}{3}\\norm{u}_{6}^{6}\n\\quad\\text{on }H^2(\\R^2;\\C),\n\\]\nwhere $k,\\beta,\\gamma>0$.  We give a self-contained sufficient condition\nfor strict subadditivity and compactness: if\n\\[\n0<m\\le m_B:=\\frac{3\\beta}\n{\\gamma\\sqrt{k^4+3\\beta^2/(32\\gamma)}},\n\\]\nthen the constrained infimum $I(m)$ is negative, strictly subadditive at every\npositive split, and attained.  More precisely, every minimizing sequence\npossesses a subsequence converging strongly in $H^2$ after spatial\ntranslations.  The argument uses anisotropic oscillatory Gaussian trials,\nan exact mass-preserving dilation identity, an $H^2\\!\\to L^\\infty$\nestimate, and a concentration--compactness splitting argument.  No radial,\nperiodic, or finite-cavity restriction is imposed.  The threshold is a\nsufficient one; its sharpness and uniqueness or symmetry of minimizers are\nnot asserted.",
       "models": [
@@ -1091,7 +1089,9 @@
       "kind": "primary",
       "manuscript_date": "2026-10-26",
       "manuscript_date_basis": "Existing LaTeX date retained.",
-      "reference_count": 3
+      "reference_count": 3,
+      "public_name": "whole-space-fourth-order-cubic-quintic-minimizers",
+      "pdf_sha256": "775105c25124a2194cef36e8b31f61e806e10613cbbce098f064cd9bf465c418"
     }
   ]
 }

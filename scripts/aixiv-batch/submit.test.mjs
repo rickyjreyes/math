@@ -32,9 +32,11 @@ test('quick selection and known publications',()=>{
  assert.equal(fields.authors,'Richard J. Reyes');
  assert.equal(fields.license,'CC BY-NC-ND 4.0');
  assert.equal(quickFields(hold),null);assert.equal(quickFields(unknown),null);
- assert.equal(rows.filter(x=>quickFields(x)&&!known(x)).length,12);
+ assert.equal(rows.filter(x=>quickFields(x)&&!known(x)).length,7);
  assert.equal(known(rows[0]).aixiv_id,'2612.13233');
  assert.equal(known(rows[1]).aixiv_id,'2612.13256');
+ assert.equal(rows.filter(known).length,9);
+ assert.equal(known(rows.find(x=>x.id==='E14-full-proof')).aixiv_id,'2612.13260');
 });
 test('dry-run rejects missing or changed fields/no dry run/sessions, allows omitted license with warning',()=>{
  assert.equal(validateDry(validDry,fields),false);
@@ -45,7 +47,8 @@ test('known paper, hold, pending receipt, duplicate and declined validation neve
  for(const item of [rows[0],rows[1],hold]){const a=setup([]);assert.equal(await publishOne(item,a.rl,a.opts),'skip');assert.equal(a.calls.length,0);}
  const pending=setup([],{ledger:{[p.id]:{status:'pending'}}});assert.equal(await publishOne(p,pending.rl,pending.opts),'skip');assert.equal(pending.calls.length,0);
  const dupe=setup([],{duplicates:{papers:[{title:p.title}]}});assert.equal(await publishOne(p,dupe.rl,dupe.opts),'skip');assert.equal(dupe.calls.length,1);
- const skip=setup(['']);assert.equal(await publishOne(p,skip.rl,skip.opts),'skip');assert.equal(skip.calls.length,1);
+ const skip=setup(['']);assert.equal(await publishOne(p,skip.rl,skip.opts),'skip');assert.equal(skip.calls.length,2); // new and previous title
+ const renamed=setup([],{duplicates:{papers:[{title:p.previous_title}]}});assert.equal(await publishOne(p,renamed.rl,renamed.opts),'skip');assert.equal(renamed.calls.length,2);
 });
 test('dry run never publishes without exact paper-specific phrase',async()=>{
  const a=setup(['DRY RUN','PUBLISH wrong']);assert.equal(await publishOne(p,a.rl,a.opts),'skip');
@@ -56,7 +59,7 @@ test('manual declaration required when original model unknown',async()=>{
  const a=setup(['','']);assert.equal(await publishOne(unknown,a.rl,a.opts),'skip');assert.equal(a.calls.length,1);
 });
 test('EDIT returns to detailed mode and decline prevents upload',async()=>{
- const a=setup(['EDIT','','']);assert.equal(await publishOne(p,a.rl,a.opts),'skip');assert.equal(a.calls.length,1);
+ const a=setup(['EDIT','','']);assert.equal(await publishOne(p,a.rl,a.opts),'skip');assert.equal(a.calls.length,2);
 });
 test('exact approval sends same bytes and metadata, saves pending then published; no traces',async()=>{
  const a=setup(['DRY RUN','PUBLISH '+p.id]);assert.equal(await publishOne(p,a.rl,a.opts),'published');
@@ -94,3 +97,19 @@ test('defaults never submits a hold, unknown AI provenance, recorded paper, dupl
  const d=setup([],{duplicates:{papers:[{title:p.title}]}});assert.equal(await publishOne(p,d.rl,{...d.opts,defaults:true}),'skip');assert.equal(d.calls.length,1);
 });
 
+test('public titles and upload filenames carry no internal identifiers',()=>{
+ for(const x of rows){
+  const f=payload(x,{title:x.title},{source:Buffer.from('s'),pdf:Buffer.from('%PDF-')});
+  assert.equal(f.get('source').name,x.public_name+'.tex');assert.equal(f.get('pdf').name,x.public_name+'.pdf');
+  assert.doesNotMatch(x.title+' '+x.public_name.replaceAll('-',' '),/\b(E\d+|M\d+[A-Z]?|S\d{3}|v\d+)\b/i);
+ }
+});
+test('a PDF is accepted only when it matches the pinned SHA-256',()=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'aixiv-')),bytes=Buffer.from('%PDF-example');
+ const paper={public_name:'example',pdf_sha256:createHash('sha256').update(bytes).digest('hex')};
+ try{
+  assert.throws(()=>pdfAsset(paper,dir),/Missing/);
+  fs.writeFileSync(path.join(dir,'example.pdf'),bytes);assert.deepEqual(pdfAsset(paper,dir),bytes);
+  fs.writeFileSync(path.join(dir,'example.pdf'),'%PDF-other');assert.throws(()=>pdfAsset(paper,dir),/differs/);
+ }finally{fs.rmSync(dir,{recursive:true});}
+});
