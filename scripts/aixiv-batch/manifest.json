@@ -1,6 +1,6 @@
 {
   "repo": "rickyjreyes/math",
-  "commit": "bff4e07ce1d6fa33c3bc2a480712423440a9db8f",
+  "commit": "30c05792eae90a061826c0783feab6b453d98df2",
   "username": "rickyjreyes",
   "papers": [
     {
@@ -42,6 +42,7 @@
       "manuscript_date_basis": "Existing LaTeX date retained.",
       "reference_count": 4,
       "public_name": "orbital-stability-fourth-order-cubic-quintic",
+      "pdf": "papers/orbital-stability-fourth-order-cubic-quintic/orbital-stability-fourth-order-cubic-quintic.pdf",
       "pdf_sha256": "c0ec1ac9baaff77f2f9c7d7dee94f86774fe11b1e42e32830dab3847c49a207e"
     },
     {
@@ -82,6 +83,7 @@
       "reference_count": 5,
       "bibliographic_revision": "2026-12-30",
       "public_name": "band-pass-amplitude-negative-gradient-flow",
+      "pdf": "papers/band-pass-amplitude-negative-gradient-flow/band-pass-amplitude-negative-gradient-flow.pdf",
       "pdf_sha256": "1ce941f18213003e9b604ff0b1d98af3b8b475cbdb6a06081f44f73881852468"
     },
     {
@@ -122,6 +124,7 @@
       "reference_count": 4,
       "bibliographic_revision": "2026-12-30",
       "public_name": "band-selective-green-kernel-bound",
+      "pdf": "papers/band-selective-green-kernel-bound/band-selective-green-kernel-bound.pdf",
       "pdf_sha256": "95702e2ce6f500b7c70e98396a0acd5da30a332fe3c4c704dcb85df0dd35e0ee"
     },
     {
@@ -164,6 +167,7 @@
       "reference_count": 3,
       "bibliographic_revision": "2026-12-30",
       "public_name": "band-pass-amplitude-negative-gradient-flow-full-proof",
+      "pdf": "papers/band-pass-amplitude-negative-gradient-flow/band-pass-amplitude-negative-gradient-flow-full-proof.pdf",
       "pdf_sha256": "e836445fa01b8df377dc9642b0c85e2f0a8c1ba79b0a0f1373bf39aa311b27db"
     },
     {
@@ -197,6 +201,7 @@
       "manuscript_date_basis": "Existing LaTeX date retained; verification record updated December 31, 2026.",
       "reference_count": 2,
       "public_name": "closed-plane-wave-jet-locus",
+      "pdf": "papers/closed-plane-wave-jet-locus/closed-plane-wave-jet-locus.pdf",
       "pdf_sha256": "bf5d00a71b9d712edaca6ad896bb12282d3582737f0cb44647565a264a061b92"
     },
     {
@@ -237,6 +242,7 @@
       "reference_count": 3,
       "bibliographic_revision": "2026-12-30",
       "public_name": "linear-spectral-concentration",
+      "pdf": "papers/e16-linear-spectral-concentration/linear-spectral-concentration.pdf",
       "pdf_sha256": "669941e2d5c9f37c1749aff0c12cae4544518af70c1660faa0333b9c55d48557"
     },
     {
@@ -282,6 +288,7 @@
       "revision_note": "papers/e59-dominant-annulus-projection/aixiv-version-note.md",
       "research_summary_file": "papers/e59-dominant-annulus-projection/research-summary.md",
       "public_name": "dominant-annulus-projection",
+      "pdf": "papers/e59-dominant-annulus-projection/dominant-annulus-projection.pdf",
       "pdf_sha256": "be8f48d6ed894e3f5df8abc6c122bdc69868772723793040a6d95ef961c7684c"
     },
     {
@@ -322,6 +329,7 @@
       "reference_count": 3,
       "bibliographic_revision": "2026-12-30",
       "public_name": "pattern-formation-threshold",
+      "pdf": "papers/e61-pattern-formation-threshold/pattern-formation-threshold.pdf",
       "pdf_sha256": "476e2ddc745606ed339c2642fa55cb36c44c14239b2e56abde45023c9e621ddd"
     },
     {
@@ -352,6 +360,7 @@
       "reference_count": 2,
       "bibliographic_revision": "2026-12-30",
       "public_name": "exact-positive-wavenumber-minimum",
+      "pdf": "papers/exact-positive-wavenumber-minimum/exact-positive-wavenumber-minimum.pdf",
       "pdf_sha256": "399d82593568dfcb3106367d2f77b2b7d3e063cddb6da5374e5c379251fb6076"
     },
     {
@@ -392,6 +401,7 @@
       "reference_count": 3,
       "bibliographic_revision": "2026-12-30",
       "public_name": "finite-fourier-coordinate-subspace-noninvariance",
+      "pdf": "papers/finite-fourier-coordinate-subspace-noninvariance/finite-fourier-coordinate-subspace-noninvariance.pdf",
       "pdf_sha256": "56d0bf0263d34f49340a2249e7597f05689ee40feb4c54033fecb84dbf5961ab"
     },
     {
@@ -432,6 +442,7 @@
       "reference_count": 3,
       "bibliographic_revision": "2026-12-30",
       "public_name": "high-regularity-bounded-curvature",
+      "pdf": "papers/high-regularity-bounded-curvature-e69/high-regularity-bounded-curvature.pdf",
       "pdf_sha256": "54294b42c8023bb9ea618ecad6174b18b72b58c7db7bce359adc3ec017620799"
     },
     {
@@ -470,6 +481,7 @@
       "reference_count": 2,
       "bibliographic_revision": "2026-12-30",
       "public_name": "isolated-fourier-shell-no-l2-bound-state",
+      "pdf": "papers/isolated-fourier-shell-no-l2-bound-state/isolated-fourier-shell-no-l2-bound-state.pdf",
       "pdf_sha256": "80a20b5dce09a16ff7b4ff3d0c7d4277faf659b1bda79a282eb026a24fa20d32"
     },
     {
@@ -509,6 +521,7 @@
       "manuscript_date_basis": "Existing LaTeX date retained.",
       "reference_count": 2,
       "public_name": "localized-gradient-energy",
+      "pdf": "papers/localized-gradient-energy-e68/localized-gradient-energy.pdf",
       "pdf_sha256": "f5e79ed0523f03b0c752b704b9fb982cca3c58d81bd3955254d6ad3b7574ce61"
     },
     {
@@ -538,6 +551,7 @@
       "manuscript_date_basis": "Existing LaTeX date retained.",
       "reference_count": 2,
       "public_name": "nonlinear-curvature-nonuniqueness",
+      "pdf": "papers/m6b-nonlinear-curvature-nonuniqueness/nonlinear-curvature-nonuniqueness.pdf",
       "pdf_sha256": "f899d1b24bb3b8dd33371cca4f4e82e23dba71bb20dfa0cbce4879bc3820c8e5"
     },
     {
@@ -569,6 +583,7 @@
       "manuscript_date_basis": "Existing LaTeX date retained.",
       "reference_count": 1,
       "public_name": "negative-constrained-energy-cubic-quintic",
+      "pdf": "papers/negative-constrained-energy-cubic-quintic/negative-constrained-energy-cubic-quintic.pdf",
       "pdf_sha256": "680f313039a5bf03f6d674302339a6816cb16b6c2231bf1a61cc498e9d165ec1"
     },
     {
@@ -601,6 +616,7 @@
       "reference_count": 2,
       "bibliographic_revision": "2026-12-30",
       "public_name": "overview",
+      "pdf": "overview.pdf",
       "pdf_sha256": "2b3cc4c2cbaaa45378db4e8be5c1081e5b0ae4f9e39ec3ff55464ff379df7175"
     },
     {
@@ -641,6 +657,7 @@
       "reference_count": 3,
       "bibliographic_revision": "2026-12-30",
       "public_name": "positive-curvature-whole-space-nonattainment",
+      "pdf": "papers/positive-curvature-whole-space-nonattainment/positive-curvature-whole-space-nonattainment.pdf",
       "pdf_sha256": "7948656e771b9bb22302742ad7b8dd9edc7503dd84106bb7fdade6da5f102d87"
     },
     {
@@ -681,6 +698,7 @@
       "reference_count": 2,
       "bibliographic_revision": "2026-12-30",
       "public_name": "regularized-curvature-l2-bound",
+      "pdf": "papers/regularized-curvature-l2-bound/regularized-curvature-l2-bound.pdf",
       "pdf_sha256": "2357986401d03aaf19d06e3b3704096ea55ef5f29eb5ddb5d65ef66abba0bb14"
     },
     {
@@ -721,6 +739,7 @@
       "reference_count": 3,
       "bibliographic_revision": "2026-12-30",
       "public_name": "regularized-curvature-operator",
+      "pdf": "papers/regularized-curvature-operator/regularized-curvature-operator.pdf",
       "pdf_sha256": "97143610bc57a345cdcc1b936cb0affd1dddb7b8cff9ea9503ad270d7649ed0f"
     },
     {
@@ -750,6 +769,7 @@
       "manuscript_date_basis": "Existing LaTeX date retained.",
       "reference_count": 2,
       "public_name": "complex-scalar-constraint-count",
+      "pdf": "papers/s004-complex-scalar-constraint-count/complex-scalar-constraint-count.pdf",
       "pdf_sha256": "9ceace539e50cb1b9861aeb941cfb9f12b1bef9698845ebf81624f2b67cb65e3"
     },
     {
@@ -780,6 +800,7 @@
       "reference_count": 3,
       "bibliographic_revision": "2026-12-30",
       "public_name": "scalar-gradient-lorentzian-no-go",
+      "pdf": "papers/scalar-gradient-lorentzian-no-go/scalar-gradient-lorentzian-no-go.pdf",
       "pdf_sha256": "7a8a42da16a22995ce6234158fb04d97b6de6e0bf6d829d11bd0d25b838f7045"
     },
     {
@@ -813,6 +834,7 @@
       "manuscript_date_basis": "Existing LaTeX date retained; verification record updated December 31, 2026.",
       "reference_count": 2,
       "public_name": "shifted-shell-sobolev-estimate",
+      "pdf": "papers/shifted-shell-sobolev-estimate/shifted-shell-sobolev-estimate.pdf",
       "pdf_sha256": "e23f3c25cc813feab7a85b366b1a0685d86b5eefb1a79107e8f37870844dc413"
     },
     {
@@ -843,6 +865,7 @@
       "reference_count": 4,
       "bibliographic_revision": "2026-12-30",
       "public_name": "sm-local-identifiability-obstruction",
+      "pdf": "papers/sm-v18-local-identifiability-obstruction/sm-local-identifiability-obstruction.pdf",
       "pdf_sha256": "5bb1916e0b99bf29826a13084c579e35764fb49f8ecc1d6e06984cf38f1ee645"
     },
     {
@@ -885,6 +908,7 @@
       "reference_count": 2,
       "bibliographic_revision": "2026-12-30",
       "public_name": "spectral-energy-concentration",
+      "pdf": "papers/spectral-energy-concentration-e62/spectral-energy-concentration.pdf",
       "pdf_sha256": "76c828c9acdb1d3fc1c194381b5823471a6dfc95120b2744da7a45b36aa790d5"
     },
     {
@@ -915,6 +939,7 @@
       "reference_count": 3,
       "bibliographic_revision": "2026-12-30",
       "public_name": "spectral-rms-averaged-curvature",
+      "pdf": "papers/spectral-rms-averaged-curvature/spectral-rms-averaged-curvature.pdf",
       "pdf_sha256": "0c14452efb19243b3c5e5a68e56d5c4d4376c6abbacc704b032a004d4898f833"
     },
     {
@@ -944,6 +969,7 @@
       "manuscript_date_basis": "Existing LaTeX date retained.",
       "reference_count": 2,
       "public_name": "strict-subadditivity-fourth-order-cubic-quintic",
+      "pdf": "papers/strict-subadditivity-fourth-order-cubic-quintic/strict-subadditivity-fourth-order-cubic-quintic.pdf",
       "pdf_sha256": "0a3438dfc7a85fae7ecdb3fd42205d907ec0faf2a4e5d47612ba5ff0e50d9b76"
     },
     {
@@ -986,6 +1012,7 @@
       "reference_count": 3,
       "bibliographic_revision": "2026-12-30",
       "public_name": "swift-hohenberg-fourier-shell-damping",
+      "pdf": "papers/swift-hohenberg-fourier-shell-damping/swift-hohenberg-fourier-shell-damping.pdf",
       "pdf_sha256": "04c7d435da87dc4a95c14822a1f7163c07c07a779ec50cc52e18eba2c273a1a5"
     },
     {
@@ -1016,6 +1043,7 @@
       "reference_count": 4,
       "bibliographic_revision": "2026-12-30",
       "public_name": "uv-sobolev-ill-posedness-fourth-order-wave",
+      "pdf": "papers/uv-sobolev-ill-posedness-fourth-order-wave/uv-sobolev-ill-posedness-fourth-order-wave.pdf",
       "pdf_sha256": "a33b85f371b246b09d8d7ed116004974a853fa7e35738d06efbddefed791fa5e"
     },
     {
@@ -1055,6 +1083,7 @@
       "manuscript_date_basis": "Existing LaTeX date retained.",
       "reference_count": 2,
       "public_name": "wct-exact-gradient-lyapunov",
+      "pdf": "papers/wct-e18-exact-gradient-lyapunov/wct-exact-gradient-lyapunov.pdf",
       "pdf_sha256": "ef5c9344ed3056316ca65994279b7a0ae6548be0486b61d9270c55c024500079"
     },
     {
@@ -1086,6 +1115,7 @@
       "manuscript_date_basis": "Existing LaTeX date retained.",
       "reference_count": 11,
       "public_name": "wct-elementary-mathematics",
+      "pdf": "compendium/wct-elementary-mathematics/paper.pdf",
       "pdf_sha256": "5d9e2cecef22f3d7a37f3e456a5149e7de06878acda686851b9e8454c760828c"
     },
     {
@@ -1116,6 +1146,7 @@
       "reference_count": 3,
       "bibliographic_revision": "2026-12-30",
       "public_name": "weighted-closed-loop-phase-locking",
+      "pdf": "papers/weighted-closed-loop-phase-locking/weighted-closed-loop-phase-locking.pdf",
       "pdf_sha256": "11d492501ed022d3a1bb1e2e88d1ad0ac5e19e4788aa4c0b796476e81f31cec8"
     },
     {
@@ -1155,6 +1186,7 @@
       "manuscript_date_basis": "Existing LaTeX date retained.",
       "reference_count": 3,
       "public_name": "whole-space-fourth-order-cubic-quintic-minimizers",
+      "pdf": "papers/whole-space-fourth-order-cubic-quintic-minimizers/whole-space-fourth-order-cubic-quintic-minimizers.pdf",
       "pdf_sha256": "775105c25124a2194cef36e8b31f61e806e10613cbbce098f064cd9bf465c418"
     }
   ]
