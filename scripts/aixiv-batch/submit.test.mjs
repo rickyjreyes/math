@@ -4,10 +4,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { pdfAsset, payload, quickFields, validateDry, possibleDuplicates, publishOne, rows, known } from './submit.mjs';
+import { pdfAsset, payload, quickFields, validateDry, possibleDuplicates, publishOne, rows, known, priorityRows, disclosureText } from './submit.mjs';
 const p=rows.find(x=>x.id==='localized-gradient-energy-e68');
 const hold=rows.find(x=>x.id==='spectral-energy-concentration-e62');
-const unknown=rows.find(x=>x.id==='exact-positive-wavenumber-minimum');
+const unknown=rows.find(x=>x.id==='s004-complex-scalar-constraint-count');
 const fields=quickFields(p);
 const validDry = {ok:true,dry_run:true,resolved:{title:p.title,authors:p.authors,abstract:p.abstract},sessions_would_attach:[]};
 const now=()=>Date.parse('2027-01-01T00:00:00Z');
@@ -32,10 +32,10 @@ test('quick selection and known publications',()=>{
  assert.equal(fields.authors,'Richard J. Reyes');
  assert.equal(fields.license,'CC BY-NC-ND 4.0');
  assert.equal(quickFields(hold),null);assert.equal(quickFields(unknown),null);
- assert.equal(rows.filter(x=>quickFields(x)&&!known(x)).length,7);
+ assert.equal(rows.filter(x=>quickFields(x)&&!known(x)).length,6);
  assert.equal(known(rows[0]).aixiv_id,'2612.13233');
  assert.equal(known(rows[1]).aixiv_id,'2612.13256');
- assert.equal(rows.filter(known).length,9);
+ assert.equal(rows.filter(known).length,12);
  assert.equal(known(rows.find(x=>x.id==='E14-full-proof')).aixiv_id,'2612.13260');
 });
 test('dry-run rejects missing or changed fields/no dry run/sessions, allows omitted license with warning',()=>{
@@ -56,7 +56,7 @@ test('dry run never publishes without exact paper-specific phrase',async()=>{
  const b=setup(['DRY RUN'],{dry:{...validDry,dry_run:false}});await assert.rejects(()=>publishOne(p,b.rl,b.opts));assert.equal(b.calls.filter(c=>c.url==='/submit').length,0);
 });
 test('manual declaration required when original model unknown',async()=>{
- const a=setup(['','']);assert.equal(await publishOne(unknown,a.rl,a.opts),'skip');assert.equal(a.calls.length,1);
+ const a=setup(['','']);assert.equal(await publishOne(unknown,a.rl,a.opts),'skip');assert.equal(a.calls.length,new Set([unknown.title,unknown.previous_title]).size);
 });
 test('EDIT returns to detailed mode and decline prevents upload',async()=>{
  const a=setup(['EDIT','','']);assert.equal(await publishOne(p,a.rl,a.opts),'skip');assert.equal(a.calls.length,2);
@@ -112,4 +112,23 @@ test('a PDF is accepted only when it matches the pinned SHA-256',()=>{
   fs.writeFileSync(path.join(dir,'example.pdf'),bytes);assert.deepEqual(pdfAsset(paper,dir),bytes);
   fs.writeFileSync(path.join(dir,'example.pdf'),'%PDF-other');assert.throws(()=>pdfAsset(paper,dir),/differs/);
  }finally{fs.rmSync(dir,{recursive:true});}
+});
+
+test('priority sequence has ten public math assets and blocks observed records',async()=>{
+ assert.equal(priorityRows().length,10);
+ assert.equal(priorityRows()[0].id,'orbital-stability-fourth-order-cubic-quintic');
+ for(const [id,record] of [['closed-plane-wave-jet-locus','2612.13864'],['exact-positive-wavenumber-minimum','2612.13862'],['isolated-fourier-shell-no-l2-bound-state','2612.13857']]){
+  const item=rows.find(x=>x.id===id),a=setup([]);
+  assert.equal(known(item).aixiv_id,record);
+  assert.equal(await publishOne(item,a.rl,a.opts),'skip');
+  assert.equal(a.calls.length,0);
+ }
+});
+test('overlap review fails closed before any request',async()=>{
+ const item=rows.find(x=>x.id==='strict-subadditivity-fourth-order-cubic-quintic'),a=setup(['']);
+ assert.equal(await publishOne(item,a.rl,a.opts),'skip');assert.equal(a.calls.length,0);
+});
+test('editorial cleanup never removes uncertainty',()=>{
+ assert.equal(disclosureText('Original model unknown. Confirm original model(s) and roles before publication.'),'Original model unknown.');
+ assert.match(disclosureText('No original conversations. The author must review it and add the actual research instructions, decisive ideas, model contributions and failed attempts if known.'),/^No original conversations\.$/);
 });
