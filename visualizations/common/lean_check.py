@@ -88,13 +88,13 @@ def reference_graph(names, files, repo="math"):
     return edges, found
 
 
-def unchanged_since(rev, files, head=None):
+def unchanged_since(rev, files, head=None, repo="math"):
     """True/False if `files` are byte-identical between `rev` and the pinned revision
     (fetching `rev` shallowly if needed); None if `rev` cannot be obtained."""
     import subprocess
-    from .registry import MATH_REV
-    head = head or MATH_REV
-    root = str(MATH_ROOT)
+    from .registry import MATH_REV, PVNP_REV
+    head = head or (MATH_REV if repo == "math" else PVNP_REV)
+    root = str(MATH_ROOT if repo == "math" else pvnp_root())
     have = subprocess.run(["git", "-C", root, "cat-file", "-e", f"{rev}^{{commit}}"],
                           capture_output=True).returncode == 0
     if not have:
@@ -108,10 +108,11 @@ def unchanged_since(rev, files, head=None):
     return r.returncode == 0
 
 
-def blob_hash(path, rev=None):
-    """Git blob id of `path` (repository-relative) at `rev` (default: pinned MATH_REV)."""
+def blob_hash(path, rev=None, repo="math"):
+    """Git blob id of `path` (repository-relative) at `rev` (default: the pinned revision)."""
     import subprocess
-    from .registry import MATH_REV
-    r = subprocess.run(["git", "-C", str(MATH_ROOT), "rev-parse", f"{rev or MATH_REV}:{path}"],
+    from .registry import MATH_REV, PVNP_REV
+    root = MATH_ROOT if repo == "math" else pvnp_root()
+    r = subprocess.run(["git", "-C", str(root), "rev-parse", f"{rev or (MATH_REV if repo == 'math' else PVNP_REV)}:{path}"],
                        capture_output=True, text=True)
     return r.stdout.strip() if r.returncode == 0 else None
