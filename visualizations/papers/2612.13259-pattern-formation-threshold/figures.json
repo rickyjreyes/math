@@ -34,9 +34,19 @@
           "name": "sup_k λ_r = r attained at |k| = k⋆ (r = 0.3)",
           "passed": true,
           "detail": ""
+        },
+        {
+          "name": "interactive page loads without script errors or network requests",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "interactive page reproduces r_c(L) (d = 1, 2, 3), annulus radii and box instability of the Python build (30 parameter sets)",
+          "passed": true,
+          "detail": "max deviation 0.0e+00"
         }
       ],
-      "interactive": null,
+      "interactive": "interactive/threshold-explorer.html",
       "validation_status": "passed"
     },
     {

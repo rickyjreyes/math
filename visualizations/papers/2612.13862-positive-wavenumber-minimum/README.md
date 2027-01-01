@@ -26,7 +26,7 @@ For the quadratic dispersion relation $Kz^2-(1+aq)z+m^2+q+(K+G+T)q^2=0$ ($q=|k|^
 
 ![Squared-frequency branches, the real-pole interval and the positive-wavenumber minimum](figures/fig1-branches-and-minimum.png)
 
-Files: [`fig1-branches-and-minimum.svg`](figures/fig1-branches-and-minimum.svg) · [`fig1-branches-and-minimum.pdf`](figures/fig1-branches-and-minimum.pdf) · [`fig1-branches-and-minimum.png`](figures/fig1-branches-and-minimum.png)
+Files: [`fig1-branches-and-minimum.svg`](figures/fig1-branches-and-minimum.svg) · [`fig1-branches-and-minimum.pdf`](figures/fig1-branches-and-minimum.pdf) · [`fig1-branches-and-minimum.png`](figures/fig1-branches-and-minimum.png) · interactive: [`interactive/dispersion-explorer.html`](interactive/dispersion-explorer.html)
 
 - **Statement depicted:** Theorem 1 (5)-(8); Corollary 1 (14); Remarks 1-2
 - **Evidence class:** Analytical: exact formula or identity stated in the manuscript; Illustrative: explicit example or schematic chosen for exposition
@@ -38,6 +38,8 @@ Files: [`fig1-branches-and-minimum.svg`](figures/fig1-branches-and-minimum.svg) 
   - PASS: z₋'' matches (8) (finite differences) (max rel err 1.2e-06)
   - PASS: both roots strictly positive on [0, q_coll] (13) (min z₋ = 0.3717)
   - PASS: Vieta product identity (13) (max dev 3.6e-15)
+  - PASS: interactive page loads without script errors or network requests ()
+  - PASS: interactive page reproduces q_coll, q*, z_min and the (3)/(4) classification of the Python build (40 parameter sets) (max deviation 1.8e-09)
 
 **Caption.** Illustrative parameters $K=T=1$, $G=1.5$, $m^2=0.24$, which satisfy (3) ($4Km^2=0.96$, $B=4KT-G^2=1.75>0$) and (4) ($G(1-s)/(2K)=0.6>s=0.2$). (a) Branches $z_\pm(q)$ of (5): real on $0\le q\le q_{\rm coll}$ (6), where they collide; for $q>q_{\rm coll}$ the roots are non-real (shaded; real parts dotted), the regime Remark 2 warns about. $z_-$ is strictly convex on the interval (8) with its unique minimum at $q_*$ of (7), strictly between $0$ and $G/B$, with value $z_{\min}$ of (14); both roots are positive throughout (13). (b) $\omega_-=\sqrt{z_-}$ on the signed axis $k$: minima at $\pm k_*=\pm\sqrt{q_*}$, and $k=0$ is a stationary point but not the minimiser (Remark 1). The theorem identifies a frequency minimum only; it does not remove ghost or high-wavenumber instabilities (Remark 2).
 

@@ -111,6 +111,7 @@ def lean_map(ax, groups, edges, *, col_gap=3.2, row_gap=0.78, fontsize=6.2, unit
         g = nx.DiGraph(list(edges))
         if nx.is_directed_acyclic_graph(g):
             edges = list(nx.transitive_reduction(g).edges())
+    edges = sorted(edges, key=lambda e: (str(e[0]), str(e[1])))   # deterministic drawing order
     nodes, col_of = {}, {}
     cols = columns or list(range(len(groups)))
     ycursor = {}

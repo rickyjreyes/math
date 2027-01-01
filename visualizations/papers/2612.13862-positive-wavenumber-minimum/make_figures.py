@@ -199,6 +199,126 @@ def fig2(records):
     records.append(rec)
 
 
+DEMO_BODY = r"""
+<div class="grid">
+<section class="controls">
+<label>K <output id="K_v"></output></label><input id="K" type="range" min="0.2" max="3" step="0.01" value="1">
+<label>T <output id="T_v"></output></label><input id="T" type="range" min="0.2" max="3" step="0.01" value="1">
+<label>G <output id="G_v"></output></label><input id="G" type="range" min="-3" max="3" step="0.01" value="1.5">
+<label>4Km&sup2; <output id="M_v"></output></label><input id="M" type="range" min="0.01" max="0.99" step="0.005" value="0.96" data-dec="3">
+<div id="status" class="status"></div>
+<table class="vals" id="vals"></table>
+<p class="note">Formulas: a = 2K + G, B = 4KT &minus; G&sup2;, s = &radic;(1 &minus; 4Km&sup2;); branches (5)
+z<sub>&plusmn;</sub>(q) = [1 + aq &plusmn; &radic;(s&sup2; + 2Gq &minus; Bq&sup2;)]/(2K); q<sub>coll</sub> (6), q<sub>*</sub> (7), z<sub>min</sub> (14).
+&ldquo;Numerical minimum&rdquo; is an independent grid search of z<sub>&minus;</sub> on [0, q<sub>coll</sub>].</p>
+</section>
+<section class="plots">
+<svg id="p1"></svg>
+<svg id="p2"></svg>
+<p class="note">Top: branches z<sub>&plusmn;</sub>(q) (solid where real); grey band: q &gt; q<sub>coll</sub>, where the roots are non-real and the
+manuscript makes no frequency claim (Remark 2). Bottom: &omega;<sub>&minus;</sub> = &radic;z<sub>&minus;</sub> on the signed wavenumber axis (Remark 1).
+The theorem concerns the location of a frequency minimum only; it does not address ghosts, Hamiltonian boundedness or nonlinear stability.</p>
+</section>
+</div>
+"""
+
+DEMO_SCRIPT = r"""
+function derived(K, T, G, m2) {
+  const a = 2 * K + G, B = 4 * K * T - G * G, s2 = 1 - 4 * K * m2, s = Math.sqrt(Math.max(s2, 0));
+  const reasons = [];
+  if (!(K > 0)) reasons.push("K > 0"); if (!(T > 0)) reasons.push("T > 0");
+  if (!(4 * K * m2 > 0 && 4 * K * m2 < 1)) reasons.push("0 < 4Km\u00b2 < 1"); if (!(B > 0)) reasons.push("B = 4KT \u2212 G\u00b2 > 0");
+  const cond3 = reasons.length === 0, cond4 = G * (1 - s) / (2 * K) > s;
+  const qcoll = (G + Math.sqrt(G * G + B * s2)) / B;
+  const qstar = (G - a * Math.sqrt((G * G + B * s2) / (a * a + B))) / B;
+  const zmin = (B + a * G - Math.sqrt((a * a + B) * (G * G + B * s2))) / (2 * K * B);
+  return {a, B, s, qcoll, qstar, zmin, cond3, cond4, reasons};
+}
+function branch(q, K, G, a, B, s, sign) { const d = s * s + 2 * G * q - B * q * q;
+  return d < 0 ? NaN : (1 + a * q + sign * Math.sqrt(d)) / (2 * K); }
+function numericMin(K, G, D) { // grid search + golden-section refinement of z_- on [0, q_coll]
+  const N = 20000, f = q => branch(q, K, G, D.a, D.B, D.s, -1); let bi = 0, bv = Infinity;
+  for (let i = 0; i <= N; i++) { const v = f(D.qcoll * i / N); if (v < bv) { bv = v; bi = i; } }
+  let lo = D.qcoll * Math.max(bi - 1, 0) / N, hi = D.qcoll * Math.min(bi + 1, N) / N; const g = (Math.sqrt(5) - 1) / 2;
+  for (let k = 0; k < 80; k++) { const x1 = hi - g * (hi - lo), x2 = lo + g * (hi - lo); if (f(x1) < f(x2)) hi = x2; else lo = x1; }
+  const q = (lo + hi) / 2; return {q, z: f(q)}; }
+window.demoCompute = function (p) { const D = derived(p.K, p.T, p.G, p.m2);
+  const out = Object.assign({}, D); if (D.cond3) { const n = numericMin(p.K, p.G, D); out.qnum = n.q; out.znum = n.z; } return out; };
+function render() {
+  const K = +document.getElementById("K").value, T = +document.getElementById("T").value, G = +document.getElementById("G").value;
+  const M = +document.getElementById("M").value, m2 = M / (4 * K);
+  const R = window.demoCompute({K, T, G, m2}), st = document.getElementById("status");
+  const rows = [["a = 2K + G", R.a], ["B = 4KT \u2212 G\u00b2", R.B], ["s", R.s], ["m\u00b2", m2]];
+  if (R.cond3 && R.cond4) {
+    st.className = "status ok";
+    st.innerHTML = "Hypotheses (3) and (4) hold. Theorem 1: z<sub>&minus;</sub> is strictly convex on [0, q<sub>coll</sub>] with its unique minimum at q<sub>*</sub> &gt; 0 (7), value z<sub>min</sub> (14); both roots positive (13).";
+  } else if (R.cond3) {
+    st.className = "status warn";
+    st.innerHTML = "(3) holds but (4) fails. Corollary 2: the minimum of z<sub>&minus;</sub> on [0, q<sub>coll</sub>] is not at a positive wavenumber (it is at q = 0).";
+  } else {
+    st.className = "status off";
+    st.innerHTML = "Outside the baseline hypotheses (3) (" + R.reasons.join(", ") + " fails). The manuscript makes no claim here; the curves below are shown for orientation only.";
+  }
+  if (R.cond3) rows.push(["q<sub>coll</sub> (6)", R.qcoll], ["q<sub>*</sub> (7)" + (R.cond4 ? "" : " [not in (0, q<sub>coll</sub>)]"), R.qstar],
+                         ["z<sub>min</sub> (14)" + (R.cond4 ? "" : " [n/a]"), R.cond4 ? R.zmin : NaN],
+                         ["numerical argmin of z<sub>&minus;</sub>", R.qnum], ["numerical min of z<sub>&minus;</sub>", R.znum]);
+  document.getElementById("vals").innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td>${fmt(r[1], 6)}</td></tr>`).join("");
+  const qmax = R.cond3 ? 1.35 * R.qcoll : 3, qs = [], zp = [], zm = [];
+  for (let i = 0; i <= 800; i++) { const q = qmax * i / 800; qs.push(q); zp.push(branch(q, K, G, R.a, R.B, R.s, 1)); zm.push(branch(q, K, G, R.a, R.B, R.s, -1)); }
+  const fin = zp.concat(zm).filter(isFinite), ymax = Math.max(0.5, Math.min(Math.max(...fin), 1.2 * Math.max(...zm.filter(isFinite)) + 1));
+  const P = new Plot(document.getElementById("p1"), {xmin: 0, xmax: qmax, ymin: 0, ymax: ymax * 1.05, xlabel: "q = |k|\u00b2", ylabel: "z = \u03c9\u00b2"});
+  if (R.cond3) { P.vband(R.qcoll, qmax, "#bbbbbb", 0.35); P.vline(R.qcoll, {color: "#111"}); }
+  P.line(qs, zp, {color: "#0072B2"}); P.line(qs, zm, {color: "#D55E00"});
+  if (R.cond3 && R.cond4) P.dot(R.qstar, R.zmin, {color: "#111"});
+  if (R.cond3) P.dot(R.qnum, R.znum, {color: "#009E73", fill: "none", r: 7});
+  P.legend([{label: "z\u208a(q)", color: "#0072B2"}, {label: "z\u208b(q)", color: "#D55E00"}, {label: "(q*, z_min) from (7), (14)", color: "#111"},
+            {label: "numerical minimum (ring)", color: "#009E73"}]);
+  const kmax = Math.sqrt(R.cond3 ? R.qcoll : 3), ks = [], om = [];
+  for (let i = 0; i <= 800; i++) { const k = -kmax + 2 * kmax * i / 800; ks.push(k); om.push(Math.sqrt(branch(k * k, K, G, R.a, R.B, R.s, -1))); }
+  const of = om.filter(isFinite), lo = Math.min(...of), hi = Math.max(...of), pad = 0.08 * (hi - lo || 1);
+  const Q = new Plot(document.getElementById("p2"), {h: 240, xmin: -kmax, xmax: kmax, ymin: lo - pad, ymax: hi + pad, xlabel: "signed wavenumber k", ylabel: "\u03c9\u208b(k)"});
+  Q.line(ks, om, {color: "#D55E00"});
+  if (R.cond3 && R.cond4) { Q.dot(Math.sqrt(R.qstar), Math.sqrt(R.zmin)); Q.dot(-Math.sqrt(R.qstar), Math.sqrt(R.zmin)); }
+}
+bindSliders(["K", "T", "G", "M"], render); render();
+"""
+
+
+def demo(records):
+    from common.interactive import write_demo, evaluate
+    from common.registry import MATH_REV
+    path = HERE / "interactive" / "dispersion-explorer.html"
+    write_demo(path, title="Positive-wavenumber minimum: interactive dispersion explorer", aixiv=AIXIV,
+               statement="Theorem 1, Corollaries 1-2, Remarks 1-2", body=DEMO_BODY, script=DEMO_SCRIPT,
+               evidence="Analytical formulas (5)-(8), (14) of the manuscript evaluated in the browser, with an independent "
+                        "numerical minimisation for comparison. Parameter values are user-chosen and illustrative.",
+               command=f"python visualizations/papers/{HERE.name}/make_figures.py", rev=MATH_REV)
+    rec = records[0]
+    rec.interactive = "interactive/dispersion-explorer.html"
+    rng = np.random.default_rng(20261862)
+    calls = [dict(EX)]
+    while len(calls) < 40:
+        K, T = rng.uniform(0.2, 3, 2)
+        G = rng.uniform(-2, 2) * np.sqrt(K * T)
+        m2 = rng.uniform(0.01, 0.99) / (4 * K)
+        calls.append(dict(K=float(K), T=float(T), G=float(G), m2=float(m2)))
+    out, errors = evaluate(path, calls)
+    rec.check("interactive page loads without script errors or network requests", not errors and len(out) == len(calls),
+              "; ".join(errors)[:300])
+    dev, cls = 0.0, True
+    for c, o in zip(calls, out):
+        D = derived(**c)
+        s = D["s"]
+        cond4 = c["G"] * (1 - s) / (2 * c["K"]) > s
+        cls &= (o["cond3"] is True) and (o["cond4"] == bool(cond4))
+        for k in ("qcoll", "qstar", "zmin"):
+            dev = max(dev, abs(o[k] - D[k]) / max(1.0, abs(D[k])))
+        if cond4:
+            dev = max(dev, abs(o["qnum"] - D["qstar"]) / max(1.0, D["qcoll"]), abs(o["znum"] - D["zmin"]))
+    rec.check("interactive page reproduces q_coll, q*, z_min and the (3)/(4) classification of the Python build (40 parameter sets)",
+              cls and dev < 1e-6, f"max deviation {dev:.1e}")
+
+
 NOTES = dict(
     contribution=(
         "For the quadratic dispersion relation $Kz^2-(1+aq)z+m^2+q+(K+G+T)q^2=0$ ($q=|k|^2$, $z=\\omega^2$, "
@@ -220,6 +340,7 @@ def build():
     records = []
     fig1(records)
     fig2(records)
+    demo(records)
     write_records(HERE, AIXIV, records)
     render(HERE, AIXIV, records, NOTES)
     return records

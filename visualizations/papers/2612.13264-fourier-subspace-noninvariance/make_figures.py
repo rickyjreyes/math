@@ -251,6 +251,135 @@ def fig2(records):
     records.append(rec)
 
 
+DEMO_BODY = r"""
+<div class="grid">
+<section class="controls">
+<p class="note">Click lattice points to add or remove Fourier modes n &isin; Z&sup2; from the support T (at most 8 modes).</p>
+<svg id="ed"></svg>
+<button id="reset">Example support</button><button id="clear">Clear</button>
+<label>&ell;(v) = v<sub>1</sub> + &theta; v<sub>2</sub>, &theta; <output id="th_v"></output></label>
+<input id="th" type="range" min="-2" max="2" step="0.01" value="0.37">
+<div id="status" class="status"></div>
+<table class="vals" id="vals"></table>
+</section>
+<section class="plots">
+<svg id="p1"></svg>
+<p class="note">Blue: T. Crosses: Fourier support of the cubic term u<sub>0</sub>&sup2;<span style='text-decoration:overline'>u</span><sub>0</sub>; open circles: support of the quintic
+term u<sub>0</sub>&sup3;<span style='text-decoration:overline'>u</span><sub>0</sub>&sup2;, both by exhaustive enumeration. Orange square: r = 3p &minus; 2q, with p, q the maximiser and minimiser of &ell; on T.
+Dotted: level lines of &ell;. Coefficients c<sub>n</sub> used for the exact sum at r are fixed pseudo-random nonzero complex numbers.
+The page evaluates the combinatorial core of Theorem 2 for the chosen support; the theorem itself covers every support with |T| &ge; 2.</p>
+</section>
+</div>
+"""
+
+DEMO_SCRIPT = r"""
+const EXAMPLE = [[0,0],[1,0],[0,1],[1,1],[2,1],[1,2]];
+let T = EXAMPLE.map(v => v.slice());
+function coeff(n) { // deterministic nonzero complex coefficient per lattice point
+  let h = (n[0] * 73856093) ^ (n[1] * 19349663); const x = Math.sin(h) * 43758.5453, y = Math.cos(h * 1.3) * 24634.6345;
+  return [1 + (x - Math.floor(x)), (y - Math.floor(y)) - 0.5]; }
+const cmul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]], conj = a => [a[0], -a[1]];
+function sums(T, np, nm) { // map "x,y" -> list of index tuples with n_1+..+n_np - m_1-..-m_nm
+  const out = new Map(), k = T.length, tot = np + nm, idx = new Array(tot).fill(0);
+  if (k === 0) return out;
+  for (;;) { let x = 0, y = 0; for (let i = 0; i < tot; i++) { const s = i < np ? 1 : -1; x += s * T[idx[i]][0]; y += s * T[idx[i]][1]; }
+    const key = x + "," + y; if (!out.has(key)) out.set(key, []); out.get(key).push(idx.slice());
+    let j = tot - 1; while (j >= 0 && ++idx[j] === k) { idx[j] = 0; j--; } if (j < 0) break; }
+  return out; }
+window.demoCompute = function (p) { const T = p.T, th = p.theta, ell = v => v[0] + th * v[1];
+  const cub = sums(T, 2, 1), qui = sums(T, 3, 2), out = {n: T.length, cubic: [...cub.keys()], quintic: [...qui.keys()]};
+  if (T.length < 2) return out;
+  const vals = T.map(ell), sorted = vals.slice().sort((a, b) => a - b);
+  out.distinct = sorted.every((v, i) => i === 0 || v - sorted[i - 1] > 1e-9);
+  const ip = vals.indexOf(Math.max(...vals)), iq = vals.indexOf(Math.min(...vals)), P = T[ip], Q = T[iq];
+  const r = [3 * P[0] - 2 * Q[0], 3 * P[1] - 2 * Q[1]], key = r[0] + "," + r[1];
+  out.p = P; out.q = Q; out.r = r; out.rInT = T.some(v => v[0] === r[0] && v[1] === r[1]);
+  out.rInCubic = cub.has(key); const hits = qui.get(key) || []; out.nQuinticHits = hits.length;
+  let maxOther = -Infinity; for (const k of qui.keys()) if (k !== key) { const [x, y] = k.split(",").map(Number); maxOther = Math.max(maxOther, ell([x, y])); }
+  out.rUniqueMax = ell(r) > maxOther + 1e-9;
+  let S = [0, 0]; for (const t of hits) { let z = [1, 0]; for (let i = 0; i < 5; i++) { const c = coeff(T[t[i]]); z = cmul(z, i < 3 ? c : conj(c)); } S = [S[0] + z[0], S[1] + z[1]]; }
+  let ref = [1, 0]; for (let i = 0; i < 3; i++) ref = cmul(ref, coeff(P)); for (let i = 0; i < 2; i++) ref = cmul(ref, conj(coeff(Q)));
+  out.sumAtR = S; out.cp3cq2 = ref; return out; };
+function drawEditor() { const svg = document.getElementById("ed"), R = 3, cs = 34, W = (2 * R + 1) * cs + 20;
+  svg.setAttribute("viewBox", `0 0 ${W} ${W}`); svg.innerHTML = "";
+  for (let i = -R; i <= R; i++) for (let j = -R; j <= R; j++) { const x = 10 + (i + R) * cs + cs / 2, y = 10 + (R - j) * cs + cs / 2;
+    const on = T.some(v => v[0] === i && v[1] === j);
+    const c = el("circle", {cx: x, cy: y, r: on ? 9 : 5, fill: on ? "#0072B2" : "#fff", stroke: i === 0 && j === 0 ? "#111" : "#999", "stroke-width": 1.2, style: "cursor:pointer"}, svg);
+    c.addEventListener("click", () => { const k = T.findIndex(v => v[0] === i && v[1] === j);
+      if (k >= 0) T.splice(k, 1); else if (T.length < 8) T.push([i, j]); render(); }); }
+  const t = el("text", {x: 10, y: W - 2, "font-size": 11, fill: "#555"}, svg); t.textContent = "origin outlined; n\u2081 \u2192, n\u2082 \u2191"; }
+function render() {
+  drawEditor(); const th = +document.getElementById("th").value, R = window.demoCompute({T, theta: th}), st = document.getElementById("status");
+  let rows = [["|T|", R.n]];
+  if (R.n < 2) { st.className = "status ok"; st.innerHTML = "|T| &le; 1: a single Fourier mode spans an invariant subspace (Corollary 3)."; }
+  else if (!R.distinct) { st.className = "status warn"; st.innerHTML = "&ell; takes equal values on two modes of T; choose another &theta; so that &ell; separates T."; }
+  else { const okAll = !R.rInT && !R.rInCubic && R.nQuinticHits === 1 && R.rUniqueMax;
+    st.className = "status " + (okAll ? "ok" : "off");
+    st.innerHTML = okAll ? "r = 3p &minus; 2q lies outside T and outside the cubic support; it is the unique &ell;-maximiser of the quintic support, reached by exactly one tuple, so the quintic coefficient at r is c<sub>p</sub>&sup3;<span style='text-decoration:overline'>c</span><sub>q</sub>&sup2; &ne; 0 (Theorem 2 (10)-(12)): the span of T is not invariant."
+                         : "Unexpected: the computed configuration does not match Theorem 2; please report.";
+    rows = rows.concat([["p (max &ell;)", `(${R.p})`], ["q (min &ell;)", `(${R.q})`], ["r = 3p &minus; 2q", `(${R.r})`], ["r &isin; T", R.rInT], ["r in cubic support", R.rInCubic],
+      ["quintic tuples reaching r", R.nQuinticHits], ["|exact quintic sum at r|", Math.hypot(...R.sumAtR).toFixed(6)], ["|c<sub>p</sub>|&sup3;|c<sub>q</sub>|&sup2;", Math.hypot(...R.cp3cq2).toFixed(6)]]); }
+  document.getElementById("vals").innerHTML = rows.map(x => `<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join("");
+  const pts = R.quintic.map(k => k.split(",").map(Number)); if (!pts.length) pts.push([0, 0]);
+  const xs = pts.map(v => v[0]), ys = pts.map(v => v[1]); let x0 = Math.min(...xs) - 1, x1 = Math.max(...xs) + 1, y0 = Math.min(...ys) - 1, y1 = Math.max(...ys) + 1;
+  const span = Math.max(x1 - x0, y1 - y0); x1 = x0 + span; y1 = y0 + span;
+  const P = new Plot(document.getElementById("p1"), {w: 620, h: 620, xmin: x0, xmax: x1, ymin: y0, ymax: y1, xlabel: "n\u2081", ylabel: "n\u2082"});
+  if (Math.abs(th) > 1e-6) for (let lv = Math.floor(x0 + th * y0) - 2; lv <= Math.ceil(x1 + th * y1) + 2; lv++) {
+    const lx = [x0, x1]; P.line(lx, lx.map(x => (lv - x) / th), {color: "#cccccc", width: 0.8, dash: "2 3"}); }
+  for (const v of pts) P.dot(v[0], v[1], {color: "#7f7f7f", fill: "#fff", r: 3.5});
+  for (const k of R.cubic) { const [x, y] = k.split(",").map(Number); P.line([x - 0.18, x + 0.18], [y - 0.18, y + 0.18], {color: "#111", width: 1.2}); P.line([x - 0.18, x + 0.18], [y + 0.18, y - 0.18], {color: "#111", width: 1.2}); }
+  for (const v of T) P.dot(v[0], v[1], {color: "#0072B2", r: 5});
+  if (R.r) { P.dot(R.r[0], R.r[1], {color: "#D55E00", square: true}); P.label(R.r[0], R.r[1], "r = 3p \u2212 2q", {dx: -8, dy: -10, color: "#D55E00", anchor: "end"});
+             P.label(R.p[0], R.p[1], "p", {dx: 7, dy: -7}); P.label(R.q[0], R.q[1], "q", {dx: 7, dy: 14}); }
+}
+document.getElementById("reset").addEventListener("click", () => { T = EXAMPLE.map(v => v.slice()); render(); });
+document.getElementById("clear").addEventListener("click", () => { T = []; render(); });
+bindSliders(["th"], render); render();
+"""
+
+
+def demo(records):
+    from common.interactive import write_demo, evaluate
+    from common.registry import MATH_REV
+    path = HERE / "interactive" / "quintic-leak-explorer.html"
+    write_demo(path, title="Fourier-subspace non-invariance: interactive lattice explorer", aixiv=AIXIV,
+               statement="Theorem 2 (10)-(12) with r = 3p - 2q; Corollary 3", body=DEMO_BODY, script=DEMO_SCRIPT,
+               evidence="Exhaustive finite enumeration of the cubic and quintic convolution supports for the user-chosen support "
+                        "in d = 2 (illustrative; the theorem covers all supports and all d).",
+               command=f"python visualizations/papers/{HERE.name}/make_figures.py", rev=MATH_REV)
+    rec = records[0]
+    rec.interactive = "interactive/quintic-leak-explorer.html"
+    rng = np.random.default_rng(20261264)
+    calls = [dict(T=[list(t) for t in T_SUPPORT], theta=float(ELL[1]))]
+    while len(calls) < 25:
+        k = int(rng.integers(2, 7))
+        pts = set()
+        while len(pts) < k:
+            pts.add(tuple(int(x) for x in rng.integers(-3, 4, 2)))
+        calls.append(dict(T=[list(t) for t in pts], theta=float(rng.uniform(-2, 2))))
+    out, errors = evaluate(path, calls)
+    rec.check("interactive page loads without script errors or network requests", not errors and len(out) == len(calls),
+              "; ".join(errors)[:300])
+    ok, tested = True, 0
+    for c, o in zip(calls, out):
+        Tc = [np.array(t) for t in c["T"]]
+        ell = np.array([1.0, c["theta"]])
+        cub, qui = support(Tc, 2, 1), support(Tc, 3, 2)
+        ok &= set(map(tuple, (map(int, k.split(",")) for k in o["cubic"]))) == cub
+        ok &= set(map(tuple, (map(int, k.split(",")) for k in o["quintic"]))) == qui
+        vals = [float(ell @ t) for t in Tc]
+        if len(set(np.round(vals, 9))) < len(Tc):
+            continue
+        tested += 1
+        p, q = Tc[int(np.argmax(vals))], Tc[int(np.argmin(vals))]
+        r = 3 * p - 2 * q
+        terms5, _ = conv_terms(Tc, np.ones(len(Tc)), 3, 2, r)
+        ok &= o["r"] == r.tolist() and o["nQuinticHits"] == len(terms5) == 1 and not o["rInCubic"] and not o["rInT"] and o["rUniqueMax"]
+        ok &= abs(complex(*o["sumAtR"]) - complex(*o["cp3cq2"])) < 1e-9
+    rec.check(f"interactive page reproduces cubic/quintic supports, r = 3p - 2q and the single quintic tuple at r "
+              f"({len(calls)} supports, {tested} with separating ℓ)", ok)
+
+
 NOTES = dict(
     contribution=(
         "For the unprojected fourth-order cubic-quintic Schrödinger equation "
@@ -275,6 +404,7 @@ def build():
     records = []
     fig1(records)
     fig2(records)
+    demo(records)
     write_records(HERE, AIXIV, records)
     render(HERE, AIXIV, records, NOTES)
     return records

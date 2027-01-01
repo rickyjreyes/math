@@ -275,6 +275,114 @@ def fig3(records):
     records.append(rec)
 
 
+DEMO_BODY = r"""
+<div class="grid">
+<section class="controls">
+<label>r <output id="r_v"></output></label><input id="r" type="range" min="-1" max="1.5" step="0.005" value="0.2" data-dec="3">
+<label>a <output id="a_v"></output></label><input id="a" type="range" min="0.2" max="3" step="0.01" value="1">
+<label>k<sub>&#8902;</sub> <output id="ks_v"></output></label><input id="ks" type="range" min="0.3" max="2" step="0.01" value="1">
+<label>box side L (torus T<sup>d</sup><sub>L</sub>) <output id="L_v"></output></label><input id="L" type="range" min="1" max="40" step="0.05" value="9">
+<label>dimension d <output id="d_v"></output></label><input id="d" type="range" min="1" max="3" step="1" value="1" data-dec="0">
+<div id="status" class="status"></div>
+<div id="box" class="status"></div>
+<table class="vals" id="vals"></table>
+</section>
+<section class="plots">
+<svg id="p1"></svg>
+<svg id="p2"></svg>
+<p class="note">Top: growth rate &lambda;<sub>r</sub>(k) = r &minus; a(|k|&sup2; &minus; k<sub>&#8902;</sub>&sup2;)&sup2; against |k| on R<sup>d</sup>; shaded: the unstable set (8).
+Dots: the distinct norms |2&pi;n/L|, n &isin; Z<sup>d</sup>, admissible on the torus (filled if unstable). Bottom: periodic threshold
+r<sub>c</sub>(L) = a min<sub>n</sub>(|2&pi;n/L|&sup2; &minus; k<sub>&#8902;</sub>&sup2;)&sup2; (10) by exhaustive lattice search; dashed: the current r.
+All statements are linear; nothing here concerns nonlinear pattern existence, saturation or selection.</p>
+</section>
+</div>
+"""
+
+DEMO_SCRIPT = r"""
+function rcL(L, d, a, ks) { const m = Math.ceil(ks * L / (2 * Math.PI)) + 1, c = (2 * Math.PI / L) ** 2; let best = Infinity;
+  const rng = []; for (let i = -m; i <= m; i++) rng.push(i);
+  for (const i of rng) for (const j of (d >= 2 ? rng : [0])) for (const k of (d >= 3 ? rng : [0])) {
+    const v = ((i * i + j * j + k * k) * c - ks * ks) ** 2; if (v < best) best = v; }
+  return a * best; }
+function norms(L, d, kmax) { const m = Math.ceil(kmax * L / (2 * Math.PI)), c = (2 * Math.PI / L) ** 2, set = new Set();
+  const rng = []; for (let i = -m; i <= m; i++) rng.push(i);
+  for (const i of rng) for (const j of (d >= 2 ? rng : [0])) for (const k of (d >= 3 ? rng : [0])) { const s = i * i + j * j + k * k; if (s * c <= kmax * kmax) set.add(s); }
+  return [...set].sort((x, y) => x - y).map(s => Math.sqrt(s * c)); }
+window.demoCompute = function (p) { const {r, a, ks, L, d} = p;
+  const outer = r > 0 ? Math.sqrt(ks * ks + Math.sqrt(r / a)) : null;
+  const inner = r > 0 ? Math.sqrt(Math.max(ks * ks - Math.sqrt(r / a), 0)) : null;
+  const rc = rcL(L, d, a, ks);
+  return {sup_sigma: r, outer, inner, halfwidth: r > 0 ? Math.sqrt(r / a) / (2 * ks) : null, rcL: rc, box_unstable: r > rc,
+          regime: r < 0 ? "stable" : (r === 0 ? "critical" : "unstable")}; };
+const lam = (k, r, a, ks) => r - a * (k * k - ks * ks) ** 2;
+function render() {
+  const g = id => +document.getElementById(id).value;
+  const r = g("r"), a = g("a"), ks = g("ks"), L = g("L"), d = g("d"), R = window.demoCompute({r, a, ks, L, d});
+  const st = document.getElementById("status");
+  if (r < 0) { st.className = "status ok"; st.innerHTML = "r &lt; 0: &sigma;(L<sub>r</sub>) = (&minus;&infin;, r] and &Vert;e<sup>tL<sub>r</sub></sup>&Vert; = e<sup>rt</sup> &rarr; 0: uniform exponential decay (Theorem 1)."; }
+  else if (r === 0) { st.className = "status warn"; st.innerHTML = "r = 0 = r<sub>c</sub>: every solution tends to 0, but &Vert;e<sup>tL<sub>0</sub></sup>&Vert; = 1 for all t: strongly but not uniformly stable (Theorem 1)."; }
+  else { st.className = "status off"; st.innerHTML = "r &gt; 0: &sigma;(L<sub>r</sub>) = (&minus;&infin;, r] meets (0, &infin;) and &Vert;e<sup>tL<sub>r</sub></sup>&Vert; = e<sup>rt</sup>: linear spectral instability (Theorem 1), on the unstable set (8)."; }
+  const bx = document.getElementById("box");
+  bx.className = "status " + (R.box_unstable ? "off" : "ok");
+  bx.innerHTML = `Torus T<sup>${d}</sup><sub>L</sub>: r<sub>c</sub>(L) = ${fmt(R.rcL, 5)}; ` + (R.box_unstable ? "r &gt; r<sub>c</sub>(L), so some admissible Fourier mode grows." :
+                 "r &le; r<sub>c</sub>(L), so no admissible Fourier mode grows.") + " r<sub>c</sub>(L) &rarr; 0 as L &rarr; &infin; (Proposition 2).";
+  document.getElementById("vals").innerHTML = [["sup &sigma;(L<sub>r</sub>) = r", r], ["outer radius &radic;(k<sub>&#8902;</sub>&sup2; + &radic;(r/a))", R.outer],
+    ["inner radius (0 if r &ge; ak<sub>&#8902;</sub>&#8308;)", R.inner], ["near-onset half-width &radic;(r/a)/(2k<sub>&#8902;</sub>) (Remark 1, asymptotic)", R.halfwidth],
+    ["r<sub>c</sub>(L), d = " + d, R.rcL]].map(x => `<tr><td>${x[0]}</td><td>${fmt(x[1], 5)}</td></tr>`).join("");
+  const kmax = Math.max(1.8 * ks, R.outer ? 1.15 * R.outer : 0), ks_ = [], ys = [];
+  for (let i = 0; i <= 600; i++) { const k = kmax * i / 600; ks_.push(k); ys.push(lam(k, r, a, ks)); }
+  const ymin = Math.max(Math.min(...ys), r - 3 * a * ks ** 4 - 1), ymax = Math.max(r, 0) + 0.25 * (Math.max(r, 0) - ymin + 0.2);
+  const P = new Plot(document.getElementById("p1"), {xmin: 0, xmax: kmax, ymin, ymax, xlabel: "|k|", ylabel: "\u03bb_r(k)"});
+  if (r > 0) P.vband(R.inner, R.outer, "#D55E00", 0.18);
+  P.hline(0, {color: "#111", dash: "none", width: 0.8}); P.vline(ks, {color: "#7f7f7f"});
+  P.line(ks_, ys, {color: "#0072B2"});
+  const nv = norms(L, d, kmax); if (nv.length <= 400) for (const k of nv) { const y = lam(k, r, a, ks); P.dot(k, y, {color: "#D55E00", fill: y > 0 ? "#D55E00" : "#fff", r: 3}); }
+  P.label(ks, ymax, "k\u22c6", {dx: 4, dy: 14, color: "#555"});
+  const Ls = [], rcs = []; for (let i = 0; i <= 260; i++) { const x = 1 + 39 * i / 260; Ls.push(x); rcs.push(rcL(x, d, a, ks)); }
+  const Q = new Plot(document.getElementById("p2"), {h: 240, xmin: 1, xmax: 40, ymin: 0, ymax: Math.max(...rcs, r, 0.01) * 1.05, xlabel: "box side L", ylabel: "r_c(L)"});
+  Q.line(Ls, rcs, {color: "#009E73"}); Q.hline(r, {color: "#D55E00"}); Q.vline(L, {color: "#111"}); Q.dot(L, R.rcL, {color: "#111"});
+}
+bindSliders(["r", "a", "ks", "L", "d"], render); render();
+"""
+
+
+def demo(records):
+    from common.interactive import write_demo, evaluate
+    from common.registry import MATH_REV
+    path = HERE / "interactive" / "threshold-explorer.html"
+    write_demo(path, title="Pattern-formation threshold: interactive stability explorer", aixiv=AIXIV,
+               statement="Theorem 1, Proposition 1 (8)-(9), Remark 1, Proposition 2 (10)", body=DEMO_BODY, script=DEMO_SCRIPT,
+               evidence="Closed-form linear spectral statements of the manuscript evaluated in the browser; the periodic threshold "
+                        "is computed by exhaustive lattice search. Parameters are user-chosen and illustrative.",
+               command=f"python visualizations/papers/{HERE.name}/make_figures.py", rev=MATH_REV)
+    rec = records[0]
+    rec.interactive = "interactive/threshold-explorer.html"
+    rng = np.random.default_rng(20261259)
+    calls = [dict(r=0.3, a=1.0, ks=1.0, L=9.0, d=1), dict(r=0.0, a=1.0, ks=1.0, L=9.0, d=2), dict(r=-0.2, a=1.0, ks=1.0, L=5.0, d=3)]
+    while len(calls) < 30:
+        calls.append(dict(r=float(rng.uniform(-1, 1.5)), a=float(rng.uniform(0.2, 3)), ks=float(rng.uniform(0.3, 2)),
+                          L=float(rng.uniform(1, 40)), d=int(rng.integers(1, 4))))
+    out, errors = evaluate(path, calls)
+    rec.check("interactive page loads without script errors or network requests", not errors and len(out) == len(calls),
+              "; ".join(errors)[:300])
+    dev, ok = 0.0, True
+    for c, o in zip(calls, out):
+        rc = rc_L(c["L"], c["d"], a=c["a"], ks=c["ks"])
+        dev = max(dev, abs(o["rcL"] - rc) / max(1.0, rc))
+        ok &= (o["box_unstable"] == (c["r"] > rc))
+        if c["r"] > 0:
+            outer = np.sqrt(c["ks"] ** 2 + np.sqrt(c["r"] / c["a"]))
+            inner = np.sqrt(max(c["ks"] ** 2 - np.sqrt(c["r"] / c["a"]), 0))
+            dev = max(dev, abs(o["outer"] - outer), abs(o["inner"] - inner))
+            kk = np.linspace(0, 2 * outer, 20001)
+            un = kk[lam(kk, c["r"], a=c["a"], ks=c["ks"]) > 0]
+            ok &= abs(un.min() - inner) < 3e-4 * outer and abs(un.max() - outer) < 3e-4 * outer
+        else:
+            ok &= o["outer"] is None
+    rec.check("interactive page reproduces r_c(L) (d = 1, 2, 3), annulus radii and box instability of the Python build (30 parameter sets)",
+              ok and dev < 1e-9, f"max deviation {dev:.1e}")
+
+
 NOTES = dict(
     contribution=(
         "For $L_r=rI-a(\\Delta+k_\\star^2)^2$ on $L^2(\\mathbb R^d)$ ($a,k_\\star>0$): $\\sigma(L_r)=(-\\infty,r]$ and "
@@ -299,6 +407,7 @@ def build():
     fig1(records)
     fig2(records)
     fig3(records)
+    demo(records)
     write_records(HERE, AIXIV, records)
     render(HERE, AIXIV, records, NOTES)
     return records

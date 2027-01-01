@@ -27,7 +27,7 @@ For the unprojected fourth-order cubic-quintic Schrödinger equation $i\partial_
 
 ![Lattice geometry of the extremal quintic interaction](figures/fig1-extremal-quintic-mode.png)
 
-Files: [`fig1-extremal-quintic-mode.svg`](figures/fig1-extremal-quintic-mode.svg) · [`fig1-extremal-quintic-mode.pdf`](figures/fig1-extremal-quintic-mode.pdf) · [`fig1-extremal-quintic-mode.png`](figures/fig1-extremal-quintic-mode.png)
+Files: [`fig1-extremal-quintic-mode.svg`](figures/fig1-extremal-quintic-mode.svg) · [`fig1-extremal-quintic-mode.pdf`](figures/fig1-extremal-quintic-mode.pdf) · [`fig1-extremal-quintic-mode.png`](figures/fig1-extremal-quintic-mode.png) · interactive: [`interactive/quintic-leak-explorer.html`](interactive/quintic-leak-explorer.html)
 
 - **Statement depicted:** Theorem 2 (10)-(12), with Theorem 1's choice r = 3p − 2q
 - **Evidence class:** Analytical: exact formula or identity stated in the manuscript; Finite check: exhaustive computation on small instances; not a proof
@@ -39,6 +39,8 @@ Files: [`fig1-extremal-quintic-mode.svg`](figures/fig1-extremal-quintic-mode.svg
   - PASS: exactly one quintic tuple hits r, and the sum equals c_p³ conj(c_q)² (1 tuple(s))
   - PASS: cubic coefficient at r vanishes (r ∉ cubic support) ()
   - PASS: max ℓ on cubic support = 2ℓ(p) − ℓ(q) < ℓ(r) ()
+  - PASS: interactive page loads without script errors or network requests ()
+  - PASS: interactive page reproduces cubic/quintic supports, r = 3p - 2q and the single quintic tuple at r (25 supports, 25 with separating ℓ) ()
 
 **Caption.** Theorem 2 for the example support $T=\{(0,0),(1,0),(0,1),(1,1),(2,1),(1,2)\}\subset\mathbb Z^2$ (filled blue; convex hull shaded) and the linear functional $\ell(v)=v_1+0.37\,v_2$, which takes distinct values on $T$ (level lines dotted). Its maximiser $p=(2,1)$ and minimiser $q=(0,0)$ give $r=3p-2q=(6,3)\notin T$. Grey crosses: the Fourier support of the cubic term $u_0^2\bar u_0$, where $\ell\le2\ell(p)-\ell(q)<\ell(r)$; open circles: the support of the quintic term $u_0^3\bar u_0^2$. The point $r$ is the unique maximiser of $\ell$ on the quintic support, so the convolution (10) at $r$ has exactly one term, $c_p^3\bar c_q^{\,2}$ (11). All supports and the term count are computed by exhaustive enumeration; with random nonzero coefficients the exact sum at $r$ equals $c_p^3\bar c_q^{\,2}$ and the cubic coefficient at $r$ is zero.
 

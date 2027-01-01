@@ -53,9 +53,19 @@
           "name": "Vieta product identity (13)",
           "passed": true,
           "detail": "max dev 3.6e-15"
+        },
+        {
+          "name": "interactive page loads without script errors or network requests",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "interactive page reproduces q_coll, q*, z_min and the (3)/(4) classification of the Python build (40 parameter sets)",
+          "passed": true,
+          "detail": "max deviation 1.8e-09"
         }
       ],
-      "interactive": null,
+      "interactive": "interactive/dispersion-explorer.html",
       "validation_status": "passed"
     },
     {

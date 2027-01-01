@@ -24,7 +24,7 @@ For the Hamiltonian flow $i\partial_t u=(\Delta+k^2)^2u-\beta|u|^2u+\gamma|u|^4u
 | [2612.13233-F1](figures/fig1-coercivity-and-symbol.svg) | Lemma 2 (coercivity at fixed mass); definition of T(u) = \|\|(Δ+k²)u\|\|² | analytical, illustrative | passed |
 | [2612.13233-F2](figures/fig2-energy-bracket.svg) | Lemma 3 (strict negativity, −C0 m ≤ I(m) < 0) with the explicit Gaussian trial family | analytical, numerical | passed |
 | [2612.13233-F3](figures/fig3-mass-range-and-binding-factor.svg) | Definition of m_B; Lemma 6 (strictly decreasing specific energy), inequality (4) | analytical, illustrative | passed |
-| [2612.13233-F4](figures/fig4-proof-architecture.svg) | Lemmas 2–6, Propositions 7, 8, 10, Theorem 1; Section 7 extensions | analytical | no-automated-check |
+| [2612.13233-F4](figures/fig4-proof-architecture.svg) | Lemmas 2–6, Propositions 7, 8, 10, Theorem 1; Section 7 extensions | analytical | passed |
 
 ### 2612.13233-F1: Pointwise coercivity of the cubic–quintic density and the fourth-order symbol
 
@@ -81,9 +81,13 @@ Files: [`fig4-proof-architecture.svg`](figures/fig4-proof-architecture.svg) · [
 - **Statement depicted:** Lemmas 2–6, Propositions 7, 8, 10, Theorem 1; Section 7 extensions
 - **Evidence class:** Analytical: exact formula or identity stated in the manuscript
 - **Parameters:** none
-- **Automated checks:** none (diagram transcribed from the manuscript; reviewed by hand against the cited statements).
+- **Automated checks:**
+  - PASS: every drawn arrow between manuscript statements is a direct citation in the LaTeX source (11 arrows)
+  - PASS: every direct citation is drawn or implied by a chain of arrows (15 direct citations)
+  - PASS: classical inputs appear in the cited proofs (Brezis-Lieb, Gagliardo-Nirenberg in Prop. 8; Cazenave-Lions for the final step of Thm 1(iv), Section 8) ()
+  - PASS: Section 7 (GC01) exists as a separate section after the proof of Theorem 1 ()
 
-**Caption.** Dependency structure of the proof of Theorem 1 as written in the manuscript. Arrows run from a result to the results whose proofs use it. Grey boxes are classical inputs cited by the manuscript. The dashed box collects the Section 7 (GC01) extensions, which are separate analytical statements: the manuscript records their Lean candidates as pending kernel verification, and they are not part of Theorem 1. The stability conclusion concerns the entire minimizing set $G_m$; it asserts no uniqueness, attraction or spectral nondegeneracy.
+**Caption.** Dependency structure of the proof of Theorem 1 as written in the manuscript. Arrows run from a result to the results whose proofs cite it directly (by reference or through an equation it introduces); a direct citation already implied by a chain of arrows is not drawn again. The arrows were checked against the LaTeX source. Grey boxes are classical inputs cited by the manuscript. The dashed box collects the Section 7 (GC01) extensions, which are separate analytical statements: the manuscript records their Lean candidates as pending kernel verification, and they are not part of Theorem 1. The stability conclusion concerns the entire minimizing set $G_m$; it asserts no uniqueness, attraction or spectral nondegeneracy.
 
 ## Scope and limitations
 

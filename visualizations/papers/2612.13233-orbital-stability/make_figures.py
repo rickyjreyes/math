@@ -292,6 +292,48 @@ def fig3(records):
     records.append(rec)
 
 
+def proof_citations():
+    r"""Direct citations in the manuscript source: for each proof (attached to the preceding
+    lemma/proposition/theorem), the statements it cites by \ref, or through \eqref of an equation
+    labelled inside that statement's environment or its proof."""
+    import re
+    from common.lean_check import MATH_ROOT
+    from common.registry import PAPERS
+    txt = (Path(MATH_ROOT) / PAPERS[AIXIV]["local_source"]).read_text()
+    envs = [(m.start(), m.group(2)) for m in
+            re.finditer(r"\\begin\{(lemma|proposition|theorem)\}(?:\[[^\]]*\])?\\label\{([^}]+)\}", txt)]
+    owner_at = lambda pos: [lab for st, lab in envs if st < pos][-1]  # noqa: E731
+    spans = {}
+    for st, lab_ in envs:
+        kind = re.match(r"\\begin\{(\w+)\}", txt[st:]).group(1)
+        end = txt.index("\\end{" + kind + "}", st) + len(kind) + 6
+        nxt = re.match(r"\s*\\begin\{proof\}", txt[end:])
+        if nxt:
+            end = txt.index("\\end{proof}", end)
+        spans[lab_] = (st, end)
+    eq_owner = {}
+    for m in re.finditer(r"\\label\{(eq:[^}]+)\}", txt):
+        inside = [lab_ for lab_, (a, b) in spans.items() if a < m.start() < b]
+        if inside:
+            eq_owner[m.group(1)] = inside[0]
+    cites, proofs = {}, {}
+    for m in re.finditer(r"\\begin\{proof\}(\[[^\]]*\])?(.*?)\\end\{proof\}", txt, re.S):
+        own = "thm:main" if m.group(1) and "thm:main" in m.group(1) else owner_at(m.start())
+        body = m.group(2)
+        refs = set(re.findall(r"\\ref\{((?:lem|prop|thm)[^}]*)\}", body))
+        refs |= {eq_owner[e] for e in re.findall(r"\\eqref\{(eq:[^}]+)\}", body) if e in eq_owner}
+        # statement of the environment itself may use equations of earlier statements
+        st = [m2 for m2 in envs if m2[1] == own]
+        if st:
+            start = st[0][0]
+            stmt = txt[start:txt.index(r"\end{", start)]
+            refs |= {eq_owner[e] for e in re.findall(r"\\eqref\{(eq:[^}]+)\}", stmt) if e in eq_owner}
+        refs.discard(own)
+        cites.setdefault(own, set()).update(refs)
+        proofs[own] = proofs.get(own, "") + body
+    return cites, proofs, txt
+
+
 def fig4(records):
     rec = FigureRecord(
         figure_id=f"{AIXIV}-F4", stem="fig4-proof-architecture",
@@ -300,7 +342,9 @@ def fig4(records):
         evidence=["analytical"],
         caption=(
             r"Dependency structure of the proof of Theorem 1 as written in the manuscript. "
-            r"Arrows run from a result to the results whose proofs use it. Grey boxes are "
+            r"Arrows run from a result to the results whose proofs cite it directly (by reference or "
+            r"through an equation it introduces); a direct citation already implied by a chain of arrows "
+            r"is not drawn again. The arrows were checked against the LaTeX source. Grey boxes are "
             r"classical inputs cited by the manuscript. The dashed box collects the Section 7 "
             r"(GC01) extensions, which are separate analytical statements: the manuscript "
             r"records their Lean candidates as pending kernel verification, and they are not "
@@ -326,6 +370,22 @@ def fig4(records):
              ("L3", "P8"), ("L4", "L5"), ("L5", "L6"), ("L6", "P7"), ("P7", "P8"), ("BL", "P8"),
              ("P8", "T1"), ("P10", "T1"), ("CL", "T1"),
              ("T1", "S7", dict(ls="--", color=OI["purple"]))]
+    cites, proofs, txt = proof_citations()
+    lab = {"L2": "lem:coercivity", "L3": "lem:negative", "L4": "lem:dilation", "L5": "lem:ratio", "L6": "lem:e",
+           "P7": "prop:binding", "P8": "prop:compact", "P10": "prop:global", "T1": "thm:main"}
+    drawn = {(lab[e[0]], lab[e[1]]) for e in edges if e[0] in lab and e[1] in lab}
+    direct = {(a, b) for b, refs in cites.items() for a in refs if a in lab.values() and b in lab.values()}
+    import networkx as nx
+    Gd = nx.DiGraph(list(drawn))
+    implied = all((a, b) in drawn or (a in Gd and b in Gd and nx.has_path(Gd, a, b)) for a, b in direct)
+    rec.check("every drawn arrow between manuscript statements is a direct citation in the LaTeX source",
+              drawn <= direct, f"not cited: {sorted(drawn - direct)}" if not drawn <= direct else f"{len(drawn)} arrows")
+    rec.check("every direct citation is drawn or implied by a chain of arrows", implied,
+              f"{len(direct)} direct citations")
+    rec.check("classical inputs appear in the cited proofs (Brezis-Lieb, Gagliardo-Nirenberg in Prop. 8; Cazenave-Lions for the final step of Thm 1(iv), Section 8)",
+              "Brezis" in proofs["prop:compact"] and "Gagliardo" in proofs["prop:compact"] and "final conservation-plus-compactness step follows the classical Cazenave--Lions" in " ".join(txt.split()))
+    rec.check("Section 7 (GC01) exists as a separate section after the proof of Theorem 1",
+              txt.index(r"\label{sec:gc01-orbits}") > txt.index(r"Proof of Theorem~\ref{thm:main}(iv)"))
     fig, ax = plt.subplots()
     draw_dag(ax, nodes, edges, fontsize=6.6, unit=0.5)
     evidence_tag(fig, "Evidence: proof structure read from the manuscript; no formal verification is claimed for Theorem 1 in this manuscript.")

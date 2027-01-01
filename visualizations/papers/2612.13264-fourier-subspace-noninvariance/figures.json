@@ -87,9 +87,19 @@
           "name": "max ℓ on cubic support = 2ℓ(p) − ℓ(q) < ℓ(r)",
           "passed": true,
           "detail": ""
+        },
+        {
+          "name": "interactive page loads without script errors or network requests",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "interactive page reproduces cubic/quintic supports, r = 3p - 2q and the single quintic tuple at r (25 supports, 25 with separating ℓ)",
+          "passed": true,
+          "detail": ""
         }
       ],
-      "interactive": null,
+      "interactive": "interactive/quintic-leak-explorer.html",
       "validation_status": "passed"
     },
     {

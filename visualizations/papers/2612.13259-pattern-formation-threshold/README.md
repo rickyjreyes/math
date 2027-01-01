@@ -28,7 +28,7 @@ For $L_r=rI-a(\Delta+k_\star^2)^2$ on $L^2(\mathbb R^d)$ ($a,k_\star>0$): $\sigm
 
 ![Linear stability diagram: unstable annulus opening at r = 0](figures/fig1-stability-diagram.png)
 
-Files: [`fig1-stability-diagram.svg`](figures/fig1-stability-diagram.svg) · [`fig1-stability-diagram.pdf`](figures/fig1-stability-diagram.pdf) · [`fig1-stability-diagram.png`](figures/fig1-stability-diagram.png)
+Files: [`fig1-stability-diagram.svg`](figures/fig1-stability-diagram.svg) · [`fig1-stability-diagram.pdf`](figures/fig1-stability-diagram.pdf) · [`fig1-stability-diagram.png`](figures/fig1-stability-diagram.png) · interactive: [`interactive/threshold-explorer.html`](interactive/threshold-explorer.html)
 
 - **Statement depicted:** Theorem 1 (r_c = 0); Proposition 1 (8)-(9); Remark 1 (near-onset half-width)
 - **Evidence class:** Analytical: exact formula or identity stated in the manuscript
@@ -37,6 +37,8 @@ Files: [`fig1-stability-diagram.svg`](figures/fig1-stability-diagram.svg) · [`f
   - PASS: λ_r = 0 on both boundary radii of (9) (max |λ| = 7.8e-16)
   - PASS: exact half-width / (2k⋆)⁻¹√(r/a) → 1 as r ↓ 0 (Remark 1) (ratios 1.00125550, 1.00001250, 1.00000013, 1.00000000)
   - PASS: sup_k λ_r = r attained at |k| = k⋆ (r = 0.3) ()
+  - PASS: interactive page loads without script errors or network requests ()
+  - PASS: interactive page reproduces r_c(L) (d = 1, 2, 3), annulus radii and box instability of the Python build (30 parameter sets) (max deviation 0.0e+00)
 
 **Caption.** (a) Sign of the growth rate $\lambda_r(k)=r-a(|k|^2-k_\star^2)^2$ in the $(|k|,r)$ plane ($a=1$, $k_\star=1$). The unstable set (8) is shaded; its boundary is $|k|^2=k_\star^2\pm\sqrt{r/a}$. It is empty for $r\le0$ and opens at $r=0$ from the shell $|k|=k_\star$, so $r_c=0$ (3). For $0<r<ak_\star^4$ it is the annulus (9); for $r\ge ak_\star^4$ the inner radius reaches zero. The dashed curves show the near-onset half-width $\sqrt{r/a}/(2k_\star)$ of Remark 1, which is asymptotic as $r\downarrow0$ only. (b) $\lambda_r$ for $r=-0.3,0,0.3$: the maximum $r$ is attained exactly on $|k|=k_\star$ (wavelength $2\pi/k_\star$), and the essential range is $(-\infty,r]=\sigma(L_r)$.
 
