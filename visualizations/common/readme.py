@@ -16,6 +16,14 @@ def _fmt_params(p):
     return ", ".join(f"`{k} = {v}`" for k, v in p.items())
 
 
+def md_text(s):
+    """LaTeX text macros outside math -> Markdown (math stays as $...$ for GitHub)."""
+    import re
+    s = re.sub(r"\\texttt\{((?:[^{}]|\\_)*)\}", lambda m: "`" + m.group(1).replace("\\_", "_") + "`", s)
+    s = re.sub(r"\\emph\{([^{}]*)\}", r"*\1*", s)
+    return s
+
+
 def render(paper_dir, aixiv_id, records, notes):
     meta = PAPERS[aixiv_id]
     d = Path(paper_dir)
@@ -72,7 +80,7 @@ def render(paper_dir, aixiv_id, records, notes):
             L.append("- **Automated checks:** none (diagram transcribed from the manuscript; "
                      "reviewed by hand against the cited statements).")
         L.append("")
-        L.append(f"**Caption.** {r.caption}")
+        L.append(f"**Caption.** {md_text(r.caption)}")
         L.append("")
     L.append("## Scope and limitations")
     L.append("")

@@ -1,0 +1,181 @@
+{
+  "aixiv_id": "2612.13257",
+  "figures": [
+    {
+      "figure_id": "2612.13257-F1",
+      "stem": "fig1-reciprocal-symbol",
+      "title": "Reciprocal symbol: sharp bound, shell equality and band selectivity",
+      "statement": "Theorem 1 (4)-(5); band selectivity (18)-(19)",
+      "evidence": [
+        "analytical"
+      ],
+      "caption": "Reciprocal symbol $G(k)=1/(r+a(|k|^2-k_\\star^2)^2)$ of $L=r+a(\\Delta+k_\\star^2)^2$ in units $r=1$, $k_\\star=1$. (a) Radial profiles for $a\\in\\{0,0.5,2,8\\}$: $0<G\\le1/r$, with equality exactly on the shell $|k|=k_\\star$ when $a>0$ and $G\\equiv1/r$ when $a=0$ (Theorem 1). (b) The same functions against the detuning $\\delta=||k|^2-k_\\star^2|$ on logarithmic axes: $G$ decreases strictly in $\\delta$ (18) and $G(\\delta)\\sim1/(a\\delta^2)$ as $\\delta\\to\\infty$ (19, dotted). (c) $G$ on the plane $(k_1,k_2)$ for $a=2$; the maximum $1/r$ is attained only on the circle $|k|=k_\\star$ (dashed), a set of Lebesgue measure zero. All curves are evaluated from the closed-form symbol; no approximation is involved.",
+      "parameters": {
+        "r": 1.0,
+        "kstar": 1.0,
+        "a_values": [
+          0.0,
+          0.5,
+          2.0,
+          8.0
+        ],
+        "a_heatmap": 2.0
+      },
+      "checks": [
+        {
+          "name": "0 < G ≤ 1/r on a dense radial grid (a = 0.5, 2, 8)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "argmax of G lies on the shell (to grid resolution 1e-5)",
+          "passed": true,
+          "detail": "|argmax − k⋆| = 0.0e+00"
+        },
+        {
+          "name": "dG/dδ matches −2aδ/(r+aδ²)² (18), central differences",
+          "passed": true,
+          "detail": "max rel err 3.6e-10"
+        },
+        {
+          "name": "G(δ)·aδ² → 1 (19), value at δ = 1e4",
+          "passed": true,
+          "detail": "0.999999995000"
+        }
+      ],
+      "interactive": null,
+      "validation_status": "passed"
+    },
+    {
+      "figure_id": "2612.13257-F2",
+      "stem": "fig2-norm-approach-and-periodic-box",
+      "title": "Operator norm 1/r: approached by near-shell inputs on R^d, attained on the torus only at resonant periods",
+      "statement": "Proposition 1 (10), (12)-(14); Remark 1 (non-attainment); periodic box (20)",
+      "evidence": [
+        "analytical",
+        "numerical"
+      ],
+      "caption": "(a) Norm ratio $\\|L^{-1}f_\\varepsilon\\|_2/\\|f_\\varepsilon\\|_2$ for the near-shell inputs of Proposition 1 with $\\hat f_\\varepsilon=\\mathbf 1_{E_\\varepsilon}$, $E_\\varepsilon=\\{||k|^2-k_\\star^2|<\\varepsilon\\}$, in $d=2$ ($r=a=k_\\star=1$), computed by adaptive quadrature of $\\int_{E_\\varepsilon}G^2/|E_\\varepsilon|$ (and, for $\\varepsilon\\le k_\\star^2$, in closed form). It lies between the lower bound $1/(r+a\\varepsilon^2)$ of (14) and $1/r$, tends to $1/r$ as $\\varepsilon\\downarrow0$, and is strictly below $1/r$ for every $\\varepsilon>0$, consistent with Remark 1: the norm is approached but not attained. The kink at $\\varepsilon=k_\\star^2$ is where $E_\\varepsilon$ changes from an annulus to a disc. (b) On the periodic box $\\mathbb T^d_L$ the norm is $\\max_{k\\in\\Lambda}G(k)$ with $\\Lambda=(2\\pi/L)\\mathbb Z^d$ (20). It equals $1/r$ exactly at the periods where a lattice vector lies on the shell, $L=2\\pi|n|/k_\\star$ with $|n|^2$ an integer (d=1) or a sum of two squares (d=2) (markers), and is strictly smaller otherwise.",
+      "parameters": {
+        "r": 1.0,
+        "a": 1.0,
+        "kstar": 1.0,
+        "d_continuum": 2,
+        "L_range": [
+          2,
+          20
+        ],
+        "d_torus": [
+          1,
+          2
+        ]
+      },
+      "checks": [
+        {
+          "name": "ratio in [1/(r+aε²), 1/r) for all ε on the grid",
+          "passed": true,
+          "detail": "max ratio·r = 0.999999666667"
+        },
+        {
+          "name": "quadrature agrees with closed form (ε ≤ k⋆²)",
+          "passed": true,
+          "detail": "max rel dev 2.5e-16"
+        },
+        {
+          "name": "lattice max equals 1/r at resonant periods",
+          "passed": true,
+          "detail": "10 resonant periods, max |max G − 1/r| = 0.0e+00"
+        },
+        {
+          "name": "lattice max strictly below 1/r away from resonant periods (d = 2)",
+          "passed": true,
+          "detail": "7145 periods, max r·maxG = 0.999999"
+        }
+      ],
+      "interactive": null,
+      "validation_status": "passed"
+    },
+    {
+      "figure_id": "2612.13257-F3",
+      "stem": "fig3-green-function",
+      "title": "Positive multiplier, sign-changing kernel: the d = 1, k⋆ = 0 Green function",
+      "statement": "Section 5, equations (21)-(23); Lean E58Green.sign_change, not_pointwise_bound",
+      "evidence": [
+        "analytical",
+        "numerical"
+      ],
+      "caption": "Classical Green function of $L=r+a\\,d^4/dx^4$ on $\\mathbb R$ ($d=1$, $k_\\star=0$), $g(x)=(2\\sqrt2a^{1/4}r^{3/4})^{-1}e^{-t}(\\cos t+\\sin t)$, $t=b|x|/\\sqrt2$, $b=(r/a)^{1/4}$ (22). (a) $r\\,g$ for $r=a=1$ (line) and the inverse discrete Fourier transform of $1/(r+ak^4)$ on a periodic box of length 400 (markers, every 40th point). Although $\\hat g(k)=1/(r+ak^4)>0$ for all $k$, $g$ changes sign; at $t=\\pi$, $g=-(2\\sqrt2a^{1/4}r^{3/4})^{-1}e^{-\\pi}<0$. (b) $r\\,g(0)=(r/a)^{1/4}/(2\\sqrt2)$ against $r/a$: the Fourier bound $G\\le1/r$ gives no pointwise bound, since $g(0)>1/r$ exactly when $r>64a$ (23). As the manuscript notes, this comparison is between quantities of different physical dimension and holds only in fixed units or nondimensional variables. The manuscript's formal kernel results cover $k_\\star=0$ only.",
+      "parameters": {
+        "d": 1,
+        "kstar": 0,
+        "r": 1.0,
+        "a": 1.0,
+        "fft_box": 400.0,
+        "fft_N": 32768
+      },
+      "checks": [
+        {
+          "name": "closed form (22) equals the inverse FFT of 1/(r+ak⁴) within the truncation estimate k_max⁻³/(3πa) (box 400, N = 2^15)",
+          "passed": true,
+          "detail": "max |Δg| = 6.22e-09, truncation estimate 6.22e-09"
+        },
+        {
+          "name": "g(π/c) = −(2√2 a^{1/4} r^{3/4})^{-1} e^{-π} < 0",
+          "passed": true,
+          "detail": "g = -0.015278"
+        },
+        {
+          "name": "sympy: a h'''' + r h = 0 for x > 0, h'(0+) = 0, h'''(0+) = 4c³, a·C·8c³ = 1",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "r g(0) = 1 exactly at r/a = 64",
+          "passed": true,
+          "detail": "solution [64]"
+        }
+      ],
+      "interactive": null,
+      "validation_status": "passed"
+    },
+    {
+      "figure_id": "2612.13257-F4",
+      "stem": "fig4-lean-declaration-map",
+      "title": "Correspondence between manuscript statements and Lean 4 declarations",
+      "statement": "Section 6.6 summary of exported statements (namespaces ReyesMath.E58Cert, ReyesMath.E58Green)",
+      "evidence": [
+        "formalized"
+      ],
+      "caption": "Lean 4 declarations named in Section 6 (namespaces \\texttt{ReyesMath.E58Cert} and \\texttt{ReyesMath.E58Green}, modules \\texttt{E58Certification.lean} and \\texttt{E58GreenFunction.lean}), grouped under the statements they correspond to; a few supporting declarations discussed in Sections 6.2-6.5 are included. Arrows mean that the body of the target refers to the source, extracted from the Lean source; grey arrows cross groups. The four modules are byte-identical at the cited certified revision a9a5c32 and at the pinned revision 35a12ab. Kernel checking is the manuscript's cited historical build and was not rerun here. The formal kernel results cover $d=1$, $k_\\star=0$ only; no nonzero-shell kernel theorem, nonlinear PDE theorem or physical claim is formalized.",
+      "parameters": {
+        "lean_files": [
+          "lean/MathProofs/FourierMultiplierL2.lean",
+          "lean/MathProofs/E16TorusRemark.lean",
+          "lean/MathProofs/E58Certification.lean",
+          "lean/MathProofs/E58GreenFunction.lean"
+        ],
+        "repo_revision": "35a12ab8290c",
+        "certified_revision_cited": "a9a5c32f86c6"
+      },
+      "checks": [
+        {
+          "name": "all 26 declarations exist in the pinned Lean source",
+          "passed": true,
+          "detail": "26/26 found"
+        },
+        {
+          "name": "reference edges extracted from Lean bodies",
+          "passed": true,
+          "detail": "19 edges"
+        },
+        {
+          "name": "Lean modules unchanged between certified a9a5c32 and pinned 35a12ab",
+          "passed": true,
+          "detail": "git diff empty"
+        }
+      ],
+      "interactive": null,
+      "validation_status": "passed"
+    }
+  ]
+}

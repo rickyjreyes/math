@@ -12,6 +12,15 @@ from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 from .style import OI
 
 
+def _rad(opts, p0, p1, default):
+    """arc3 radius; with opts['bulge'] the arc's sideways excursion is fixed in layout units
+    (apex offset = rad * chord / 2), so long and short arcs stay in the same margin."""
+    if "bulge" not in opts:
+        return opts.get("rad", default)
+    chord = max(1e-9, ((p1[0] - p0[0]) ** 2 + (p1[1] - p0[1]) ** 2) ** 0.5)
+    return opts.get("sign", 1) * 2 * opts["bulge"] / chord
+
+
 def draw_dag(ax, nodes, edges, *, fontsize=6.6, unit=0.5, min_w=1.2, min_h=0.5,
              edge_color="#555555", edge_lw=0.7, rad=0.0, margin=0.15, extra=None):
     """nodes: {key: dict(xy=(x, y), label=str, fc, ec, lw, ls, fs, w, h)}
@@ -41,7 +50,7 @@ def draw_dag(ax, nodes, edges, *, fontsize=6.6, unit=0.5, min_w=1.2, min_h=0.5,
         if o.get("src_side") == "left" and o.get("dst_side") == "left":
             xs, ys = geom[e[0]][0] - geom[e[0]][2] / 2, geom[e[0]][1]
             yt = geom[e[1]][1]
-            x0 = min(x0, xs - 0.45 * abs(o.get("rad", 0.5)) * abs(ys - yt) - margin)
+            x0 = min(x0, xs - o.get("bulge", 0.25 * abs(o.get("rad", 0.5)) * abs(ys - yt)) - margin)
     for (a, b, c, d) in (extra or []):
         x0, x1, y0, y1 = min(x0, a), max(x1, b), min(y0, c), max(y1, d)
     fig.set_size_inches((x1 - x0) * unit, (y1 - y0) * unit)
@@ -75,7 +84,7 @@ def draw_dag(ax, nodes, edges, *, fontsize=6.6, unit=0.5, min_w=1.2, min_h=0.5,
         ax.add_patch(FancyArrowPatch(p0, p1, arrowstyle="-|>", mutation_scale=7,
                                      lw=opts.get("lw", edge_lw), color=opts.get("color", edge_color),
                                      ls=opts.get("ls", "-"),
-                                     connectionstyle=f"arc3,rad={opts.get('rad', rad)}",
+                                     connectionstyle=f"arc3,rad={_rad(opts, p0, p1, rad)}",
                                      shrinkA=1.5, shrinkB=1.5, zorder=2))
     return geom
 
@@ -122,7 +131,8 @@ def lean_map(ax, groups, edges, *, col_gap=3.2, row_gap=0.78, fontsize=6.2, unit
                 opts = dict(src_side="bottom", dst_side="top")
             elif cu == cv:
                 # arc along the left margin; arc3 with rad<0 bulges left when travelling down
-                opts = dict(src_side="left", dst_side="left", rad=(0.5 if dy < 0 else -0.5))
+                opts = dict(src_side="left", dst_side="left", sign=(1 if dy < 0 else -1),
+                            bulge=0.18 + 0.045 * abs(dy) / row_gap)
             elif cv > cu:
                 opts = dict(src_side="right", dst_side="left", color=cross_color, rad=0.08)
             else:

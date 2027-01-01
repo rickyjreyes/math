@@ -86,3 +86,23 @@ def reference_graph(names, files, repo="math"):
             if u != v and u in bodies and re.search(rf"(?<![\w.']){re.escape(u)}(?![\w'])", body):
                 edges.append((u, v))
     return edges, found
+
+
+def unchanged_since(rev, files, head=None):
+    """True/False if `files` are byte-identical between `rev` and the pinned revision
+    (fetching `rev` shallowly if needed); None if `rev` cannot be obtained."""
+    import subprocess
+    from .registry import MATH_REV
+    head = head or MATH_REV
+    root = str(MATH_ROOT)
+    have = subprocess.run(["git", "-C", root, "cat-file", "-e", f"{rev}^{{commit}}"],
+                          capture_output=True).returncode == 0
+    if not have:
+        subprocess.run(["git", "-C", root, "fetch", "-q", "--depth=1", "origin", rev],
+                       capture_output=True)
+        if subprocess.run(["git", "-C", root, "cat-file", "-e", f"{rev}^{{commit}}"],
+                          capture_output=True).returncode != 0:
+            return None
+    r = subprocess.run(["git", "-C", root, "diff", "--quiet", rev, head, "--", *files],
+                       capture_output=True)
+    return r.returncode == 0
