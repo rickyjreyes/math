@@ -1,0 +1,106 @@
+{
+  "aixiv_id": "2612.13862",
+  "figures": [
+    {
+      "figure_id": "2612.13862-F1",
+      "stem": "fig1-branches-and-minimum",
+      "title": "Squared-frequency branches, the real-pole interval and the positive-wavenumber minimum",
+      "statement": "Theorem 1 (5)-(8); Corollary 1 (14); Remarks 1-2",
+      "evidence": [
+        "analytical",
+        "illustrative"
+      ],
+      "caption": "Illustrative parameters $K=T=1$, $G=1.5$, $m^2=0.24$, which satisfy (3) ($4Km^2=0.96$, $B=4KT-G^2=1.75>0$) and (4) ($G(1-s)/(2K)=0.6>s=0.2$). (a) Branches $z_\\pm(q)$ of (5): real on $0\\le q\\le q_{\\rm coll}$ (6), where they collide; for $q>q_{\\rm coll}$ the roots are non-real (shaded; real parts dotted), the regime Remark 2 warns about. $z_-$ is strictly convex on the interval (8) with its unique minimum at $q_*$ of (7), strictly between $0$ and $G/B$, with value $z_{\\min}$ of (14); both roots are positive throughout (13). (b) $\\omega_-=\\sqrt{z_-}$ on the signed axis $k$: minima at $\\pm k_*=\\pm\\sqrt{q_*}$, and $k=0$ is a stationary point but not the minimiser (Remark 1). The theorem identifies a frequency minimum only; it does not remove ghost or high-wavenumber instabilities (Remark 2).",
+      "parameters": {
+        "K": 1.0,
+        "T": 1.0,
+        "G": 1.5,
+        "m2": 0.24,
+        "a": 3.5,
+        "B": 1.75,
+        "s": 0.2000000000000001,
+        "qcoll": 1.7275169263844465,
+        "qstar": 0.04298246578428522,
+        "zmin": 0.37167921728285613
+      },
+      "checks": [
+        {
+          "name": "q* of (7) equals brute-force argmin of z₋ on [0, q_coll]",
+          "passed": true,
+          "detail": "q* = 0.04298247, numeric 0.04298235"
+        },
+        {
+          "name": "z_min of (14) equals min z₋",
+          "passed": true,
+          "detail": "z_min = 0.3716792173"
+        },
+        {
+          "name": "0 < q* < G/B < q_coll (7)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "z₋'' matches (8) (finite differences)",
+          "passed": true,
+          "detail": "max rel err 1.2e-06"
+        },
+        {
+          "name": "both roots strictly positive on [0, q_coll] (13)",
+          "passed": true,
+          "detail": "min z₋ = 0.3717"
+        },
+        {
+          "name": "Vieta product identity (13)",
+          "passed": true,
+          "detail": "max dev 3.6e-15"
+        }
+      ],
+      "interactive": null,
+      "validation_status": "passed"
+    },
+    {
+      "figure_id": "2612.13862-F2",
+      "stem": "fig2-criterion-phase-diagram",
+      "title": "Sharp criterion for an interior minimum: formula versus brute-force minimisation",
+      "statement": "Corollary 2 (criterion (4) is necessary and sufficient under (3)); q* of (7)",
+      "evidence": [
+        "analytical",
+        "finite-check"
+      ],
+      "caption": "Parameter plane $(G,4Km^2)$ for $K=T=1$ within the baseline region (3) ($|G|<2\\sqrt{KT}$, $0<4Km^2<1$). Colour: $q_*/q_{\\rm coll}$ from (7) where the finite-scale condition (4) holds; white: (4) fails and the minimum of $z_-$ is at $q=0$ (Corollary 2). The black curve is the boundary $G(1-s)=2Ks$, $s=\\sqrt{1-4Km^2}$. Brute-force minimisation of $z_-$ on 4001 points of $[0,q_{\\rm coll}]$, refined by bounded scalar minimisation, at each of the $199^2$ grid points reproduces the classification everywhere outside a thin band around the boundary, and the minimiser agrees with (7). The example of Figure F1 is marked.",
+      "parameters": {
+        "K": 1.0,
+        "T": 1.0,
+        "G_range": [
+          -1.98,
+          1.98
+        ],
+        "fourKm2_range": [
+          0.005,
+          0.995
+        ],
+        "grid": "199 x 199",
+        "q_samples": 4001
+      },
+      "checks": [
+        {
+          "name": "brute-force classification agrees with (4) off the boundary band",
+          "passed": true,
+          "detail": "39568/39568 grid points"
+        },
+        {
+          "name": "numerical minimiser agrees with q* of (7)",
+          "passed": true,
+          "detail": "max |Δq|/q_coll = 1.4e-08"
+        },
+        {
+          "name": "(4) implies G > 0 on the grid",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "interactive": null,
+      "validation_status": "passed"
+    }
+  ]
+}
