@@ -1,0 +1,131 @@
+{
+  "aixiv_id": "2701.00009",
+  "figures": [
+    {
+      "figure_id": "2701.00009-F1",
+      "stem": "fig1-closure-family",
+      "title": "An infinite family of admissible closures: distinct denominators, distinct curvature values, same limit",
+      "statement": "Theorem 2.1, (5)-(8)",
+      "evidence": [
+        "analytical"
+      ],
+      "caption": "(a) Denominators $D_{\\varepsilon,\\lambda}(s)=s+\\varepsilon^2e^{-2\\alpha s}\\bigl(1+\\lambda s/(S_0+s)\\bigr)$ of (5) for $\\varepsilon=0.5$, $\\alpha=1$, $S_0=1$ and $\\lambda\\in\\{0,0.5,1,2,5\\}$; $\\lambda=0$ is the canonical M6B denominator (1). All equal $\\varepsilon^2$ at $s=0$, stay above $\\varepsilon^2e^{-2\\alpha s}$ (dotted) and differ for every $s>0$ (7). (b) The value (8) of $N_{\\varepsilon,\\lambda}[1+|x|^2]$ at $x=0$ in $d=1$ as a function of $\\lambda$, for several $\\varepsilon$: strictly increasing in $\\lambda$, so the operators are pairwise distinct. (c) The same value against $\\varepsilon$: for each $\\lambda$ it tends to the unregularized quotient $-\\Delta\\psi/\\psi=-2d$ (colours as in (a)) as $\\varepsilon\\downarrow0$, property 4 of Theorem 2.1. The listed properties therefore do not select a unique closure (Remark 2.2: an additional principle could).",
+      "parameters": {
+        "eps": 0.5,
+        "alpha": 1.0,
+        "S0": 1.0,
+        "lambda_values": [
+          0,
+          0.5,
+          1,
+          2,
+          5
+        ],
+        "d_test": 1
+      },
+      "checks": [
+        {
+          "name": "D_{ε,λ}(0) = ε² for all λ",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "D_{ε,λ}(s) ≥ ε²e^{−2αs} > 0",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "(7): denominators pairwise distinct for s ∈ (0, 5]",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "(7): difference equals (λ₁ − λ₂)ε²e^{−2αs}s/(S₀ + s)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "(8) strictly increasing in λ (hence injective)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "sympy: (8) from definition (6) with ψ = 1 + x², d = 1",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ε → 0 limit is −2d",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "interactive": null,
+      "validation_status": "passed"
+    },
+    {
+      "figure_id": "2701.00009-F2",
+      "stem": "fig2-dirichlet-counterexample",
+      "title": "Two fields on (0, π)² with equal mass, Dirichlet data and curvature image, not related by a phase",
+      "statement": "Theorem 3.1, (10)-(14)",
+      "evidence": [
+        "analytical",
+        "numerical"
+      ],
+      "caption": "Theorem 3.1 with $\\varepsilon=0.5$, $\\alpha=1$, $m=1$. (a, b) Phase $\\arg\\psi_\\pm$ of $\\psi_\\pm=c(f\\pm ig)$, $f=\\sin x\\sin2y$, $g=\\sin2x\\sin y$, $c=\\sqrt{2m}/\\pi$ (cyclic colour map, lightness scaled by $|\\psi_\\pm|$). At $P=(\\pi/2,\\pi/4)$ both equal $c$, while at $Q=(\\pi/4,\\pi/2)$ they are $\\pm ic$, so no constant phase maps one to the other. (c) The common curvature image $F_m=5A_m/(A_m+\\varepsilon^2e^{-2\\alpha A_m})$, $A_m=|\\psi_\\pm|^2$, of (13). (d) Independent check: $N_\\varepsilon[\\psi_\\pm]$ computed with a second-order five-point Laplacian on $n\\times n$ grids agrees with $F_m$ at rate $h^2$; the two discrete images differ from each other only at roundoff level, because the discrete Laplacian maps $\\psi_-$ to the conjugate of its image of $\\psi_+$.",
+      "parameters": {
+        "eps": 0.5,
+        "alpha": 1.0,
+        "m": 1.0,
+        "domain": "(0, pi)^2",
+        "fd_grids": [
+          16,
+          32,
+          64,
+          128,
+          256,
+          512
+        ]
+      },
+      "checks": [
+        {
+          "name": "sympy: Δf = −5f and Δg = −5g (10)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "sympy: ‖ψ±‖² = m (14)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "sympy: f, g vanish on ∂Ω",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ψ−/ψ+ = 1 at P and −1 at Q (no constant phase)",
+          "passed": true,
+          "detail": "1-1.73e-16j, -1-1.73e-16j"
+        },
+        {
+          "name": "finite-difference N_ε[ψ+] converges to F_m at second order",
+          "passed": true,
+          "detail": "observed order 2.000"
+        },
+        {
+          "name": "discrete images of ψ+ and ψ− agree to roundoff",
+          "passed": true,
+          "detail": "max 3.9e-11"
+        },
+        {
+          "name": "F_m is real (imaginary part of N_ε[ψ+] from the exact Laplacian vanishes)",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "interactive": null,
+      "validation_status": "passed"
+    }
+  ]
+}
