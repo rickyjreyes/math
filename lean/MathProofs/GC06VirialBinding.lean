@@ -470,7 +470,7 @@ theorem joint_ratio {m c : ℝ} (hγ : 0 < γ) (hc : 0 < c)
   have h5 := mul_lt_mul_of_pos_right hslope (sub_pos.mpr hx)
   have h6 := mul_pos (sub_pos.mpr hx) (show 0 < x by linarith only [hx,hc])
   dsimp only [B] at h1 h5 hmargin
-  nlinarith only [hx2, ht, h1, h2, h3, h4, h5, h6]
+  linarith only [hx2, ht, h1, h2, h3, h4, h5, h6, hmargin]
 
 theorem joint_exists_ratio (hβ : 0 < β) (hγ : 0 < γ) {m : ℝ}
     (hk : k ^ 4 * m ^ 2 < 20 * (3 * β / (4 * γ)) ^ 2) :
@@ -478,7 +478,7 @@ theorem joint_exists_ratio (hβ : 0 < β) (hγ : 0 < γ) {m : ℝ}
       ∀ W : H2 2, 0 < M W → M W ≤ m → IsStationary β γ k W → S W ≤ c * Q W := by
   let r := 3 * β / (4 * γ)
   have hr : 0 < r := by dsimp [r]; positivity
-  have he : γ / 3 * r = β / 4 := by dsimp [r]; field_simp <;> ring
+  have he : γ / 3 * r = β / 4 := by dsimp [r]; field_simp
   let B := fun c : ℝ => β / 4 - γ / 3 * c
   have hz : B r = 0 := sub_eq_zero.mpr he.symm
   have hA : ∀ᶠ c in 𝓝 r, B c * m ^ 2 / 2 < 4 * c := by
@@ -544,13 +544,13 @@ theorem compactness_joint (hβ : 0 < β) (hγ : 0 < γ) {m : ℝ}
       ∃ U : H2 2, M U = m ∧ energy β γ k U = Imin β γ k m ∧
       Tendsto (fun n => distH2 (translate (y n) (u (φ n))) U) atTop (𝓝 0) :=
   WholeSpace.compactness_of_binding hβ hγ hm
-    (fun a ha ham => strict_binding_joint hβ hγ hm hk ha ham) hM hE
+    (fun _ ha ham => strict_binding_joint hβ hγ hm hk ha ham) hM hE
 
 theorem exists_minimizer_joint (hβ : 0 < β) (hγ : 0 < γ) {m : ℝ}
     (hm : 0 < m) (hk : k ^ 4 * m ^ 2 ≤ 20 * (3 * β / (4 * γ)) ^ 2) :
     ∃ U : H2 2, M U = m ∧ energy β γ k U = Imin β γ k m :=
   WholeSpace.exists_minimizer_of_binding hβ hγ hm
-    (fun a ha ham => strict_binding_joint hβ hγ hm hk ha ham)
+    (fun _ ha ham => strict_binding_joint hβ hγ hm hk ha ham)
 
 open OrbitalStability in
 theorem orbital_stability_joint {m ε : ℝ} (hβ : 0 < β) (hγ : 0 < γ)
@@ -560,7 +560,7 @@ theorem orbital_stability_joint {m ε : ℝ} (hβ : 0 < β) (hγ : 0 < γ)
       BddAbove (Set.range fun t => distX (u t) (Gset β γ k m)) ∧
       ⨆ t, distX (u t) (Gset β γ k m) < ε :=
   OrbitalStability.orbital_stability_of_binding hβ hγ hm
-    (fun a ha ham => strict_binding_joint hβ hγ hm hk ha ham) hε
+    (fun _ ha ham => strict_binding_joint hβ hγ hm hk ha ham) hε
 
 end ReyesMath.GC06VirialBinding
 
