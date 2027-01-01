@@ -1,0 +1,8 @@
+# Captions for aiXiv:2612.13857
+
+Captions use LaTeX math notation and can be pasted into a manuscript.
+
+**Figure 2612.13857-F1.** Proposition 5 in $d=1$ with carrier $k_0=8$, $\omega_0=+1$, and $f$ the inverse Fourier transform of the smooth bump $\hat f(\xi)=e^{-1/(1-\xi^2)}$ on $|\xi|<\rho=1$ ($f$ is Schwartz). (a) $\mathrm{Re}\,u_R$ and the envelope $|u_R|=R^{-1/2}|f(x/R)|$ for $R=1,2,4$ (offset vertically). (b) $|\hat u_R(\xi)|=R^{1/2}|\hat f(R(\xi-k_0))|$, supported in $B(k_0,\rho/R)$ (17), so every component satisfies $||\xi|-k_0|<\rho/R$ (19). (c) Over a range of $R$, $\|u_R\|_2$ stays equal to $\|f\|_2$ (15) while $\||x|u_R\|_2=R\,\||x|f\|_2$ grows linearly (18) and the bandwidth $\rho/R$ shrinks. The packets are kinematic constructions and are not claimed to solve any equation; each has spectral content off the exact shell, consistent with Theorem 1.
+
+**Figure 2612.13857-F2.** (a) Corollary 3 with the illustrative nonconstant polynomial $P(t)=t^3-11.25t^2+35.25t$ and $\lambda=25$, so $P(t)-\lambda=(t-1)(t-4)(t-6.25)$: the symbol $P(|\xi|^2)-\lambda$ on $\mathbb R^2$ (diverging colours) vanishes exactly on the three shells $|\xi|=1,2,2.5$ (white), which contain the Fourier support of any distributional solution (13). (b) For a fixed $L^2$ function on $\mathbb R^2$ ($\hat u$ a Gaussian of width $\sigma=0.6$ centred at $(2,0)$), the $L^2$ mass in the tube $\{||\xi|-k_0|<\delta\}$ around $k_0=2$ and the tube's area $4\pi k_0\delta$ both tend to zero linearly as $\delta\to0$, computed by quadrature; the shell itself has measure zero, which is the mechanism of (6)-(8). The function and polynomial are illustrative.
+
