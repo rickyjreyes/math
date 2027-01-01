@@ -1,0 +1,170 @@
+{
+  "aixiv_id": "2701.00016",
+  "figures": [
+    {
+      "figure_id": "2701.00016-F1",
+      "stem": "fig1-crossing-splicing",
+      "title": "Crossing traces and Hennie splicing on a small single-tape machine",
+      "statement": "Definitions 1-2; Theorem 4 (splicing); Lemma 6 (crossings per step)",
+      "evidence": [
+        "finite-check",
+        "illustrative"
+      ],
+      "caption": "An illustrative single-tape machine (not a SAT decider) that decides whether the first and last input bits agree: it carries $x_0$ rightwards, compares at the right end and walks back to cell 0 before answering. (a, b) Space-time diagrams (time downwards) for $uv=0110\\,1011$ and $u'v'=0011\\,0111$; the cut $\\kappa=|u|=4$ is crossed twice, and both crossing traces are $(c_0,\\mathrm R),(b_{\\rm F},\\mathrm L)$ (states after the crossing step), so they are equal. (c) The spliced input $uv'=0110\\,0111$: as Theorem 4 predicts, its run follows $uv$ left of the cut and $u'v'$ right of it, gives its first answer within $s_x+s_y$ steps, and, the trace having even length, gives the answer of $uv$ (reject). Exhaustive check on this machine: for all inputs of length at most 10, every cut and every pair with equal traces, the splice behaves as Theorem 4 states, and the total trace length over all cuts never exceeds the running time (Lemma 6). The theorem itself is proved for every machine.",
+      "parameters": {
+        "machine": "first bit = last bit (illustrative, 11 states)",
+        "lengths": "1..10",
+        "cut_range": "1..|u|"
+      },
+      "checks": [
+        {
+          "name": "Theorem 4 on this machine: every equal-trace splice (|x| ≤ 10, all cuts) answers by parity within s_x + s_y",
+          "passed": true,
+          "detail": "3029220 ordered pairs checked"
+        },
+        {
+          "name": "Lemma 6 on this machine: Σ_cuts |trace| ≤ running time (|x| ≤ 10)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "displayed traces are equal and of even length; spliced answer equals that of uv",
+          "passed": true,
+          "detail": "trace [('c0', 'R'), ('bF', 'L')]"
+        }
+      ],
+      "interactive": null,
+      "validation_status": "passed"
+    },
+    {
+      "figure_id": "2701.00016-F2",
+      "stem": "fig2-matrix-instance-layout",
+      "title": "The matrix instance inst(S, U): layout, padding cuts and exhaustive semantic check",
+      "statement": "Section 6 construction; Lemma 11; Theorem 12(1); Theorem 14",
+      "evidence": [
+        "analytical",
+        "finite-check"
+      ],
+      "caption": "(a) Layout of $\\mathrm{inst}(S,U)=\\mathrm{enc}_{2n}(\\mathrm{block}(S,1)\\,\\mathrm{mid}_n\\,\\mathrm{block}(U,0))$ for $n=3$: outer blocks of $A_n=6n2^n$ bits carry the matrices $S$ and $U$, the middle block of $G_n=6n(n^2+2^n)$ bits holds the exclusivity clauses and $2^n$ padding tautologies, and the $G_n+1$ cuts $A_n+j$, $0\\le j\\le G_n$ (ticks) are those at which decision traces are injective on the $2^{n2^n}$ diagonal instances (Theorem 12(1)). (b) Block sizes against $n$; for $n\\ge4$, $N_n\\le24\\,n2^n$ and $G_n+1\\ge6\\,n2^n$ as used in Theorem 12(2). (c) Exhaustive check of Lemma 11 for $n=1,2$: for all pairs of matrices ($4^2$ and $256^2$ pairs), brute-force satisfiability of the formula equals $S\\not\\subseteq U$, the encoding has length $N_n$, and the single-layer promise circuit of Theorem 14, $\\bigvee_e(x_{k_e}\\wedge x_{A_n+G_n+k_e})$, agrees with membership.",
+      "parameters": {
+        "layout_n": 3,
+        "bruteforce_n": [
+          1,
+          2
+        ]
+      },
+      "checks": [
+        {
+          "name": "Lemma 11 semantics: SAT(inst(S,U)) ⟺ S ⊄ U for all pairs, n = 1, 2",
+          "passed": true,
+          "detail": "n=1: 16 pairs, n=2: 65536 pairs"
+        },
+        {
+          "name": "encoding length equals N_n = 2A_n + G_n",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "Theorem 14 promise circuit agrees with membership",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "N_n ≤ 24 n2^n and G_n + 1 ≥ 6 n2^n for 4 ≤ n ≤ 40",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "N_{n+1} ≤ 3 N_n for 4 ≤ n ≤ 40 (used in Theorem 13)",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "interactive": null,
+      "validation_status": "passed"
+    },
+    {
+      "figure_id": "2701.00016-F3",
+      "stem": "fig3-time-bounds",
+      "title": "Certified first-answer time lower bounds for every correct single-tape SAT_dense decider",
+      "statement": "Theorems 8, 9, 12(3), 13; Remark 10; Theorem 15",
+      "evidence": [
+        "analytical"
+      ],
+      "caption": "(a) Lower bounds, for an illustrative machine with $|\\Lambda|=100$ states ($L_M=\\lfloor\\log_2(3|\\Lambda|+1)\\rfloor+1=9$), on the first-answer time that every single-tape machine deciding $\\mathrm{SAT}_{\\rm dense}$ must incur at the family lengths. Split family (Theorem 8, $N=9n^2$): $(3n^2+1)\\lfloor(n-1)/L_M\\rfloor/2$. Set family (Theorem 9, $N=9n2^n$): $(3n2^n+1)\\lfloor(2^n-1)/L_M\\rfloor/2$. Matrix family (Theorem 12(3), $N=N_n$, $n\\ge4$, $L_M<n2^n$): $N_n^2/(384L_M)$, attained on a rejected input of that length. Every budget (Theorem 13): for each $H\\ge N_{L_M+4}$ some rejected $x$ with $H/3<|x|\\le H$ needs $H^2/(3456L_M)$ steps. Dotted: $N^2$, the ceiling that crossing-sequence counting cannot exceed (Remark 10, documentation only). Dashed: the upper bound $2(N+3)^2$ for VSAT $\\in\\mathrm{P_{TM}}$, which meets a crossing bound of the same quadratic form (Theorem 15); these are fixed-polynomial bounds for one model and do not separate $\\mathrm{P_{TM}}$ from $\\mathrm{NP_{TM}}$ (Proposition 16). (b) Local exponents $\\mathrm{d}\\log T/\\mathrm{d}\\log N$ of the three family bounds: $3/2$ for the split family, below 2 by a logarithmic factor for the set family (Remark 10), and exactly 2 for the matrix family.",
+      "parameters": {
+        "states": 100,
+        "L_M": 9
+      },
+      "checks": [
+        {
+          "name": "L_M = ⌊log2(3·100+1)⌋ + 1 = 9",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "matrix bound dominates the set-family bound at matched large lengths",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "every plotted lower bound lies below the N² ceiling",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "interactive": null,
+      "validation_status": "passed"
+    },
+    {
+      "figure_id": "2701.00016-F4",
+      "stem": "fig4-lean-correspondence",
+      "title": "Lean 4 correspondence of the manuscript's statements",
+      "statement": "Appendix A",
+      "evidence": [
+        "formalized"
+      ],
+      "caption": "Number of Lean declarations mapped to each manuscript statement in the repository's \\texttt{theorem-map.json}, grouped by Lean module. All 54 declarations were found in the read-only PVNP clone, whose Lean files are byte-identical to the manuscript's source commit 962fade. The kernel build and axiom audit are those cited by the manuscript and were not rerun here. The formal results are lower bounds for the single-tape model only; $\\mathrm{SAT}_{\\rm dense}\\notin\\mathrm{P_{TM}}$ is not established (Proposition 16).",
+      "parameters": {
+        "theorem_map": "pvnp/papers/single-tape-sat-quadratic-lower-bound/theorem-map.json",
+        "declarations": 54,
+        "lean_files": [
+          "lean/PVNP/CrossingHennie.lean",
+          "lean/PVNP/CrossingSAT.lean",
+          "lean/PVNP/CrossingSATMatrix.lean",
+          "lean/PVNP/CrossingSATSets.lean",
+          "lean/PVNP/CrossingTrace.lean",
+          "lean/PVNP/DiscreteMachines.lean",
+          "lean/PVNP/LowerBoundFramework.lean",
+          "lean/PVNP/QuadraticHorizon.lean",
+          "lean/PVNP/SATTarget.lean",
+          "lean/PVNP/SATVerifier.lean",
+          "lean/PVNP/VerifierCrossing.lean"
+        ],
+        "source_commit": [
+          "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+        ],
+        "pvnp_revision": "cbbd6144d3be"
+      },
+      "checks": [
+        {
+          "name": "all 54 declarations of theorem-map.json exist in the pinned PVNP sources",
+          "passed": true,
+          "detail": "54/54 found"
+        },
+        {
+          "name": "listed Lean files unchanged between source commit 962fade and the pinned clone",
+          "passed": true,
+          "detail": "{'962fade': True}"
+        },
+        {
+          "name": "every statement label in the map is drawn",
+          "passed": true,
+          "detail": "[]"
+        }
+      ],
+      "interactive": null,
+      "validation_status": "passed"
+    }
+  ]
+}
