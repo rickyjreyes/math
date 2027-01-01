@@ -1,0 +1,95 @@
+{
+  "aixiv_id": "2612.13260",
+  "figures": [
+    {
+      "figure_id": "2612.13260-F1",
+      "stem": "fig1-densities-floor-and-sign",
+      "title": "Centered and uncentered energies, the pointwise floor, and the sign requirement",
+      "statement": "Proposition 1 (2.1)-(2.2); Proposition 2 proof (pointwise bound); symbol (3.1)-(3.2); Section 5 item 5",
+      "evidence": [
+        "analytical",
+        "illustrative"
+      ],
+      "caption": "Illustrative parameters $a=2$, $b=1$, $r=-0.5$, $\\beta=1$ ($k_\\star^2=1$, $\\mu=0.5$). (a) For the smooth field $A=e^{ix}(1+\\frac12\\cos\\frac x3)+0.3e^{-2ix/3}$ on $\\mathbb T^1_{6\\pi}$, the uncentered density of (1.1) and the centered density of (2.2) differ pointwise (they differ by a periodic total derivative), but their running integrals (lower panel) agree at $x=L$, as Proposition 1 states: the equivalence uses periodic integration by parts. (b) The pointwise lower bound used in Proposition 2, $\\frac\\beta2s^2-\\mu s\\ge-\\mu_+^2/(2\\beta)$ for $s=|A|^2\\ge0$, shown for $\\mu<0$, $\\mu=0$ and $\\mu>0$; equality holds at $s=\\mu_+/\\beta$. (c) Linear symbol $\\lambda(k)=\\mu-b(k^2-k_\\star^2)^2$ of the declared flow, with ultraviolet damping, against the opposite sign $\\mu+b(k^2-k_\\star^2)^2$ excluded in Section 5, which amplifies high frequencies.",
+      "parameters": {
+        "a": 2.0,
+        "b": 1.0,
+        "r": -0.5,
+        "beta": 1.0,
+        "kstar2": 1.0,
+        "mu": 0.5,
+        "L_a": "6*pi",
+        "N_a": 512,
+        "field_a": "e^{ix}(1 + 0.5 cos(x/3)) + 0.3 e^{-2ix/3}"
+      },
+      "checks": [
+        {
+          "name": "∫ uncentered density = ∫ centered density (Proposition 1)",
+          "passed": true,
+          "detail": "E = 10.756410365722 vs 10.756410365722"
+        },
+        {
+          "name": "densities differ pointwise (equivalence is integral, not pointwise)",
+          "passed": true,
+          "detail": "max |Δe| = 2.700"
+        },
+        {
+          "name": "pointwise bound β/2 s² − μs ≥ −μ₊²/(2β) on a dense grid (four μ)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "sympy: r + a q − b q² ≡ μ − b(q − k⋆²)² (3.2)",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "interactive": null,
+      "validation_status": "passed"
+    },
+    {
+      "figure_id": "2612.13260-F2",
+      "stem": "fig2-two-dimensional-dissipation",
+      "title": "Lyapunov descent on the two-dimensional torus (numerical illustration)",
+      "statement": "Theorem 1 (1.5)-(1.6); Proposition 2 (4.1)",
+      "evidence": [
+        "numerical",
+        "analytical"
+      ],
+      "caption": "Pseudo-spectral ETDRK4 solution of $\\partial_tA=(r-a\\Delta-b\\Delta^2)A-\\beta|A|^2A$ on $\\mathbb T^2_L$, $L=12\\pi$ ($96^2$ modes, $\\Delta t=0.01$), $a=2$, $b=1$, $r=-0.5$, $\\beta=1$, from a band-limited random datum (fixed seed). (a)-(c) $\\mathrm{Re}\\,A$ at $t=5,15,50$; the selected length scale is near $2\\pi/k_\\star$. (d) $E[A(t)]$ (left axis) is non-increasing and stays above the bound $-\\mu_+^2|\\Omega|/(2\\beta)$ of Proposition 2 (dashed); the relative defect of the integrated identity (1.6) (right axis, grey; time integral by cumulative Simpson quadrature) measures discretisation error only. The manuscript proves (1.5)-(1.6) for solutions with $A\\in C^1([0,T];H^4)$; it does not assert global existence or convergence to an equilibrium, and this computation is not part of any proof.",
+      "parameters": {
+        "d": 2,
+        "L": "12*pi",
+        "N": 96,
+        "r": -0.5,
+        "a": 2.0,
+        "b": 1.0,
+        "beta": 1.0,
+        "dt": 0.01,
+        "T": 50.0,
+        "seed": 20270102,
+        "scheme": "Fourier pseudo-spectral ETDRK4",
+        "initial_datum": "complex Gaussian noise amplitude 0.1, Fourier support |k| <= 2"
+      },
+      "checks": [
+        {
+          "name": "E(t) non-increasing along the computed trajectory",
+          "passed": true,
+          "detail": "max increment -3.53e-03"
+        },
+        {
+          "name": "E(t) ≥ −μ₊²|Ω|/(2β) (Proposition 2)",
+          "passed": true,
+          "detail": "min E = -142.150 ≥ -177.653"
+        },
+        {
+          "name": "integrated identity (1.6) relative defect < 1e-5",
+          "passed": true,
+          "detail": "max defect 1.13e-07"
+        }
+      ],
+      "interactive": null,
+      "validation_status": "passed"
+    }
+  ]
+}
