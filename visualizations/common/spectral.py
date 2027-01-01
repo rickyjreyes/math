@@ -12,7 +12,13 @@ import numpy as np
 
 def etdrk4_coeffs(Lsym, h, M=32):
     Lh = h * Lsym
-    r = np.exp(1j * np.pi * (np.arange(1, M + 1) - 0.5) / M)
+    real = np.isrealobj(Lsym)
+    # Real symbols: upper half circle + real part (Kassam-Trefethen).  Complex symbols: the
+    # full circle is required, since the real-part trick is then invalid.
+    if real:
+        r = np.exp(1j * np.pi * (np.arange(1, M + 1) - 0.5) / M)
+    else:
+        r = np.exp(2j * np.pi * (np.arange(1, 2 * M + 1) - 0.5) / (2 * M))
     LR = Lh[..., None] + r
     E = np.exp(Lh)
     E2 = np.exp(Lh / 2)
@@ -20,7 +26,7 @@ def etdrk4_coeffs(Lsym, h, M=32):
     f1 = h * np.mean((-4 - LR + np.exp(LR) * (4 - 3 * LR + LR**2)) / LR**3, axis=-1)
     f2 = h * np.mean((2 + LR + np.exp(LR) * (-2 + LR)) / LR**3, axis=-1)
     f3 = h * np.mean((-4 - 3 * LR - LR**2 + np.exp(LR) * (4 - LR)) / LR**3, axis=-1)
-    if np.isrealobj(Lsym):
+    if real:
         Q, f1, f2, f3 = Q.real, f1.real, f2.real, f3.real
     return E, E2, Q, f1, f2, f3
 
