@@ -97,14 +97,20 @@ def legend_boxes(ax, items, loc="lower left", **kw):
 
 def lean_map(ax, groups, edges, *, col_gap=3.2, row_gap=0.78, fontsize=6.2, unit=0.5,
              header_fc="#FFF3DC", header_ec=OI["orange"], decl_fc="white", decl_ec=OI["blue"],
-             cross_color="#9A9A9A", columns=None):
+             cross_color="#9A9A9A", columns=None, reduce=False):
     """Draw manuscript statements (column headers) above the Lean declarations cited for them.
 
     groups: list of (header_text, [declaration short names]).
     edges:  (u, v) pairs meaning the Lean body of v mentions u.
     columns: optional list giving each group's column index (groups sharing a column stack).
-    Declarations inside a group are ordered so that in-group edges point downward."""
+    Declarations inside a group are ordered so that in-group edges point downward.
+    reduce: draw the transitive reduction (same reachability, fewer arrows).  The drawn
+    edges are stored as ax.drawn_edges."""
     import networkx as nx
+    if reduce:
+        g = nx.DiGraph(list(edges))
+        if nx.is_directed_acyclic_graph(g):
+            edges = list(nx.transitive_reduction(g).edges())
     nodes, col_of = {}, {}
     cols = columns or list(range(len(groups)))
     ycursor = {}
@@ -119,7 +125,8 @@ def lean_map(ax, groups, edges, *, col_gap=3.2, row_gap=0.78, fontsize=6.2, unit
         order = list(nx.lexicographical_topological_sort(sub, key=decls.index))
         for j, d in enumerate(order):
             nodes[d] = dict(xy=(x, y0 - (j + 1.15) * row_gap), label=d,
-                            fc=decl_fc, ec=decl_ec, fs=fontsize, family="DejaVu Sans Mono")
+                            fc=decl_fc, ec=decl_ec, fs=fontsize,
+                            family="DejaVu Sans Mono" if d.isascii() else "DejaVu Sans")
             col_of[d] = c
         ycursor[c] = y0 - (len(order) + 1.15) * row_gap - 0.55
     E = []
@@ -138,6 +145,7 @@ def lean_map(ax, groups, edges, *, col_gap=3.2, row_gap=0.78, fontsize=6.2, unit
             else:
                 opts = dict(src_side="left", dst_side="right", color=cross_color, rad=-0.08)
             E.append((u, v, opts))
+    ax.drawn_edges = [(u, v) for (u, v, _) in E]
     # header-to-group bracket lines (thin, no arrow)
     geom = draw_dag(ax, nodes, E, fontsize=fontsize, unit=unit, min_w=2.6, min_h=0.42)
     for gi, (head, decls) in enumerate(groups):

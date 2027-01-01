@@ -106,3 +106,12 @@ def unchanged_since(rev, files, head=None):
     r = subprocess.run(["git", "-C", root, "diff", "--quiet", rev, head, "--", *files],
                        capture_output=True)
     return r.returncode == 0
+
+
+def blob_hash(path, rev=None):
+    """Git blob id of `path` (repository-relative) at `rev` (default: pinned MATH_REV)."""
+    import subprocess
+    from .registry import MATH_REV
+    r = subprocess.run(["git", "-C", str(MATH_ROOT), "rev-parse", f"{rev or MATH_REV}:{path}"],
+                       capture_output=True, text=True)
+    return r.stdout.strip() if r.returncode == 0 else None
