@@ -1,0 +1,168 @@
+{
+  "aixiv_id": "2612.13256",
+  "figures": [
+    {
+      "figure_id": "2612.13256-F1",
+      "stem": "fig1-dispersion-and-lattice",
+      "title": "Continuum dispersion relation versus admissible torus modes",
+      "statement": "Section 5: λ(k) = r + a|k|² − b|k|⁴ = μ − b(|k|² − k⋆²)², growing band (23), lattice maximiser and the shell with no lattice mode (d = 1, L = 2π, a = 4, b = 1)",
+      "evidence": [
+        "analytical",
+        "illustrative"
+      ],
+      "caption": "(a) Linear growth rate $\\lambda(k)=r+ak^2-bk^4=\\mu-b(k^2-k_\\star^2)^2$ for the manuscript's example $d=1$, $a=4$, $b=1$ (so $k_\\star^2=a/(2b)=2$), with the illustrative value $r=-2.5$ ($\\mu=r+a^2/(4b)=1.5$). The continuum maximum $\\mu$ is attained on the shell $|k|=k_\\star=\\sqrt2$, and modes grow in the band $|k^2-k_\\star^2|<\\sqrt{\\mu/b}$ (shaded). Markers are the admissible modes $k_n=2\\pi n/L$: on $L=2\\pi$ ($k_n=n$) no mode lies on the shell, and the fastest lattice mode $n=\\pm1$ grows at $\\lambda(1)=0.5<\\mu$. (b) Fastest available lattice growth rate $\\max_n\\lambda(k_n)$ as a function of the period $L$. It equals $\\mu$ exactly when some $k_n$ lies on the shell, i.e. $L\\in 2\\pi\\mathbb{N}/\\sqrt2$, and is otherwise strictly smaller; a maximising lattice mode always exists because $\\lambda(k_n)\\to-\\infty$.",
+      "parameters": {
+        "a": 4.0,
+        "b": 1.0,
+        "r": -2.5,
+        "mu": 1.5,
+        "kstar2": 2.0,
+        "L_example": "2*pi",
+        "beta": 1.0
+      },
+      "checks": [
+        {
+          "name": "λ(k) = μ − b(k² − k⋆²)² (completion of the square, eq. 22)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "no integer n with n² = 2 (shell missed on L = 2π)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "fastest lattice mode on L=2π is n=±1 with λ=0.5",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "max_n λ(k_n) ≤ μ for every sampled L",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "max_n λ(k_n) = μ at L = 2πm/k⋆",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "interactive": null,
+      "validation_status": "passed"
+    },
+    {
+      "figure_id": "2612.13256-F2",
+      "stem": "fig2-energy-dissipation",
+      "title": "Energy descent, dissipation balance and the energy floor (numerical illustration)",
+      "statement": "Theorem 1, identities (7)–(8); Corollary 1, bound (24)",
+      "evidence": [
+        "numerical",
+        "analytical"
+      ],
+      "caption": "Pseudo-spectral ETDRK4 solution of $\\partial_tA=(r-a\\Delta-b\\Delta^2)A-\\beta|A|^2A$ on $\\mathbb{T}^1_L$, $L=16\\pi$, with $a=4$, $b=1$, $r=-2.5$, $\\beta=1$ and a band-limited random initial datum (seed fixed). (a) Space–time plot of $|A|$. (b) Energy $E[A(t)]$ decreases monotonically and stays above the floor $-|\\Omega|\\mu_+^2/(2\\beta)$ of Corollary 1. (c) Relative defect of the integrated balance (8), $|E(t)+2\\int_0^t\\|\\partial_sA\\|_2^2ds-E(0)|/\\max|E|$, which measures discretisation error only (time step $5\\times10^{-3}$). The manuscript proves (7)–(8) for solutions with the stated regularity and does not assert global well-posedness or convergence; the computation illustrates the identity and is not part of its proof.",
+      "parameters": {
+        "d": 1,
+        "L": "16*pi",
+        "N": 256,
+        "r": -2.5,
+        "a": 4.0,
+        "b": 1.0,
+        "beta": 1.0,
+        "dt": 0.005,
+        "T": 40,
+        "scheme": "Fourier pseudo-spectral ETDRK4",
+        "seed": 20270101,
+        "initial_datum": "complex Gaussian noise, amplitude 0.05, Fourier indices |n| <= 16 (|k| <= 2)"
+      },
+      "checks": [
+        {
+          "name": "E(t) non-increasing along the computed trajectory",
+          "passed": true,
+          "detail": "max increment -6.52e-07"
+        },
+        {
+          "name": "E(t) ≥ −|Ω|μ₊²/(2β) (Corollary 1)",
+          "passed": true,
+          "detail": "min E = -55.650 ≥ -56.549"
+        },
+        {
+          "name": "integrated balance (8) defect < 1e-5 (relative)",
+          "passed": true,
+          "detail": "max defect 1.40e-06"
+        },
+        {
+          "name": "pointwise dE/dt = −2||∂tA||² (finite-difference, interior)",
+          "passed": true,
+          "detail": "max relative deviation 1.79e-05"
+        }
+      ],
+      "interactive": null,
+      "validation_status": "passed"
+    },
+    {
+      "figure_id": "2612.13256-F3",
+      "stem": "fig3-shell-non-invariance",
+      "title": "A finite lattice shell is not invariant: generation of the mode 3n",
+      "statement": "Section 5, nonlinear non-invariance of a finite shell (A₀ = e^{ik_n·x} + e^{−ik_n·x}); Lean: coef_rhs_two_mode, shell_not_invariant",
+      "evidence": [
+        "analytical",
+        "numerical"
+      ],
+      "caption": "Datum $A_0=e^{ix}+e^{-ix}$ on $\\mathbb{T}^1_{2\\pi}$ (shell $|n|=1$), $a=4$, $b=1$, $r=-2.5$, $\\beta=1$. (a) The Fourier coefficient $\\hat A_3(t)$ starts at zero with right derivative equal to the coefficient $-\\beta$ of $-\\beta|A_0|^2A_0=-\\beta(e^{3ix}+3e^{ix}+3e^{-ix}+e^{-3ix})$ at $3n$ (dashed line: $-\\beta t$, the exact first-order term). Since $|k_{3n}|^2=9|k_n|^2$, the solution leaves the shell. (b) Coefficient moduli $|\\hat A_m|$ at $t=0$, $0.2$ and $1$: the modes $\\pm3$, then $\\pm5,\\dots$ are populated. The manuscript proves non-invariance of the shell as a subspace from the initial derivative, conditional on existence of a regular solution; panel (a)'s dashed line is that analytical statement, the curves are numerical.",
+      "parameters": {
+        "d": 1,
+        "L": "2*pi",
+        "N": 64,
+        "n": 1,
+        "r": -2.5,
+        "a": 4.0,
+        "b": 1.0,
+        "beta": 1.0,
+        "dt": 0.0001
+      },
+      "checks": [
+        {
+          "name": "RHS coefficient at 3n equals −β exactly",
+          "passed": true,
+          "detail": "-1.000e+00-1.091e-15j"
+        },
+        {
+          "name": "numerical initial slope of Â₃ ≈ −β (cubic fit, t ≤ 1e-3)",
+          "passed": true,
+          "detail": "slope -1.00000-1.2e-15i"
+        }
+      ],
+      "interactive": null,
+      "validation_status": "passed"
+    },
+    {
+      "figure_id": "2612.13256-F4",
+      "stem": "fig4-lean-declaration-map",
+      "title": "Correspondence between manuscript statements and Lean 4 declarations",
+      "statement": "Section 7 declaration map (namespace ReyesMath.BandPass, MathProofs/BandPassFlow.lean)",
+      "evidence": [
+        "formalized"
+      ],
+      "caption": "Lean 4 declarations (namespace \\texttt{ReyesMath.BandPass}, module \\texttt{MathProofs/BandPassFlow.lean}) listed in Section 7 of the manuscript, grouped under the statements they correspond to. Arrows mean that the body of the target declaration refers to the source declaration, extracted from the Lean source at the pinned revision; grey arrows cross groups. The map records correspondence and internal use only. Kernel checking of these declarations is the manuscript's cited historical build at revision a9a5c32; it was not rerun here. Verification covers the stated mathematical identities under their hypotheses, not novelty, physical derivation or existence of global solutions (\\texttt{finite\\_dissipation} is conditional on a global regular solution).",
+      "parameters": {
+        "lean_file": "lean/MathProofs/BandPassFlow.lean",
+        "repo_revision": "35a12ab8290c",
+        "certified_revision_cited": "a9a5c32f86c6"
+      },
+      "checks": [
+        {
+          "name": "all 24 declarations named in Section 7 exist in BandPassFlow.lean",
+          "passed": true,
+          "detail": "24/24 found"
+        },
+        {
+          "name": "reference edges extracted from Lean bodies",
+          "passed": true,
+          "detail": "18 edges"
+        }
+      ],
+      "interactive": null,
+      "validation_status": "passed"
+    }
+  ]
+}
