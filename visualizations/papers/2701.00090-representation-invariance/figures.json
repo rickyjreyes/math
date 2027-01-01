@@ -1,0 +1,174 @@
+{
+  "aixiv_id": "2701.00090",
+  "figures": [
+    {
+      "figure_id": "2701.00090-F1",
+      "stem": "fig1-statement-map",
+      "title": "Statement map: Theorems 4-21 by section, with statement types and Lean correspondence",
+      "statement": "Theorems 4-21; tags [U]/[E]/[R]/[C] of Section 1; Appendix A",
+      "evidence": [
+        "formalized"
+      ],
+      "caption": "Each box is one theorem, placed in the row of its section. The bracketed types are read from the theorem environments of the LaTeX source: [U] unconditional, [E] an equivalence one side of which is $\\mathrm{P_{TM}}\\neq\\mathrm{NP_{TM}}$ or $\\mathrm{SAT}_{\\rm dense}\\notin\\mathrm{P/poly}$ (proved as an equivalence, neither side asserted), [R] a restricted model class; several theorems have parts of different types, and Theorem 21 is a conjunction of cited results. Fill colour repeats the type (orange if any part is [E], green for [R], blue for purely [U], grey for the conjunction). Arrows show the citations in the printed proofs; Theorem 21's conjuncts are listed in its box rather than drawn. Counts are the Lean declarations mapped to each theorem in \\texttt{theorem-map.json} (123 in total, all found in the read-only PVNP clone, whose files equal the manuscript's source commit 962fade; the kernel build is the manuscript's cited CI run, not rerun here). No statement resolves P versus NP.",
+      "parameters": {
+        "theorem_map": "pvnp/papers/representation-invariant-obstructions/theorem-map.json",
+        "declarations": 123,
+        "lean_files": [
+          "lean/PVNP/CookLevinUniform.lean",
+          "lean/PVNP/CubeInterface.lean",
+          "lean/PVNP/ExpanderInterfaceBarrier.lean",
+          "lean/PVNP/GeometricConfinement.lean",
+          "lean/PVNP/LocalityBarrier.lean",
+          "lean/PVNP/ObligationCore.lean",
+          "lean/PVNP/ObstructionGraph.lean",
+          "lean/PVNP/RepresentationInvariance.lean",
+          "lean/PVNP/ResourceTransfer.lean"
+        ],
+        "source_commit": [
+          "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+        ],
+        "pvnp_revision": "cbbd6144d3be"
+      },
+      "checks": [
+        {
+          "name": "all 123 declarations of theorem-map.json exist in the pinned PVNP sources",
+          "passed": true,
+          "detail": "123/123 found"
+        },
+        {
+          "name": "listed Lean files unchanged between source commit 962fade and the pinned clone",
+          "passed": true,
+          "detail": "{'962fade': True}"
+        },
+        {
+          "name": "a tag or conjunction status was read for each of the 18 theorems",
+          "passed": true,
+          "detail": "18/18"
+        },
+        {
+          "name": "every theorem has at least one mapped Lean declaration",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "interactive": null,
+      "validation_status": "passed"
+    },
+    {
+      "figure_id": "2701.00090-F2",
+      "stem": "fig2-cube-interface-distributions",
+      "title": "Directed cube boundary B→(f) over all Boolean functions on n ≤ 4 bits",
+      "statement": "Definition 3; Theorem 6; Theorem 16(1)-(3)",
+      "evidence": [
+        "finite-check"
+      ],
+      "caption": "Exhaustive distribution of $B^{\\to}(f)=\\sum_i|\\{x:f(x)\\neq f(\\mathrm{flip}_ix)\\}|$ over all $2^{2^n}$ functions on $n$ bits, $n=2,3,4$. PARITY attains the maximum $n2^n$ (Theorem 16(1)); firstBit has $B^{\\to}=2^n$ (Theorem 6, which shows that the two languages are polynomial-time equivalent although one exceeds the interface threshold $2^n$ and the other does not). Each distribution is symmetric about $n2^{n-1}$ because $B^{\\to}(f)+B^{\\to}(f\\oplus\\mathrm{PARITY}_n)=n2^n$ (duality, Theorem 16(2)), and the shaded mass $B^{\\to}(f)\\ge2^n$ is at least one half for $n\\ge2$ (largeness, Theorem 16(3)). Since PARITY lies in $\\mathrm{P_{TM}}$ and in P/poly, the property is not useful against P/poly (Theorem 16(4)). The histograms are a finite check for small $n$; the theorems hold for all $n$.",
+      "parameters": {
+        "n_values": [
+          2,
+          3,
+          4
+        ],
+        "functions": [
+          16,
+          256,
+          65536
+        ]
+      },
+      "checks": [
+        {
+          "name": "B→(PARITY_n) = n2^n is the maximum (n = 2, 3, 4)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "B→(firstBit_n) = 2^n (n = 2, 3, 4)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "duality B→(f) + B→(f ⊕ PARITY) = n2^n for every f",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "largeness: fraction with B→ ≥ 2^n is ≥ 1/2",
+          "passed": true,
+          "detail": "n=2: 0.875, n=3: 0.930, n=4: 0.999"
+        },
+        {
+          "name": "CubeExcess(PARITY) witnessed at n = 2 (8 > 4)",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "interactive": null,
+      "validation_status": "passed"
+    },
+    {
+      "figure_id": "2701.00090-F3",
+      "stem": "fig3-confinement-and-locality",
+      "title": "Confinement caps the decision interface polynomially; locality caps energy barriers",
+      "statement": "Theorem 13 (mesh separator bound); Theorem 14 (vacuity); Theorem 18 (sweep); Theorem 19 (non-local contrast)",
+      "evidence": [
+        "analytical",
+        "finite-check",
+        "illustrative"
+      ],
+      "caption": "(a) Theorem 13: interface length $\\mathrm{sep}(L,\\psi)$ of cell-constant fields with spacing $h=L/k$ in the box $[0,L)^2$ ($L=1$), for the checkerboard (which crosses every grid line) and for random sign patterns (20 per $k$, seed 20270190), against the bound $2(\\lfloor L/h\\rfloor+1)L$. (b) Theorem 14, illustrated with box side and inverse spacing $Q(n)=n^2$: the mesh bound $2(Q^2+1)Q$ is polynomial, so any growth requirement $c_0 2^{\\gamma n}$ (here $c_0=\\gamma=1$) eventually exceeds it; Growth can then hold only if the class has no decider at all. (c) Theorems 18-19: minimum over single-flip paths of the maximum energy between the two codewords of repetition codes, computed exactly by a bottleneck search over all $2^n$ configurations. Nearest-neighbour checks on a chain ($D=0$) and an $L\\times L$ grid ($D=1$) stay below the sweep bounds $(r+1)qL^D$ (4 and $8L$); solid lines with markers are computed values. The complete code with an equality check on every ordered pair reaches at least $\\lfloor n/2\\rfloor\\lceil n/2\\rceil$ (Theorem 19); since both orders of a pair are checks, the computed barrier is exactly $2\\lfloor n/2\\rfloor\\lceil n/2\\rceil$, consistent with that lower bound.",
+      "parameters": {
+        "L": 1.0,
+        "k_range": [
+          1,
+          40
+        ],
+        "random_fields_per_k": 20,
+        "seed": 20270190,
+        "vacuity": {
+          "Q": "n^2",
+          "gamma": 1,
+          "c0": 1
+        },
+        "codes": [
+          "1D chain n<=16",
+          "2D grid L<=4",
+          "complete ordered pairs n<=12"
+        ]
+      },
+      "checks": [
+        {
+          "name": "Theorem 13: every sampled cell-constant field obeys sep ≤ 2(⌊L/h⌋+1)L (k ≤ 40)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "checkerboard separator equals 2kL (all k grid lines of each direction inside [0, L))",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "chain barriers ≤ sweep bound (r+1)q = 4",
+          "passed": true,
+          "detail": "{1}"
+        },
+        {
+          "name": "grid barriers ≤ sweep bound (r+1)qL = 8L",
+          "passed": true,
+          "detail": "{2: 2, 3: 4, 4: 5}"
+        },
+        {
+          "name": "complete-code barriers ≥ ⌊n/2⌋⌈n/2⌉ (Theorem 19)",
+          "passed": true,
+          "detail": "{2: 2, 3: 4, 4: 8, 5: 12, 6: 18, 7: 24, 8: 32, 9: 40, 10: 50, 11: 60, 12: 72}"
+        },
+        {
+          "name": "complete-code barrier equals 2⌊n/2⌋⌈n/2⌉ (ordered pairs), n ≤ 12",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "interactive": null,
+      "validation_status": "passed"
+    }
+  ]
+}
