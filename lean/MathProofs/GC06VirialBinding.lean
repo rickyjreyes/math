@@ -470,7 +470,7 @@ theorem joint_ratio {m c : ℝ} (hγ : 0 < γ) (hc : 0 < c)
   have h5 := mul_lt_mul_of_pos_right hslope (sub_pos.mpr hx)
   have h6 := mul_pos (sub_pos.mpr hx) (show 0 < x by linarith only [hx,hc])
   dsimp only [B] at h1 h5 hmargin
-  linarith only [hx2, ht, h1, h2, h3, h4, h5, h6, hmargin]
+  nlinarith only [hx2, ht, h1, h2, h3, h4, h5, h6, hmargin]
 
 theorem joint_exists_ratio (hβ : 0 < β) (hγ : 0 < γ) {m : ℝ}
     (hk : k ^ 4 * m ^ 2 < 20 * (3 * β / (4 * γ)) ^ 2) :
