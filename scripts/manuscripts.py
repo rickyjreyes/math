@@ -228,7 +228,9 @@ def sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def action(doc, pub, title):
+def action(doc, pub, title, revision=None):
+    if pub and revision:
+        return f"revision of existing publication: {revision}"
     if pub and pub["title"] != title:
         return "revision of existing publication: corrects the public title"
     if pub:
@@ -256,7 +258,7 @@ def rows(commit, build):
             "external_url": pub and pub["abs_url"],
             "source_commit": commit, "pdf_sha256": sha256(pdf), "pages": int(pdf_info(pdf)["Pages"]),
             "compilation_status": "compiled and validated",
-            "action": action(d, pub, e["title"]), "author_review_flags": e["hold_reasons"],
+            "action": action(d, pub, e["title"], e.get("revision_action")), "author_review_flags": e["hold_reasons"],
         })
     return out
 

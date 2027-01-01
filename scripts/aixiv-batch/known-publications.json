@@ -209,5 +209,25 @@
       }
     ],
     "evidence": "Public aiXiv record read on 2026-12-31: author, title, license, version history and LaTeX source hashes. Every version was matched to the Git source at the listed revision."
+  },
+  "closed-plane-wave-jet-locus": {
+    "status": "published",
+    "aixiv_id": "2612.13864",
+    "abs_url": "https://aixiv.online/abs/2612.13864",
+    "finished_at": "2026-12-31T22:44:46Z",
+    "title": "Polynomial Characterization of the Closed Complex Plane-Wave Jet Locus",
+    "version": 1,
+    "license": "CC BY-NC-ND 4.0",
+    "published_source_revision": "30c05792eae90a061826c0783feab6b453d98df2",
+    "versions": [
+      {
+        "version": 1,
+        "submitted_at": "2026-12-31T22:44:46Z",
+        "aixiv_source_sha256": "7414fe1bf87ac48ae71090f154ac67b0663eb8fc2dbd08c3ff8aee649053e04a",
+        "source_revision": "30c05792eae90a061826c0783feab6b453d98df2",
+        "match_to_git": "byte-identical"
+      }
+    ],
+    "evidence": "Public aiXiv record read on 2026-12-31: author, title, license, version history, LaTeX source and PDF. Both files are byte-identical to Git. The record was not in the public listings when read."
   }
 }

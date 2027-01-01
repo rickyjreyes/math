@@ -1,0 +1,3 @@
+Lean 4 / Mathlib v4.23.0, module MathProofs/GC08ClosedPlane.lean. Hosted runs built the module and checked the nine theorems cited by the manuscript; each depends only on propext, Classical.choice and Quot.sound. Runs: https://github.com/rickyjreyes/math/actions/runs/52868289108 at cb40723 (version 1) and https://github.com/rickyjreyes/math/actions/runs/53053925982 at c556f95 (version 2, where only a header comment of the module changed). The statement map is papers/closed-plane-wave-jet-locus/theorem-map.json.
+
+The runs verify this module, not the larger GC08 research problem, which is only partially resolved. The worked examples and the comparison with the classical characterization are analytic and not formalized. Not independently peer-reviewed.

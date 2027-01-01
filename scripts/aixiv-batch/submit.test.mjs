@@ -35,7 +35,7 @@ test('quick selection and known publications',()=>{
  assert.equal(rows.filter(x=>quickFields(x)&&!known(x)).length,7);
  assert.equal(known(rows[0]).aixiv_id,'2612.13233');
  assert.equal(known(rows[1]).aixiv_id,'2612.13256');
- assert.equal(rows.filter(known).length,9);
+ assert.equal(rows.filter(known).length,10);
  assert.equal(known(rows.find(x=>x.id==='E14-full-proof')).aixiv_id,'2612.13260');
 });
 test('dry-run rejects missing or changed fields/no dry run/sessions, allows omitted license with warning',()=>{

@@ -1,6 +1,6 @@
 # aiXiv.online submission preparation — Richard J. Reyes
 
-Inventory: 32 LaTeX documents (29 primary manuscripts, E14 companion, WCT elementary compendium, overview), with sources pinned by Git revision and PDFs pinned by SHA-256 in manifest.json. **Nine are already on aiXiv** (see [known-publications.json](known-publications.json)); revise those records rather than submitting them again. The current worklist, with titles, checksums and required actions, is [submission/README.md](../../submission/README.md). All proposed submission metadata names **Richard J. Reyes**, ORCID 0009-0005-5975-8718, Independent Researcher. No AI system is listed as a human author.
+Inventory: 32 LaTeX documents (29 primary manuscripts, E14 companion, WCT elementary compendium, overview), with sources pinned by Git revision and PDFs pinned by SHA-256 in manifest.json. **Ten recorded here are already on aiXiv** (see [known-publications.json](known-publications.json)); revise those records rather than submitting them again. The current worklist, with titles, checksums and required actions, is [submission/README.md](../../submission/README.md). All proposed submission metadata names **Richard J. Reyes**, ORCID 0009-0005-5975-8718, Independent Researcher. No AI system is listed as a human author.
 
 ## Setup (WSL / Linux)
 
@@ -79,7 +79,7 @@ After account confirmation, the quick workflow displays the exact proposed field
 
 After the successful dry run, inspect the resolved metadata and warnings, then type the exact PUBLISH phrase for that paper. The server may omit license from validation; a warning is printed and the posted record is checked after publication when accessible. If the server actually reports a different license or author before publication, the script stops. A missing license echo is not license verification. You can always decline the final publication.
 
-The script skips the nine known existing publications even without local receipts (see known-publications.json), preserves all scientific holds, and stops after one successful publication. Wait ten minutes. Never delete receipts to retry. Check your existing papers with `npx --yes aixiv@0.5.0 papers` first. Read [AUDIT.md](AUDIT.md) for the document-by-document evidence and limitations. Original `batch` and `publish ID` remain available.
+The script skips the ten recorded existing publications even without local receipts (see known-publications.json), preserves all scientific holds, and stops after one successful publication. Wait ten minutes. Never delete receipts to retry. Check your existing papers with `npx --yes aixiv@0.5.0 papers` first. Read [AUDIT.md](AUDIT.md) for the document-by-document evidence and limitations. Original `batch` and `publish ID` remain available.
 
 ### Reuse established settings (one publication confirmation)
 

@@ -15,7 +15,7 @@
   pdfauthor={Richard J. Reyes}}
 \title{Polynomial Characterization of the Closed Complex Plane-Wave Jet Locus}
 \author{Richard J. Reyes\\{\small Independent Researcher}\\{\small ORCID: \href{https://orcid.org/0009-0005-5975-8718}{0009-0005-5975-8718}}}
-\date{December 30, 2026\\\small Verification record updated December 31, 2026}
+\date{December 30, 2026\\\small Verification record updated December 31, 2026\\\small Revised December 31, 2026 (version 2)}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -25,7 +25,7 @@ We determine the Euclidean closure of the nonzero complex plane-wave second jets
 \textbf{MSC 2020:} 15A03, 54A20, 68V15.
 
 \section{Introduction}
-Local differential expressions can be calibrated by testing them on plane waves. Calibration at nonzero amplitude does not immediately specify the allowed jets when the field itself is zero. Division by the field value is inadequate for identifying the limiting nodal stratum. Classical rank-one matrix identities (see \cite{horn}) and elementary continuity give a division-free characterization in this setting. This note presents the exact polynomial test, its nodal path, and the formalization in \cite{source}. No priority claim is made for the underlying linear algebra.
+Local differential expressions can be calibrated by testing them on plane waves. Calibration at nonzero amplitude does not immediately specify the allowed jets when the field itself is zero. Division by the field value is inadequate for identifying the limiting nodal stratum. The classical description of complex symmetric rank-one matrices by $2\times2$ minors (\cite{veronese}, equation (2.6)) and elementary continuity give a division-free characterization in this setting. This note presents the exact polynomial test, its nodal path, and the formalization in \cite{source}. No priority claim is made for the underlying linear algebra.
 
 \section{Finite-dimensional setting}
 Fix $d\in\mathbb N$, including $d=0$. Write
@@ -76,6 +76,18 @@ c H_{jk}=H_{pk}H_{jp}=c^2 v_k v_j
 by \eqref{eq:minors} and symmetry. Cancel $c$. Conversely, the stated triples obey all five equations directly; all entries are real multiples of a common scalar.
 \end{proof}
 
+\paragraph{Relation to the classical characterization.}
+Equations \eqref{eq:minors} and \eqref{eq:symm} alone are classical. They say that $H$ is
+symmetric with vanishing $2\times2$ minors, which holds if and only if $H=ww^{\mathsf T}$
+for some $w\in\mathbb C^d$. In projective terms, these minors define the quadratic Veronese
+variety: this is the case of degree two in \cite{veronese}, Section~2.1.2, equation (2.6),
+where the result is recalled as known. The proof above does not rely on it.
+The classical statement leaves $w$ complex. The alignment equations \eqref{eq:align} are the
+additional condition used here: for $w_p\ne0$ they force every ratio $w_j/w_p$ to be real, so
+that $H=cvv^{\mathsf T}$ with $c=w_p^2$ and $v=w/w_p$ real. What is specific to this note is
+the combined system \eqref{eq:orth}--\eqref{eq:symm}, its identification with the closure of
+the plane-wave jets in Theorem~\ref{thm:closed}, and the Lean formalization.
+
 \begin{theorem}\label{thm:closed}
 The topological closure of $\mathcal P_d$ in $\mathcal J_d$ equals $\mathcal E_d$.
 \end{theorem}
@@ -110,7 +122,44 @@ numbered statements. Supplementary observations and human-readable
 rearrangements are distinguished in the text. The formal result
 is the precise Lean statement with its premises.
 
-The maintained Lean workflow succeeded at an earlier revision with identical Lean source files, toolchain and Lean workflow files. Successful run: \url{https://github.com/rickyjreyes/math/actions/runs/52151780014}. Source: \url{https://github.com/rickyjreyes/math/tree/e280ef3aecaeafabf639f54bff6c322ff5422523}. A root-specific run on the manuscript branch then built this module and reported, for each of the nine declarations below, only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}: \url{https://github.com/rickyjreyes/math/actions/runs/52868289108}.
+\paragraph{Revisions.}
+The module was written and integrated before this manuscript existed. The
+revisions below are listed in the order of the Git history of
+\url{https://github.com/rickyjreyes/math}.
+\begin{itemize}
+\item \textbf{Original proof:} \texttt{a1f4d8c} (November 24, 2026) introduced
+the module. The proof scripts were repaired against Lean 4.23.0, ending at
+\texttt{4d05257} (pull request 106), and that text entered the main branch
+unchanged as \texttt{dfcfe7b} (pull request 110).
+\item \textbf{Pinned source snapshot:} \texttt{e280ef3} (December 30, 2026) is
+the main-branch revision from which the manuscript was prepared, cited as
+\cite{source}. It is a merge commit for unrelated publication tooling. It
+contains the module of \texttt{dfcfe7b} byte for byte, and is not the commit
+in which the proof was first written.
+\item \textbf{Manuscript-specific verification:} \texttt{cb40723}, the direct
+child of \texttt{e280ef3}, added this manuscript and its axiom audit file. It
+changed no file under \texttt{lean/}.
+\item \textbf{Source of version 1:} \texttt{30c05792} (December 31, 2026), a
+descendant of \texttt{cb40723}, holds the \LaTeX{} source submitted as version 1.
+Between the two, the manuscript changed only in its date line, PDF metadata and
+verification notes, and the module did not change.
+\item \textbf{Version 2:} \texttt{c556f95} replaced an outdated header comment in
+the module. No Lean statement or proof differs from \texttt{dfcfe7b}.
+\end{itemize}
+
+\paragraph{Verification runs.}
+A run on the pull request at \texttt{cb40723} built the module and reported, for
+each of the nine declarations below, only the axioms \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}:
+\url{https://github.com/rickyjreyes/math/actions/runs/52868289108}. The same check
+was repeated for version 2 at \texttt{c556f95}, with the same result:
+\url{https://github.com/rickyjreyes/math/actions/runs/53053925982}. Earlier, the
+maintained library build succeeded on the same module text at \texttt{aca6e7a}:
+\url{https://github.com/rickyjreyes/math/actions/runs/52151780014}.
+
+These runs verify this module. It belongs to a larger research problem, labelled
+GC08 in the repository, on the classification of admissible curvature operators.
+That problem is only partially resolved, and nothing here completes it.
 
 \paragraph{Module} \url{MathProofs.GC08ClosedPlane}.
 \begin{itemize}
@@ -138,22 +187,45 @@ lake env lean \
 \end{verbatim}
 Inspect all reported transitive axiom sets. Standard permitted dependencies
 are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound};
-unresolved or extra axioms must be reported. The run covers the listed
+unresolved or extra axioms must be reported. The runs cover the listed
 declarations only, not the analytic supplements identified in the text.
 
-\paragraph{Attribution and review.}
+\paragraph{Attribution and use of AI.}
 The mathematical results originate in the cited repository and are attributed
-to Richard J. Reyes. OpenAI ChatGPT (GPT-6.2) assisted with the present
-manuscript exposition, source comparison and typesetting. Earlier research
-model provenance is not asserted without additional records. This draft is
-prepared for author review and has not undergone independent peer review.
+to Richard J. Reyes. The following statement was compiled from the public
+commits, pull requests, issues and research notes. It separates what those
+records show from what they do not.
+\begin{itemize}
+\item \textbf{Original mathematics and Lean proof (November 24, 2026).} The
+commits carry the author's name and no AI co-author line. GitHub records the
+research issue (102) and pull requests 106 and 110 as created through the
+ChatGPT connector of OpenAI. An OpenAI tool was therefore used to file these
+records. The records do not state its model version, or how the mathematical
+ideas and the proof scripts were divided between the author and the tool. The original
+conversations were not available, so no further attribution is made.
+\item \textbf{Manuscript, version 1.} OpenAI ChatGPT (GPT-6.2) assisted with
+exposition, source comparison and typesetting, as declared in the first
+manuscript revision, \texttt{cb40723}.
+\item \textbf{Publication infrastructure and version 2.} Claude Opus 5.6
+(Anthropic) is named as co-author of the commits that integrated the manuscript
+for version 1: the date line, the verification notes, the PDF build, and the
+submission manifest and checksums. For version 2 it audited the AI and revision
+records, wrote the comparison with the classical characterization after
+Theorem~\ref{thm:node}, corrected the module header, and revised this appendix.
+It changed no theorem, proof or Lean declaration.
+\end{itemize}
+The details are recorded in \texttt{PROVENANCE.md} beside the manuscript source.
+This manuscript has not undergone independent peer review.
 \begin{thebibliography}{1}
 
-\bibitem{horn}
-Roger~A. Horn and Charles~R. Johnson.
-\newblock {\em Matrix Analysis}.
-\newblock Cambridge University Press, 2 edition, 2013.
-\newblock \url{https://doi.org/10.1017/CBO9781139020411}.
+\bibitem{veronese}
+Alessandra Bernardi, Enrico Carlini, Maria~Virginia Catalisano, Alessandro
+  Gimigliano, and Alessandro Oneto.
+\newblock The hitchhiker guide to: Secant varieties and tensor decomposition.
+\newblock {\em Mathematics}, 6(12):314, 2018.
+\newblock \url{https://doi.org/10.3390/math6120314}.
+\newblock Section and equation numbers refer to
+  \url{https://arxiv.org/abs/1812.10267v1}.
 
 \bibitem{source}
 Richard~J. Reyes.
