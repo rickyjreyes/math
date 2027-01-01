@@ -1,4 +1,6 @@
 import MathProofs.GC06NearZeroShell
+import MathProofs.GC16ShellFourier
+import MathProofs.OrbitalStability
 
 /-!
 GC06 / GC16: a larger all-split strict-binding interval obtained by combining
@@ -203,13 +205,12 @@ theorem chain_strict (f : ℝ → ℝ) {a b d : ℝ} (hab : a < b) (hd : 0 < d)
   obtain ⟨n, hn⟩ := exists_nat_gt ((b - a) / d)
   exact hchain n b hab le_rfl ((div_lt_iff₀ hd).mp hn).le
 
-/-- Strict decrease throughout the entire larger interval, including all
-positive masses at k=0. -/
-theorem energy_per_mass_strict (hβ : 0 < β) (hγ : 0 < γ) {a b : ℝ}
-    (ha : 0 < a) (hab : a < b) (hk : k ^ 2 * b < 3 * β / γ) :
+theorem strict_of_ratio (hβ : 0 < β) (hγ : 0 < γ) {a b : ℝ}
+    (ha : 0 < a) (hab : a < b) (hr : ∃ c : ℝ, 0 < c ∧ c < 3 * β / (4 * γ) ∧
+      ∀ W : H2 2, 0 < M W → M W ≤ b → IsStationary β γ k W → S W ≤ c * Q W) :
     Imin β γ k b / b < Imin β γ k a / a := by
   have hb : 0 < b := ha.trans hab
-  obtain ⟨c, hc, hcr, hratio⟩ := exists_ratio hβ hγ hb hk
+  obtain ⟨c, hc, hcr, hratio⟩ := hr
   let r := 3 * β / (4 * γ)
   let l := r / c
   have hl : 1 < l := (one_lt_div hc).2 hcr
@@ -234,10 +235,15 @@ theorem energy_per_mass_strict (hβ : 0 < β) (hγ : 0 < γ) {a b : ℝ}
     field_simp [hγ.ne']
     <;> ring
   have hstep := mul_lt_mul_of_pos_left htr (show 0 < γ / 3 by positivity)
-  apply local_comparison hβ hγ hx hxy
+  apply local_comparison (c := c) hβ hγ hx hxy
   · intro W hWm hWst
     exact hratio W (by rw [hWm]; exact hx) (by rw [hWm]; exact hxm) hWst
   · nlinarith only [hstep, hr_eq]
+
+theorem energy_per_mass_strict (hβ : 0 < β) (hγ : 0 < γ) {a b : ℝ}
+    (ha : 0 < a) (hab : a < b) (hk : k ^ 2 * b < 3 * β / γ) :
+    Imin β γ k b / b < Imin β γ k a / a := by
+  exact strict_of_ratio hβ hγ ha hab (exists_ratio hβ hγ (ha.trans hab) hk)
 
 theorem strict_binding_virial (hβ : 0 < β) (hγ : 0 < γ) {m a : ℝ}
     (hm : 0 < m) (hk : k ^ 2 * m < 3 * β / γ) (ha : 0 < a) (ham : a < m) :
@@ -278,8 +284,9 @@ theorem exists_minimizer_zero_all_mass (hβ : 0 < β) (hγ : 0 < γ) {m : ℝ}
 
 /-- Upper comparison at the boundary, using actual near-minimizers of masses
 approaching the target and the established bounded mass-correction lemma. -/
-theorem energy_per_mass_le_endpoint (hβ : 0 < β) (hγ : 0 < γ) {a b : ℝ}
-    (ha : 0 < a) (hab : a < b) (hk : k ^ 2 * b ≤ 3 * β / γ) :
+theorem le_of_interior (hβ : 0 < β) (hγ : 0 < γ) {a b : ℝ}
+    (ha : 0 < a) (hab : a < b) (hinterior : ∀ q : ℝ, a < q → q < b →
+      Imin β γ k q / q < Imin β γ k a / a) :
     Imin β γ k b / b ≤ Imin β γ k a / a := by
   have hb : 0 < b := ha.trans hab
   let e : ℕ → ℝ := fun n => 1 / ((n : ℝ) + 1)
@@ -303,14 +310,6 @@ theorem energy_per_mass_le_endpoint (hβ : 0 < β) (hγ : 0 < γ) {a b : ℝ}
     dsimp only [q]
     linarith only [h]
   have hqp : ∀ n, 0 < q n := fun n => ha.trans (hqa n)
-  have hqk : ∀ n, k ^ 2 * q n < 3 * β / γ := by
-    intro n
-    by_cases h : k = 0
-    · rw [h]
-      simp
-      positivity
-    · have hkpos : 0 < k ^ 2 := by positivity
-      exact (mul_lt_mul_of_pos_left (hqb n) hkpos).trans_le hk
   have hlimq : Tendsto q atTop (𝓝 b) := by
     have hh := (tendsto_const_nhds (x := b)).sub (he.const_mul ((b - a) / 2))
     simpa [q, e] using hh
@@ -321,7 +320,7 @@ theorem energy_per_mass_le_endpoint (hβ : 0 < β) (hγ : 0 < γ) {a b : ℝ}
   choose U hUm hUe using htrial
   have hEupper : ∀ n, energy β γ k (U n) ≤ q n * j + e n := by
     intro n
-    have hc := energy_per_mass_strict hβ hγ ha (hqa n) (hqk n)
+    have hc := hinterior _ (hqa n) (hqb n)
     have hh := (div_lt_iff₀ (hqp n)).mp hc
     change Imin β γ k (q n) < j * q n at hh
     nlinarith only [hh, hUe n]
@@ -356,6 +355,16 @@ theorem energy_per_mass_le_endpoint (hβ : 0 < β) (hγ : 0 < γ) {a b : ℝ}
     filter_upwards [hcorr] with n hn
     linarith only [hn, hEupper n]
   exact (div_le_iff₀ hb).2 (by simpa [j, mul_comm] using hI)
+
+theorem energy_per_mass_le_endpoint (hβ : 0 < β) (hγ : 0 < γ) {a b : ℝ}
+    (ha : 0 < a) (hab : a < b) (hk : k ^ 2 * b ≤ 3 * β / γ) :
+    Imin β γ k b / b ≤ Imin β γ k a / a := by
+  apply le_of_interior hβ hγ ha hab
+  intro q haq hqb
+  apply energy_per_mass_strict hβ hγ ha haq
+  by_cases h : k = 0
+  · rw [h]; simp; positivity
+  exact (mul_lt_mul_of_pos_left hqb (show 0 < k ^ 2 by positivity)).trans_le hk
 
 /-- Strict comparison including equality at the new mass ceiling. -/
 theorem energy_per_mass_strict_closed (hβ : 0 < β) (hγ : 0 < γ) {a b : ℝ}
@@ -406,6 +415,153 @@ theorem exists_minimizer_closed (hβ : 0 < β) (hγ : 0 < γ) {m : ℝ}
   WholeSpace.exists_minimizer_of_binding hβ hγ hm
     (fun a ha ham => strict_binding_closed hβ hγ hm hk ha ham)
 
+/-- Simultaneous Fourier estimates at the origin and at the selected shell.
+The virial identity pays for both kinetic costs from a single budget. -/
+theorem joint_ratio {m c : ℝ} (hγ : 0 < γ) (hc : 0 < c)
+    (hB : 0 ≤ β / 4 - γ / 3 * c)
+    (hslope : (β / 4 - γ / 3 * c) * m ^ 2 / 2 < 4 * c)
+    (hmargin : k ^ 4 * m ^ 2 + 2 * (β / 4 - γ / 3 * c) * m ^ 2 * c < 20 * c ^ 2)
+    (W : H2 2) (hM : 0 < M W) (hMm : M W ≤ m)
+    (hW : IsStationary β γ k W) : S W ≤ c * Q W := by
+  by_contra! hbad
+  let x := Real.sqrt (M W * D W)
+  have hx2 : x ^ 2 = M W * D W := Real.sq_sqrt (mul_nonneg hM.le (D_nonneg W))
+  have hq := (Q_pos W hM).le
+  have hx : 4 * c < x := by
+    have h := S_le W
+    change S W ≤ x / 4 * Q W at h
+    by_contra! hn
+    exact hbad.not_ge (h.trans (mul_le_mul_of_nonneg_right (by linarith) hq))
+  let s := 2 * c / M W
+  have hs : 0 < s := div_pos (by positivity) hM
+  have hsm : s * M W = 2 * c := div_mul_cancel₀ _ hM.ne'
+  have hbound := ae_sup_bound_shell W k (show 0 < s ^ 2 by positivity)
+  rw [Real.sqrt_sq hs.le] at hbound
+  have ht : 4 * c ^ 2 < M W * T k W := by
+    have hlt : c < (T k W + s ^ 2 * M W) / (4 * s) := by
+      by_contra! hn
+      apply hbad.not_ge
+      unfold S Q
+      rw [← integral_const_mul]
+      refine integral_mono_ae (integrable_S W) ((integrable_Q W).const_mul _) ?_
+      filter_upwards [hbound] with z hz
+      calc
+        ‖W.val z‖ ^ 6 = ‖W.val z‖ ^ 2 * ‖W.val z‖ ^ 4 := by ring
+        _ ≤ _ := mul_le_mul_of_nonneg_right (hz.trans hn) (by positivity)
+    have hp := mul_lt_mul_of_pos_left ((lt_div_iff₀ (by positivity : 0 < 4 * s)).mp hlt) hM
+    nlinarith only [hp, congrArg (fun y : ℝ => y ^ 2) hsm,
+      congrArg (fun y : ℝ => c * y) hsm]
+  let B := β / 4 - γ / 3 * c
+  have hv : D W + T k W ≤ k ^ 4 * M W + 2 * B * Q W := by
+    rw [T_eq]
+    unfold IsStationary at hW
+    dsimp only [B]
+    nlinarith only [hW, mul_lt_mul_of_pos_left hbad hγ]
+  have hQ := Q_le_of_ae_bound W (ae_sup_bound_opt W)
+  change Q W ≤ x / 4 * M W at hQ
+  have hmx := pow_le_pow_left₀ hM.le hMm 2
+  have h1 := mul_le_mul_of_nonneg_left hv hM.le
+  have h2 := mul_le_mul_of_nonneg_left hQ (mul_nonneg hM.le hB)
+  have h3 := mul_le_mul_of_nonneg_left hmx (show 0 ≤ k ^ 4 by positivity)
+  have h4 := mul_le_mul_of_nonneg_left hmx
+    (mul_nonneg hB (show 0 ≤ x by linarith only [hx, hc]))
+  change B * m ^ 2 / 2 < 4 * c at hslope
+  change k ^ 4 * m ^ 2 + 2 * B * m ^ 2 * c < 20 * c ^ 2 at hmargin
+  have h5 := mul_lt_mul_of_pos_right hslope (sub_pos.mpr hx)
+  have h6 := mul_pos (sub_pos.mpr hx) (show 0 < x by linarith only [hx,hc])
+  dsimp only [B] at h1 h5 hmargin
+  nlinarith only [hx2, ht, h1, h2, h3, h4, h5, h6]
+
+theorem joint_exists_ratio (hβ : 0 < β) (hγ : 0 < γ) {m : ℝ}
+    (hk : k ^ 4 * m ^ 2 < 20 * (3 * β / (4 * γ)) ^ 2) :
+    ∃ c : ℝ, 0 < c ∧ c < 3 * β / (4 * γ) ∧
+      ∀ W : H2 2, 0 < M W → M W ≤ m → IsStationary β γ k W → S W ≤ c * Q W := by
+  let r := 3 * β / (4 * γ)
+  have hr : 0 < r := by dsimp [r]; positivity
+  have he : γ / 3 * r = β / 4 := by dsimp [r]; field_simp <;> ring
+  let B := fun c : ℝ => β / 4 - γ / 3 * c
+  have hz : B r = 0 := sub_eq_zero.mpr he.symm
+  have hA : ∀ᶠ c in 𝓝 r, B c * m ^ 2 / 2 < 4 * c := by
+    refine (isOpen_lt (f := fun c : ℝ => B c * m ^ 2 / 2) (g := fun c : ℝ => 4 * c)
+      (by unfold B; fun_prop) (by fun_prop)).mem_nhds ?_
+    change B r * m ^ 2 / 2 < 4 * r
+    rw [hz]
+    linarith
+  have hD : ∀ᶠ c in 𝓝 r, k ^ 4 * m ^ 2 + 2 * B c * m ^ 2 * c < 20 * c ^ 2 := by
+    refine (isOpen_lt (f := fun c : ℝ => k ^ 4 * m ^ 2 + 2 * B c * m ^ 2 * c)
+      (g := fun c : ℝ => 20 * c ^ 2) (by unfold B; fun_prop) (by fun_prop)).mem_nhds ?_
+    change k ^ 4 * m ^ 2 + 2 * B r * m ^ 2 * r < 20 * r ^ 2
+    rw [hz]
+    simpa using (show k ^ 4 * m ^ 2 < 20 * r ^ 2 from hk)
+  have hall := ((eventually_gt_nhds hr).and (hA.and hD)).filter_mono
+    (show 𝓝[<] r ≤ 𝓝 r from nhdsWithin_le_nhds)
+  obtain ⟨c, ⟨hc, h1, h2⟩, hcr⟩ := (hall.and (show ∀ᶠ c in 𝓝[<] r, c < r from self_mem_nhdsWithin)).exists
+  have hle : c < r := hcr
+  exact ⟨c, hc, hle, joint_ratio hγ hc (by
+    nlinarith only [he, mul_lt_mul_of_pos_left hle hγ]) h1 h2⟩
+
+theorem joint_strict_closed (hβ : 0 < β) (hγ : 0 < γ) {a b : ℝ}
+    (ha : 0 < a) (hab : a < b) (hk : k ^ 4 * b ^ 2 ≤ 20 * (3 * β / (4 * γ)) ^ 2) :
+    Imin β γ k b / b < Imin β γ k a / a := by
+  by_cases hz : k = 0
+  · apply energy_per_mass_strict hβ hγ ha hab
+    rw [hz]; simp; positivity
+  have step : ∀ x y : ℝ, 0 < x → x < y → y < b →
+      Imin β γ k y / y < Imin β γ k x / x := by
+    intro x y hx hxy hy
+    have hs : y ^ 2 < b ^ 2 := by
+      have hpos := hx.trans hxy
+      nlinarith only [mul_pos (sub_pos.mpr hy) (add_pos (hpos.trans hy) hpos)]
+    exact strict_of_ratio hβ hγ hx hxy (joint_exists_ratio hβ hγ
+      ((mul_lt_mul_of_pos_left hs (show 0 < k ^ 4 by positivity)).trans_le hk))
+  let z := (a + b) / 2
+  have haz : a < z := by dsimp [z]; linarith
+  have hzb : z < b := by dsimp [z]; linarith
+  exact (le_of_interior hβ hγ (ha.trans haz) hzb (fun q => step z q (ha.trans haz))).trans_lt
+    (step a z ha haz hzb)
+
+theorem strict_binding_joint (hβ : 0 < β) (hγ : 0 < γ) {m a : ℝ}
+    (hm : 0 < m) (hk : k ^ 4 * m ^ 2 ≤ 20 * (3 * β / (4 * γ)) ^ 2) (ha : 0 < a) (ham : a < m) :
+    Imin β γ k m < Imin β γ k a + Imin β γ k (m - a) := by
+  have hb : 0 < m - a := by linarith
+  have e1 := joint_strict_closed hβ hγ ha ham hk
+  have e2 := joint_strict_closed hβ hγ hb (show m - a < m by linarith) hk
+  have f1 : a * (Imin β γ k m / m) < Imin β γ k a := by
+    have h := mul_lt_mul_of_pos_left e1 ha
+    rwa [mul_div_cancel₀ _ ha.ne'] at h
+  have f2 : (m - a) * (Imin β γ k m / m) < Imin β γ k (m - a) := by
+    have h := mul_lt_mul_of_pos_left e2 hb
+    rwa [mul_div_cancel₀ _ hb.ne'] at h
+  have hsum : a * (Imin β γ k m / m) + (m - a) * (Imin β γ k m / m) =
+      Imin β γ k m := by field_simp; ring
+  linarith
+
+theorem compactness_joint (hβ : 0 < β) (hγ : 0 < γ) {m : ℝ}
+    (hm : 0 < m) (hk : k ^ 4 * m ^ 2 ≤ 20 * (3 * β / (4 * γ)) ^ 2) {u : ℕ → H2 2}
+    (hM : ∀ n, M (u n) = m)
+    (hE : Tendsto (fun n => energy β γ k (u n)) atTop (𝓝 (Imin β γ k m))) :
+    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ y : ℕ → EuclideanSpace ℝ (Fin 2),
+      ∃ U : H2 2, M U = m ∧ energy β γ k U = Imin β γ k m ∧
+      Tendsto (fun n => distH2 (translate (y n) (u (φ n))) U) atTop (𝓝 0) :=
+  WholeSpace.compactness_of_binding hβ hγ hm
+    (fun a ha ham => strict_binding_joint hβ hγ hm hk ha ham) hM hE
+
+theorem exists_minimizer_joint (hβ : 0 < β) (hγ : 0 < γ) {m : ℝ}
+    (hm : 0 < m) (hk : k ^ 4 * m ^ 2 ≤ 20 * (3 * β / (4 * γ)) ^ 2) :
+    ∃ U : H2 2, M U = m ∧ energy β γ k U = Imin β γ k m :=
+  WholeSpace.exists_minimizer_of_binding hβ hγ hm
+    (fun a ha ham => strict_binding_joint hβ hγ hm hk ha ham)
+
+open OrbitalStability in
+theorem orbital_stability_joint {m ε : ℝ} (hβ : 0 < β) (hγ : 0 < γ)
+    (hm : 0 < m) (hk : k ^ 4 * m ^ 2 ≤ 20 * (3 * β / (4 * γ)) ^ 2) (hε : 0 < ε) :
+    ∃ δ > 0, ∀ u : ℝ → H2 2, IsSolution β γ k u →
+      distX (u 0) (Gset β γ k m) < δ →
+      BddAbove (Set.range fun t => distX (u t) (Gset β γ k m)) ∧
+      ⨆ t, distX (u t) (Gset β γ k m) < ε :=
+  OrbitalStability.orbital_stability_of_binding hβ hγ hm
+    (fun a ha ham => strict_binding_joint hβ hγ hm hk ha ham) hε
+
 end ReyesMath.GC06VirialBinding
 
 #print axioms ReyesMath.GC06VirialBinding.stationary_ratio
@@ -422,3 +578,12 @@ end ReyesMath.GC06VirialBinding
 #print axioms ReyesMath.GC06VirialBinding.strict_binding_closed
 #print axioms ReyesMath.GC06VirialBinding.compactness_closed
 #print axioms ReyesMath.GC06VirialBinding.exists_minimizer_closed
+#print axioms ReyesMath.GC06VirialBinding.strict_of_ratio
+#print axioms ReyesMath.GC06VirialBinding.le_of_interior
+#print axioms ReyesMath.GC06VirialBinding.joint_ratio
+#print axioms ReyesMath.GC06VirialBinding.joint_exists_ratio
+#print axioms ReyesMath.GC06VirialBinding.joint_strict_closed
+#print axioms ReyesMath.GC06VirialBinding.strict_binding_joint
+#print axioms ReyesMath.GC06VirialBinding.compactness_joint
+#print axioms ReyesMath.GC06VirialBinding.exists_minimizer_joint
+#print axioms ReyesMath.GC06VirialBinding.orbital_stability_joint
