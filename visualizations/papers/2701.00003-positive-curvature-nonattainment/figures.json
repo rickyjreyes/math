@@ -1,0 +1,137 @@
+{
+  "aixiv_id": "2701.00003",
+  "figures": [
+    {
+      "figure_id": "2701.00003-F1",
+      "stem": "fig1-weight-and-dilation-bracket",
+      "title": "The bounded weight F and the dilation bracket of (14) in dimensions 1-6",
+      "statement": "Definition (1); asymptotics (7); identity (14)-(15); Remark 3",
+      "evidence": [
+        "analytical",
+        "finite-check"
+      ],
+      "caption": "(a) The weight $F(s)=s/(s+\\varepsilon^2e^{-2\\alpha s})^2$ of (1) for $\\varepsilon\\in\\{0.25,0.5,1\\}$ with $\\alpha=1$ (solid) and $\\alpha=0$ (dashed), with the asymptotes $s/\\varepsilon^4$ ($s\\downarrow0$) and $1/s$ ($s\\to\\infty$) of (7) for $\\varepsilon=0.5$; $F$ is bounded, which is all that Theorem 1 uses. (b) The bracket $4-d+2dA(1+2\\alpha s)/(s+A)$, $A=\\varepsilon^2e^{-2\\alpha s}$, in the identity $4F+dsF'=F\\cdot[\\,\\cdot\\,]$ of (14), for $\\varepsilon=0.5$, $\\alpha=1$ and $d=1,\\dots,6$. For $d\\le4$ it is positive for all $s\\ge0$ (15), giving strict spreading (Theorem 2). For $d=5,6$ it tends to $4-d<0$ (dotted), so the argument does not apply (Remark 3); this is not a proof that minimizers exist there.",
+      "parameters": {
+        "eps_values": [
+          0.25,
+          0.5,
+          1.0
+        ],
+        "alpha_values": [
+          0,
+          1
+        ],
+        "bracket": {
+          "eps": 0.5,
+          "alpha": 1.0,
+          "d": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      },
+      "checks": [
+        {
+          "name": "sympy: identity (14) 4F + dsF' = F·bracket",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "sympy: derivative formula (13)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "bracket > 0 for d = 1..4 on the sampled range",
+          "passed": true,
+          "detail": "d=1: 3, d=2: 2, d=3: 1, d=4: 5.56e-87 (bracket tends to 4 - d as s grows)"
+        },
+        {
+          "name": "bracket becomes negative for d = 5, 6",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "F bounded: sup F finite, F ~ s/ε⁴ and ~ 1/s at the ends",
+          "passed": true,
+          "detail": "M_F ≈ 1.5695 (ε = 0.5, α = 1.0)"
+        }
+      ],
+      "interactive": null,
+      "validation_status": "passed"
+    },
+    {
+      "figure_id": "2701.00003-F2",
+      "stem": "fig2-gaussian-dilation-energy",
+      "title": "Mass-preserving dilation of a Gaussian drives the energy to zero and, for d ≤ 4, strictly increases it in λ",
+      "statement": "Theorem 1 via (10)-(12); Theorem 2 via (16)-(17)",
+      "evidence": [
+        "analytical",
+        "numerical",
+        "illustrative"
+      ],
+      "caption": "Illustration with $c_1=c_2=1$, $\\varepsilon=0.5$, $\\alpha=1$ and the Gaussian $\\psi=a\\,e^{-|x|^2/2}$ of mass $m=1$. (a) $|\\psi_\\lambda|^2$ in $d=1$ for $\\lambda=\\frac14,\\frac12,1,2$: the dilation (5) preserves mass (10) while spreading ($\\lambda<1$) or concentrating ($\\lambda>1$). (b) $E(\\psi_\\lambda)$ from the exact scaling formula (11), evaluated by radial quadrature for $d=1,\\dots,4$, with the bound (12) $c_1\\lambda^2\\|\\nabla\\psi\\|^2+c_2M_F\\lambda^4\\|\\Delta\\psi\\|^2$ (dashed) for $d=1$: $E\\to0$ as $\\lambda\\downarrow0$, so $I_d(m)=0$ and no minimizer exists (Theorem 1, which holds for every $d$). (c) The ratio of $\\mathrm dE(\\psi_\\lambda)/\\mathrm d\\log\\lambda$, computed from (16), to its lower bound $2c_1\\lambda^2\\|\\nabla\\psi\\|^2$ of (17): it stays at least 1, so the energy increases strictly (Theorem 2). One radial profile is shown; the theorems cover all nonzero $\\psi\\in H^2$.",
+      "parameters": {
+        "c1": 1.0,
+        "c2": 1.0,
+        "eps": 0.5,
+        "alpha": 1.0,
+        "m": 1.0,
+        "psi": "Gaussian a exp(-|x|^2/2)",
+        "d": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "lam_range": [
+          0.001,
+          100.0
+        ]
+      },
+      "checks": [
+        {
+          "name": "mass preserved under dilation (d = 1, quadrature)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "E(ψ_λ) strictly increasing in λ for d = 1..4",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "E(ψ_λ) ≤ bound (12) (d = 1)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "E(ψ_λ) → 0: E < 1e-5 at λ = 1e-3 for all d",
+          "passed": true,
+          "detail": "5.0e-07, 1.0e-06, 1.5e-06, 2.0e-06"
+        },
+        {
+          "name": "(17): dE/dlogλ ≥ 2c₁λ²‖∇ψ‖² at every sample",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "(16) agrees with a finite-difference derivative of (11)",
+          "passed": true,
+          "detail": "max rel err 3.2e-08"
+        },
+        {
+          "name": "scaling formula (11) equals direct evaluation of E(ψ_λ) (d = 1, λ = 0.7)",
+          "passed": true,
+          "detail": "rel dev 5.3e-09"
+        }
+      ],
+      "interactive": null,
+      "validation_status": "passed"
+    }
+  ]
+}

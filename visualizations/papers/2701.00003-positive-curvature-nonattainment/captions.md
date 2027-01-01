@@ -1,0 +1,8 @@
+# Captions for aiXiv:2701.00003
+
+Captions use LaTeX math notation and can be pasted into a manuscript.
+
+**Figure 2701.00003-F1.** (a) The weight $F(s)=s/(s+\varepsilon^2e^{-2\alpha s})^2$ of (1) for $\varepsilon\in\{0.25,0.5,1\}$ with $\alpha=1$ (solid) and $\alpha=0$ (dashed), with the asymptotes $s/\varepsilon^4$ ($s\downarrow0$) and $1/s$ ($s\to\infty$) of (7) for $\varepsilon=0.5$; $F$ is bounded, which is all that Theorem 1 uses. (b) The bracket $4-d+2dA(1+2\alpha s)/(s+A)$, $A=\varepsilon^2e^{-2\alpha s}$, in the identity $4F+dsF'=F\cdot[\,\cdot\,]$ of (14), for $\varepsilon=0.5$, $\alpha=1$ and $d=1,\dots,6$. For $d\le4$ it is positive for all $s\ge0$ (15), giving strict spreading (Theorem 2). For $d=5,6$ it tends to $4-d<0$ (dotted), so the argument does not apply (Remark 3); this is not a proof that minimizers exist there.
+
+**Figure 2701.00003-F2.** Illustration with $c_1=c_2=1$, $\varepsilon=0.5$, $\alpha=1$ and the Gaussian $\psi=a\,e^{-|x|^2/2}$ of mass $m=1$. (a) $|\psi_\lambda|^2$ in $d=1$ for $\lambda=\frac14,\frac12,1,2$: the dilation (5) preserves mass (10) while spreading ($\lambda<1$) or concentrating ($\lambda>1$). (b) $E(\psi_\lambda)$ from the exact scaling formula (11), evaluated by radial quadrature for $d=1,\dots,4$, with the bound (12) $c_1\lambda^2\|\nabla\psi\|^2+c_2M_F\lambda^4\|\Delta\psi\|^2$ (dashed) for $d=1$: $E\to0$ as $\lambda\downarrow0$, so $I_d(m)=0$ and no minimizer exists (Theorem 1, which holds for every $d$). (c) The ratio of $\mathrm dE(\psi_\lambda)/\mathrm d\log\lambda$, computed from (16), to its lower bound $2c_1\lambda^2\|\nabla\psi\|^2$ of (17): it stays at least 1, so the energy increases strictly (Theorem 2). One radial profile is shown; the theorems cover all nonzero $\psi\in H^2$.
+
