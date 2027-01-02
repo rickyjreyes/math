@@ -13,6 +13,9 @@ import MathProofs.GC27Minimal
 import MathProofs.GC37Spectrum
 import MathProofs.GC38Winding
 import MathProofs.GC46VerifiedEvolution
+import MathProofs.GC29Holder
+import MathProofs.GC30Isospectral
+import MathProofs.GC48Semigroup
 import MathProofs.FourierLeakageWellPosed
 
 /-!
@@ -101,4 +104,8 @@ elab "#audit_capstones " roots:ident* : command => do
   ReyesMath.GC25.parent_energy
   ReyesMath.GC25.unstable_of_negative
   ReyesMath.GC25.gc25
+  ReyesMath.GC37.frequencies_not_discrete
+  ReyesMath.GC29.gc29
+  ReyesMath.GC30.gc30
+  ReyesMath.GC48.gc48
   ReyesMath.FourierLeakage.classification

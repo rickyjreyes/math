@@ -61,7 +61,8 @@
       "E58",
       "E61",
       "E62",
-      "GC11"
+      "GC11",
+      "GC48"
     ],
     "names": [
       "BandPassFlow",
@@ -124,7 +125,9 @@
       "V18",
       "GC26",
       "GC27",
-      "GC28"
+      "GC28",
+      "GC29",
+      "GC30"
     ],
     "names": [
       "ExactSensitivityNullity",

@@ -49,7 +49,7 @@ The energy of GC06 is $E(u)=\int_{\mathbb R^2}|(\Delta+k^2)u|^2-\frac\beta2|u|^4
 
 ### GC37, discrete masses or frequencies
 
-*Answer:* not discrete. The masses of minimizers fill $(0,\infty)$ (`GC37.minimizer_masses`). Every minimizer gives a standing wave (`standing_wave`) with negative multiplier (`multiplier_neg_all`), and the frequencies form an infinite set that accumulates at $0$, which is not one of them (`frequencies_infinite`, `frequencies_accumulate`).
+*Answer:* not discrete. The masses of minimizers fill $(0,\infty)$ (`GC37.minimizer_masses`). Every minimizer gives a standing wave (`standing_wave`) with negative multiplier (`multiplier_neg_all`), and the frequencies form an infinite set that accumulates at $0$, which is not one of them (`frequencies_infinite`, `frequencies_accumulate`). The set is uncountable and not discrete (`frequencies_not_discrete`).
 
 ### GC17, uniqueness of minimizers
 
@@ -116,6 +116,22 @@ The energy of GC06 is $E(u)=\int_{\mathbb R^2}|(\Delta+k^2)u|^2-\frac\beta2|u|^4
 
 *Scope note:* the original statement does not say which state is meant. Both halves are in `GC25.gc25`.
 
+### GC29, noise-stable reconstruction
+
+*Answer:* it depends on the prescribed compact set, and every outcome occurs. For each $\alpha\in(0,1]$ there is a compact set on which $F$ is injective and the estimate holds with exactly this optimal $\alpha$; there is also a compact set on which $F$ is injective and no estimate holds for any $\alpha>0$ (`GC29.gc29`).
+
+*Scope note:* the original statement does not prescribe the set. The theorem shows that compactness and injectivity alone do not determine $\alpha$.
+
+### GC30, partial-data spectral uniqueness
+
+*Answer:* eigenvalues do not determine $V$. On the unit ball of $\mathbb R^{d+1}$, for every $k$ and for clamped as well as Navier boundary conditions, two different smooth real potentials have the same eigenvalues with the same multiplicities. Corresponding eigenfunctions also have equal Cauchy data on the equator of the boundary sphere (`GC30.gc30`).
+
+*Scope note:* the counterexample is a reflection, and the equator is a boundary subset with empty interior. If eigenfunction data are measured on an open piece of the boundary, the question is a different one and is not addressed here.
+
+### GC48, spectral semigroups
+
+*Answer:* `GC48.gc48` contains, for $L=\mu-(1+\Delta)^2$ on $L^2(\mathbb R^2)$: the exact Fourier multiplier and the maximal domain, $\sigma(L)=(-\infty,\mu]$, the resolvent norm $\|(z-L)^{-1}\|=1/\mathrm{dist}(z,\sigma(L))$, the strongly continuous semigroup with $\|e^{tL}\|=e^{\mu t}$, the identification of its generator with $L$ on the full domain, and the spectral mapping $\sigma(e^{tL})=\{0\}\cup e^{t\sigma(L)}$ for $t>0$.
+
 ## 2. Partial results
 
 | Problem | Settled | Remaining |
@@ -157,8 +173,8 @@ The energy of GC06 is $E(u)=\int_{\mathbb R^2}|(\Delta+k^2)u|^2-\frac\beta2|u|^4
 | GC26 | Local versus global identifiability | Answered | `GC26.gc26_model` |
 | GC27 | Minimal parameter-recovery observations | Answered | `GC27.gc27_minimal` |
 | GC28 | Curvature-map noninjectivity | Partial | see section 2 |
-| GC29 | Noise-stable reconstruction | Open | — |
-| GC30 | Partial-data spectral uniqueness | Open | — |
+| GC29 | Noise-stable reconstruction | Answered | `GC29.gc29` |
+| GC30 | Partial-data spectral uniqueness | Answered | `GC30.gc30` |
 | GC31 | Nonlinear Swift–Hohenberg attractors | Open | — |
 | GC32 | Coarsening versus wavelength locking | Open | — |
 | GC33 | Pattern robustness under disorder | Open | — |
@@ -176,7 +192,7 @@ The energy of GC06 is $E(u)=\int_{\mathbb R^2}|(\Delta+k^2)u|^2-\frac\beta2|u|^4
 | GC45 | Precision and noise limits | Open | — |
 | GC46 | Verified infinite-dimensional evolution | Answered | `GC46.verified_evolution` |
 | GC47 | Formal concentration compactness | Open | — |
-| GC48 | Certified spectral semigroups | Open | — |
+| GC48 | Certified spectral semigroups | Answered | `GC48.gc48` |
 | GC49 | Checked PDE counterexamples | Answered | `GC06Classification.minimizing_precompact` |
 | GC50 | Proof-carrying numerical certificates | Open | — |
 | GC51 | Soliton resolution and asymptotic completeness | Open | — |

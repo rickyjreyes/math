@@ -227,3 +227,6 @@ import MathProofs.GC46VerifiedEvolution
 import MathProofs.GC25Vacuum
 import MathProofs.GC25Parent
 import MathProofs.GC24Constraints
+import MathProofs.GC29Holder
+import MathProofs.GC30Isospectral
+import MathProofs.GC48Semigroup

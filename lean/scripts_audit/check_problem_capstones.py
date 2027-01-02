@@ -70,6 +70,10 @@ EXPECTED = [
     "ReyesMath.GC25.parent_energy",
     "ReyesMath.GC25.unstable_of_negative",
     "ReyesMath.GC25.gc25",
+    "ReyesMath.GC37.frequencies_not_discrete",
+    "ReyesMath.GC29.gc29",
+    "ReyesMath.GC30.gc30",
+    "ReyesMath.GC48.gc48",
     "ReyesMath.FourierLeakage.classification",
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
