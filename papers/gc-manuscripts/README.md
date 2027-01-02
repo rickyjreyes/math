@@ -18,6 +18,8 @@ All papers require author review, a full novelty audit, and independent theorem-
 
 Build each paper with pdflatex twice (or latexmk -pdf).
 
+The six manuscripts include the revised AI Use and Research Attribution declaration. The PDFs were rebuilt from the corrected sources. Verify all twelve source/PDF files from this directory using `sha256sum -c SHA256SUMS` (see [SHA256SUMS](SHA256SUMS)). The mathematical statements, proof expositions and pinned Lean provenance are unchanged.
+
 ## Manuscripts
 
 | GC scope | Draft | Source | PDF |
