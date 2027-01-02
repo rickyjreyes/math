@@ -102,6 +102,9 @@ EXPECTED = [
     "ReyesMath.GC134.confinement",
     "ReyesMath.GC134.radii_finite",
     "ReyesMath.GC134.growth",
+    "ReyesMath.GC03.loss_of_regularity",
+    "ReyesMath.GC03.norm_inflation",
+    "ReyesMath.GC03.no_energy_space_bound",
     "ReyesMath.FourierLeakage.classification",
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}

@@ -27,6 +27,7 @@ import MathProofs.GC18StrongShell
 import MathProofs.GC134Asymptotics
 import MathProofs.GC134Confine
 import MathProofs.GC134Growth
+import MathProofs.GC03Loss
 import MathProofs.FourierLeakageWellPosed
 
 /-!
@@ -147,4 +148,7 @@ elab "#audit_capstones " roots:ident* : command => do
   ReyesMath.GC134.confinement
   ReyesMath.GC134.radii_finite
   ReyesMath.GC134.growth
+  ReyesMath.GC03.loss_of_regularity
+  ReyesMath.GC03.norm_inflation
+  ReyesMath.GC03.no_energy_space_bound
   ReyesMath.FourierLeakage.classification
