@@ -4,6 +4,19 @@
 
 A PDF here is an analytic manuscript, **not** a claim of peer review or Lean kernel certification. This catalogue supports an ongoing foundational WCT research program: exact mathematical results, whether affirmative or obstructive, must not be generalized beyond their hypotheses or mistaken for physical validation. See [research direction](RESEARCH_DIRECTION.md).
 
+## GC research manuscripts — author-review drafts
+
+[Six manuscript sources and locally compiled PDFs](papers/gc-manuscripts/README.md) cover eight GC results from the merged Lean work in [PR #143](https://github.com/rickyjreyes/math/pull/143). These are separate from the canonical submission queue pending author approval, theorem-fidelity review and a literature novelty audit.
+
+| GC scope | Contribution | Source | PDF |
+|---|---|---|---|
+| GC16, GC06, GC37 | Strict binding, attainment and orbital stability at every positive mass | [LaTeX](papers/gc-manuscripts/all-mass-strict-binding/main.tex) | [Draft PDF](papers/gc-manuscripts/all-mass-strict-binding/main.pdf) |
+| GC10 | Dimension-dependent critical mass and endpoint attainment | [LaTeX](papers/gc-manuscripts/dimensional-existence-classification/main.tex) | [Draft PDF](papers/gc-manuscripts/dimensional-existence-classification/main.pdf) |
+| GC55 | Exact critical exponents of the binding gap | [LaTeX](papers/gc-manuscripts/critical-exponents/main.tex) | [Draft PDF](papers/gc-manuscripts/critical-exponents/main.pdf) |
+| GC22 | Sobolev well-posedness with degenerate leading symbols | [LaTeX](papers/gc-manuscripts/degenerate-symbol-wellposedness/main.tex) | [Draft PDF](papers/gc-manuscripts/degenerate-symbol-wellposedness/main.pdf) |
+| GC17 | Small-mass symmetry breaking and nonuniqueness | [LaTeX](papers/gc-manuscripts/symmetry-breaking/main.tex) | [Draft PDF](papers/gc-manuscripts/symmetry-breaking/main.pdf) |
+| GC47 | Lean 4 concentration compactness formalization | [LaTeX](papers/gc-manuscripts/concentration-compactness/main.tex) | [Draft PDF](papers/gc-manuscripts/concentration-compactness/main.pdf) |
+
 ## Compendium — Reference mathematics (separate from F-series)
 
 **Volume I: Elementary Mathematical Foundations of Wave Confinement Theory** — [PDF](compendium/wct-elementary-mathematics/paper.pdf) · [LaTeX source](compendium/wct-elementary-mathematics/main.tex) · [Notes](compendium/wct-elementary-mathematics/README.md) · [Index](compendium/README.md)

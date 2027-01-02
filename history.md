@@ -1,5 +1,11 @@
 # Version history
 
+## 2027-01-01 — GC proof and author-review manuscript integration
+
+- Merged the passing GC capstone and scoped extensions from PRs #143, #144 and #145.
+- Added six author-review manuscripts and their locally compiled PDFs covering GC16, GC06, GC37, GC10, GC55, GC22, GC17 and GC47. The collection is not in the canonical aiXiv submission inventory.
+- Recorded partial GC41 and GC56 correspondence without upgrading either to fully answered.
+
 ## 2026-12-31 — Plane-wave jet locus, version 2 prepared
 
 - Revised the manuscript behind [aiXiv:2612.13864](https://aixiv.online/abs/2612.13864) after review: documented AI roles and their gaps, explained the cited revisions, and replaced a general textbook citation with the specific classical characterization. See the [response](scripts/aixiv-batch/revisions/2612.13864.md) and the [provenance record](papers/closed-plane-wave-jet-locus/PROVENANCE.md).

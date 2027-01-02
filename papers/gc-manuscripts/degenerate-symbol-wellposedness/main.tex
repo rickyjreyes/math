@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+% Default Computer Modern encoding supports the portable TeX build.
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\Htwo}{H^2}
+\setlength{\emergencystretch}{3em}
+\title{A Sobolev Well-Posedness Criterion for Constant-Coefficient Evolution Equations with Degenerate Leading Symbols}
+\author{Richard J. Reyes\\Independent Researcher\\\href{https://orcid.org/0009-0005-5975-8718}{ORCID: 0009-0005-5975-8718}}
+\date{January 1, 2027\\\small Author-review manuscript draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+
+We present a Lean 4 formalization of a necessary and sufficient criterion for a scalar linear constant-coefficient Cauchy problem of arbitrary positive temporal order and finite spatial polynomial order. The leading temporal coefficient is permitted to be a nonconstant spatial polynomial with real-frequency zeros. In the weak $L^2$ jet formulation, with a finite loss of Sobolev regularity allowed, global well-posedness is equivalent to a uniform upper bound on the real parts of characteristic roots together with a polynomial bound on the lower coefficients relative to the two leading coefficients. On finite time intervals the root bound becomes logarithmic. A degenerate second-time-order example separates the root condition from the additional coefficient condition.
+
+\end{abstract}
+
+\section{Cauchy problem and solution class}
+Let $q\ge1$ and let $P_0,\ldots,P_q\in\C[X_1,\ldots,X_d]$ with $P_q\not\equiv0$. Consider
+\begin{equation}\sum_{j=0}^q P_j(\nabla)\partial_t^j u=0.\label{pde}\end{equation}
+Use the Fourier frequency convention in which $\partial_{x_l}$ has symbol $i\xi_l$, and put $p_j(\xi)=P_j(i\xi)$ and $b(\xi)=1+|\xi|^2$ (equivalent polynomial weights are interchangeable). The characteristic roots are considered only where $p_q(\xi)\ne0$. Initial jet data $g_j$, $0\le j<q$, lie in $H^{2k}$ for some nonnegative integer $k$.
+
+The formal solution class is a continuous $L^2$-valued jet $(U_0,\dots,U_{q-1})$ with $U_j(0)=g_j$, and, on the interior of each time interval, for all Schwartz test functions $\phi$,
+\[
+ \frac d{dt}\langle\phi,U_j\rangle=\langle\phi,U_{j+1}\rangle\quad(j<q-1),
+\]
+\[
+ \frac d{dt}\langle P_q(\nabla)^*\phi,U_{q-1}\rangle
+ =-\sum_{j<q}\langle P_j(\nabla)^*\phi,U_j\rangle .
+\]
+The derivatives are classical scalar derivatives of these weak pairings. Global well-posedness in this paper means existence, uniqueness and the bound
+\[
+ \norm{U_j(t)}_2\le C e^{\omega t}\sum_{i<q}\norm{g_i}_{H^{2k}}\quad(t\ge0).
+\]
+The finite-time version on $[0,T]$ replaces the exponential factor with a uniform interval constant. This is an explicit finite-loss Sobolev estimate, not a strong zero-loss hyperbolicity requirement.
+
+\section{Classification}
+\begin{theorem}
+Global well-posedness is equivalent to both:
+\begin{enumerate}
+\item a number $\omega$ satisfies $\Re\tau\le\omega$ for every characteristic root $\tau$ at each frequency with $p_q\ne0$;
+\item there exist $C$ and a nonnegative integer $k$ such that for every $\xi$ and $0\le j<q-1$,
+\begin{equation}|p_j(\xi)|\le C b(\xi)^k (|p_q(\xi)|+|p_{q-1}(\xi)|).\label{tame}\end{equation}
+\end{enumerate}
+For each $T>0$, well-posedness on $[0,T]$ is equivalent to \eqref{tame} and a bound $\Re\tau\le C(1+\log b(\xi))$.
+\end{theorem}
+The condition on lower coefficients is vacuous for $q=1$. The leading coefficient is not assumed bounded away from zero.
+
+\section{Uniform scalar ODE estimate}
+Away from the null set $p_q=0$, divide the symbol polynomial by $p_q$ and use the companion system. Its coefficients are $c_j=p_j/p_q$. The additional inequality becomes $|c_j|\le L(1+|c_{q-1}|)$ for $j<q-1$ with $L$ of polynomial growth in frequency. The proof of the theorem uses a uniform estimate for scalar monic polynomial evolution, exported as \texttt{upper} in \texttt{GC22Ode}. If the characteristic roots have real part bounded by $\omega$, the companion flow is bounded by
+\[
+ C_q(1+L)^{N_q}(1+t)^{q-1}e^{\omega t}
+\]
+in jet norm for $t\ge0$, with finite order-dependent constants. The supporting formal argument factors the polynomial into first-order factors and bounds their iterated integrals. The special treatment of the leading subcoefficient avoids assuming a uniform bound on the full normalized companion matrix. A root bound alone is not used to conclude this estimate.
+
+Equation \eqref{tame} supplies the frequency polynomial factor. Absorbing $(1+t)^{q-1}$ into an exponential gives the global estimate. For fixed $T$, a logarithmic bound on the real parts gives
+\[
+ e^{C(1+\log b)t}\le e^{C_+T} b^{C_+T}
+ \qquad(0\le t\le T),\quad C_+=\max(C,0),
+\]
+which is also controlled by a finite Sobolev weight.
+
+\section{Existence and uniqueness in the weak formulation}
+A nonzero spatial polynomial has a real-frequency zero set of measure zero. At almost every $\xi$ the companion flow is defined and measurable. Multiplying the Fourier-transformed initial data by this flow and using the pointwise growth bound produces $L^2$ fields for initial data with enough Sobolev derivatives. Dominated convergence on compact time intervals gives continuity; testing against Schwartz functions and differentiating the integrated pairings establishes the preceding weak formulation.
+
+Uniqueness is not merely an assertion of pointwise ODE uniqueness for an arbitrary distribution. The formal proof first localizes frequency to regions on which the top coefficient is bounded away from zero and frequency is bounded. On these regions division is legitimate in the integrated weak equation; bounded companion coefficients and uniqueness of the associated finite system imply zero solution for zero initial data. These regions exhaust the complement of the null set up to measure zero. Hence the difference of two $L^2$ solutions vanishes. This is the exported \texttt{IsSol.unique}.
+
+\section{Necessity}
+A Sobolev bound implies a frequencywise companion-flow bound through data supported in arbitrarily small frequency balls away from the leading-symbol zeros. Continuity there upgrades the norm estimate to pointwise control. A characteristic root produces a jet eigenvector with growth $e^{t\Re\tau}$; on the positive half-line the exponential growth estimate forces the uniform root bound. On $[0,T]$ the corresponding estimate at $t=T$ gives the logarithmic bound.
+
+The converse scalar coefficient estimate (\nolinkurl{coeff_le} in \texttt{GC22Ode}), applied to the pointwise flow bound, controls the lower normalized coefficients relative to $1+|c_{q-1}|$ by a frequency polynomial. Multiplying by $|p_q|$ yields \eqref{tame} on the nondegenerate frequencies. They are dense for a nonzero polynomial and continuity extends the inequality to all frequencies. The two cited scalar estimates and this Fourier localization are the nontrivial formal proof dependencies; the precise finite-time and global conclusions are \nolinkurl{gc22_on} and \texttt{gc22}.
+
+\section{Root condition versus coefficient condition}
+\begin{corollary}[Monic leading symbol]
+If $P_q=1$, condition \eqref{tame} is automatic, since every spatial polynomial is polynomially bounded. The global result reduces to the classical Petrovskii root condition in this weak finite-loss formulation.
+\end{corollary}
+Consider in one spatial dimension
+\[
+ \partial_x^4\partial_t^2u+u=0.
+\]
+At every $\xi\ne0$, $\xi^4\tau^2+1=0$, giving purely imaginary roots $\tau=\pm i/\xi^2$. However, \eqref{tame} would require $1\le C b(\xi)^k|\xi|^4$ for every $\xi$, which fails near zero. Therefore this Cauchy problem is ill posed in the specified sense, even on every finite nontrivial time interval. The example illustrates low-frequency singularity due to degeneracy, rather than positive real-part growth. The certified example is \nolinkurl{gc22_degenerate}.
+
+\section{Scope}
+The criterion concerns scalar constant-coefficient equations with polynomial symbols and weak $L^2$ jets. It is not a variable-coefficient or nonlinear classification, nor a characterization for a prescribed loss $k$. Classical Petrovskii theory and its generalizations are essential prior art \cite{petro}; the novelty of the precise two-leading-coefficient criterion requires independent comparison against that literature. No general solution of an outstanding PDE conjecture is claimed here.
+
+\section{Formal verification and correspondence}
+The mathematical statements in this manuscript are transcribed into conventional notation from the cited Lean development. The proof exposition uses named kernel-checked lemmas as dependencies; it is not an independent, line-by-line reconstruction of every auxiliary analytic lemma. The source is pinned to commit
+\begin{center}\small\texttt{421c7940d7da1a64181d619247c344fe7fcebb4c}\end{center}
+of \texttt{rickyjreyes/math}, at the head of \href{https://github.com/rickyjreyes/math/pull/143}{PR 143} when inspected. The PR was open and not merged. The \href{https://github.com/rickyjreyes/math/actions/runs/53235371591}{hosted Lean workflow} reported success for the kernel check, rejection of unfinished proof markers and the GC theorem axiom audit. Lean and Mathlib use version 4.23.0. The source correspondence report states that audited theorems depend on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} only. No new Lean build was run in preparing this manuscript.
+
+\begin{description}
+\item[Classification] \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/lean/MathProofs/GC22Classification.lean}{GC22Classification.lean}: \nolinkurl{gc22}; \nolinkurl{gc22_on}; \nolinkurl{gc22_petrowsky}; \nolinkurl{gc22_degenerate}.
+\item[Scalar estimates] \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/lean/MathProofs/GC22Ode.lean}{GC22Ode.lean}: \nolinkurl{upper}; \nolinkurl{flow_le}; \nolinkurl{root_le}; \nolinkurl{coeff_le}.
+\item[Symbol and tests] \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/lean/MathProofs/GC22Symbol.lean}{GC22Symbol.lean}: \nolinkurl{ae_sym_ne_zero}; \nolinkurl{IsSol}.
+\item[Weak uniqueness] \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/lean/MathProofs/GC22Weak.lean}{GC22Weak.lean}: \texttt{IsSol.unique}.
+\item[Existence] \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/lean/MathProofs/GC22Exist.lean}{GC22Exist.lean}: \emph{supporting module}.
+\end{description}
+\noindent Source reproduction (from a checkout at the pinned revision):
+\begin{verbatim}
+cd lean
+lake build
+lake env lean scripts_audit/ProblemCapstoneAudit.lean > audit.txt
+python scripts_audit/check_problem_capstones.py audit.txt
+\end{verbatim}
+The source code, rather than the prose exposition, is the formal proof artifact. The independent theorem-to-original-problem correspondence review remains outstanding. The draft does not claim priority over earlier literature, peer review, or empirical validation of a physical theory.
+
+\section*{AI use and author review}
+This draft was prepared with OpenAI ChatGPT from the existing repository proofs and their recorded CI and correspondence documentation. The PR describes its development as Claude Code-assisted; the precise allocation of mathematical ideas and proof-development contributions across original sessions has not been reconstructed here. The named author should review the final theorem wording, references and AI-use declaration before submission. No publication or license election is implied by this draft.
+
+\begin{thebibliography}{9}
+\bibitem{gc} Richard J. Reyes, \emph{GC01--GC65: what is proved, and where}, pinned repository correspondence and Lean code, 2027. \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/docs/GC01_GC65_RESOLUTIONS.md}{Statement correspondence}.
+\bibitem{ci} GitHub Actions, \emph{Lean supporting theorems}, run 53235371591, \href{https://github.com/rickyjreyes/math/actions/runs/53235371591}{verification record}.
+
+\bibitem{petro} \emph{Continuum and Discrete Initial-Boundary Value Problems and Einstein's Field Equations}, Living Reviews in Relativity (2012). \href{https://doi.org/10.12942/lrr-2012-9}{DOI}. See the discussion of the Petrovskii condition.
+
+\end{thebibliography}
+\end{document}
