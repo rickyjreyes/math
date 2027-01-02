@@ -10,7 +10,10 @@ For `E(u) = ∫ |(Δ + k²)u|² - (β/2)|u|⁴ + (γ/3)|u|⁶` on `H²(ℝ²; �
 * `multiplier_neg_all`: every such frequency is strictly negative;
 * `minimizer_masses`: the set of masses of minimizers is the whole half-line `(0, ∞)`;
 * `frequencies_accumulate`: the frequencies of minimizers accumulate at `0` (which is not a
-  frequency), so the frequency set is infinite and not a discrete closed subset of `ℝ`.
+  frequency), so the frequency set is infinite and not a discrete closed subset of `ℝ`;
+* `multiplier_strictAnti`: between minimizers of comparable small masses the frequency strictly
+  decreases with the mass, so `frequencies_not_discrete`: the frequency set is uncountable and is not
+  discrete in its own topology either.
 Masses and frequencies are invariant under the phase and translation symmetries
 (`GC16EulerLagrange.M_partner`, `multiplier_partner`), so the quotient changes nothing.
 -/
@@ -221,5 +224,128 @@ theorem frequencies_infinite (hβ : 0 < β) (hγ : 0 < γ) (k : ℝ) : (frequenc
   have h := (frequencies_accumulate hβ hγ k).2
   exact (hfin.isClosed.closure_eq ▸ (frequencies_accumulate hβ hγ k).1)
     (mem_closure_iff_clusterPt.2 h.clusterPt)
+
+/-- An a.e. bound `|u|² ≤ L` gives `S(u) ≤ L Q(u)`. -/
+theorem S_le_Q {U : H2 2} {L : ℝ} (h : ∀ᵐ x ∂(volume : Measure R2), ‖U.val x‖ ^ 2 ≤ L) :
+    S U ≤ L * Q U := by
+  unfold S Q
+  rw [← integral_const_mul]
+  refine integral_mono_ae (integrable_S U) ((integrable_Q U).const_mul L) ?_
+  filter_upwards [h] with x hx
+  rw [show ‖U.val x‖ ^ 6 = ‖U.val x‖ ^ 2 * ‖U.val x‖ ^ 4 by ring]
+  exact mul_le_mul_of_nonneg_right hx (by positivity)
+
+/-- Rescaling the amplitude of a minimizer `U` of small mass to another comparable mass `m` shows that
+`I(m)` lies strictly below the tangent line with slope `multiplier U`. -/
+theorem Imin_lt_tangent (hβ : 0 < β) (hγ : 0 < γ) {U : H2 2} (hU : IsMinimizer β γ k U)
+    (hsmall : 2 * γ * ((9 * β ^ 2 / (16 * γ) + 2 + 3 * k ^ 4) * M U) < β) {m : ℝ} (hm : 0 < m)
+    (hm2 : m ≤ 2 * M U) (hne : m ≠ M U) :
+    Imin β γ k m < Imin β γ k (M U) + multiplier β γ k U * (m - M U) := by
+  obtain ⟨hM, hE⟩ := hU
+  have hneg := (NegativeEnergy.negative_constrained_energy (k := k) hβ hγ hM).2
+  rw [← hE] at hneg
+  have h1 := norm_toSp_sq_le (β := β) (k := k) hγ U
+  have h2 : D U + M U ≤ (9 * β ^ 2 / (16 * γ) + 2 + 3 * k ^ 4) * M U := by
+    have h3 : D U + M U ≤ ‖toSp U‖ ^ 2 := by rw [norm_toSp_sq]; linarith [K_nonneg U]
+    have h4 : Bd β γ k (M U) (energy β γ k U) ≤ (9 * β ^ 2 / (16 * γ) + 2 + 3 * k ^ 4) * M U := by
+      unfold Bd
+      have : 3 * (3 * β ^ 2 / (16 * γ) * M U) = 9 * β ^ 2 / (16 * γ) * M U := by ring
+      nlinarith
+    linarith
+  have hS0 := S_nonneg U
+  have hT0 := T_nonneg k U
+  have hQ0 := Q_nonneg U
+  have hen := energy_eq (β := β) (γ := γ) (k := k) U
+  have hQ : 0 < Q U := by
+    rcases hQ0.lt_or_eq with h | h
+    · exact h
+    · rw [hen, ← h] at hneg
+      have : 0 ≤ γ / 3 * S U := by positivity
+      linarith
+  have hS : S U ≤ (9 * β ^ 2 / (16 * γ) + 2 + 3 * k ^ 4) * M U / 4 * Q U := S_le_Q
+    ((ae_sup_bound_opt U).mono fun x hx => hx.trans (by linarith [sqrt_MD_le h2]))
+  have hSQ : 4 * γ / 3 * S U < β / 2 * Q U := by
+    have h3 : 4 * γ / 3 * S U ≤
+        4 * γ / 3 * ((9 * β ^ 2 / (16 * γ) + 2 + 3 * k ^ 4) * M U / 4 * Q U) := by gcongr
+    have h4 : 2 * γ * ((9 * β ^ 2 / (16 * γ) + 2 + 3 * k ^ 4) * M U) * Q U < β * Q U :=
+      mul_lt_mul_of_pos_right hsmall hQ
+    have h5 : 0 ≤ 2 * γ * ((9 * β ^ 2 / (16 * γ) + 2 + 3 * k ^ 4) * M U) * Q U := by positivity
+    linarith
+  obtain ⟨t, ht⟩ : ∃ t, t = m / M U := ⟨_, rfl⟩
+  have ht0 : 0 < t := by rw [ht]; positivity
+  have hmt : m = t * M U := by rw [ht]; field_simp
+  have ht2 : t ≤ 2 := by rw [ht, div_le_iff₀ hM]; exact hm2
+  have ht1 : t ≠ 1 := fun h => hne (by rw [hmt, h, one_mul])
+  obtain ⟨V, hVm, hVe⟩ := exists_scaled (β := β) (γ := γ) (k := k) U ht0.le
+  change energy β γ k V = amp β γ k U t at hVe
+  have hi := Imin_le_energy (β := β) (k := k) hγ hVm
+  rw [hVe, ← hmt] at hi
+  have hlam : multiplier β γ k U * (m - M U) = (t - 1) * (T k U - β * Q U + γ * S U) := by
+    unfold multiplier
+    rw [hmt]
+    field_simp
+  have key : amp β γ k U t = energy β γ k U + (t - 1) * (T k U - β * Q U + γ * S U) +
+      (t - 1) ^ 2 * (-(β / 2) * Q U + γ / 3 * (t + 2) * S U) := by
+    rw [← amp_one]
+    unfold amp
+    ring
+  have h6 : γ / 3 * (t + 2) * S U ≤ 4 * γ / 3 * S U := by
+    have : γ / 3 * (t + 2) ≤ 4 * γ / 3 := by nlinarith
+    exact mul_le_mul_of_nonneg_right this hS0
+  have h7 : 0 < (t - 1) ^ 2 := by
+    have := sub_ne_zero.2 ht1
+    positivity
+  have h8 : (t - 1) ^ 2 * (-(β / 2) * Q U + γ / 3 * (t + 2) * S U) < 0 :=
+    mul_neg_of_pos_of_neg h7 (by linarith)
+  rw [hlam, ← hE]
+  linarith
+
+/-- **The frequency strictly decreases with the mass** between minimizers of comparable small
+masses. -/
+theorem multiplier_strictAnti (hβ : 0 < β) (hγ : 0 < γ) {U V : H2 2} (hU : IsMinimizer β γ k U)
+    (hV : IsMinimizer β γ k V)
+    (hsmall : 2 * γ * ((9 * β ^ 2 / (16 * γ) + 2 + 3 * k ^ 4) * M V) < β)
+    (hlt : M U < M V) (h2 : M V ≤ 2 * M U) : multiplier β γ k V < multiplier β γ k U := by
+  have hsU : 2 * γ * ((9 * β ^ 2 / (16 * γ) + 2 + 3 * k ^ 4) * M U) < β := lt_trans (by gcongr) hsmall
+  have h3 := Imin_lt_tangent hβ hγ hU hsU hV.1 h2 hlt.ne'
+  have h4 := Imin_lt_tangent hβ hγ hV hsmall hU.1 (by linarith [hV.1]) hlt.ne
+  nlinarith
+
+/-- **GC37, frequencies.** The set of frequencies of minimizers is uncountable, and it is not a
+discrete space. -/
+theorem frequencies_not_discrete (hβ : 0 < β) (hγ : 0 < γ) (k : ℝ) :
+    ¬ (frequencies β γ k).Countable ∧ ¬ DiscreteTopology (frequencies β γ k) := by
+  have hunc : ¬ (frequencies β γ k).Countable := by
+    intro hc
+    obtain ⟨C, hC⟩ : ∃ C, C = 2 * γ * (9 * β ^ 2 / (16 * γ) + 2 + 3 * k ^ 4) := ⟨_, rfl⟩
+    have hC0 : 0 < C := by rw [hC]; positivity
+    obtain ⟨m₀, hm₀⟩ : ∃ m₀, m₀ = β / (2 * C) := ⟨_, rfl⟩
+    have hm0 : 0 < m₀ := by rw [hm₀]; positivity
+    haveI : Nonempty (H2 2) := (minimizer_exists_all hβ hγ k one_pos).nonempty
+    choose! W hWM hWE using fun m (hm : 0 < m) => minimizer_exists_all hβ hγ k hm
+    have hmin : ∀ m, 0 < m → IsMinimizer β γ k (W m) := fun m hm =>
+      ⟨by rw [hWM m hm]; exact hm, by rw [hWM m hm]; exact hWE m hm⟩
+    have hanti : StrictAntiOn (fun m => multiplier β γ k (W m)) (Ioo (m₀ / 2) m₀) := by
+      intro a ha b hb hab
+      have ha0 : 0 < a := by linarith [ha.1]
+      have hb0 : 0 < b := by linarith [hb.1]
+      refine multiplier_strictAnti hβ hγ (hmin a ha0) (hmin b hb0) ?_ ?_ ?_
+      · rw [hWM b hb0, ← mul_assoc, ← hC]
+        have : C * b < C * m₀ := mul_lt_mul_of_pos_left hb.2 hC0
+        have h3 : C * m₀ = β / 2 := by rw [hm₀]; field_simp
+        linarith
+      · rw [hWM a ha0, hWM b hb0]; exact hab
+      · rw [hWM a ha0, hWM b hb0]; linarith [ha.1, hb.2]
+    have h1 : ((fun m => multiplier β γ k (W m)) '' Ioo (m₀ / 2) m₀).Countable :=
+      hc.mono (by
+        rintro _ ⟨m, hm, rfl⟩
+        exact ⟨W m, hmin m (by linarith [hm.1]), rfl⟩)
+    have h2 := countable_of_injective_of_countable_image hanti.injOn h1
+    have h3 := h2.measure_zero volume
+    rw [Real.volume_Ioo, ENNReal.ofReal_eq_zero] at h3
+    linarith
+  refine ⟨hunc, fun hd => hunc ?_⟩
+  have : Countable (frequencies β γ k) := TopologicalSpace.separableSpace_iff_countable.1 inferInstance
+  exact Set.countable_coe_iff.1 this
 
 end ReyesMath.GC37
