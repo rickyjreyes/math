@@ -1,0 +1,297 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\title{Threshold oscillation and sharp local decay for a repulsive perturbation of a circular spectral minimum}
+\author{Richard J. Reyes\\Independent Researcher}
+\date{Research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a planar fourth-order operator with a circular set of dispersion minima,
+we derive an operator-norm approximation to the potential-localized
+spectral density. Infinitely many channels peak on successively smaller
+energy scales. The imaginary part of the localized outgoing resolvent
+converges strongly to zero, yet its norm has cluster set $[0,1/2]$.
+The low-energy propagator exhibits a corresponding universal oscillation
+after multiplication by time. No radial symmetry or smallness of the
+repulsive potential is required.
+\end{abstract}
+\section{Statement}
+Let $k>0$, $0\ne V\in C_c^\infty(\R^2)$ be real and nonnegative,
+$W=\sqrt V$, and $H_0=(\Delta+k^2)^2$, $H=H_0+V$ on
+$H^4(\R^2)\subset L^2(\R^2)$. Both operators are self-adjoint
+by Fourier transformation and bounded perturbation. Use the unitary
+Fourier transform with factor $(2\pi)^{-1}$ and angular measure $d\theta$
+on the unit circle. Define
+\[
+ Tf(\theta)=\widehat{Wf}(k\theta),\qquad A=\tfrac{\pi}{2}T^*T,
+ \qquad p_t(a)=\frac{at}{a^2+t^2}.
+\]
+Let $D(E)=\im W(H-E-i0)^{-1}W$, where $\im B=(B-B^*)/(2i)$.
+All norms below are $L^2$ operator norms unless specified otherwise.
+
+\begin{theorem}
+For some $\delta>0$ the localized outgoing resolvent exists in norm for
+$0<E<\delta$ and is uniformly bounded there. As $E\downarrow0$,
+\[
+ D(E)=p_{\sqrt E}(A)+o(1).
+\]
+The error remains $o(1)$ after applying $(E\partial_E)^j$ for any fixed
+$j\ge0$. We have $D(E)\to0$ strongly, and the cluster set of
+$\norm{D(E)}$ is $[0,1/2]$.
+
+For every real $\chi\in C_c^\infty((-\delta,\delta))$ equal to one near
+zero, put $U(s)=W e^{-isH}\chi(H)W$. As $s\to+\infty$,
+\[
+ sU(s)=G(sA^2)+o(1),\qquad
+ G(b)=\frac{-i}{\pi}\int_0^\infty e^{-v}
+ \frac{\sqrt b\,e^{-i\pi/4}\sqrt v}{b-iv}\,dv,\quad G(0)=0 .
+\]
+Then $sU(s)\to0$ strongly and the cluster set of $s\norm{U(s)}$
+is $[0,C_*]$, where $C_*=\max_{b>0}|G(b)|>0$ is independent
+of $k,V,\chi$.
+\end{theorem}
+
+The weight is essential to the statement. For a fixed smooth compactly
+supported spatial cutoff equal to one on the support of $V$, the lower
+obstruction to $o(s^{-1})$ follows by multiplying on both sides by $W$.
+The upper bound here concerns $W$ itself.
+
+\section{Continuation and inversion}
+Write $B(z)=W(H_0-z^2)^{-1}W$ initially for $z$ in the first quadrant.
+Changing variables $u=|\xi|^2-k^2$ gives the norm integral
+\[
+ B(z)=\int_{-k^2}^{\infty}\frac{F(u)}{u^2-z^2}\,du,\qquad
+ F(u)=\tfrac12 T_u^*T_u,\quad T_u f(\theta)=
+ \widehat{Wf}(\sqrt{k^2+u}\,\theta).
+\]
+The operators $T_u$ have uniformly bounded Hilbert--Schmidt norm on
+the real integration interval. Near zero $F$ extends holomorphically
+in compact-operator norm by its kernel
+\[
+ \frac{W(x)W(y)}{8\pi^2}
+ \int_{S^1} e^{i\sqrt{k^2+u}\,\theta\cdot(x-y)}\,d\theta ,
+\]
+using bounded support. On $[-c,c]$ for small $c>0$ replace $F$ by
+its even part $F_e$. Subtract $F_e(z)$ in the numerator. The quotient
+extends jointly across $u=\pm z$ by the power series in $u^2$.
+The integral of the constant numerator uses
+$\int_{\R}(u^2-z^2)^{-1}du=i\pi/z$ for $\im z>0$, with analytic
+tails subtracted. The original integral off $[-c,c]$ is analytic
+near zero by domination. Thus the outgoing continuation satisfies
+\[
+ B(z)=iA/z+C(z)
+\]
+with $C$ compact and analytic through zero, $C(0)$ self-adjoint.
+Indeed the extra term $i\pi(F_e(z)-F(0))/z$ vanishes at zero,
+and the other constant terms are self-adjoint.
+
+Let $P$ project onto $\ker A$. Then $PC(0)P\ge0$ by taking
+$z=i\tau$, $\tau\downarrow0$, in $PB(z)P\ge0$.
+On $|\arg z|\le\pi/4$, $L(z)=(I+iA/z)^{-1}$ is uniformly bounded
+since $|z+ia|\ge c_0(|z|+a)$ for $a\ge0$ with $c_0>0$.
+Both $L$ and its adjoint converge strongly to $P$ by spectral calculus.
+Consequently $L(z)C(z)\to PC(0)$ in norm, by finite-rank
+approximation. In the splitting $P\oplus(I-P)$ the operator
+$I+PC(0)$ is upper triangular with invertible diagonal blocks
+$I_P+PC(0)P$ on $P L^2$ and the identity on its complement.
+Hence for small $z$ in this sector,
+\[
+ (I+B(z))^{-1}=L(z)-(I+L(z)C(z))^{-1}L(z)C(z)L(z)
+              =L(z)-K+o(1),
+\]
+where $K=(I+PC(0))^{-1}PC(0)P$ is self-adjoint by the same block
+formula. Norm convergence of the middle product uses compactness
+on both sides and strong convergence of the adjoints.
+The resolvent identity gives
+$W(H-z^2)^{-1}W=I-(I+B(z))^{-1}$ in the physical quadrant.
+Taking the continued boundary value at $z=t>0$ gives the asserted
+imaginary part since $-\im L(t)=p_t(A)$. Cauchy estimates on disks
+of radius $t/4$ about $t$ give the same vanishing error under
+each fixed number of logarithmic derivatives, before taking imaginary
+parts. Here $E\partial_E=(t/2)\partial_t$.
+
+\section{Spectral gaps on the logarithmic scale}
+The compact positive operator $A$ has infinite rank. Indeed $T^*$ is
+injective since a superposition of plane waves with angular density
+$g\in L^2(S^1)$ vanishing where $W>0$ vanishes everywhere by real
+analyticity, and Fourier uniqueness for finite measures gives $g=0$.
+List the positive eigenvalues $a_n$ in decreasing order with
+multiplicities. Truncating the exponential in the kernel of $T$ at
+degree $N$ produces angular trigonometric polynomials of degree at most
+$N$, hence rank at most $2N+1$. If the support lies in a ball of
+radius $R$ about zero, the Hilbert--Schmidt error is at most
+$C e^{kR}(kR)^{N+1}/(N+1)!$. The singular-value approximation
+principle therefore gives
+$a_{2N+2}\le C'((kR)^{N+1}/(N+1)!)^2$.
+Thus $\liminf a_{n+1}/a_n=0$, since an eventual positive lower
+bound on the ratios would give a geometric lower bound.
+
+At $t=a_n$ the norm of $p_t(A)$ is $1/2$. Along a subsequence with
+$a_{n+1}/a_n\to0$, set $t=\sqrt{a_na_{n+1}}$. Every positive
+eigenvalue then has $\min(a/t,t/a)\le\sqrt{a_{n+1}/a_n}$, bounding
+the pulse from above. Continuity and the uniform bound $1/2$ give
+the full interval of norm limits. Strong convergence follows by
+bounded convergence in the spectral theorem, including at $a=0$.
+
+\section{Time asymptotics}
+There is no zero eigenvector, since a vector of zero form energy
+has Fourier support in the null circle. On compact subintervals of
+$(0,\delta)$ the norm-continuous boundary values and Stone's formula
+give the sandwiched spectral measure $D(E)\,dE/\pi$. Positivity of
+$H$, absence of the atom and boundedness at zero therefore give
+\[
+ U(s)=\pi^{-1}\int_0^\delta e^{-isE}\chi(E)D(E)\,dE .
+\]
+For the error $R(E)=\chi(E)(D(E)-p_{\sqrt E}(A))$ we have
+$E^j\norm{R^{(j)}(E)}=o(1)$ for $0\le j\le2$.
+The integral up to $1/s$ is $o(s^{-1})$. Above $1/s$, two integrations
+by parts give boundary terms $o(s^{-1})$ and remainder bounded by
+$s^{-2}\int_{1/s}^\delta o(1)E^{-2}\,dE=o(s^{-1})$, by splitting
+at any sufficiently small fixed energy.
+
+For the model term extend the integral to infinity without $\chi$.
+The difference costs $O(s^{-2})$ uniformly for $0\le a\le\norm A$,
+since $(1-\chi(E))p_{\sqrt E}(a)$ and its derivative vanish at both
+ends and the second derivative is uniformly integrable (at infinity
+it is $O(E^{-5/2})$). Uniform convergence of the improper tail for
+fixed $s>0$ follows by one integration by parts. With $u=sE$ and
+$b=sa^2$, the scaled scalar integral is
+\[
+ \pi^{-1}\int_0^\infty e^{-iu}\frac{\sqrt{bu}}{b+u}\,du=G(b).
+\]
+For $b>0$ rotate the principal square root contour clockwise to
+$-i\R_+$. The small arc vanishes by the square-root numerator.
+The large arc of radius $L$ costs $O_b(L^{-1/2})$ since
+$\int_0^{\pi/2}e^{-L\sin\theta}d\theta=O(L^{-1})$.
+The identity at $b=0$ holds directly.
+
+The rotated fraction has modulus at most $1/\sqrt2$ and vanishes
+pointwise for $v>0$ as $b\to0$ or $\infty$. Thus $G$ is continuous
+and vanishes at both ends. After removing the constant phase the
+integrand has positive real part for $b,v>0$, so $C_*>0$.
+Strong convergence follows again by spectral calculus.
+If $b_*$ maximizes $|G|$, choose $s=b_*/a_n^2$ for the upper
+endpoint. For the lower endpoint take $s=1/(a_na_{n+1})$ along
+the gap subsequence. All positive $sa_j^2$ are then at most
+$a_{n+1}/a_n$ or at least $a_n/a_{n+1}$. Continuity fills the
+interval and completes the proof.
+
+\section{Two further threshold tests}
+\subsection{Absence of eigenvectors for either sign}
+For any real smooth compactly supported $V$, there are no $L^2$
+eigenvectors at $0\le E<k^4$. Indeed, write $q=\sqrt E$ and
+$w=(\Delta+k^2-q)u$. Outside a ball,
+$(\Delta+k^2+q)w=0$. Both $w$ and $u$ are square integrable.
+An exterior square-integrable Helmholtz solution at positive
+wavenumber vanishes: each angular Fourier coefficient is a combination
+of $J_n$ and $Y_n$ at that wavenumber, and their large-radius
+cosine and sine asymptotics with amplitude proportional to
+$r^{-1/2}$ exclude every nonzero combination in $L^2(r\,dr)$.
+Applying this first to $w$ and then to $u$ gives compact support
+for both, including at $q=0$.
+
+For completeness, the resulting system $Y=(u,w)$ satisfies
+$\Delta Y=M(x)Y$ with bounded matrix $M$ by the two factorizations.
+Write $Z=e^{\tau x_1}Y$ and take a slab of width $L$ containing its
+support. By Plancherel the real and imaginary parts of the conjugated
+Laplacian symbol give
+\[
+ \|M\|_\infty\|Z\|_2\ge
+ \|(\Delta+\tau^2-2\tau\partial_1)Z\|_2
+ \ge 2\tau\|\partial_1 Z\|_2\ge (2\tau/L)\|Z\|_2 .
+\]
+The last inequality follows by integration from the left edge.
+Taking $\tau$ large proves the assertion. This argument concerns
+eigenvectors only, with no exclusion of distributional resonances.
+
+\subsection{Small-data obstruction to purely linear scattering}
+Return to $V\ge0$. For fixed $\beta,\gamma>0$ consider
+$i u_t=Hu-\beta|u|^2u+\gamma|u|^4u$.
+There are arbitrarily small $H^2$ initial data whose global solutions
+do not scatter in $H^2$ to $e^{-isH}f$ for any $f\in H^2$, or to any free wave.
+
+Here are the details. The form norm of $1+H$ is equivalent to
+$H^2$ by Fourier comparison and boundedness of $V$. The group is
+thus uniformly bounded there. The algebra property gives a local
+Duhamel contraction with continuation controlled by the $H^2$ norm.
+Mass and the energy
+\[
+ {\cal E}(u)=\|(\Delta+k^2)u\|_2^2+\|Wu\|_2^2
+ -\tfrac\beta2\|u\|_4^4+\tfrac\gamma3\|u\|_6^6
+\]
+are conserved by differentiation for smooth solutions and approximation
+in $H^2$. More explicitly, $H^4$ data persist on each bounded
+$H^2$ existence interval by the polynomial product estimate
+$\||u|^{2j}u\|_{H^4}\le C_j\|u\|_\infty^{2j}\|u\|_{H^4}$
+and Gronwall in the graph norm. The nonlinear density is bounded below
+by $-3\beta^2|u|^2/(16\gamma)$ by completing the square, giving
+global continuation.
+
+Choose nonzero $\psi\in C_c^\infty(\R^2)$, $0<h<1$, and put
+\[
+ u_0(x)=h^{3/4+\alpha}e^{ikx_1}
+ \psi(h(x_1-y_1),\sqrt h(x_2-y_2)),\qquad 0<\alpha<1/4,
+\]
+translating the support off that of $V$. Its squared $H^2$ norm is
+$O(h^{2\alpha})$. The kinetic term is $O(h^{2+2\alpha})$ since the
+conjugated operator on $\psi$ is
+$2ikh\partial_1+h^2\partial_1^2+h\partial_2^2$.
+The quartic and sextic integrals equal $h^{3/2+4\alpha}\|\psi\|_4^4$
+and $h^{3+6\alpha}\|\psi\|_6^6$. Thus the energy is negative.
+
+Suppose $e^{isH}u(s)\to f$ in $H^2$. Write $N(u)=-\beta|u|^2u+
+\gamma|u|^4u$. The derivative of the interaction profile is
+$-ie^{isH}N(u(s))$ in $L^2$ and is uniformly continuous there.
+Indeed the spectral theorem gives
+$\|(e^{irH}-I)v\|_2\le 2|r|^{1/2}\|H^{1/2}v\|_2$.
+Apply this first to the time-shifted Duhamel formula for $u$,
+using its uniform $H^2$ bound, and then to $N(u)$, which is bounded
+in $H^2$ and Lipschitz in $L^2$ on that bounded set.
+A convergent profile with uniformly continuous derivative has
+derivative tending to zero: approximate by a forward difference
+quotient of fixed small step, uniformly in time, then pass to the
+limit. Thus $\|N(u(s))\|_2\to0$. Negative energy and the coercive
+bound above imply $\sup_s\|u(s)\|_{H^2}^2=O(h^{2\alpha})$.
+For small $h$ this gives $\gamma\|u(s)\|_\infty^2\le\beta/2$,
+so $|\langle N(u),u\rangle|\ge(\beta/2)\|u\|_4^4$.
+Consequently $\|u(s)\|_4\to0$, contradicting negative energy.
+
+The same energy contradiction excludes scattering to any
+free $H^2$ wave $e^{-isH_0}f$: Fourier data smooth and compactly
+supported away from the circle and origin give an $O(s^{-1/2})$
+supremum bound by the second derivative test in a suitable fixed
+direction on each of finitely many patches (the phase Hessian is
+nonzero there). Interpolation and $H^2$ density finish the argument.
+
+\clearpage
+\section{Scope and prior work}
+The shell reduction is related to the weak-coupling analysis of
+Hainzl and Seiringer \cite{hs}. Compact-support eigenvalue estimates
+for Helmholtz spaces are treated by Rozenblum \cite{r}.
+The argument here uses only an elementary upper estimate on the
+shell eigenvalues. The conclusions concern fixed repulsive coupling,
+the outgoing boundary value and its time transform. Priority for
+these conclusions remains to be established. Sign-changing potentials,
+a general resonance classification and a nonlinear scattering classification remain open
+in this analysis.
+
+\paragraph{Research attribution.}
+This manuscript was developed with OpenAI ChatGPT assistance in
+the mathematical argument, exposition and preparation of supporting
+Lean code. The operator and evolution proofs are analytical.
+The companion Lean module concerns only the scalar envelope argument
+under explicit hypotheses.
+\begin{thebibliography}{9}
+\bibitem{hs} C. Hainzl and R. Seiringer, Asymptotic behavior of eigenvalues
+of Schr\"odinger type operators with degenerate kinetic energy,
+Math. Nachr. 283 (2010), arXiv:0808.3737.
+\bibitem{r} G. Rozenblum, On lower eigenvalue bounds for Toeplitz
+operators with radial symbols in Bergman spaces, J. Spectr. Theory
+1 (2011), 299--325.
+\end{thebibliography}
+\end{document}
