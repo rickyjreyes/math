@@ -17,7 +17,7 @@
 \setlength{\emergencystretch}{3em}
 \title{A Sobolev Well-Posedness Criterion for Constant-Coefficient Evolution Equations with Degenerate Leading Symbols}
 \author{Richard J. Reyes\\Independent Researcher\\\href{https://orcid.org/0009-0005-5975-8718}{ORCID: 0009-0005-5975-8718}}
-\date{January 1, 2027\\\small Author-review manuscript draft}
+\date{January 1, 2027}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -113,10 +113,12 @@ lake build
 lake env lean scripts_audit/ProblemCapstoneAudit.lean > audit.txt
 python scripts_audit/check_problem_capstones.py audit.txt
 \end{verbatim}
-The source code, rather than the prose exposition, is the formal proof artifact. The independent theorem-to-original-problem correspondence review remains outstanding. The draft does not claim priority over earlier literature, peer review, or empirical validation of a physical theory.
+The source code, rather than the prose exposition, is the formal proof artifact. The independent theorem-to-original-problem correspondence review remains outstanding. The manuscript does not claim priority over earlier literature, peer review, or empirical validation of a physical theory.
 
-\section*{AI use and author review}
-This draft was prepared with OpenAI ChatGPT from the existing repository proofs and their recorded CI and correspondence documentation. The PR describes its development as Claude Code-assisted; the precise allocation of mathematical ideas and proof-development contributions across original sessions has not been reconstructed here. The named author should review the final theorem wording, references and AI-use declaration before submission. No publication or license election is implied by this draft.
+\section*{AI Use and Research Attribution}
+This research was conducted by Richard J. Reyes with AI assistance. Anthropic Claude Code assisted with mathematical proof development and Lean 4 formalization. OpenAI ChatGPT assisted with manuscript preparation, mathematical exposition, and documentation of formal verification.
+
+The author directed the research objectives and assumes responsibility for the mathematical claims, interpretation, and final manuscript. Formal verification is documented through the accompanying Lean 4 source code, kernel checks, and axiom audits.
 
 \begin{thebibliography}{9}
 \bibitem{gc} Richard J. Reyes, \emph{GC01--GC65: what is proved, and where}, pinned repository correspondence and Lean code, 2027. \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/docs/GC01_GC65_RESOLUTIONS.md}{Statement correspondence}.
