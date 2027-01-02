@@ -1,0 +1,93 @@
+"""Check the output of ProblemCapstoneAudit.lean: every theorem present, standard axioms only."""
+import pathlib
+import re
+import sys
+
+EXPECTED = [
+    "ReyesMath.GC16AllMass.no_equality_pair",
+    "ReyesMath.GC16AllMass.strict_binding_all",
+    "ReyesMath.GC16AllMass.minimizer_exists_all",
+    "ReyesMath.GC16AllMass.compactness_all",
+    "ReyesMath.GC16AllMass.set_stability_all",
+    "ReyesMath.GC06Classification.strict_binding_masses",
+    "ReyesMath.GC06Classification.minimizing_precompact",
+    "ReyesMath.GC06Classification.compact_masses",
+    "ReyesMath.GC06Classification.no_convergent_subsequence_iff",
+    "ReyesMath.GC06Classification.escaping_minimizing_sequence",
+    "ReyesMath.GC06Classification.attained_masses",
+    "ReyesMath.GC06Classification.parameter_classification",
+    "ReyesMath.GC06Classification.outcomes_constant",
+    "ReyesMath.GC06Classification.Imin_normal_form",
+    "ReyesMath.GC37.standing_wave",
+    "ReyesMath.GC37.multiplier_neg_all",
+    "ReyesMath.GC37.minimizer_masses",
+    "ReyesMath.GC37.frequencies_accumulate",
+    "ReyesMath.GC37.frequencies_infinite",
+    "ReyesMath.GC46.verified_evolution",
+    "ReyesMath.GC17.two_inequivalent_minimizers",
+    "ReyesMath.GC17.uniqueness_fails",
+    "ReyesMath.GC17.not_radial",
+    "ReyesMath.GC17.no_radial_phase_below",
+    "ReyesMath.GC13.no_universal_bound",
+    "ReyesMath.GC13.no_universal_bound_T2",
+    "ReyesMath.GC14.fourier_eq_zero",
+    "ReyesMath.GC14.eq_zero_of_bounded_spectrum",
+    "ReyesMath.GC14.annulus_classification",
+    "ReyesMath.GC38.winding_conserved",
+    "ReyesMath.GC38.winding_changes",
+    "ReyesMath.GC26.gc26_model",
+    "ReyesMath.GC26.gc26_rank",
+    "ReyesMath.GC27.gc27_minimal",
+    "ReyesMath.GC08.Classification.classification",
+    "ReyesMath.GC08.Classification.vanish_iff",
+    "ReyesMath.GC08.Classification.not_unique",
+    "ReyesMath.GC08.Classification.family_injective",
+    "ReyesMath.GC08.Classification.unique_of_phase_response",
+    "ReyesMath.GC08.Classification.phase_response_irredundant",
+    "ReyesMath.GC08.Classification.real_normalization_irredundant",
+    "ReyesMath.GC21.energy_unbounded",
+    "ReyesMath.GC21.fourth_order_iff",
+    "ReyesMath.GC21.gc21",
+    "ReyesMath.GC21.gc21_polynomial",
+    "ReyesMath.GC23.minimal_order",
+    "ReyesMath.GC23.order_one",
+    "ReyesMath.GC23.minimal_order_branch",
+    "ReyesMath.GC24.auxiliary_solution",
+    "ReyesMath.GC24.legendre_bijective",
+    "ReyesMath.GC24.legendre_transform₁",
+    "ReyesMath.GC24.primary_constraints",
+    "ReyesMath.GC24.legendre_transform₂",
+    "ReyesMath.GC24.bracket_constraints",
+    "ReyesMath.GC24.multipliers_unique",
+    "ReyesMath.GC24.hamiltonian₁_unbounded",
+    "ReyesMath.GC24.hamiltonian₂_unbounded",
+    "ReyesMath.GC25.masses_finite",
+    "ReyesMath.GC25.no_quartic",
+    "ReyesMath.GC25.parent_lorentz",
+    "ReyesMath.GC25.parent_expansion",
+    "ReyesMath.GC25.quad_wave",
+    "ReyesMath.GC25.parent_modes",
+    "ReyesMath.GC25.parent_energy",
+    "ReyesMath.GC25.unstable_of_negative",
+    "ReyesMath.GC25.gc25",
+    "ReyesMath.FourierLeakage.classification",
+]
+ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+
+
+def main() -> None:
+    data = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
+    found = set(re.findall(r"^(?:.*info: )?ROOT (\S+)$", data, re.M))
+    unions = re.findall(r"^axioms: \[([^\]]*)\]", data, re.M)
+    if len(unions) != 1:
+        raise SystemExit(f"expected one axiom list, found {len(unions)}")
+    axioms = {a.strip() for a in unions[0].split(",") if a.strip()}
+    missing = [name for name in EXPECTED if name not in found]
+    extra = sorted(axioms - ALLOWED)
+    if missing or extra:
+        raise SystemExit(f"missing: {missing}\nnonstandard axioms: {extra}")
+    print(f"{len(EXPECTED)} theorems checked; axioms used are among {sorted(axioms)}")
+
+
+if __name__ == "__main__":
+    main()

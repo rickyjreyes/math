@@ -4,7 +4,7 @@ F05, F12, E17, E18, E26, E68, E69, GC08 and M6B; distinct operator families are 
 
 [Back to catalogue](README.md)
 
-**73 source modules.**
+**75 source modules.**
 
 | Module | Direct master import |
 |---|---|
@@ -58,8 +58,10 @@ F05, F12, E17, E18, E26, E68, E69, GC08 and M6B; distinct operator families are 
 | [`MathProofs.E69Sobolev`](../MathProofs/E69Sobolev.lean) | Yes |
 | [`MathProofs.E69Torus`](../MathProofs/E69Torus.lean) | Yes |
 | [`MathProofs.GC08Cartesian`](../MathProofs/GC08Cartesian.lean) | Yes |
+| [`MathProofs.GC08Classification`](../MathProofs/GC08Classification.lean) | Yes |
 | [`MathProofs.GC08ClosedPlane`](../MathProofs/GC08ClosedPlane.lean) | Yes |
 | [`MathProofs.GC08Field`](../MathProofs/GC08Field.lean) | Yes |
+| [`MathProofs.GC08Freedom`](../MathProofs/GC08Freedom.lean) | Yes |
 | [`MathProofs.GC08Gauge`](../MathProofs/GC08Gauge.lean) | Yes |
 | [`MathProofs.GC08Hadamard`](../MathProofs/GC08Hadamard.lean) | Yes |
 | [`MathProofs.GC08PlaneLocus`](../MathProofs/GC08PlaneLocus.lean) | Yes |

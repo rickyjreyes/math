@@ -26,7 +26,12 @@
       "GC03",
       "GC06",
       "GC16",
-      "GC53"
+      "GC53",
+      "GC13",
+      "GC14",
+      "GC17",
+      "GC37",
+      "GC46"
     ],
     "names": [
       "CubicQuinticFlow",
@@ -135,7 +140,9 @@
       "S004",
       "UV",
       "GC21",
-      "GC25"
+      "GC25",
+      "GC23",
+      "GC24"
     ],
     "names": [
       "ModelAlgebra"
@@ -147,7 +154,8 @@
     "description": "Reserved for GC36 and GC43 when corresponding modules are integrated.",
     "prefixes": [
       "GC36",
-      "GC43"
+      "GC43",
+      "GC38"
     ],
     "names": []
   }

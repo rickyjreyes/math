@@ -48,3 +48,8 @@ jobs:
           if grep -vxE 'propext|Classical.choice|Quot.sound' /tmp/axioms.txt; then
             echo "Unexpected axiom in the confinement chain"; exit 1
           fi
+      - name: Axiom audit of the theorems answering whole GC problems
+        run: |
+          set -o pipefail
+          lake env lean scripts_audit/ProblemCapstoneAudit.lean 2>&1 | tee /tmp/capstones.txt
+          python3 scripts_audit/check_problem_capstones.py /tmp/capstones.txt

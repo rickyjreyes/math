@@ -4,13 +4,15 @@ F09, frozen v18 derivatives, local fibers, global fibers and constrained identif
 
 [Back to catalogue](README.md)
 
-**22 source modules.**
+**24 source modules.**
 
 | Module | Direct master import |
 |---|---|
 | [`MathProofs.ExactSensitivityNullity`](../MathProofs/ExactSensitivityNullity.lean) | Yes |
+| [`MathProofs.GC26Capstone`](../MathProofs/GC26Capstone.lean) | Yes |
 | [`MathProofs.GC26GlobalIdentifiability`](../MathProofs/GC26GlobalIdentifiability.lean) | Yes |
 | [`MathProofs.GC26HistoricalCompletion`](../MathProofs/GC26HistoricalCompletion.lean) | Yes |
+| [`MathProofs.GC27Minimal`](../MathProofs/GC27Minimal.lean) | Yes |
 | [`MathProofs.LocalIdentifiability`](../MathProofs/LocalIdentifiability.lean) | Yes |
 | [`MathProofs.LocalLevelSet`](../MathProofs/LocalLevelSet.lean) | Yes |
 | [`MathProofs.V18BlockJacobian`](../MathProofs/V18BlockJacobian.lean) | Yes |

@@ -4,7 +4,7 @@ F01, GC01, GC03, GC06, GC16 and related energy, binding, evolution and stability
 
 [Back to catalogue](README.md)
 
-**24 source modules.**
+**50 source modules.**
 
 | Module | Direct master import |
 |---|---|
@@ -15,15 +15,41 @@ F01, GC01, GC03, GC06, GC16 and related energy, binding, evolution and stability
 | [`MathProofs.GC01IndividualOrbit`](../MathProofs/GC01IndividualOrbit.lean) | Yes |
 | [`MathProofs.GC01SpectralReduction`](../MathProofs/GC01SpectralReduction.lean) | Yes |
 | [`MathProofs.GC01VortexEstimates`](../MathProofs/GC01VortexEstimates.lean) | Yes |
+| [`MathProofs.GC06Classification`](../MathProofs/GC06Classification.lean) | Yes |
 | [`MathProofs.GC06NearZeroShell`](../MathProofs/GC06NearZeroShell.lean) | Yes |
+| [`MathProofs.GC06PairExtraction`](../MathProofs/GC06PairExtraction.lean) | Yes |
 | [`MathProofs.GC06ShellBinding`](../MathProofs/GC06ShellBinding.lean) | Yes |
 | [`MathProofs.GC06SpectralMerging`](../MathProofs/GC06SpectralMerging.lean) | Yes |
 | [`MathProofs.GC06VirialBinding`](../MathProofs/GC06VirialBinding.lean) | Yes |
+| [`MathProofs.GC13BandTransfer`](../MathProofs/GC13BandTransfer.lean) | Yes |
+| [`MathProofs.GC14Localization`](../MathProofs/GC14Localization.lean) | Yes |
+| [`MathProofs.GC16AllMass`](../MathProofs/GC16AllMass.lean) | Yes |
 | [`MathProofs.GC16BulkBinding`](../MathProofs/GC16BulkBinding.lean) | Yes |
+| [`MathProofs.GC16ContourShift`](../MathProofs/GC16ContourShift.lean) | Yes |
+| [`MathProofs.GC16EulerLagrange`](../MathProofs/GC16EulerLagrange.lean) | Yes |
 | [`MathProofs.GC16InterfaceBinding`](../MathProofs/GC16InterfaceBinding.lean) | Yes |
+| [`MathProofs.GC16MinimizerProfile`](../MathProofs/GC16MinimizerProfile.lean) | Yes |
+| [`MathProofs.GC16NegativeMultiplier`](../MathProofs/GC16NegativeMultiplier.lean) | Yes |
+| [`MathProofs.GC16PairExclusion`](../MathProofs/GC16PairExclusion.lean) | Yes |
+| [`MathProofs.GC16PhaseHessian`](../MathProofs/GC16PhaseHessian.lean) | Yes |
 | [`MathProofs.GC16ShellBinding`](../MathProofs/GC16ShellBinding.lean) | Not listed directly |
 | [`MathProofs.GC16ShellFourier`](../MathProofs/GC16ShellFourier.lean) | Not listed directly |
+| [`MathProofs.GC16ShellPackets`](../MathProofs/GC16ShellPackets.lean) | Yes |
+| [`MathProofs.GC16TailInteraction`](../MathProofs/GC16TailInteraction.lean) | Yes |
+| [`MathProofs.GC16TubeDecay`](../MathProofs/GC16TubeDecay.lean) | Yes |
+| [`MathProofs.GC16TubeKernel`](../MathProofs/GC16TubeKernel.lean) | Yes |
+| [`MathProofs.GC16TubePair`](../MathProofs/GC16TubePair.lean) | Yes |
+| [`MathProofs.GC16TubeProfile`](../MathProofs/GC16TubeProfile.lean) | Yes |
+| [`MathProofs.GC16TubeTransform`](../MathProofs/GC16TubeTransform.lean) | Yes |
 | [`MathProofs.GC16ZeroShell`](../MathProofs/GC16ZeroShell.lean) | Yes |
+| [`MathProofs.GC17NonUnique`](../MathProofs/GC17NonUnique.lean) | Yes |
+| [`MathProofs.GC17Oscillation`](../MathProofs/GC17Oscillation.lean) | Yes |
+| [`MathProofs.GC17Quartic`](../MathProofs/GC17Quartic.lean) | Yes |
+| [`MathProofs.GC17RadialDecay`](../MathProofs/GC17RadialDecay.lean) | Yes |
+| [`MathProofs.GC17Rotation`](../MathProofs/GC17Rotation.lean) | Yes |
+| [`MathProofs.GC17SmallMass`](../MathProofs/GC17SmallMass.lean) | Yes |
+| [`MathProofs.GC37Spectrum`](../MathProofs/GC37Spectrum.lean) | Yes |
+| [`MathProofs.GC46VerifiedEvolution`](../MathProofs/GC46VerifiedEvolution.lean) | Yes |
 | [`MathProofs.GaussianTrialAlgebra`](../MathProofs/GaussianTrialAlgebra.lean) | Yes |
 | [`MathProofs.MinimizerNonvanishing`](../MathProofs/MinimizerNonvanishing.lean) | Yes |
 | [`MathProofs.NegativeEnergy`](../MathProofs/NegativeEnergy.lean) | Yes |
