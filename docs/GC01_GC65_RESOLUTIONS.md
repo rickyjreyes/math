@@ -225,7 +225,7 @@ There is no restriction on the temporal order, the spatial order or the dimensio
 |:--|:--|:--|
 | GC01 | The set of minimizers is stable at every mass, for all $\beta,\gamma>0$ and real $k$ (`GC16AllMass.set_stability_all`). Earlier work gives stability of isolated minimizer orbits and nonminimizing vortex states. | Necessary and sufficient conditions for all standing waves, including excited states |
 | GC03 | Global $H^2$ flow for $p=d=2$, $(r,s)=(3,5)$ (`GC46.verified_evolution`) | The classification in $(d,p,r,s)$, in particular blow-up in the energy-supercritical range |
-| GC18 | For $k\ne0$, minimizers of small mass are never radial (`GC17.not_radial`), so no mass separates a radial phase below from a nonradial phase above (`no_radial_phase_below`) | Whether minimizers are radial at large mass, and any bifurcation |
+| GC18 | No transition occurs when $k^4\gamma\ge\kappa_0\beta^2$: with an absolute constant $\kappa_0$, no minimizer of any mass is radial about any point (`GC18.strong_shell`). For every $k\ne0$, minimizers of small mass are never radial (`GC17.not_radial`), so no mass separates a radial phase below from a nonradial phase above (`no_radial_phase_below`) | Moderate $k\ne0$ at larger masses, the case $k=0$, vortices $e^{in\theta}f(r)$ with $n\ne0$, and any bifurcation |
 | GC28 | Two inequivalent fields and an infinite-dimensional zero fiber, [by hand](GC28_ZERO_FIBER_ANALYTIC_CERTIFICATE_2026-11-04.md) | Classification of all pairs and generic fibers |
 
 ## 3. Table
@@ -305,9 +305,27 @@ The later merged PRs provide partial results, not full answers to the original s
 - GC56 ([PR #144](https://github.com/rickyjreyes/math/pull/144)): `ReyesMath.GC56.global_strict_chord`, `global_order`, `countable_exceptional` and `unique_frequency_multiple_orbits` establish strict concavity of the shifted minimum energy, ordered shifted minimizing frequencies, countability of exceptional masses, and a small-mass distinction between frequency and orbit uniqueness. Global branch continuation, excited states, regularity and connected components remain open.
 - GC41 ([PR #145](https://github.com/rickyjreyes/math/pull/145)): `ReyesMath.GC41Transport.stable_iff`, `ambiguous_prefix`, and `no_finite_decision` give an explicit transport-flow stability classification and a finite-observation obstruction for fast rational names. No undecidability result for exact symbolic inputs is asserted there; `ReyesMath.GC41.gc41` proves one (see section 1).
 
+## Addendum: large-mass minimizers (GC134 and GC90)
+
+These two problems are outside GC01–GC65. They concern the minimizers of GC06 with $\beta=\gamma=1$; the registry takes $k=1$, and the theorems hold for every real $k$. All bounds are uniform over the whole set of minimizers of a given mass. Write $A(m)$ for the largest $\|u\|_\infty$ and $r_{9/10}(u)$ for the smallest radius of a disc with nine tenths of the mass.
+
+| Statement | Theorem (`ReyesMath.`) |
+|:--|:--|
+| Minimizers exist at every mass and $c\sqrt m\le I(m)+\frac3{16}m\le C\sqrt m$ for $m\ge12$ | `GC134.excess_bounds`, `GC16AllMass.minimizer_exists_all` |
+| $\frac34-Cm^{-1/4}\le\|u\|_\infty^2\le C$ | `GC134.amplitude` |
+| The Lagrange multiplier is $-\frac3{16}+O(m^{-1/4})$ | `GC134.multiplier_asymp` |
+| A disc with the fraction $\theta$ of the mass has $r^2\ge\frac{4\theta}{3\pi}m-Cm^{3/4}$ | `GC134.radius_lower` |
+| Up to a fraction $\varepsilon$, the mass lies in at most $N(\varepsilon)$ discs of radius $C\sqrt m$ | `GC134.concentration` |
+| Every interval $[m/\Lambda,m]$ contains a mass at which every minimizer has $r_{9/10}\le C\sqrt m$ | `GC134.confinement` |
+| The same results for $A(m)$, $\inf r_{9/10}$ and $\sup r_{9/10}$ | `GC134.growth` |
+| For every $m>0$: $c\sqrt m\le\inf r_{9/10}\le\sup r_{9/10}<\infty$ | `GC134.radii_finite` |
+
+- **GC134** asks for matching growth bounds for $A(m)$ and $R(m)=\inf r_{9/10}$. *Partial:* $A(m)\asymp1$ and $R(m)\ge c\sqrt m$ hold for all large masses. The matching bound $R(m)\le C\sqrt m$ is proved on a set of masses that meets every interval $[m/\Lambda,m]$, not for every large mass. It would follow for every large mass if $(I(m)+\frac3{16}m)/\sqrt m$ had a limit. The exact limits of $A(m)$ and $R(m)/\sqrt m$ are open.
+- **GC90** asks whether $0<\inf r_{9/10}\le\sup r_{9/10}<\infty$ and for explicit estimates in $m$. *Partial:* the inequalities hold at every mass, and the lower estimate $c\sqrt m$ has an explicit dependence on $m$ (the constant is not computed). An upper estimate of this kind is proved only on the set of masses above.
+
 ## Author-review manuscripts
 
-The [GC manuscript collection](../papers/gc-manuscripts/README.md) records draft expositions of eight results from PR #143. It does not change the acceptance status of any problem or assert independent review or publication.
+The [GC manuscript collection](../papers/gc-manuscripts/README.md) records draft expositions of eight results from PR #143 and of later results. It does not change the acceptance status of any problem or assert independent review or publication.
 
 | GC scope | Manuscript | Source | PDF |
 |---|---|---|---|
@@ -316,5 +334,6 @@ The [GC manuscript collection](../papers/gc-manuscripts/README.md) records draft
 | GC55 | Exact critical exponents of the binding gap | [LaTeX](../papers/gc-manuscripts/critical-exponents/main.tex) | [Draft PDF](../papers/gc-manuscripts/critical-exponents/main.pdf) |
 | GC22 | Sobolev well-posedness with degenerate leading symbols | [LaTeX](../papers/gc-manuscripts/degenerate-symbol-wellposedness/main.tex) | [Draft PDF](../papers/gc-manuscripts/degenerate-symbol-wellposedness/main.pdf) |
 | GC17 | Small-mass symmetry breaking and nonuniqueness | [LaTeX](../papers/gc-manuscripts/symmetry-breaking/main.tex) | [Draft PDF](../papers/gc-manuscripts/symmetry-breaking/main.pdf) |
+| GC18, GC90, GC134 (partial) | Large-mass growth, concentration and absence of radial minimizers | [LaTeX](../papers/gc-manuscripts/large-mass-minimizers/main.tex) | [Draft PDF](../papers/gc-manuscripts/large-mass-minimizers/main.pdf) |
 | GC41 | Undecidability of orbital stability for polynomial equations on the torus | [LaTeX](../papers/gc-manuscripts/pde-stability-undecidability/main.tex) | [Draft PDF](../papers/gc-manuscripts/pde-stability-undecidability/main.pdf) |
 | GC47 | Lean 4 concentration compactness formalization | [LaTeX](../papers/gc-manuscripts/concentration-compactness/main.tex) | [Draft PDF](../papers/gc-manuscripts/concentration-compactness/main.pdf) |

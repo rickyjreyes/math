@@ -20,9 +20,10 @@ Build each paper with pdflatex twice (or latexmk -pdf).
 
 The six manuscripts have been editorially revised for aiXiv preprint presentation, including the AI Use and Research Attribution declaration, concise verification and reproducibility sections, and expanded academic references. The PDFs were rebuilt from these sources. The collection remains separate from the canonical submission inventory; editorial revision does not establish novelty, independent review or submission status. Verify all source/PDF files from this directory using `sha256sum -c SHA256SUMS` (see [SHA256SUMS](SHA256SUMS)). The mathematical statements and pinned Lean provenance are preserved; GC47 explicitly refers to the extracted subsequence in its tightness statement.
 
-## Later addition
+## Later additions
 
 - pde-stability-undecidability/main.tex — Orbital Stability of Semilinear Polynomial Partial Differential Equations on the Torus Is Undecidable (GC41). Its Lean provenance is commit 1fd62b2d6dba2fde0927ceb63ce901d28ad424c5 and [PR #150](https://github.com/rickyjreyes/math/pull/150), not the pinned commit above. The same conditions apply: author review, a full novelty audit and independent correspondence review are required before submission.
+- large-mass-minimizers/main.tex — Large-Mass Minimizers of a Fourth-Order Cubic–Quintic Energy in the Plane: Growth, Concentration and Absence of Radial States (partial results on GC18, GC90 and GC134). Its Lean provenance is commit b3d1d7a801ded32ecfd47890f7257fb507832f67 and the same pull request. The same conditions apply.
 
 ## Manuscripts
 
@@ -33,6 +34,7 @@ The six manuscripts have been editorially revised for aiXiv preprint presentatio
 | GC55 | Exact critical exponents of the binding gap | [LaTeX](critical-exponents/main.tex) | [PDF](critical-exponents/main.pdf) |
 | GC22 | Sobolev well-posedness with degenerate leading symbols | [LaTeX](degenerate-symbol-wellposedness/main.tex) | [PDF](degenerate-symbol-wellposedness/main.pdf) |
 | GC17 | Small-mass symmetry breaking and nonuniqueness | [LaTeX](symmetry-breaking/main.tex) | [PDF](symmetry-breaking/main.pdf) |
+| GC18, GC90, GC134 (partial) | Large-mass growth, concentration and absence of radial minimizers | [LaTeX](large-mass-minimizers/main.tex) | [PDF](large-mass-minimizers/main.pdf) |
 | GC41 | Undecidability of orbital stability for polynomial equations on the torus | [LaTeX](pde-stability-undecidability/main.tex) | [PDF](pde-stability-undecidability/main.pdf) |
 | GC47 | Lean 4 concentration compactness formalization | [LaTeX](concentration-compactness/main.tex) | [PDF](concentration-compactness/main.pdf) |
 
