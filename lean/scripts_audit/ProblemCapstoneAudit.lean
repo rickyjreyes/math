@@ -20,6 +20,8 @@ import MathProofs.GC47ConcentrationCompactness
 import MathProofs.GC12FloquetGap
 import MathProofs.GC09Topology
 import MathProofs.GC22Classification
+import MathProofs.GC10Classification
+import MathProofs.GC55Universality
 import MathProofs.FourierLeakageWellPosed
 
 /-!
@@ -121,4 +123,8 @@ elab "#audit_capstones " roots:ident* : command => do
   ReyesMath.GC22.gc22_on
   ReyesMath.GC22.gc22_petrowsky
   ReyesMath.GC22.gc22_degenerate
+  ReyesMath.GC10.gc10
+  ReyesMath.GC55.gc55
+  ReyesMath.GC55.exponent_injective
+  ReyesMath.GC55.exists_optimizer
   ReyesMath.FourierLeakage.classification

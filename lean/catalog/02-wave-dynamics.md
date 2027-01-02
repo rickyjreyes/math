@@ -4,7 +4,7 @@ F01, GC01, GC03, GC06, GC16 and related energy, binding, evolution and stability
 
 [Back to catalogue](README.md)
 
-**52 source modules.**
+**57 source modules.**
 
 | Module | Direct master import |
 |---|---|
@@ -21,6 +21,9 @@ F01, GC01, GC03, GC06, GC16 and related energy, binding, evolution and stability
 | [`MathProofs.GC06ShellBinding`](../MathProofs/GC06ShellBinding.lean) | Yes |
 | [`MathProofs.GC06SpectralMerging`](../MathProofs/GC06SpectralMerging.lean) | Yes |
 | [`MathProofs.GC06VirialBinding`](../MathProofs/GC06VirialBinding.lean) | Yes |
+| [`MathProofs.GC10Classification`](../MathProofs/GC10Classification.lean) | Yes |
+| [`MathProofs.GC10Compactness`](../MathProofs/GC10Compactness.lean) | Not listed directly |
+| [`MathProofs.GC10Fourier`](../MathProofs/GC10Fourier.lean) | Not listed directly |
 | [`MathProofs.GC13BandTransfer`](../MathProofs/GC13BandTransfer.lean) | Yes |
 | [`MathProofs.GC14Localization`](../MathProofs/GC14Localization.lean) | Yes |
 | [`MathProofs.GC16AllMass`](../MathProofs/GC16AllMass.lean) | Yes |
@@ -52,6 +55,8 @@ F01, GC01, GC03, GC06, GC16 and related energy, binding, evolution and stability
 | [`MathProofs.GC46VerifiedEvolution`](../MathProofs/GC46VerifiedEvolution.lean) | Yes |
 | [`MathProofs.GC47ConcentrationCompactness`](../MathProofs/GC47ConcentrationCompactness.lean) | Yes |
 | [`MathProofs.GC47Cutoff`](../MathProofs/GC47Cutoff.lean) | Not listed directly |
+| [`MathProofs.GC55Embedding`](../MathProofs/GC55Embedding.lean) | Not listed directly |
+| [`MathProofs.GC55Universality`](../MathProofs/GC55Universality.lean) | Yes |
 | [`MathProofs.GaussianTrialAlgebra`](../MathProofs/GaussianTrialAlgebra.lean) | Yes |
 | [`MathProofs.MinimizerNonvanishing`](../MathProofs/MinimizerNonvanishing.lean) | Yes |
 | [`MathProofs.NegativeEnergy`](../MathProofs/NegativeEnergy.lean) | Yes |

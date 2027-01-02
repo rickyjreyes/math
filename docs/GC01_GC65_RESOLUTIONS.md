@@ -146,6 +146,34 @@ The energy of GC06 is $E(u)=\int_{\mathbb R^2}|(\Delta+k^2)u|^2-\frac\beta2|u|^4
 
 *Answer:* always. `GC12.gc12` covers every lattice in $\mathbb R^d$, every Bloch momentum and every continuous periodic $u_*$ (stationarity is not needed). If $(\alpha,\beta)$ misses the spectrum of the fiber at $u_*$, then $(\alpha+\delta,\beta-\delta)$ misses the spectrum at $v$ as soon as the two potentials differ by at most $\delta$ in the sup norm. Explicitly, for $\|u_*\|_\infty,\|v\|_\infty\le M$ a nonempty gap remains inside $(\alpha,\beta)$ if $(6M+20M^3)\|v-u_*\|_\infty<(\beta-\alpha)/2$. `bloch_wave` checks that the fiber operator is the one the differential operator induces on Bloch waves. Perturbations keep the period lattice; a change of lattice changes the fiber itself and is not covered.
 
+### GC10, dimension and mass
+
+*Asked:* for which $d$ and $m>0$ the energy $E_d(u)=\int_{\mathbb R^d}|\Delta u|^2+|u|^2-|u|^4+|u|^6$ has a nonzero finite-energy minimizer on $\{\|u\|_2^2=m\}$.
+
+*Answer:* `GC10.gc10` proves, for every $d\ge1$, that there is a threshold $m_c(d)\ge0$ with
+
+| Dimension | Threshold | A minimizer exists exactly when |
+|:--|:--|:--|
+| $d\le3$ | $m_c=0$ | $m>0$ |
+| $d=4$ | $m_c>0$ | $m>m_c$ |
+| $d\ge5$ | $m_c>0$ | $m\ge m_c$ |
+
+The threshold is characterized in the same theorem: it is the largest mass up to which $\int|u|^4\le\int|\Delta u|^2+\int|u|^6$. Finite energy means $u\in H^2\cap L^6$, which is a genuine restriction for $d>6$. The proof does not use Sobolev embeddings. A frequency-splitting estimate (`GC10.layer`) and low-frequency pairings (`GC10.nonvanishing`) work in every dimension at once, and `GC10.compactness` is the resulting compactness theorem.
+
+### GC55, scaling universality
+
+*Asked:* for a family of focusing–defocusing energies with a nontrivial critical mass, whether an order parameter obeys a power law at the threshold with a common exponent, and which parameter changes alter it.
+
+*Answer:* take $E_{\beta,\gamma,s}(u)=\int_{\mathbb R^4}|\Delta u|^2-\beta|u|^4+\gamma|u|^s$ with $\beta,\gamma>0$, $s>4$ real, and the binding gap $-I_{\beta,\gamma,s}(m)$ as order parameter. `GC55.gc55` proves, with one absolute constant $\mu>0$:
+
+- the critical mass is $m_c=\mu/\beta$: the gap is $0$ for $m\le m_c$ and positive for $m>m_c$;
+- as $m\downarrow m_c$, $-I_{\beta,\gamma,s}(m)\,(m-m_c)^{-\nu}\to\kappa_s(\beta/\gamma)^{2/(s-4)}\beta^{\nu}$ with $\kappa_s>0$ and $\nu=\frac{s-2}{s-4}$, and no other exponent has a positive finite limit;
+- $I_{\beta,\gamma,s}(m)=(\beta/\gamma)^{2/(s-4)}I_{1,1,s}(\beta m)$ for every $m$, so the law is uniform for $(\beta,\gamma)$ in compact sets.
+
+So $\nu$ is universal in $(\beta,\gamma)$, and `GC55.exponent_injective` shows that every change of $s$ changes it: for $s=6$ it is $2$, and it decreases to $1$ as $s\to\infty$. A parameter set on which $s$ varies is a counterexample to universality.
+
+*Scope note:* the order parameter is the binding gap. Widths and amplitudes of individual minimizers are not treated. The proof uses the existence of an optimizer for $\int|u|^4\le m_*^{-1}\int|u|^2\int|\Delta u|^2$ on $\mathbb R^4$ (`GC55.exists_optimizer`), which is also proved.
+
 ### GC22, which constant-coefficient equations are well posed
 
 *Asked:* for $P(\partial_t,\nabla)u=0$ of temporal and spatial order at most 4, an algebraic necessary and sufficient condition on the symbol for Hadamard well-posedness in a specified Sobolev space.
@@ -197,7 +225,7 @@ There is no restriction on the temporal order, the spatial order or the dimensio
 | GC07 | Curvature-induced localization | Open | — |
 | GC08 | Admissible curvature closures | Answered | `GC08.Classification.classification` |
 | GC09 | Topological confinement protection | Answered | `GC09.gc09` |
-| GC10 | Dimensional localized-energy classification | Open | — |
+| GC10 | Dimensional localized-energy classification | Answered | `GC10.gc10` |
 | GC11 | Nonlinear finite-wavelength selection | Open | — |
 | GC12 | Nonlinear spectral-gap persistence | Answered | `GC12.gc12` |
 | GC13 | Interband nonlinear energy transfer | Answered | `GC13.no_universal_bound_T2` |
@@ -242,7 +270,7 @@ There is no restriction on the temporal order, the spatial order or the dimensio
 | GC52 | Rigorous emergence of effective wave equations | Open | — |
 | GC53 | Universal confinement and stability thresholds | Answered | `GC06Classification.parameter_classification` |
 | GC54 | Nonlinear scattering and threshold resonances | Open | — |
-| GC55 | Scaling universality and critical phenomena | Open | — |
+| GC55 | Scaling universality and critical phenomena | Answered | `GC55.gc55` |
 | GC56 | Global bifurcation of localized states | Open | — |
 | GC57 | Stability under stochastic forcing | Open | — |
 | GC58 | Multicomponent and vector confinement | Open | — |

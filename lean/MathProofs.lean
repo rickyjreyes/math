@@ -234,3 +234,5 @@ import MathProofs.GC47ConcentrationCompactness
 import MathProofs.GC12FloquetGap
 import MathProofs.GC09Topology
 import MathProofs.GC22Classification
+import MathProofs.GC10Classification
+import MathProofs.GC55Universality
