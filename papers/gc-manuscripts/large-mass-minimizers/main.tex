@@ -1,0 +1,254 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\DeclareMathOperator{\re}{Re}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\title{Large-Mass Minimizers of a Fourth-Order Cubic--Quintic Energy in the Plane: Growth, Concentration and Absence of Radial States}
+\author{Richard J. Reyes\\Independent Researcher\\\href{https://orcid.org/0009-0005-5975-8718}{ORCID: 0009-0005-5975-8718}}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study minimizers of $E_k(u)=\int_{\R^2}\abs{(\Delta+k^2)u}^2-\frac12\abs u^4+\frac13\abs u^6$ at fixed mass $m=\norm u_2^2$, where $u$ is complex valued and $k$ is real. All bounds hold for every minimizer and not only for a selected branch. The excess energy $I(m)+\frac3{16}m$ is of exact order $\sqrt m$. The squared amplitude is at most a constant and at least $\frac34-O(m^{-1/4})$, and the Lagrange multiplier is $-\frac3{16}+O(m^{-1/4})$. Up to a fraction $\varepsilon$, the mass lies in a number of discs of radius $C\sqrt m$ that is bounded independently of $m$. On a set of masses that meets every interval $[m/\Lambda,m]$, nine tenths of the mass lie in a single such disc, which is the correct scale because no disc of smaller order can hold that mass. Finally, for the energy with parameters $\beta,\gamma,k$ there is an absolute constant $\kappa_0$ such that if $k^4\gamma\ge\kappa_0\beta^2$, then no minimizer of any mass is radially symmetric about any point. So radial symmetry is not recovered at large mass in this regime, in contrast to the second-order cubic--quintic energy. The proofs are formalized in Lean~4.
+\end{abstract}
+
+\section{Introduction}
+For $u\in H^2(\R^2;\C)$ and real $k$ let $L=\Delta+k^2$ and
+\[
+ E_k(u)=\int_{\R^2}\abs{Lu}^2-\tfrac12\abs u^4+\tfrac13\abs u^6\,dx,\qquad M(u)=\norm u_2^2,\qquad I(m)=\inf_{M(u)=m}E_k(u).
+\]
+By \cite{gc} the infimum $I(m)$ is attained for every $m>0$ and every real $k$. We call $u$ a \emph{minimizer} if $M(u)>0$ and $E_k(u)=I(M(u))$. The first term vanishes on plane waves with wave number $\abs k$. The remaining terms prefer the density $\abs u^2=\frac34$, because
+\begin{equation}\label{excess}
+ E_k(u)+\tfrac3{16}M(u)=T(u)+P(u),\quad T(u)=\norm{Lu}_2^2,\quad P(u)=\int p(\abs u^2),\quad p(t)=\tfrac13t(t-\tfrac34)^2 .
+\end{equation}
+One therefore expects that a minimizer of large mass is a droplet filled with a plane wave. Two questions arise. What are its amplitude, size and shape? Is it symmetric? For the second-order energy $\int\abs{\nabla u}^2-\frac12\abs u^4+\frac13\abs u^6$ rearrangement shows that minimizers are radial up to phase and translation, and the large-mass limit has been described in detail \cite{kopv,lrn}. Here rearrangement is not available. For small mass and $k\ne0$ no minimizer is radial \cite{gc}, and nonradial ground states of related pure-power problems are known \cite{lw,kr}.
+
+Let $J(m)=I(m)+\frac3{16}m$ be the minimal excess energy.
+
+\begin{theorem}\label{growth}
+For every real $k$ there are $c,C>0$ such that every minimizer $u$ of mass $m\ge12$ satisfies
+\begin{enumerate}
+\item $c\sqrt m\le P(u)\le T(u)+P(u)=J(m)\le C\sqrt m$;
+\item $\frac34-Cm^{-1/4}\le\norm u_\infty^2\le C$, where the upper bound holds for all $m>0$;
+\item $\abs{\lambda+\frac3{16}}\le Cm^{-1/4}$ for the multiplier $\lambda$ in $L^2u-\abs u^2u+\abs u^4u=\lambda u$;
+\item if $0\le\theta\le1$ and a disc of radius $r$ carries mass at least $\theta m$, then $r^2\ge\frac{4\theta}{3\pi}m-Cm^{3/4}$.
+\end{enumerate}
+\end{theorem}
+The leading term in (iv) is the squared radius of a disc of density $\frac34$ and mass $\theta m$.
+
+\begin{theorem}\label{concentration}
+Let $k\in\R$ and $\varepsilon>0$. There are $N\in\mathbb N$ and $\eta,m_0>0$ such that for every minimizer $u$ of mass $m\ge m_0$ there are at most $N$ discs of radius $10\sqrt m$ which together carry mass at least $(1-\varepsilon)m$ and each of which carries mass at least $\eta m$.
+\end{theorem}
+
+\begin{theorem}\label{confinement}
+For every $k\in\R$ there are $\Lambda\ge1$ and $C,m_0>0$ such that every interval $[m/\Lambda,m]$ with $m\ge m_0$ contains a mass $m'$ with the following property: every minimizer of mass $m'$ has at least nine tenths of its mass in one disc of radius $C\sqrt{m'}$.
+\end{theorem}
+
+For the amplitude $A(m)=\sup\norm u_\infty$ and the radii $r_{9/10}(u)=\inf\{r>0:\ \int_{B_r(a)}\abs u^2\ge\frac9{10}m\text{ for some }a\}$ this gives $A(m)\asymp1$ with $\liminf A(m)\ge\sqrt{3/4}$, and $c\sqrt m\le r_{9/10}(u)$ for all minimizers of all masses. At every fixed mass the radii are bounded, and $r_{9/10}(u)\le C\sqrt m$ for all minimizers at the masses of Theorem~\ref{confinement}.
+
+For the last result let $E_{\beta,\gamma,k}(u)=\int\abs{Lu}^2-\frac\beta2\abs u^4+\frac\gamma3\abs u^6$.
+\begin{theorem}\label{shell}
+There is an absolute constant $\kappa_0>0$ such that if $\beta,\gamma>0$ and $k^4\gamma\ge\kappa_0\beta^2$, then no minimizer of $E_{\beta,\gamma,k}$ at any mass is invariant under all rotations about some point.
+\end{theorem}
+Scaling reduces the problem to $\beta=\gamma=1$ with $k^4$ replaced by $k^4\gamma/\beta^2$. Theorem~\ref{shell} says that in this regime there is no mass at which minimizers change from nonradial to radial. The theorem concerns rotation-invariant functions. It does not exclude vortices $e^{in\theta}f(r)$ with $n\ne0$.
+
+\paragraph{Related work.} Rescaling $x=y/\epsilon$ with $\epsilon=m^{-1/2}$ turns $T+P$ into a singular perturbation functional with second derivatives. Such functionals with isolated wells were studied by Fonseca and Mantegazza \cite{fm}, and with a negative gradient term by Chermisi, Dal Maso, Fonseca and Leoni \cite{cdfl}. In our case $T(u)=\int\abs{\Delta u}^2-2k^2\abs{\nabla u}^2+k^4\abs u^2$ and $u$ is complex valued, so that $p$ vanishes on a circle and at $0$. The gradient term is not assumed to be small. We do not prove a $\Gamma$-limit. We obtain the order of the energy, and from it the location of the mass, by an elementary counting argument that uses only regularity of minimizers at unit scale. For bounded domains of fixed density the second-order problem was treated in \cite{llw}. Searches in January 2027 found no previous large-mass result for the fourth-order energy; this reports a search and is not a claim of priority.
+
+\section{Bounds at unit scale}
+Write $B_r(y)$ for discs, and $C$ for constants that depend only on $k$.
+\begin{lemma}\label{local}
+For every minimizer $u$ and every $y\in\R^2$ we have $\int_{B_6(y)}\abs{\Delta u}^2+\abs u^2\le C$.
+\end{lemma}
+\begin{proof}
+Since $I(m)<0$, \eqref{excess} gives $T+P\le\frac3{16}M$. Together with $\frac13t^3\le p(t)+\frac12t^2$ and similar inequalities this yields $\norm u_4^4\le\frac32M$, $\norm u_6^6\le\frac94M$ and $T\le M$. Hence $\abs\lambda\le4$, where $\lambda M=T-\norm u_4^4+\norm u_6^6$. Let $r\ge1$ be an integer and let $\chi$ be a cutoff function that is $1$ on $B_r(y)$, vanishes outside $B_{2r}(y)$ and has first and second derivatives at most $C/r$. Testing the equation with $\chi u$ gives
+\[
+ \int\chi\abs{Lu}^2+\re\int Lu\,\overline{(2\nabla\chi\cdot\nabla u+u\,\Delta\chi)}+\int\chi(\abs u^6-\abs u^4-\lambda\abs u^2)=0 .
+\]
+For every $A\ge0$ we have $t^3-t^2-\lambda t\ge At-(A+5)^2$ for $t\ge0$. Choose $A=2k^4+1$ and put $\Phi(r,y)=\int_{B_r(y)}\abs{\Delta u}^2+\abs u^2$. The gradient on $B_{2r}(y)$ is controlled by $\Phi(6r,y)$, so
+\[
+ \Phi(r,y)\le Cr^2+\tfrac Cr\Phi(6r,y).
+\]
+A disc of radius $6r$ is covered by $N_0$ discs of radius $r$, with $N_0$ independent of $r$. Therefore $\sup_y\Phi(r,y)\le Cr^2+\frac{CN_0}r\sup_y\Phi(r,y)$. The supremum is finite because $u\in H^2$. Choose $r\ge\max(6,2CN_0)$.
+\end{proof}
+
+By the local embedding $H^2\subset C^{1/2}$ there is $\Lambda_0\ge1$, depending only on $k$, such that every minimizer satisfies
+\begin{equation}\label{holder}
+ \abs{u(x)}^2\le\Lambda_0,\qquad\abs{u(x)-u(z)}^2\le\Lambda_0\abs{x-z}\quad(\abs{x-z}\le1).
+\end{equation}
+This proves the upper bound in Theorem~\ref{growth}(ii). Put $S=\{\abs u^2\ge\frac38\}$ and $\rho=1/(1024\Lambda_0^2)$. If $\abs{u(x_0)}^2=\frac38$, then \eqref{holder} gives $\abs{\abs{u(x)}^2-\frac38}\le\frac1{16}$ for $\abs{x-x_0}\le\rho$, and hence
+\begin{equation}\label{near}
+ p(\abs{u(x)}^2)\ge\tfrac1{192}\qquad(\abs{x-x_0}\le\rho).
+\end{equation}
+Outside $S$ we have $\abs{u}^2\le22\,p(\abs u^2)$.
+
+\section{Growth}
+\begin{proof}[Proof of Theorem~\ref{growth}]
+\emph{Lower bound in (i).} A minimizer tends to $0$ at infinity. So every vertical line that meets $S$ contains a point where $\abs u^2=\frac38$, and by \eqref{near} the integral of $p(\abs u^2)$ along this line is at least $\rho/96$. Hence the projections satisfy $\abs{\pi_1S}\le\frac{96}\rho P$, and in the same way $\abs{\pi_2S}\le\frac{96}\rho P$. Since $S\subset\pi_1S\times\pi_2S$,
+\[
+ m\le\Lambda_0\abs S+22P\le\Lambda_0\bigl(\tfrac{96}\rho P\bigr)^2+22P ,
+\]
+which gives $P\ge c\sqrt m$ for $m\ge12$.
+
+\emph{Upper bound in (i).} Let $a$ be a smooth function with values in $[0,\sqrt{3/4}]$ that equals $\sqrt{3/4}$ on a square of side $\ell$, vanishes at distance $1$ from it and has bounded derivatives. For $u=a\,e^{ikx_1}$ we have $Lu=e^{ikx_1}(\Delta a+2ik\,\partial_1a)$. Both $Lu$ and $p(\abs u^2)$ vanish outside a layer of area $O(\ell)$, so $T+P\le C(1+k^2)\ell$. The side $\ell$ can be chosen such that $M(u)=m$, and then $\ell\le C\sqrt m$.
+
+\emph{(ii).} If $\norm u_\infty^2\le\frac34-\delta$ with $\delta>0$, then $P\ge\frac{\delta^2}3m$. So $\delta^2\le3Cm^{-1/2}$.
+
+\emph{(iii).} We have $(\lambda+\frac3{16})m=T+\int f(\abs u^2)$ with $f(t)=t^3-t^2+\frac3{16}t=t(t-\frac14)(t-\frac34)$. For $0\le t\le\Lambda_0$ and $\mu=m^{1/4}$ the inequality $\abs{f(t)}\le\frac{\Lambda_0^2+1}\mu t+\mu\,p(t)$ holds. Integrate and use (i).
+
+\emph{(iv).} For $t\ge0$ and $l>0$ we have $t\le\frac34+l+\frac1lp(t)$. Integrating over the disc gives $\theta m\le(\frac34+l)\pi r^2+\frac1lP$. We may assume $r^2\le m$. Take $l=m^{-1/4}$.
+\end{proof}
+
+\section{Concentration in boundedly many discs}
+\begin{lemma}[relative isoperimetric inequality]\label{iso}
+Let $Q$ be a closed square with side $l\ge2\rho$ and sides parallel to the axes, and let $\abs{S\cap Q}\le\frac14l^2$. Then $\abs{S\cap Q}\le\bigl(\frac{192}\rho\int_Qp(\abs u^2)\bigr)^2$.
+\end{lemma}
+\begin{proof}
+Let $q=\frac{192}\rho\int_Qp(\abs u^2)$. A vertical segment of $Q$ that meets $S$ and is not contained in $S$ contains a point with $\abs u^2=\frac38$ and, by \eqref{near}, contributes at least $\rho/192$. Let $e_1$ be the measure of the set of vertical segments of $Q$ contained in $S$, and define $e_2$ with horizontal segments. Then $\abs{\pi_i(S\cap Q)}\le q+e_i$ and $e_il\le\abs{S\cap Q}\le\frac14l^2$. If some vertical segment of $Q$ is contained in $S$, then $\pi_2(S\cap Q)$ is a full side. So $l\le q+\frac14l$, and $q^2\ge\frac9{16}l^2\ge\abs{S\cap Q}$. The same holds for horizontal segments. If there are no such segments, then $\abs{S\cap Q}\le\abs{\pi_1(S\cap Q)}\abs{\pi_2(S\cap Q)}\le q^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{concentration}]
+Divide the plane into squares of side $l=5\sqrt m$. Since $\abs S\le\frac83m\le\frac14l^2$, Lemma~\ref{iso} applies to each of them. Let $\tau=\sigma^2m$ with $\sigma>0$ to be chosen. Call $Q$ heavy if $\abs{S\cap Q}\ge\tau$. If $Q$ is not heavy, then
+\[
+ \abs{S\cap Q}\le\sqrt\tau\,\abs{S\cap Q}^{1/2}\le\sqrt\tau\,\tfrac{192}\rho\int_Qp(\abs u^2).
+\]
+We sum over all squares that are not heavy and add the mass outside $S$. The mass outside the heavy squares is at most
+\[
+ C\sqrt\tau\,P+22P\le C\sigma m+C\sqrt m .
+\]
+This is at most $\varepsilon m$ if $\sigma$ is small and $m$ is large. A heavy square has mass at least $\frac38\sigma^2m$, so their number is at most $\frac8{3\sigma^2}$. Each square lies in a disc of radius $10\sqrt m$.
+\end{proof}
+
+\section{Confinement in one disc}
+Theorem~\ref{concentration} does not prevent the discs from being far apart. To exclude this we compare the energies of the parts.
+
+\begin{lemma}[splitting]\label{split}
+There is $C$ such that the following holds for every minimizer $u$, every $i\in\{1,2\}$, $s\in\R$ and $\delta\in(0,1]$. Let $X=\int_{s-1\le x_i\le s+2}\abs{\Delta u}^2+\abs u^2$. There are $v,w\in H^2$ with $M(v)+M(w)\le M(u)$,
+\[
+ M(v)\ge\int_{x_i\le s}\abs u^2-1,\qquad M(w)\ge\int_{x_i\ge s+1}\abs u^2-1,
+\]
+\[
+ T(v)+P(v)+T(w)+P(w)\le(1+\delta)T(u)+P(u)+\tfrac C\delta(X+1).
+\]
+\end{lemma}
+\begin{proof}
+Choose smooth functions $\zeta_1,\zeta_2\ge0$ of $x_i$ with $\zeta_1+\zeta_2=1$, $\zeta_1=1$ for $x_i\le s$ and $\zeta_2=1$ for $x_i\ge s+1$. Let $\chi$ be a cutoff function at a very large radius, and put $v=\zeta_1\chi u$, $w=\zeta_2\chi u$. The mass statements follow from $(\zeta_1\chi)^2+(\zeta_2\chi)^2\le1$. For $\zeta=\zeta_j\chi$ we have $L(\zeta u)=\zeta Lu+2\nabla\zeta\cdot\nabla u+u\,\Delta\zeta$. The last two terms live in the strip $s\le x_i\le s+1$ and near the large radius. An interior estimate bounds the gradient in the strip by $X$, and the contribution of the large radius is at most $1$ if the radius is large. With $\abs{a+b}^2\le(1+\delta)\abs a^2+(1+\frac1\delta)\abs b^2$ we obtain the bound for $T$. Outside the transition region the densities of $P(v)+P(w)$ and $P(u)$ coincide. Inside it they are at most $C\abs u^2$ by \eqref{holder}.
+\end{proof}
+
+Let $0<\theta,\kappa<1$. Call a mass $m$ \emph{good} if $J(m')/\sqrt{m'}\ge(1-\kappa)J(m)/\sqrt m$ for all $m'\in[\theta m,m]$.
+\begin{lemma}\label{good}
+There is $\Lambda\ge1$ such that every interval $[m/\Lambda,m]$ with $m\ge12\Lambda$ contains a good mass.
+\end{lemma}
+\begin{proof}
+Choose $n$ with $(1-\kappa)^n<c/C$, where $c,C$ are the constants in Theorem~\ref{growth}(i), and let $\Lambda=\theta^{-n}$. If $[m/\Lambda,m]$ contains no good mass, then we find masses $m=m_0\ge m_1\ge\dots\ge m_n\ge m/\Lambda$ with $J(m_{j+1})/\sqrt{m_{j+1}}<(1-\kappa)J(m_j)/\sqrt{m_j}$. Then $J(m_n)<c\sqrt{m_n}$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{confinement}]
+Apply Theorem~\ref{concentration} with $\varepsilon=\frac1{10}$, in the form with squares. It gives $\eta\in(0,1]$ such that the squares carry mass at least $\eta m$ each. Let $m$ be a good mass for $\theta=\frac\eta2$ and $\kappa=\frac\eta{16}$, and let $u$ be a minimizer of mass $m$. Suppose that two of the squares are separated in the direction $x_i$ by a gap of length at least $G\sqrt m$. The gap contains at least $g\sqrt m$ disjoint strips of width $3$, where $g\to\infty$ as $G\to\infty$. Since $\int\abs{Lu}^2+\abs u^2\le2m$, one of these strips has $X\le C\sqrt m/g$. Lemma~\ref{split} gives $v,w$ with masses $a,b$, where
+\[
+ a,b\ge\eta m-1\ge\theta m,\qquad a+b\ge m-X-2,
+\]
+\[
+ J(a)+J(b)\le J(m)+C\delta\sqrt m+\tfrac C\delta\bigl(\tfrac{\sqrt m}g+1\bigr).
+\]
+On the other hand $(\sqrt a+\sqrt b)^2\ge a+b+2\theta m\ge(1+\frac\theta2)^2m$ for large $m$, and since $m$ is good,
+\[
+ J(a)+J(b)\ge(1-\tfrac\theta8)\tfrac{J(m)}{\sqrt m}(\sqrt a+\sqrt b)\ge(1-\tfrac\theta8)(1+\tfrac\theta2)J(m)\ge J(m)+\tfrac\theta4c\sqrt m .
+\]
+This is impossible if first $\delta$ is small, then $g$ is large, then $m$ is large. So for these constants all squares lie in a region of diameter $C\sqrt m$, and together they carry at least $\frac9{10}m$. By Lemma~\ref{good} the good masses are as frequent as claimed.
+\end{proof}
+
+\begin{remark}
+Suppose that $\lim_{m\to\infty}J(m)/\sqrt m$ exists. Then all large masses are good, and the conclusion of Theorem~\ref{confinement} holds at every large mass. We do not know whether this limit exists. It would be the surface tension of the optimal droplet.
+\end{remark}
+
+\begin{proof}[Radii at a fixed mass]
+Let $m>0$. By \eqref{holder} a disc of radius $r$ has mass at most $\pi\Lambda_0r^2$, so $r_{9/10}(u)\ge c\sqrt m$. Minimizing sequences at mass $m$ are precompact in $H^2$ up to translations \cite{gc}. If there were minimizers $u_n$ of mass $m$ with $r_{9/10}(u_n)\to\infty$, a subsequence of translates would converge to a minimizer, which has more than $\frac9{10}m$ in some disc. This is a contradiction.
+\end{proof}
+
+\section{No radial minimizers for strong shells}
+By scaling and $E_{\beta,\gamma,k}=E_{\beta,\gamma,-k}$ we may assume $\beta=\gamma=1$ and $k\ge k_0$, where $k_0$ will be an absolute constant. In this section $C,c$ are absolute constants.
+
+\begin{lemma}\label{radial}
+Let $k\ge40$ and let $u\in H^2$ be radial with $m=M(u)\ge3\pi$. Then $T(u)+P(u)\ge10^{-5}\min(k\sqrt m,m)$.
+\end{lemma}
+\begin{proof}[Main steps]
+Write $u(x)=f(\abs x)$. Then $f''+\frac1rf'+k^2f=h$ with $h=Lu$. Let $e=\frac12(\abs f^2+\abs{f'}^2/k^2)$. Then $e'=\frac1{k^2}\re(h\overline{f'})-\frac{\abs{f'}^2}{k^2r}$, and
+\begin{equation}\label{rate}
+ \abs{(\sqrt e)'}\le\frac{\abs h}k+\frac{\sqrt e}r .
+\end{equation}
+Let $r_0=c_1\sqrt m$ with a small constant $c_1$. The disc $B_{r_0}(0)$ carries at most half of the mass or $P\ge cm$, by the argument for Theorem~\ref{growth}(iv). In the first case, suppose $e<\frac9{32}$ on $(r_0,\infty)$. Then $\abs f^2\le\frac9{16}$ there, so $p(\abs f^2)\ge c\abs f^2$ and $P\ge cm$. Otherwise $e$ drops from $\frac9{32}$ to $\frac3{32}$ on some interval $[a,b]$ with $a\ge r_0$, and $\frac3{32}\le e\le\frac9{32}$ on $[a,b]$. Let $\ell=b-a$. By \eqref{rate} either $\ell\ge ca$ or $\int_a^b\abs h\ge ck$. In the second case the Cauchy--Schwarz inequality gives $\int_a^b\abs h^2r\,dr\ge ck^2r_0/\ell$. During the transition $\abs f^2\le\frac9{16}$. Over windows that are long compared with $1/k$ the averages of $\abs f^2$ and $\abs{f'}^2/k^2$ agree up to an error controlled by $h$, so that $\int_a^bp(\abs f^2)r\,dr\ge cr_0\ell$ unless $h$ is already large enough. The sum of the two contributions is at least $cr_0\min(k,r_0)$.
+\end{proof}
+For general $u\in H^2$ the formal proof applies this to circular means of Schwartz approximations. The circular mean is a contraction on $L^2$ and commutes with $L$.
+
+\begin{lemma}\label{droplet}
+If $k\ge1$ and $m\ge12k$, then $J(m)\le C\sqrt{km}$.
+\end{lemma}
+\begin{proof}
+Use the trial function $a\,e^{ikx_1}$ as before, now on a rectangle with sides $k\ell$ along the wave and $\ell$ across it, and with transition layers of width $k$ and $1$. Then $k\,\partial_1a=O(1)$. Both $T$ and $P$ are $O(k\ell)$, and $m$ is of order $k\ell^2$.
+\end{proof}
+
+\begin{lemma}\label{middle}
+For every $C_3\ge1$ there is $k_1$ such that for $k\ge k_1$ no minimizer of mass $m\le C_3k$ is radial.
+\end{lemma}
+\begin{proof}
+Anisotropic wave packets give $I(m)\le-c_2m^5/k^4$ for $m\le C_3k$, with $c_2>0$ depending on $C_3$. For radial $u$ and $0<\eta\le1$, the condition $T(u)\le k^4\eta^6m$ implies $\norm u_4^4\le Ck^2m^2\eta^5$. This is the scaled form of the estimate for radial Fourier modulus in \cite{gc}. Let $u$ be a radial minimizer, $D=T(u)+c_2m^5/k^4$ and $\eta^6=D/(k^4m)$. Since $E_k(u)\le-c_2m^5/k^4$, we have $D\le\frac12\norm u_4^4$. For large $k$ also $\eta\le1$. Hence $k^4\eta^6m\le Ck^2m^2\eta^5$, that is, $k^2\eta\le Cm$. It follows that $c_2m^5/k^4\le D=k^4m\eta^6\le C^6m^7/k^8$, so $c_2k^4\le C^6m^2\le C^6C_3^2k^2$. This bounds $k$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{shell}]
+Suppose $u$ is a radial minimizer of mass $m\ge C_3k$. Lemmas~\ref{radial} and \ref{droplet} give $10^{-5}\min(k\sqrt m,m)\le C\sqrt{km}$, so $k\le(10^5C)^2$ or $m\le(10^5C)^2k$. With $C_3=40+(10^5C)^2$ and $k\ge C_3$ both are impossible. Lemma~\ref{middle} treats the masses $m\le C_3k$.
+\end{proof}
+
+\begin{remark}[What remains open]
+Open questions are the existence and value of $\lim J(m)/\sqrt m$, confinement in one disc at every large mass, the limit of $\norm u_\infty$, the shape of the droplet, symmetry for moderate $k$ beyond small masses, and whether vortices can be minimizers.
+\end{remark}
+
+\section{Formal verification}\label{lean}
+All theorems above are formalized in Lean~4.23.0 with Mathlib v4.23.0 in the repository \href{https://github.com/rickyjreyes/math}{\texttt{rickyjreyes/math}}, commit
+\begin{center}\small\texttt{b3d1d7a801ded32ecfd47890f7257fb507832f67}.\end{center}
+Names are relative to \texttt{ReyesMath}.
+\begin{description}
+\item[Theorem~\ref{growth}] \nolinkurl{GC134.excess_bounds}, \nolinkurl{amplitude}, \nolinkurl{sup_bound}, \nolinkurl{multiplier_asymp} and \nolinkurl{radius_lower} in \nolinkurl{GC134Asymptotics.lean}; Lemma~\ref{local} is \nolinkurl{local_bound} in \nolinkurl{GC134Uniform.lean}.
+\item[Theorem~\ref{concentration}] \nolinkurl{GC134.concentration} in \nolinkurl{GC134Confine.lean}; the version with squares is \nolinkurl{mass_cells} in \nolinkurl{GC134Grid.lean}, and Lemma~\ref{iso} is \nolinkurl{cell_cost} in \nolinkurl{GC134Cells.lean}.
+\item[Theorem~\ref{confinement}] \nolinkurl{GC134.confinement}; Lemma~\ref{split} is \nolinkurl{split} in \nolinkurl{GC134Split.lean}, and Lemma~\ref{good} is \nolinkurl{good_exists}.
+\item[Radii and amplitude functions] \nolinkurl{GC134.radii_finite} and \nolinkurl{GC134.growth} in \nolinkurl{GC134Growth.lean}.
+\item[Theorem~\ref{shell}] \nolinkurl{GC18.strong_shell} in \nolinkurl{GC18StrongShell.lean}; Lemmas~\ref{radial}, \ref{droplet} and \ref{middle} are \nolinkurl{radial_lower}, \nolinkurl{droplet_upper} and \nolinkurl{mid_not_radial}.
+\end{description}
+In the formal statements $\norm\cdot_\infty$ is the essential supremum, and a minimizer is an element of $H^2$ with $E=I$ at its own positive mass. Theorems \ref{growth}--\ref{confinement} are formalized for $\beta=\gamma=1$. The axiom audit reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. To reproduce:
+\begin{verbatim}
+cd lean
+lake build
+lake env lean scripts_audit/ProblemCapstoneAudit.lean > audit.txt
+python scripts_audit/check_problem_capstones.py audit.txt
+\end{verbatim}
+The correspondence between the formal statements and the original research problems has not been independently reviewed.
+
+\section*{AI Use and Research Attribution}
+This research was conducted by Richard J. Reyes with AI assistance. Anthropic Claude Code assisted with the mathematical proof, the Lean 4 formalization and the preparation of this manuscript. The author directed the research objectives and assumes responsibility for the mathematical claims, interpretation and final manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{cdfl} M. Chermisi, G. Dal Maso, I. Fonseca and G. Leoni, \emph{Singular perturbation models in phase transitions for second order materials}, Indiana University Mathematics Journal \textbf{60} (2011), 367--409. \url{https://cvgmt.sns.it/paper/1486/}.
+\bibitem{fm} I. Fonseca and C. Mantegazza, \emph{Second order singular perturbation models for phase transitions}, SIAM Journal on Mathematical Analysis \textbf{31} (2000), 1121--1143. \href{https://doi.org/10.1137/S0036141099356830}{DOI: 10.1137/S0036141099356830}.
+\bibitem{kopv} R. Killip, T. Oh, O. Pocovnicu and M. Vi\c{s}an, \emph{Solitons and scattering for the cubic-quintic nonlinear Schr\"odinger equation on $\R^3$}, arXiv:1409.6734 (2014). \url{https://arxiv.org/abs/1409.6734}.
+\bibitem{kr} C. Klein and S. Roudenko, \emph{Ground states to bi-harmonic nonlinear Schr\"odinger equations with competing dispersion}, arXiv:2609.13783 (2026). \url{https://arxiv.org/abs/2609.13783}.
+\bibitem{lw} E. Lenzmann and T. Weth, \emph{Symmetry breaking for ground states of biharmonic NLS via Fourier extension estimates}, arXiv:2110.10782. \href{https://doi.org/10.1007/s11854-023-0311-2}{DOI: 10.1007/s11854-023-0311-2}.
+\bibitem{lrn} M. Lewin and S. Rota Nodari, \emph{The double-power nonlinear Schr\"odinger equation and its generalizations: uniqueness, non-degeneracy and applications}, arXiv:2006.02809 (2020). \url{https://arxiv.org/abs/2006.02809}.
+\bibitem{llw} D. Li, Y. Li and Q. Wang, \emph{Thermodynamic limit and $L^\infty$-convergence rate for the cubic-quintic Schr\"odinger model}, arXiv:2410.14762 (2024). \url{https://arxiv.org/abs/2410.14762}.
+\bibitem{gc} R. J. Reyes, \emph{GC01--GC65: what is proved, and where}, Lean 4 source and theorem correspondence, 2027. \url{https://github.com/rickyjreyes/math/blob/b3d1d7a801ded32ecfd47890f7257fb507832f67/docs/GC01_GC65_RESOLUTIONS.md}.
+\end{thebibliography}
+\end{document}

@@ -22,6 +22,17 @@ import MathProofs.GC09Topology
 import MathProofs.GC22Classification
 import MathProofs.GC10Classification
 import MathProofs.GC55Universality
+import MathProofs.GC41Undecidable
+import MathProofs.GC18StrongShell
+import MathProofs.GC134Asymptotics
+import MathProofs.GC134Confine
+import MathProofs.GC134Growth
+import MathProofs.GC03Loss
+import MathProofs.GC03Global
+import MathProofs.GC03Sobolev
+import MathProofs.GC03Sharp
+import MathProofs.GC03Classify
+import MathProofs.GC03Full
 import MathProofs.FourierLeakageWellPosed
 
 /-!
@@ -127,4 +138,42 @@ elab "#audit_capstones " roots:ident* : command => do
   ReyesMath.GC55.gc55
   ReyesMath.GC55.exponent_injective
   ReyesMath.GC55.exists_optimizer
+  ReyesMath.GC41.gc41
+  ReyesMath.GC41.reduction
+  ReyesMath.GC41.stable_iff
+  ReyesMath.MRDP.mrdp
+  ReyesMath.GC18.strong_shell
+  ReyesMath.GC18.radial_lower
+  ReyesMath.GC18.droplet_upper
+  ReyesMath.GC134.excess_bounds
+  ReyesMath.GC134.amplitude
+  ReyesMath.GC134.multiplier_asymp
+  ReyesMath.GC134.radius_lower
+  ReyesMath.GC134.concentration
+  ReyesMath.GC134.confinement
+  ReyesMath.GC134.radii_finite
+  ReyesMath.GC134.growth
+  ReyesMath.GC03.loss_of_regularity
+  ReyesMath.GC03.norm_inflation
+  ReyesMath.GC03.no_energy_space_bound
+  ReyesMath.GC03.exists_global
+  ReyesMath.GC03.sobolev
+  ReyesMath.GC03.sobolev_real
+  ReyesMath.GC03.sharp_classification
+  ReyesMath.GC03.supercritical_solutions
+  ReyesMath.GC03.apriori_bound
+  ReyesMath.GC03.every_datum_global
+  ReyesMath.GC03.generic_high
+  ReyesMath.GC03.generic_low
+  ReyesMath.GC03.generic_Hp
+  ReyesMath.GC03.generic_trace
+  ReyesMath.GC03.classification
+  ReyesMath.GC03.full_classification
+  ReyesMath.GC03.generic_Lq
+  ReyesMath.GC03.generic_trace_Lq
+  ReyesMath.GC03.every_datum_Lq
+  ReyesMath.GC03.classification_bounded
+  ReyesMath.GC03.classification_schrodinger
+  ReyesMath.GC03.dense_data
+  ReyesMath.GC03.single_datum_loss
   ReyesMath.FourierLeakage.classification

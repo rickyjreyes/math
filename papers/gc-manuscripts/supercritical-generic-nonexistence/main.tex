@@ -1,0 +1,441 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\Dp}{(-\Delta)^p}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator*{\esssup}{ess\,sup}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\title{Generic Nonexistence of Sobolev-Bounded Solutions to Supercritical Nonlinear Schr\"odinger Equations and a Global Solvability Classification for Competing Powers}
+\author{Richard J. Reyes\\Independent Researcher\\\href{https://orcid.org/0009-0005-5975-8718}{ORCID: 0009-0005-5975-8718}}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study $i\partial_tu=(-\Delta)^pu-\beta\abs u^{r-1}u+\gamma\abs u^{s-1}u$ on $\R^d$ with an integer $p\ge1$, real powers $1<r<s$, real $\beta$ and $\gamma\ne0$. Let $s_c=\frac d2-\frac{2p}{s-1}$. For $1\le\sigma<s_c$, under the condition $\sigma\ge2p-1$ or $(d-2\sigma)s<2d$, we show that a comeagre set of initial data $u_0\in H^\sigma(\R^d)$ has the following property: no distributional solution with datum $u_0$ is bounded in $H^\sigma$ on any time interval $[0,T]$, $T>0$. Nothing is assumed about how the solution is obtained. In particular the result holds for the classical equation $i\partial_tu+\Delta u=\pm\abs u^{s-1}u$ and all $1\le\sigma<s_c$. The earlier results for power nonlinearities in this range that we know of concern sequences of data, or limits of solutions with regularized data. For $\gamma>0$ and all $d$, $p$, $r$, $s$ we derive that every $H^p$ datum has a global solution that is bounded in $H^p$ and has nonlinearity bounded in $L^q_{loc}$ for some $q>1$, if and only if $(d-2p)(s-1)\le4p$. The condition on the nonlinearity is not needed when $p=1$ or $(d-2p)s<2d$. In the energy-supercritical case we also obtain single finite-energy data for which global weak energy solutions exist and every one of them leaves $H^\sigma$ instantaneously. These results do not construct singularities of smooth solutions at a positive time. The main theorems are formalized in Lean~4.
+\end{abstract}
+
+\section{Introduction}
+\subsection{The equation and its solutions}
+We consider
+\begin{equation}\label{eq}
+ i\partial_tu=\Dp u+F(u),\qquad F(z)=\gamma\abs z^{s-1}z-\beta\abs z^{r-1}z,\qquad u(0)=u_0,
+\end{equation}
+for $u:[0,T]\times\R^d\to\C$, where $p\ge1$ is an integer, $1<r<s$ and $\beta,\gamma$ are real with $\gamma\ne0$. The case $\beta,\gamma>0$ combines a focusing lower power with a defocusing higher power. Taking $\beta=0$ gives the pure power equation. The critical exponent of the higher power is
+\[
+ s_c=\frac d2-\frac{2p}{s-1}.
+\]
+Mass and energy are
+\[
+ M(u)=\norm u_2^2,\qquad E(u)=\tfrac12\norm{(-\Delta)^{p/2}u}_2^2+\tfrac\gamma{s+1}\norm u_{s+1}^{s+1}-\tfrac\beta{r+1}\norm u_{r+1}^{r+1}.
+\]
+Put $X=H^p(\R^d)\cap L^{s+1}(\R^d)$, the space of finite energy. We write $B_R$ for the ball of radius $R$ about $0$.
+
+\begin{definition}\label{sol}
+Let $\sigma\ge0$, $T>0$ and $u_0\in L^2$. A \emph{bounded $H^\sigma$-solution} of \eqref{eq} on $[0,T]$ is a family $u(t)\in L^2(\R^d)$, $t\in[0,T]$, such that
+\begin{enumerate}
+\item $\esssup_{[0,T]}\norm{u(t)}_{H^\sigma}<\infty$;
+\item for every $R$ there is $g_R\in L^1(0,T)$ with $\int_{B_R}\abs{u(t)}^s\le g_R(t)$ for almost every $t$;
+\item for every $\varphi\in C_c^\infty(\R^d)$ the integrand below is integrable on $[0,T]$, and for almost every $t$
+\begin{equation}\label{weak}
+ \int\bar\varphi\,u(t)=\int\bar\varphi\,u_0-i\int_0^t\!\int\big(\overline{\Dp\varphi}\,u(\tau)+\bar\varphi\,F(u(\tau))\big)\,dx\,d\tau .
+\end{equation}
+\end{enumerate}
+\end{definition}
+Condition (ii) is what gives the nonlinear term a meaning. No uniqueness, continuity, conservation law, energy inequality or approximation property is required. By (iii) the function $t\mapsto\int\bar\varphi u(t)$ is measurable for every $\varphi\in C_c^\infty$. So $u:[0,T]\to L^2$ is measurable by Pettis' theorem.
+
+\begin{definition}\label{wes}
+Let $\gamma>0$ and $u_0\in X$. A \emph{weak energy solution} on $[0,T]$ is a family $u(t)\in X$ with $u(0)=u_0$, $M(u(t))\le M(u_0)$, $E(u(t))\le E(u_0)$ and \eqref{weak} for all $\varphi\in X$ and all $t\in[0,T]$.
+\end{definition}
+
+\subsection{Results}
+A subset of $H^\sigma$ is comeagre if it contains a countable intersection of dense open sets. Such a set is dense, by Baire's theorem.
+
+\begin{theorem}[Generic nonexistence]\label{main}
+Let $p\ge1$, $1<r<s$, $\beta\in\R$, $\gamma\ne0$ and $1\le\sigma<s_c$. Assume
+\[
+ \text{(a) }\ \sigma\ge2p-1\qquad\text{or}\qquad\text{(b) }\ (d-2\sigma)s<2d .
+\]
+Then there is a comeagre set of $u_0\in H^\sigma(\R^d)$ for which \eqref{eq} has no bounded $H^\sigma$-solution on $[0,T]$ for any $T>0$.
+\end{theorem}
+
+For $p=1$ condition (a) is always satisfied.
+
+\begin{corollary}\label{nls}
+Let $s>1$ and $1\le\sigma<\frac d2-\frac2{s-1}$. For a comeagre set of $u_0\in H^\sigma(\R^d)$ the equation $i\partial_tu+\Delta u=\pm\abs u^{s-1}u$ has, for either sign, no bounded $H^\sigma$-solution on any interval $[0,T]$, $T>0$.
+\end{corollary}
+
+\begin{theorem}[Global solvability in $H^p$]\label{class}
+Let $p\ge1$, $1<r<s$, $\beta\in\R$ and $\gamma>0$.
+\begin{enumerate}
+\item If $(d-2p)(s-1)\le4p$, every $u_0\in H^p$ has a weak energy solution $u$ on $[0,\infty)$ with $M(u(t))=M(u_0)$ and $\sup_t\norm{u(t)}_{H^p}\le C(\norm{u_0}_{H^p})$. It is a bounded $H^p$-solution on every $[0,T]$, and $\sup_t\norm{u(t)}_{s+1}<\infty$.
+\item If $(d-2p)(s-1)>4p$, and $p=1$ or $(d-2p)s<2d$, then a comeagre set of data in $H^p$ has no bounded $H^p$-solution on $[0,T]$ for any $T>0$.
+\item If $(d-2p)s\ge2d$, then a comeagre set of data in $H^p$ has, for any $T>0$, no bounded $H^p$-solution on $[0,T]$ such that, for some $q>1$,
+\begin{equation}\label{tame}
+ \esssup_{t\in[0,T]}\int_{B_R}\abs{u(t)}^{sq}\,dx<\infty\quad\text{for every }R.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+Condition \eqref{tame} says that the nonlinearity is bounded in time with values in $L^q_{loc}$. If $(d-2p)s<2d$, it follows from (i) of Definition~\ref{sol} by the Sobolev embedding. The solutions in Theorem~\ref{class}(i) satisfy it with $q=\frac{s+1}s$. Since $(d-2p)s\ge2d$ implies $(d-2p)(s-1)\ge d+2p>4p$, we obtain a classification without exceptional parameters.
+
+\begin{corollary}[Classification]\label{iff}
+Let $p\ge1$, $1<r<s$, $\beta\in\R$ and $\gamma>0$.
+\begin{enumerate}
+\item Every $u_0\in H^p(\R^d)$ has, on every $[0,T]$, a bounded $H^p$-solution with \eqref{tame} for some $q>1$, if and only if $(d-2p)(s-1)\le4p$.
+\item If $p=1$ or $(d-2p)s<2d$, the same equivalence holds without condition \eqref{tame}.
+\end{enumerate}
+Where global solvability fails, it fails on every time interval for a comeagre set of data.
+\end{corollary}
+The three ranges have different depth. Part (i) of Theorem~\ref{class} rests on compactness. Part (iii) has a simple reason: the datum is not in $L^{sq}_{loc}$. The range in (ii) is the substantial one. There $F(u)$ is controlled by the $H^p$ norm, or $p=1$, and nonexistence comes from the dynamics through Theorem~\ref{main}.
+
+\begin{theorem}[Instantaneous loss for a single datum]\label{single}
+Let $\gamma>0$ and let \eqref{eq} be energy-supercritical, that is $(d-2p)(s-1)>4p$. Then $p<\sigma_*<s_c$ for $\sigma_*=\frac d2-\frac d{s+1}$. Let $\sigma_*\le\sigma<s_c$. There is a comeagre set of $u_0\in H^\sigma$ such that
+\begin{enumerate}
+\item $u_0\in X$, and there are weak energy solutions on $[0,\infty)$ with datum $u_0$;
+\item every weak energy solution $u$ on an interval $[0,T]$ with $u(0)=u_0$ satisfies, for every $\tau\in(0,T]$, $\esssup_{[0,\tau]}\norm{u(t)}_{H^\sigma}=\infty$.
+\end{enumerate}
+\end{theorem}
+The lower bound $\sigma\ge\sigma_*$ is the condition for $H^\sigma\subset L^{s+1}$, hence for every $H^\sigma$ datum to have finite energy.
+
+\begin{theorem}[Norm inflation for every weak energy solution]\label{infl}
+Let $\gamma>0$ and $0<\sigma_0<s_c$. There is $\sigma_1<\sigma_0$ such that for all $\sigma>\sigma_1$ and $\rho,\tau,K>0$ there is $u_0\in C_c^\infty(\R^d)$ with $\norm{u_0}_{H^{\sigma_0}}\le\rho$ such that every weak energy solution on $[0,\tau]$ with datum $u_0$ satisfies $\sup_{[0,\tau]}\norm{u(t)}_{H^\sigma}>K$. One may take $\sigma_1=\sigma_0/(1+\theta)$ for any $\theta>0$ with
+\begin{equation}\label{theta}
+ (2p+2)\theta<(\tfrac d2-\sigma_0)(s-1)-2p,\qquad 2\theta<(\tfrac d2-\sigma_0)(s-r).
+\end{equation}
+\end{theorem}
+
+\subsection{What is and is not shown}
+Several different statements are called ill-posedness or loss of regularity. We keep them apart.
+\begin{itemize}
+\item \emph{Norm inflation}: small data whose solutions become large in short time. This is a statement about a sequence of data and unboundedness of the solution map. Theorem~\ref{infl} is of this type.
+\item \emph{Loss of regularity for one datum}: the datum lies in $H^\sigma$ and the solution is unbounded in $H^\sigma$ on every interval $[0,\tau]$. Theorem~\ref{single} is of this type.
+\item \emph{Nonexistence in a class}: Theorems~\ref{main} and \ref{class} exclude every bounded $H^\sigma$-solution. They do not exclude rougher solutions.
+\item \emph{Formation of a singularity at a positive time from a smooth solution} is not proved here. For $p=1$ and the pure defocusing power it is known for the pairs $(d,s)=(5,9),(6,5),(8,3),(9,3)$ by \cite{mrrs} and for $(3,27),(4,9),(5,7)$ by a computer-assisted proof \cite{bcgs}. Related singularities on the torus or for data that do not vanish at infinity are in \cite{cgss,oai}. It remains open for most energy-supercritical pairs.
+\end{itemize}
+In Theorems~\ref{class} and \ref{single} the failure is not caused by a missing estimate. For data in the exceptional sets the objects do not exist.
+
+\subsection{Relation to the literature}
+Ill-posedness below $s_c$ goes back to Lebeau \cite{lebeau} for waves and to Christ, Colliander and Tao \cite{cct} for waves and Schr\"odinger equations. Alazard and Carles \cite{ac} proved loss of regularity for the defocusing equation with $p=1$ along a sequence of small data, with the exponent $\sigma_0/(1+\frac{s-1}2(s_c-\sigma_0))$. The range of $\sigma$ there is larger than in Theorem~\ref{infl}, which on the other hand covers real powers, all orders and two competing powers. Xia and Zhang \cite{xz} prove norm inflation for the quintic fourth-order equation. For $p=1$, Camps and Gassot \cite{cg} (in $\R^3$, odd powers) and Carles and Gassot \cite{carg} (defocusing, $0<\sigma<s_c$, $\sigma\le2$) find dense sets of data $u_0\in H^\sigma$ for which the solutions with data $u_0*\kappa_\varepsilon$ have unbounded $H^\sigma$ norms along a sequence $\varepsilon\to0$. These sets contain a dense $G_\delta$ when the regularized problem is globally well-posed. These theorems describe the limit of regularized solutions. They do not exclude a bounded solution with datum $u_0$ obtained in another way.
+
+For the wave equation more is known. Lebeau \cite{lebeau} and Burq and Tzvetkov \cite{bt} obtain single data whose solutions leave $H^\sigma$ at once, and Xia \cite{xia} shows on the three-dimensional torus that for a dense set of data there is no $L^\infty H^\sigma$ solution with finite speed of propagation; a $G_\delta$ structure is expected there but not proved. Finite speed of propagation allows one to superpose bubbles that do not interact. The introduction of \cite{carg} points out that this tool is missing for Schr\"odinger equations. Our argument does not superpose bubbles. We show that the set of data admitting a solution with norm at most $m$ on $[0,1/m]$ is nowhere dense. For this it is enough to add one bubble to a smooth datum and to exclude, for every solution with a nearby datum, a norm bounded by $m$. Localization comes from a compactly supported nonlinear test function.
+
+Genericity is meant in the sense of Baire category and not of measure. For $p=1$, $d=5$ and the cubic power, $s_c=\frac32$, and Theorem~1.1 of B\'enyi, Oh and Pocovnicu \cite{bop} gives, for $1<\sigma<\frac32$ and randomized data in $H^\sigma$, almost surely a local solution in $C_tH^\sigma$. For the same $\sigma$ a comeagre set of data has no bounded $H^\sigma$-solution by Corollary~\ref{nls}. This contrast is discussed in \cite{cg,st}.
+
+Nonexistence of solutions is known for other equations of Schr\"odinger type, by other mechanisms. Kondo and Okamoto \cite{ko} exhibit Sobolev data without solutions for a system with quadratic derivative nonlinearities, where derivatives are lost. Ikeda and Inui \cite{ii} treat the nonlinearity $\abs u^{q}$, which is not gauge invariant. For the cubic equation on the square torus, Chen \cite{chen} finds single data in $L^2$ at which the smooth flow has no continuous extension. This concerns nonuniqueness of limits. For the gauge invariant power nonlinearities in \eqref{eq} we have searched the literature, up to the date of this paper, for nonexistence of $L^\infty_tH^\sigma$ solutions below $s_c$ for individual or generic data, and have found no such statement. This is the result of a search and not a proof of priority. Weak solutions as in Theorem~\ref{class}(i) are classical in spirit \cite{gv,strauss}. The use of truncations of the unknown in the proof of Theorem~\ref{main} is inspired by the theory of renormalized solutions of transport equations \cite{dl}, and the proof of Theorem~\ref{infl} uses a relative energy in the spirit of \cite{ac}. Earlier notes in the repository \cite{repo} contain global weak solutions and norm inflation in $H^p$ for \eqref{eq}; Theorem~\ref{infl} quantifies the latter.
+
+\subsection{Idea of the proof of Theorem~\ref{main}}
+Rescale a solution around a bubble of height $A$ and width $L$ with $A^2L^{d-2\sigma}=\lambda^2$ fixed. The rescaled function $v$ solves
+\begin{equation}\label{small}
+ i\partial_tv=\delta\Dp v+\gamma\abs v^{s-1}v-b\abs v^{r-1}v
+\end{equation}
+with $\delta\to0$ and $b\to0$ as $L\to0$, precisely because $\sigma<s_c$. Its homogeneous $H^\sigma$ norm is bounded by a constant independent of $L$, and its datum is close to an affine function $a$ on a fixed ball. The limit equation is an ordinary differential equation at every $x$ with solution $e^{-i\gamma ta^{s-1}}a$, whose gradient grows linearly in $t$. So the bound must be violated at a fixed time $T$. The difficulty is that the bound in $H^\sigma$ gives no smallness of $\delta\Dp v$ in a useful space, and that $F(v)$ is only in $L^1_{loc}$, so $v$ cannot be used as a test function. We test instead with $W(t,x,v)$, where $W$ is smooth, compactly supported and constant along the flow of the limit equation. This requires a regularization by convolution. In case (a) the dispersive term is controlled uniformly in the regularization, because $A(x,v)$ lies in $H^1$ when $v$ does and $2p-\sigma\le1$. In case (b) the nonlinear commutator is small uniformly on bounded sets, so the regularization can be fixed before $\delta$.
+
+\section{Two lemmas}
+We write $\hat f(\xi)=\int e^{-ix\cdot\xi}f(x)\,dx$ and $[f]_\sigma^2=(2\pi)^{-d}\int\abs\xi^{2\sigma}\abs{\hat f}^2$. Constants $C$ may depend on $d,p,r,s,\gamma,\sigma$ and on quantities that are mentioned.
+
+\begin{lemma}\label{fourier}
+Let $1\le\sigma<\frac d2$ and $M,R>0$. There is $C=C(M,R)$ such that for all $f\in L^2$ with $[f]_\sigma^2\le M$:
+\begin{enumerate}
+\item $\int_{B_R}\abs{f(x+y)-f(x)}^2dx\le C\abs y^2$ for all $y\in\R^d$;
+\item $\abs{\int f\,\overline{\Dp\varphi}}\le C(\norm\varphi_1+\norm{\Dp\varphi}_2)$ for $\varphi\in C_c^\infty$, and if $\sigma\ge2p-1$ also $\abs{\int f\,\overline{\Dp\varphi}}\le C(\norm\varphi_1+\norm{\nabla\varphi}_2)$;
+\item $\int_{B_R}\abs f^q\le C$ for $2\le q\le\frac{2d}{d-2\sigma}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Split $f=f_1+f_2$ with $\hat f_1=\hat f\mathbf 1_{\{\abs\xi\le1\}}$. For $k\ge0$
+\[
+ \int_{\abs\xi\le1}\abs\xi^k\abs{\hat f}\le CM^{1/2}\Big(\int_{\abs\xi\le1}\abs\xi^{2k-2\sigma}\Big)^{1/2}<\infty,
+\]
+since $2\sigma<d$. So $\norm{f_1}_\infty+\norm{\nabla f_1}_\infty\le C$, while $\norm{f_2}_{H^\sigma}^2\le2^\sigma M$. For (i) use $\abs{f_1(x+y)-f_1(x)}\le C\abs y$ and $\norm{f_2(\cdot+y)-f_2}_2\le\abs y\norm{\nabla f_2}_2\le M^{1/2}\abs y$, where $\sigma\ge1$ enters. For (ii) the frequencies $\abs\xi\le1$ contribute at most $C\norm{\hat\varphi}_\infty\le C\norm\varphi_1$. For $\abs\xi\ge1$ we have $\abs\xi^{2p}\le\abs\xi^\sigma\abs\xi^{2p}$, and $\abs\xi^{2p}\le\abs\xi^\sigma\abs\xi$ if $\sigma\ge2p-1$. Apply the Cauchy--Schwarz inequality. For (iii) use the Sobolev embedding for $f_2$.
+\end{proof}
+
+Let $a(x)=1+\frac{x_1}8$. Then $\frac34\le a\le\frac54$ on $B_2$. Choose $m\in C^\infty(\C;\R)$ radial with $m(z)=\abs z^{s-1}$ for $\abs z\ge\frac12$. Choose $\chi\in C_c^\infty(\R^d;[0,1])$ with $\chi=1$ on $B_1$ and $\chi=0$ off $B_2$. For $0<\varrho\le\frac1{16}$ let $\vartheta\in C_c^\infty(\C;[0,1])$ equal $1$ for $\abs z\le\varrho/2$ and $0$ for $\abs z\ge\varrho$, and put
+\[
+ W(t,x,z)=\chi(x)\,\vartheta\big(e^{i\gamma tm(z)}z-a(x)\big).
+\]
+If $\abs x\le2$ and $\abs{e^{i\gamma tm(z)}z-a(x)}\le\varrho$, then $\big|\abs z-a(x)\big|\le\varrho$, so $\frac12<\abs z\le2$. There $e^{i\gamma tm(z)}z$ is constant along the solutions $e^{-i\gamma t\abs{z_0}^{s-1}}z_0$ of $\dot z=-i\gamma\abs z^{s-1}z$. Hence, with $D_zW[w]$ the real derivative in direction $w\in\C$,
+\begin{equation}\label{transport}
+ \partial_tW+D_zW[-i\gamma\abs z^{s-1}z]=0\quad\text{everywhere.}
+\end{equation}
+
+\begin{lemma}[Separation]\label{gap}
+Let $1\le\sigma<\frac d2$, $M>0$, $\gamma\ne0$ and $s>1$. There are $T>0$, $\varrho\in(0,\frac1{16}]$ and $e>0$ such that for $t\in[\frac T2,T]$ there are no $v_0,v\in L^2$ with
+\[
+ [v]_\sigma^2\le M,\qquad\int_{B_2}\abs{v_0-a}^2\le e,\qquad\Big|\int W(t,x,v(x))\,dx-\int W(0,x,v_0(x))\,dx\Big|\le e.
+\]
+\end{lemma}
+\begin{proof}
+Let $D=\int\chi\big(1-\vartheta(e^{i\gamma tm(v)}v-a)\big)=\int\chi-\int W(t,x,v)$. Since $1-\vartheta(z)\le4\abs z^2/\varrho^2$, the corresponding quantity for $v_0$ at $t=0$ is at most $4e/\varrho^2$. So $D\le(1+4\varrho^{-2})e$.
+
+Let $U=e^{-i\gamma ta^{s-1}}a$. Suppose $x\in B_1$ and $\vartheta(e^{i\gamma tm(v)}v-a)>0$ at $x$. Then $\big|\abs v-a\big|<\varrho$ and
+\[
+ \abs{v-U}\le\abs{e^{i\gamma t\abs v^{s-1}}v-a}+a\abs{e^{-i\gamma t\abs v^{s-1}}-e^{-i\gamma ta^{s-1}}}\le\varrho(1+C_1\abs\gamma T)
+\]
+with $C_1=C_1(s)$. Let $0<h\le\frac12$, $y=he_1$ and $\psi=\gamma t(a(x+y)^{s-1}-a(x)^{s-1})$ with $x\in B_{1/2}$. By the mean value theorem $c_2\abs\gamma th\le\abs\psi\le C_2\abs\gamma th$ with $0<c_2\le C_2$ depending only on $s$. Put $T=1/(C_2\abs\gamma h)$. For $t\in[\frac T2,T]$ we get $\frac{c_2}{2C_2}\le\abs\psi\le1$ and
+\[
+ \abs{U(x+y)-U(x)}\ge a(x)\abs{e^{i\psi}-1}-\tfrac h8\ge\tfrac38\abs\psi-\tfrac h8\ge c_3:=\tfrac{c_2}{8C_2}\quad\text{if }h\le\tfrac{c_2}{2C_2}.
+\]
+Fix $\varrho$ with $\varrho(1+C_1\abs\gamma T)\le\frac{c_3}4$. Let $G$ be the set of $x\in B_{1/2}$ such that $\vartheta(e^{i\gamma tm(v)}v-a)>0$ at $x$ and at $x+y$. Then $\abs{v(x+y)-v(x)}\ge\frac{c_3}2$ on $G$, and $\abs{B_{1/2}\setminus G}\le2D$. With Lemma~\ref{fourier}(i)
+\[
+ \tfrac{c_3^2}4\big(\abs{B_{1/2}}-2D\big)\le\int_{B_{1/2}}\abs{v(x+y)-v(x)}^2dx\le C(M)h^2 .
+\]
+Choose first $h$ with $C(M)h^2<\frac{c_3^2}8\abs{B_{1/2}}$, then $T$ and $\varrho$ as above, and finally $e$ with $2(1+4\varrho^{-2})e\le\frac12\abs{B_{1/2}}$. This is a contradiction.
+\end{proof}
+
+\section{The rescaled equation}
+\begin{proposition}\label{stage}
+Let $\sigma$ be as in Theorem~\ref{main} and $M>0$. There are $T,\varepsilon>0$ such that the following holds for $0\le\delta\le\varepsilon$ and $\abs b\le\varepsilon$. If $v_0\in L^2$ and $\int_{B_3}\abs{v_0-a}^2\le\varepsilon$, then \eqref{small} has no bounded $H^\sigma$-solution on $[0,T]$ with datum $v_0$ and $[v(t)]_\sigma^2\le M$ for almost every $t$.
+\end{proposition}
+\begin{proof}
+Note that $\sigma<s_c<\frac d2$. Take $T,\varrho,e$ and $W$ from Lemma~\ref{gap}. Suppose that $v$ is such a solution. By Lemma~\ref{gap} it suffices to show that, for $\varepsilon$ small depending only on the parameters and $M$,
+\begin{equation}\label{goal}
+ \Big|\int W(t,x,v(t,x))\,dx-\int W(0,x,v_0(x))\,dx\Big|\le e\quad\text{for almost every }t\in[0,T].
+\end{equation}
+Let $\kappa_n\ge0$ be an even mollifier supported in $B_{1/n}$ and $v_n=\kappa_n*v$. Put $N(z)=\gamma\abs z^{s-1}z-b\abs z^{r-1}z$ and $N_0(z)=\gamma\abs z^{s-1}z$. Use \eqref{weak} with $\varphi=\kappa_n(x-\cdot)$. For almost every $t$ and all $x$ (both sides are continuous in $x$)
+\[
+ v_n(t,x)=\kappa_n*v_0(x)-i\int_0^tg_n(\tau,x)\,d\tau,\qquad g_n=\delta\Dp(\kappa_n*v)+\kappa_n*N(v),
+\]
+and $g_n(\tau,x)$ is bounded for $x\in B_2$ by an integrable function of $\tau$. By the chain rule
+\begin{equation}\label{balance}
+\begin{gathered}
+ \int W(t,x,v_n(t,x))\,dx-\int W(0,x,\kappa_n*v_0)\,dx=\int_0^tJ_n(\tau)\,d\tau,\\
+ J_n(\tau)=\int\big(\partial_tW+D_zW[-ig_n]\big)(\tau,x,v_n)\,dx .
+\end{gathered}
+\end{equation}
+Write $D_zW[w]=\re(\bar Aw)$ with $A=A(t,x,z)$ smooth and compactly supported in $\{\abs x\le2,\abs z\le2\}$ for $0\le t\le T$. By \eqref{transport}
+\begin{equation}\label{jn}
+ J_n=\im\Big(\delta\int\overline{A_n}\,\Dp(\kappa_n*v)\,dx+\int\overline{A_n}\,\big(\kappa_n*N(v)-N_0(v_n)\big)dx\Big),\quad A_n(x)=A(\tau,x,v_n(\tau,x)).
+\end{equation}
+
+\emph{Case (a): $\sigma\ge2p-1$.} The first integral in \eqref{jn} equals $\int v\,\overline{\Dp(\kappa_n*A_n)}$. By Lemma~\ref{fourier}(ii) it is bounded by $C(\norm{A_n}_1+\norm{\nabla A_n}_2)$. Here $\abs{\nabla A_n}\le C\mathbf 1_{B_2}(1+\abs{\nabla v_n})$, and $\norm{\nabla v_n}_{L^2(B_2)}\le C$ by Lemma~\ref{fourier}(i) applied on $B_3$. So the first term in \eqref{jn} is at most $C\delta$, with $C$ independent of $n$, $\delta$, $b$ and $\tau$. For almost every $\tau$ we have $v_n\to v$ in $L^2_{loc}$ and $\kappa_n*N(v)\to N(v)$ in $L^1_{loc}$. Since $A$ and $A\,N_0$ are bounded and continuous and convergence in measure suffices, the second integral tends to $-b\int\overline{A(\tau,x,v)}\abs v^{r-1}v$, which is at most $C\abs b$ because $\abs v\le2$ where $A\ne0$. Hence $\limsup_n\abs{J_n(\tau)}\le C(\delta+\abs b)$ for almost every $\tau$. Moreover $\abs{J_n(\tau)}\le C(1+\int_{B_3}\abs{v(\tau)}^s)$, which is integrable. Let $n\to\infty$ in \eqref{balance}. The left side of \eqref{goal} is at most $CT(\delta+\abs b)\le2CT\varepsilon$.
+
+\emph{Case (b): $(d-2\sigma)s<2d$.} Then $q=\frac{2d}{d-2\sigma}$ satisfies $q>s$ and $q>2$. We claim that for every $\eta>0$ there is $n$ such that for all $f\in L^2$ with $[f]_\sigma^2\le M$
+\begin{equation}\label{comm}
+ \int_{B_2}\abs{\kappa_n*f-f}\le\eta,\qquad\int_{B_2}\abs{\kappa_n*N_0(f)-N_0(\kappa_n*f)}\le\eta .
+\end{equation}
+The first bound follows from Lemma~\ref{fourier}(i). For the second let $\eta'>0$. Since $s<q$,
+\[
+ \abs{N_0(z)-N_0(w)}\le\eta'(1+\abs z^q+\abs w^q)+C_{\eta'}\abs{z-w}\qquad(z,w\in\C).
+\]
+Lemma~\ref{fourier}(i),(iii) give $\int_{B_2}\abs{N_0(f(x+y))-N_0(f(x))}dx\le C\eta'+C_{\eta'}C/n$ for $\abs y\le\frac1n$, hence the same bound for $\int_{B_2}\abs{\kappa_n*N_0(f)-N_0(f)}$. As $\int_{B_2}\abs{\kappa_n*f}^q\le\int_{B_3}\abs f^q$, also $\int_{B_2}\abs{N_0(f)-N_0(\kappa_n*f)}\le C\eta'+C_{\eta'}C/n$. This proves \eqref{comm}.
+
+For fixed $n$, Lemma~\ref{fourier}(ii) with $\varphi=\kappa_n(x-\cdot)$ gives $\abs{\Dp(\kappa_n*v)}\le K_n$ with $K_n$ independent of $\tau$ and $x$. With \eqref{comm} and $\int_{B_3}\abs v^r\le C$ we get $\abs{J_n}\le C(\delta K_n+\eta+\abs b)$. Since $W$ is Lipschitz in $z$, replacing $v_n(t)$ by $v(t)$ in \eqref{balance} costs at most $C\eta$. Since $\kappa_n$ is even and $a$ is affine, $\kappa_n*a=a$, so $\int_{B_2}\abs{\kappa_n*v_0-v_0}\le2\int_{B_3}\abs{v_0-a}\le C\sqrt\varepsilon$. Altogether the left side of \eqref{goal} is at most
+\[
+ C(1+T)\big(\eta+\sqrt\varepsilon+\varepsilon K_n+\varepsilon\big).
+\]
+Choose $\eta$ small, then $n$, then $\varepsilon$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{main}}
+For $m,j\in\N$ let $G_{m,j}$ be the set of $u_0\in H^\sigma$ for which there is a bounded $H^\sigma$-solution $u$ on $[0,\frac1j]$ with $\esssup\norm{u(t)}_{H^\sigma}\le m$. A bounded solution on $[0,T]$ restricts to shorter intervals. So the data with a bounded $H^\sigma$-solution on some interval form $\bigcup_{m,j}G_{m,j}$, and it suffices to show that each $G=G_{m,j}$ is nowhere dense.
+
+Suppose that the closure of $G$ contains the ball of radius $2R$ about $w_0$. Pick $w_1\in C_c^\infty$ with $\norm{w_1-w_0}_{H^\sigma}<R$ and $\chi_3\in C_c^\infty$ with $\chi_3=1$ on $B_3$. Put $\phi=\chi_3a$, $\lambda=R/(1+\norm\phi_{H^\sigma})$ and $M=\lambda^{-2}m^2$. Let $T,\varepsilon$ be given by Proposition~\ref{stage} for this $M$. For $0<L\le1$ let
+\[
+ A=\lambda L^{-(d/2-\sigma)},\qquad\phi_L(x)=A\phi(x/L).
+\]
+Since $L\le1$, $\norm{\phi_L}_{H^\sigma}\le AL^{d/2-\sigma}\norm\phi_{H^\sigma}<R$. So $w_1+\phi_L$ lies in the closure of $G$, and for every $\kappa>0$ there is $u_0\in G$ with $\norm{u_0-w_1-\phi_L}_2\le\kappa$. Let $u$ be the solution on $[0,\frac1j]$ belonging to $u_0$ and
+\[
+ v(t,x)=A^{-1}u(A^{1-s}t,Lx),\qquad0\le t\le A^{s-1}/j .
+\]
+Then $v$ is a bounded $H^\sigma$-solution of \eqref{small} with
+\[
+ \delta=A^{1-s}L^{-2p}=\lambda^{1-s}L^{(d/2-\sigma)(s-1)-2p},\qquad b=\beta A^{r-s},\qquad[v]_\sigma^2=A^{-2}L^{2\sigma-d}[u]_\sigma^2\le\lambda^{-2}m^2=M .
+\]
+The exponent of $L$ in $\delta$ is positive because $\sigma<s_c$. As $L\to0$ we have $A\to\infty$, so $\delta\to0$, $b\to0$ and $A^{s-1}/j\to\infty$. On $B_3$
+\[
+ v(0,x)-a(x)=A^{-1}w_1(Lx)+A^{-1}(u_0-w_1-\phi_L)(Lx),
+\]
+with $L^2(B_3)$ norm at most $A^{-1}\abs{B_3}^{1/2}\norm{w_1}_\infty+A^{-1}L^{-d/2}\kappa$. Choose $L$ so small that $\delta,\abs b\le\varepsilon$, $A^{s-1}/j\ge T$ and the first summand is at most $\frac12\sqrt\varepsilon$. Then choose $\kappa$ so that the second one is at most $\frac12\sqrt\varepsilon$. This contradicts Proposition~\ref{stage}. \qed
+
+\begin{remark}
+The order of choices matters. The constants $T$ and $\varepsilon$ depend on $M$, hence on $m$ and $R$, but not on $L$. For $\sigma=s_c$ the parameter $\delta$ no longer tends to zero, in accordance with the local theory at the critical regularity.
+\end{remark}
+
+\section{Global weak solutions}\label{gws}
+\begin{proposition}\label{exist}
+Let $\gamma>0$ and $u_0\in X$. There is a weak energy solution on $[0,\infty)$ with $M(u(t))=M(u_0)$ and $\sup_t\big(\norm{u(t)}_{H^p}+\norm{u(t)}_{s+1}\big)<\infty$.
+\end{proposition}
+\begin{proof}
+As $2<r+1<s+1$, for every $c>0$ there is $C$ with $x^{r+1}\le cx^{s+1}+Cx^2$. Hence
+\begin{equation}\label{coerc}
+ \tfrac12\norm{(-\Delta)^{p/2}u}_2^2+\tfrac\gamma{2(s+1)}\norm u_{s+1}^{s+1}\le E(u)+CM(u)\qquad(u\in X).
+\end{equation}
+Let $P_n$ be the Fourier multiplier $\eta(\xi/n)$ with $\eta\in C_c^\infty(\R^d;[0,1])$ even and $\eta=1$ near $0$. It is self-adjoint on $L^2$, uniformly bounded on $L^q$ for $1\le q\le\infty$, and $P_nf\to f$ in $X$ for $f\in X$. Consider
+\[
+ i\dot u_n=P_n\big[\Dp P_nu_n+F(P_nu_n)\big],\qquad u_n(0)=u_0 .
+\]
+The right side is locally Lipschitz on $L^2$, since $P_n:L^2\to L^2\cap L^\infty$. Pairing with $u_n$ shows $\norm{u_n(t)}_2=\norm{u_0}_2$, so $u_n$ is global. It is the Hamiltonian flow of $E(P_nu)$, so $w_n=P_nu_n$ satisfies $E(w_n(t))=E(P_nu_0)\to E(u_0)$. By \eqref{coerc} $w_n$ is bounded in $X$ uniformly in $n$ and $t$.
+
+For $\varphi\in X$ the functions $t\mapsto\int\bar\varphi u_n(t)$ have derivatives bounded uniformly in $n,t$. By the theorem of Arzel\`a and Ascoli and a diagonal argument over a countable dense subset of $X$, a subsequence satisfies $u_n(t)\rightharpoonup u(t)$ weakly in $L^2$ for all $t\ge0$. Then $w_n(t)\rightharpoonup u(t)$ weakly in $L^2$, hence weakly in $X$. By Rellich's theorem and interpolation $w_n(t)\to u(t)$ in $L^q_{loc}$ for $2\le q<s+1$, so $F(w_n(t))\to F(u(t))$ in $L^1_{loc}$. Since $\abs{F(w)}\le C(\abs w+\abs w^s)$, the sequence $F(w_n(t))$ is bounded in $L^2+L^{(s+1)/s}$ and therefore converges weakly against $\varphi\in X$. Dominated convergence in time gives \eqref{weak} for all $\varphi\in X$ and all $t$.
+
+Equation \eqref{weak} shows $\partial_tu=-i(\Dp u+F(u))\in L^\infty(0,T;X')$. So $t\mapsto\norm{u(t)}_2^2$ is Lipschitz, and at every Lebesgue point of the $X'$-valued function $\partial_tu$
+\[
+ \tfrac d{dt}\norm{u(t)}_2^2=2\re\langle\partial_tu(t),u(t)\rangle=2\im\langle\Dp u+F(u),u\rangle=0 ,
+\]
+because $u$ is weakly continuous in $X$. Hence $\norm{u(t)}_2=\norm{u_0}_2=\lim\norm{u_n(t)}_2$, and $u_n(t)\to u(t)$ strongly in $L^2$. Since $\norm{w_n(t)}_2\le\norm{u_n(t)}_2$, the same holds for $w_n(t)$, and by interpolation $w_n(t)\to u(t)$ in $L^{r+1}$. Weak lower semicontinuity of the two remaining terms of $E$ gives $E(u(t))\le\lim E(P_nu_0)=E(u_0)$ for either sign of $\beta$.
+\end{proof}
+
+\section{Proof of Theorems~\ref{class} and \ref{single}}
+\begin{proof}[Proof of Theorem~\ref{class}]
+(i) If $(d-2p)(s-1)\le4p$, then $s+1\le\frac{2d}{d-2p}$ when $d>2p$. So $H^p\subset L^{s+1}$ with $\norm f_{s+1}\le C\norm f_{H^p}$, and $X=H^p$. Proposition~\ref{exist} gives $u$, and \eqref{coerc} with $E(u(t))\le E(u_0)$ gives $\norm{u(t)}_{H^p}\le C(\norm{u_0}_{H^p})$. The bound in $L^{s+1}$ is part of Proposition~\ref{exist}.
+
+(ii) The condition $(d-2p)(s-1)>4p$ is equivalent to $p<s_c$ and implies $d>2p$. Apply Theorem~\ref{main} with $\sigma=p$: condition (a) holds if $p=1$, and condition (b) is $(d-2p)s<2d$.
+
+(iii) Let $u$ be a bounded $H^p$-solution with \eqref{tame}. Choose $n\in\N$ with $q_n:=1+\frac1n\le q$ and put $\ell=sq_n$. Then $\abs u^\ell\le1+\abs u^{sq}$, so $G=\esssup\int_{B_1}\abs{u(t)}^\ell<\infty$. Let $\varphi$ run through a countable subset of $C_c^\infty(B_1)$ that is dense in $C_c(B_1)$ for the uniform norm. By \eqref{weak} there are $t_j\to0$ with $\int\bar\varphi u(t_j)\to\int\bar\varphi u_0$ for all these $\varphi$ and $\int_{B_1}\abs{u(t_j)}^\ell\le G$. So $\abs{\int\bar\varphi u_0}\le G^{1/\ell}\norm\varphi_{\ell/(\ell-1)}$ for these $\varphi$, and by density for all $\varphi\in C_c(B_1)$. Hence $\int_{B_1}\abs{u_0}^\ell\le G$.
+
+So data with such a solution lie in $\bigcup_{m,n}S_{m,n}$ with $S_{m,n}=\{f\in H^p:\int_{B_1}\abs f^{sq_n}\le m\}$. The set $S_{m,n}$ is closed by Fatou's lemma. If $f$ were an interior point, then for some $\lambda>0$ also $f+\lambda L^{p-d/2}\phi(\cdot/L)\in S_{m,n}$ for all small $L$, where $\phi\in C_c^\infty(B_1)$ is a fixed function with $\phi\ne0$. With $\ell=sq_n$ the integral $\int\abs{\lambda L^{p-d/2}\phi(x/L)}^\ell dx=C\lambda^\ell L^{d-\ell(d/2-p)}$ would be bounded as $L\to0$. This is false because $(d-2p)\ell>(d-2p)s\ge2d$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{single}]
+The inequality $(d-2p)(s-1)>4p$ is equivalent to $d(s-1)>2p(s+1)$. This is in turn equivalent to each of $\sigma_*>p$ and $\sigma_*<s_c$. For $\sigma_*\le\sigma<s_c$ we have $H^\sigma\subset H^p\cap L^{s+1}=X$. Proposition~\ref{exist} yields (i). From $\sigma\ge\sigma_*$ we get $(d-2\sigma)(s+1)\le2d$, so $(d-2\sigma)s<2d$, and Theorem~\ref{main}(b) applies. Let $u_0$ be in the comeagre set and let $u$ be a weak energy solution on $[0,T]$ with $u(0)=u_0$. By \eqref{coerc} it is bounded in $X$, so $\int_{B_R}\abs{u(t)}^s$ is bounded in $t$, and $u$ satisfies (ii) and (iii) of Definition~\ref{sol} on every $[0,\tau]$. If $\esssup_{[0,\tau]}\norm{u(t)}_{H^\sigma}$ were finite, $u$ would be a bounded $H^\sigma$-solution on $[0,\tau]$, which is excluded.
+\end{proof}
+
+\section{Proof of Theorem~\ref{infl}}
+Let $\phi(x)=e^{-1/(1-\abs x^2)}$ for $\abs x<1$ and $\phi=0$ otherwise. All positive powers of $\phi$ belong to $C_c^\infty$. Let $w=e^{-i\gamma t\phi^{s-1}}\phi$, so that $i\partial_tw=\gamma\abs w^{s-1}w$. Let $T\ge1$, $0<\delta\le1$, $\abs b\le\frac\gamma{2(s+1)}$, and let $v$ be a weak energy solution of \eqref{small} on $[0,T]$ with $v(0)=\phi$, where the kinetic energy is multiplied by $\delta$. Put
+\[
+ \epsilon=\delta T^{2p}+\abs b\le1 .
+\]
+Constants below depend only on $d,p,r,s,\gamma$.
+
+\emph{Step 1: relative energy.} For $x,y\ge0$ let $\omega(x,y)=x^{s+1}-y^{s+1}-\frac{s+1}2y^{s-1}(x^2-y^2)$. Then $\omega\ge0$, and for every $\eta>0$
+\begin{equation}\label{rel}
+ \abs{x^{s-1}-y^{s-1}}xy\le C\eta^{-1}\omega(x,y)+\eta(x^{s+1}+y^{s+1}).
+\end{equation}
+Indeed $\omega(x,y)\ge c(x^{(s+1)/2}-y^{(s+1)/2})^2$: by homogeneity take $y=1$. The quotient of the two sides is positive for $x\ne1$ by strict convexity of $X\mapsto X^{(s+1)/2}$, and it has positive limits at $x=1$ and $x=\infty$. The left side of \eqref{rel} is at most $\abs{x^{s+1}-y^{s+1}}$, which is a product of a difference and a sum of the numbers $x^{(s+1)/2},y^{(s+1)/2}$.
+
+The energy inequality and $x^{r+1}\le x^2+x^{s+1}$ give $\norm{v(t)}_{s+1}\le C$. Let $\Omega(t)=\int\omega(\abs{v(t)},\phi)$, $P(t)=\int\phi^{s-1}\abs{v(t)}^2$ and $k=\sup_{[0,T]}[v(t)]_p^2$, which is finite since $\delta>0$. The energy inequality can be written as
+\[
+ \tfrac\delta2[v(t)]_p^2+\tfrac\gamma{s+1}\Omega(t)\le C(\delta+\abs b)-\tfrac\gamma2\big(P(t)-P(0)\big).
+\]
+As in Section~\ref{gws}, $P$ is Lipschitz and $P'=2\delta\im\langle\Dp v,\phi^{s-1}v\rangle$, because the nonlinear terms are real. For real $\psi\in C_c^\infty$ the terms of order $2p$ in $\im\langle\Dp v,\psi v\rangle$ cancel, so
+\[
+ \abs{\im\langle\Dp v,\psi v\rangle}\le C\norm v_{H^p}\norm v_{H^{p-1}}\le C\big(\mu[v]_p^2+\mu^{1-2p}\norm v_2^2\big)\qquad(0<\mu\le1).
+\]
+With $\mu=\mu_0/T$ we get $\abs{P(t)-P(0)}\le C\delta(\mu_0k+\mu_0^{1-2p}T^{2p})$. Fix $\mu_0$ so small that the term with $k$ is absorbed after taking the supremum in $t$. This gives
+\begin{equation}\label{relen}
+ \sup_{[0,T]}\big(\delta[v(t)]_p^2+\Omega(t)\big)\le C\epsilon .
+\end{equation}
+
+\emph{Step 2: closeness to $w$.} Since $\norm{v(T)}_2\le\norm\phi_2=\norm{w(T)}_2$,
+\[
+ \norm{v(T)-w(T)}_2^2\le2\norm\phi_2^2-2\re\int\bar w(T)v(T)=-2\re\int_0^T\frac d{dt}\int\bar wv\,dx\,dt .
+\]
+The time derivative equals $-i\delta\int\overline{\Dp w}\,v-i\int\bar w\big(\gamma(\abs v^{s-1}-\phi^{s-1})-b\abs v^{r-1}\big)v$. Here $\norm{\Dp w(t)}_2\le C(1+t)^{2p}$. By \eqref{rel} with $\eta=\sqrt\epsilon$ and \eqref{relen} the derivative is at most $C(\delta T^{2p}+\sqrt\epsilon+\abs b)\le C\sqrt\epsilon$. So $\norm{v(T)-w(T)}_2^2\le CT\sqrt\epsilon$.
+
+\emph{Step 3: high frequencies.} We have $\partial_1w=e^{-i\gamma T\phi^{s-1}}(\partial_1\phi-i\gamma T\phi\,\partial_1\phi^{s-1})$ at time $T$, with $\phi\,\partial_1\phi^{s-1}\ne0$. So $\norm{\nabla w(T)}_2\ge cT$ for $T\ge T_0$, while $\norm{\Delta w(T)}_2\le CT^2$. Split at $\abs\xi=c_1T$ with $c_1$ small. From
+\[
+ \norm{\nabla w}_2^2\le c_1^2T^2\norm w_2^2+\norm{\mathbf 1_{\{\abs\xi>c_1T\}}\hat w}\,\norm{\Delta w}_2
+\]
+(the norms on the Fourier side are normalized) the $L^2$ norm of the part of $w(T)$ at frequencies above $c_1T$ is bounded below by a constant. By Step 2 there are $c_0,\epsilon_0>0$ such that
+\begin{equation}\label{high}
+ T\ge T_0,\ T^2\epsilon\le\epsilon_0\quad\Longrightarrow\quad\int_{\abs\xi>c_1T}\abs{\hat v(T)}^2\ge c_0 .
+\end{equation}
+
+\emph{Step 4: scaling.} Let $\theta$ satisfy \eqref{theta} and $\sigma>\sigma_0/(1+\theta)$. Choose $\lambda>0$ with $\lambda\norm\phi_{H^{\sigma_0}}\le\rho$ and put, for small $L$,
+\[
+ A=\lambda L^{-(d/2-\sigma_0)},\quad u_0=A\phi(\cdot/L),\quad T=L^{-\theta},\quad\delta=A^{1-s}L^{-2p},\quad b=\beta A^{r-s}.
+\]
+Then $\norm{u_0}_{H^{\sigma_0}}\le\rho$. If $u$ is a weak energy solution of \eqref{eq} on $[0,\tau]$ with datum $u_0$, then $v(t,x)=A^{-1}u(A^{1-s}t,Lx)$ is a weak energy solution of \eqref{small} with $v(0)=\phi$ on $[0,A^{s-1}\tau]$. By \eqref{theta}
+\[
+ T^2\epsilon=\lambda^{1-s}L^{(d/2-\sigma_0)(s-1)-2p-(2p+2)\theta}+\abs\beta\lambda^{r-s}L^{(d/2-\sigma_0)(s-r)-2\theta}\to0 ,
+\]
+and $A^{1-s}T=\lambda^{1-s}L^{(d/2-\sigma_0)(s-1)-\theta}\to0$. So \eqref{high} applies for small $L$, and at time $t=A^{1-s}T\le\tau$ the function $u$ has mass at least $c\,c_0A^2L^d=c\,c_0\lambda^2L^{2\sigma_0}$ at frequencies above $c_1T/L$. Therefore
+\[
+ \norm{u(t)}_{H^\sigma}^2\ge c(T/L)^{2\sigma}\lambda^2L^{2\sigma_0}=c\lambda^2L^{2\sigma_0-2\sigma(1+\theta)}\to\infty .
+\]
+\qed
+
+\section{Limits of the results and open cases}
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{p{0.27\textwidth}p{0.27\textwidth}p{0.36\textwidth}}
+\toprule
+Range ($\gamma>0$) & $p=1$ & $p\ge2$\\
+\midrule
+$(d-2p)(s-1)\le4p$ & global bounded solutions for all data & the same\\
+supercritical, $(d-2p)s<2d$ & generic nonexistence & generic nonexistence\\
+$(d-2p)s\ge2d$ & generic nonexistence & generic nonexistence under \eqref{tame}, otherwise open\\
+\bottomrule
+\end{tabular}
+\caption{Bounded $H^p$-solutions for data in $H^p$.}\label{tab}
+\end{table}
+\begin{remark}[Order $p\ge2$ and $(d-2p)s\ge2d$]
+For $(d-2p)s>2d$ a generic $f\in H^p$ is not in $L^s_{loc}$, so $F(f)$ is not a distribution in the usual sense, and (ii) of Definition~\ref{sol} is a genuine restriction. The proof of Theorem~\ref{class}(iii) then also applies with $q=1$ in \eqref{tame}. Without \eqref{tame} we do not know whether generic data have bounded $H^p$-solutions. The proof of Proposition~\ref{stage} does not apply: case (a) needs $2p-\sigma\le1$, since $A(x,v)$ need not have more than one derivative in $L^2$ when $v\in H^p$. In fact smooth functions of $v$ leave $H^p$ for $\frac32<p<\frac d2$ unless they are linear, by Dahlberg's theorem \cite{dahlberg,bourdaud}. In case (b) the mollification error of the nonlinearity is uniformly small on bounded sets only below the exponent $\frac{2d}{d-2p}$, because of concentration. This is a failure of our method and not a proof of solvability. The same applies to Theorem~\ref{main} for $1\le\sigma<2p-1$ and $(d-2\sigma)s\ge2d$.
+\end{remark}
+\begin{remark}[Weaker and stronger notions]
+In the critical case $(d-2p)(s-1)=4p$ Theorem~\ref{class} gives bounded weak energy solutions. It does not give uniqueness, strong continuity in $H^p$ or scattering. For $p=1$ these are known for combined powers in many cases \cite{tvz}, and for $p=2$ and pure powers see \cite{pausader,mxz}. In the supercritical case data in $H^p\setminus L^{s+1}$ have infinite energy, and we do not know whether solutions of lower regularity exist for them.
+\end{remark}
+\begin{remark}[Singularities at positive time]
+For a datum in $X$ and $\gamma>0$ a weak energy solution stays bounded in $H^p$ for all time by \eqref{coerc}. So the $H^p$ norm cannot blow up at a positive time, and the failure of global solvability in Theorem~\ref{class} is a failure at time zero. Whether smooth solutions of \eqref{eq} can develop a singularity in higher norms is a different question. Apart from the cases listed in the introduction we know of no answer, and our results do not contribute to it.
+\end{remark}
+
+\section{Formal verification}\label{lean}
+The theorems are formalized in Lean~4.23.0 with Mathlib v4.23.0. The repository is \href{https://github.com/rickyjreyes/math}{\texttt{rickyjreyes/math}}, and the commit is
+\begin{center}\small\texttt{d408a6061b4bf16fedf104a485f257ea35a6a282}.\end{center}
+Names are relative to \texttt{ReyesMath.GC03}. Files are in \texttt{lean/MathProofs}.
+\begin{description}
+\item[Definitions~\ref{sol} and \ref{wes}] \nolinkurl{BddSol}, \nolinkurl{DistSol} and \nolinkurl{WeakSol}; bounded $H^p$-solutions with \eqref{tame} are \nolinkurl{LqSol}, in \nolinkurl{GC03Full.lean}.
+\item[Theorem~\ref{main}] \nolinkurl{generic_high} for case (a) and \nolinkurl{generic_low} for case (b), in \nolinkurl{GC03Classify.lean}. Lemma~\ref{gap} is \nolinkurl{stage_frame} in \nolinkurl{GC03NoBound.lean}. Proposition~\ref{stage} is \nolinkurl{stage} in the same file and \nolinkurl{stage_low} in \nolinkurl{GC03Stage3.lean}. The nowhere dense sets are in \nolinkurl{good_nowhereDense} in \nolinkurl{GC03Generic.lean}, and \eqref{comm} is \nolinkurl{commutator_small} in \nolinkurl{GC03Commute.lean}.
+\item[Theorem~\ref{class}] \nolinkurl{every_datum_Lq}, \nolinkurl{generic_Hp} and \nolinkurl{generic_trace_Lq}. Corollary~\ref{iff}(i) is \nolinkurl{full_classification} in \nolinkurl{GC03Full.lean}. Part (ii) is \nolinkurl{classification_bounded}, and \nolinkurl{classification_schrodinger} for $p=1$. The case $q=1$ is \nolinkurl{classification}.
+\item[Theorem~\ref{single}] \nolinkurl{single_datum_loss}. Density of comeagre sets in $H^\sigma$ is \nolinkurl{dense_data}.
+\item[Theorem~\ref{infl}] \nolinkurl{loss_of_regularity} and \nolinkurl{norm_inflation} in \nolinkurl{GC03Loss.lean}. The relative energy estimate is \nolinkurl{relative_bound} in \nolinkurl{GC03Relative.lean}.
+\item[Proposition~\ref{exist}] \nolinkurl{exists_global} in \nolinkurl{GC03Global.lean}. The embedding $H^\sigma\subset L^{s+1}$ for real $\sigma>0$ with the endpoint is \nolinkurl{sobolev_real} in \nolinkurl{GC03Sobolev.lean}.
+\end{description}
+In the formal statements $H^\sigma$ is parametrized isometrically by $L^2$ through the Bessel potential, and ``comeagre'' is membership in Mathlib's residual filter of $L^2$. Test functions in the formal version of Definition~\ref{sol} are Schwartz functions with compact support. The formal proofs follow the arguments given here with two differences. Proposition~\ref{exist} is proved with truncated symbols and truncated nonlinearities in place of $P_n$, and Theorem~\ref{class}(iii) uses a duality bound in place of Fatou's lemma. Theorem~\ref{single} is stated formally with the equivalent hypotheses $p\le\sigma<s_c$ and $(d-2\sigma)(s-1)\le4\sigma$. The remarks and the comparison with the literature are not formalized. The axiom audit reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. To reproduce:
+\begin{verbatim}
+cd lean
+lake build
+lake env lean scripts_audit/ProblemCapstoneAudit.lean > audit.txt
+python scripts_audit/check_problem_capstones.py audit.txt
+\end{verbatim}
+The agreement between the formal statements and the statements in this paper has not been reviewed independently.
+
+\section*{AI Use and Research Attribution}
+This research was conducted by Richard J. Reyes with AI assistance. Anthropic Claude Code assisted with the mathematical proofs, the literature search, the Lean 4 formalization and the preparation of this manuscript. The author directed the research objectives and assumes responsibility for the mathematical claims, interpretation and final manuscript.
+
+\begin{thebibliography}{99}\small
+\bibitem{ac} T. Alazard and R. Carles, \emph{Loss of regularity for supercritical nonlinear Schr\"odinger equations}, Math. Ann. \textbf{343} (2009), 397--420. \href{https://arxiv.org/abs/math/0701857}{arXiv:math/0701857}.
+\bibitem{bop} \'A. B\'enyi, T. Oh and O. Pocovnicu, \emph{On the probabilistic Cauchy theory of the cubic nonlinear Schr\"odinger equation on $\R^d$, $d\ge3$}, Trans. Amer. Math. Soc. Ser. B \textbf{2} (2015), 1--50. \href{https://arxiv.org/abs/1405.7327}{arXiv:1405.7327}.
+\bibitem{bourdaud} G. Bourdaud, \emph{An introduction to composition operators in Sobolev spaces}, \href{https://arxiv.org/abs/2204.01118}{arXiv:2204.01118} (2022).
+\bibitem{bcgs} K. Buck, A. Carballeira, J. G\'omez-Serrano and J. Shi, \emph{Blow-up for energy supercritical defocusing nonlinear Schr\"odinger equations in dimensions three, four and five}, \href{https://arxiv.org/abs/2609.23685}{arXiv:2609.23685} (2026).
+\bibitem{bt} N. Burq and N. Tzvetkov, \emph{Random data Cauchy theory for supercritical wave equations I: local theory}, Invent. Math. \textbf{173} (2008), 449--475. \href{https://arxiv.org/abs/0707.1447}{arXiv:0707.1447}.
+\bibitem{cg} N. Camps and L. Gassot, \emph{Pathological set of initial data for scaling-supercritical nonlinear Schr\"odinger equations}, Int. Math. Res. Not. IMRN (2023). \href{https://arxiv.org/abs/2203.04840}{arXiv:2203.04840}.
+\bibitem{cgss} G. Cao-Labora, J. G\'omez-Serrano, J. Shi and G. Staffilani, \emph{Non-radial implosion for the defocusing nonlinear Schr\"odinger equation in $\mathbb T^d$ and $\R^d$}, \href{https://arxiv.org/abs/2410.04532}{arXiv:2410.04532} (2024).
+\bibitem{chen} X. Chen, \emph{Ill-posedness in $L^2$ for the defocusing cubic nonlinear Schr\"odinger equation on the square torus}, \href{https://aixiv.online/abs/2612.07539}{aiXiv:2612.07539} (2026).
+\bibitem{carg} R. Carles and L. Gassot, \emph{Pathological set with loss of regularity for nonlinear Schr\"odinger equations}, Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire \textbf{42} (2025), 715--753. \href{https://arxiv.org/abs/2304.10958}{arXiv:2304.10958}.
+\bibitem{cct} M. Christ, J. Colliander and T. Tao, \emph{Ill-posedness for nonlinear Schr\"odinger and wave equations}, \href{https://arxiv.org/abs/math/0311048}{arXiv:math/0311048} (2003).
+\bibitem{dahlberg} B. E. J. Dahlberg, \emph{A note on Sobolev spaces}, Proc. Sympos. Pure Math. \textbf{35}, Part 1 (1979), 183--185.
+\bibitem{dl} R. J. DiPerna and P.-L. Lions, \emph{Ordinary differential equations, transport theory and Sobolev spaces}, Invent. Math. \textbf{98} (1989), 511--547.
+\bibitem{gv} J. Ginibre and G. Velo, \emph{The global Cauchy problem for the nonlinear Schr\"odinger equation revisited}, Ann. Inst. H. Poincar\'e Anal. Non Lin\'eaire \textbf{2} (1985), 309--327.
+\bibitem{ii} M. Ikeda and T. Inui, \emph{Some non-existence results for the semilinear Schr\"odinger equation without gauge invariance}, J. Math. Anal. Appl. \textbf{425} (2015), 758--773.
+\bibitem{ko} T. Kondo and M. Okamoto, \emph{Non-existence of solutions to a system of quadratic derivative nonlinear Schr\"odinger equations}, \href{https://arxiv.org/abs/2611.13738}{arXiv:2611.13738} (2026).
+\bibitem{lebeau} G. Lebeau, \emph{Perte de r\'egularit\'e pour les \'equations d'ondes sur-critiques}, Bull. Soc. Math. France \textbf{133} (2005), 145--157.
+\bibitem{mrrs} F. Merle, P. Rapha\"el, I. Rodnianski and J. Szeftel, \emph{On blow up for the energy super critical defocusing nonlinear Schr\"odinger equations}, Invent. Math. \textbf{227} (2022), 247--413. \href{https://arxiv.org/abs/1912.11005}{arXiv:1912.11005}.
+\bibitem{mxz} C. Miao, G. Xu and L. Zhao, \emph{Global well-posedness and scattering for the defocusing energy-critical nonlinear Schr\"odinger equations of fourth order in dimensions $d\ge9$}, J. Differential Equations \textbf{251} (2011), 3381--3402. \href{https://arxiv.org/abs/0807.0692}{arXiv:0807.0692}.
+\bibitem{oai} OpenAI, \emph{Stable self-similar blowup for a supercritical defocusing Schr\"odinger equation on the torus}, \href{https://aixiv.online/abs/2610.01113}{aiXiv:2610.01113} (2026).
+\bibitem{pausader} B. Pausader, \emph{Global well-posedness for energy critical fourth-order Schr\"odinger equations in the radial case}, Dyn. Partial Differ. Equ. \textbf{4} (2007), 197--225.
+\bibitem{repo} R. J. Reyes, \emph{Mixed-power polyharmonic Hamiltonian evolution}, research notes, \href{https://github.com/rickyjreyes/math/pull/101}{pull request 101} of \texttt{rickyjreyes/math}, Sections 9 and 10 (2026).
+\bibitem{strauss} W. A. Strauss, \emph{On weak solutions of semi-linear hyperbolic equations}, An. Acad. Brasil. Ci\^enc. \textbf{42} (1970), 645--651.
+\bibitem{st} C. Sun and N. Tzvetkov, \emph{Concerning the pathological set in the context of probabilistic well-posedness}, C. R. Math. Acad. Sci. Paris \textbf{358} (2020), 989--999.
+\bibitem{tvz} T. Tao, M. Visan and X. Zhang, \emph{The nonlinear Schr\"odinger equation with combined power-type nonlinearities}, Comm. Partial Differential Equations \textbf{32} (2007), 1281--1343. \href{https://arxiv.org/abs/math/0511070}{arXiv:math/0511070}.
+\bibitem{xia} B. Xia, \emph{Generic ill-posedness for wave equation of power type on three-dimensional torus}, Int. Math. Res. Not. IMRN (2021), no. 20, 15533--15554. \href{https://arxiv.org/abs/1507.07179}{arXiv:1507.07179}.
+\bibitem{xz} B. Xia and D. Zhang, \emph{Ill-posedness of quintic fourth order Schr\"odinger equation}, \href{https://arxiv.org/abs/2202.03020}{arXiv:2202.03020} (2022).
+\end{thebibliography}
+\end{document}

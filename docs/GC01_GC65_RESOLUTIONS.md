@@ -146,6 +146,22 @@ The energy of GC06 is $E(u)=\int_{\mathbb R^2}|(\Delta+k^2)u|^2-\frac\beta2|u|^4
 
 *Answer:* always. `GC12.gc12` covers every lattice in $\mathbb R^d$, every Bloch momentum and every continuous periodic $u_*$ (stationarity is not needed). If $(\alpha,\beta)$ misses the spectrum of the fiber at $u_*$, then $(\alpha+\delta,\beta-\delta)$ misses the spectrum at $v$ as soon as the two potentials differ by at most $\delta$ in the sup norm. Explicitly, for $\|u_*\|_\infty,\|v\|_\infty\le M$ a nonempty gap remains inside $(\alpha,\beta)$ if $(6M+20M^3)\|v-u_*\|_\infty<(\beta-\alpha)/2$. `bloch_wave` checks that the fiber operator is the one the differential operator induces on Bloch waves. Perturbations keep the period lattice; a change of lattice changes the fiber itself and is not covered.
 
+### GC41, decidability of PDE stability
+
+*Asked:* fix a computable encoding of rational-coefficient semilinear polynomial equations on $\mathbb T^d$; decide whether an algorithm determines orbital stability of a specified stationary solution in $H^s$.
+
+*Answer:* no algorithm exists. `GC41.gc41` states that there is $d_0$ such that, for every dimension $d\ge d_0$ and every real $s>d/2$, the set of codes whose stationary solution $0$ is orbitally stable in $H^s(\mathbb T^d)$ is not computable, and is not even recursively enumerable. Inputs are exact finite codes, not approximations.
+
+- *Encoding* (`GC41.PDE`): a finite list of linear terms $a\,\partial^e$ and a finite list of nonlinear terms $b\,u^p\bar u^q$, with rational $a,b$ given as $(x-y)/(z+1)$, $x,y,z\in\mathbb N$.
+- *Solutions* (`GC41.IsSol`): continuous curves in $H^s$ on $[0,\infty)$ for which every Fourier coefficient satisfies the equation.
+- *Stability* (`GC41.OrbStable`): every datum close to the translation orbit has a global solution, and every such solution stays close to the orbit.
+
+*Proof idea:* every recursively enumerable set of naturals is $\{c:\exists t\in\mathbb N^m,\ P(c,t)=0\}$ for one integer polynomial $P$ (`MRDP.mrdp`; Mathlib contains only the exponentiation part of this theorem). On $\mathbb T^d$, $d\ge4m$, take
+$$\partial_tu=\tfrac12u-P(c,-\Delta_1,\dots,-\Delta_m)^2u-|u|^2u ,$$
+where $\Delta_i$ is the Laplacian in the $i$-th block of four variables. The symbol is $\frac12-P(c,|n_1|^2,\dots,|n_m|^2)^2$. By the four-square theorem it equals $\frac12$ at some frequency if the Diophantine equation is solvable, and it is at most $-\frac12$ everywhere otherwise. `GC41.stable_iff` proves that $0$ is stable in $H^s$ exactly in the second case, including global existence for small data and the bound for all solutions.
+
+*Scope note:* the threshold $d_0$ is not computed, and the order of the equation is $4\deg P$. The theorem covers every class that contains this family. It says nothing about dimensions below $d_0$ or restricted classes such as second-order equations.
+
 ### GC10, dimension and mass
 
 *Asked:* for which $d$ and $m>0$ the energy $E_d(u)=\int_{\mathbb R^d}|\Delta u|^2+|u|^2-|u|^4+|u|^6$ has a nonzero finite-energy minimizer on $\{\|u\|_2^2=m\}$.
@@ -208,8 +224,8 @@ There is no restriction on the temporal order, the spatial order or the dimensio
 | Problem | Settled | Remaining |
 |:--|:--|:--|
 | GC01 | The set of minimizers is stable at every mass, for all $\beta,\gamma>0$ and real $k$ (`GC16AllMass.set_stability_all`). Earlier work gives stability of isolated minimizer orbits and nonminimizing vortex states. | Necessary and sufficient conditions for all standing waves, including excited states |
-| GC03 | Global $H^2$ flow for $p=d=2$, $(r,s)=(3,5)$ (`GC46.verified_evolution`) | The classification in $(d,p,r,s)$, in particular blow-up in the energy-supercritical range |
-| GC18 | For $k\ne0$, minimizers of small mass are never radial (`GC17.not_radial`), so no mass separates a radial phase below from a nonradial phase above (`no_radial_phase_below`) | Whether minimizers are radial at large mass, and any bifurcation |
+| GC03 | For all $d$, $p$ and real $1<r<s$: every $H^p$ datum has a global solution bounded in $H^p$ with nonlinearity bounded in some $L^q_{loc}$, $q>1$, if and only if $(d-2p)(s-1)\le4p$; otherwise a comeagre set of data has no such solution on any interval (`GC03.full_classification`). For $p=1$ or $(d-2p)s<2d$ the condition on the nonlinearity is not needed (`GC03.classification_bounded`). Single finite-energy data for which every weak energy solution loses regularity at once (`GC03.single_datum_loss`). See the [audit](GC03_AUDIT_2027-01-02.md) | Formation of a singularity at a positive time in the energy-supercritical range; $p\ge2$, $(d-2p)s\ge2d$ without the condition on the nonlinearity; strong well-posedness at the energy-critical line for $p\ge2$ |
+| GC18 | No transition occurs when $k^4\gamma\ge\kappa_0\beta^2$: with an absolute constant $\kappa_0$, no minimizer of any mass is radial about any point (`GC18.strong_shell`). For every $k\ne0$, minimizers of small mass are never radial (`GC17.not_radial`), so no mass separates a radial phase below from a nonradial phase above (`no_radial_phase_below`) | Moderate $k\ne0$ at larger masses, the case $k=0$, vortices $e^{in\theta}f(r)$ with $n\ne0$, and any bifurcation |
 | GC28 | Two inequivalent fields and an infinite-dimensional zero fiber, [by hand](GC28_ZERO_FIBER_ANALYTIC_CERTIFICATE_2026-11-04.md) | Classification of all pairs and generic fibers |
 
 ## 3. Table
@@ -256,7 +272,7 @@ There is no restriction on the temporal order, the spatial order or the dimensio
 | GC38 | Quantized winding conservation | Answered | `GC38.winding_changes` |
 | GC39 | Coherent-state interaction laws | Open | — |
 | GC40 | Topology-changing singularities | Open | — |
-| GC41 | Decidability of PDE stability | Partial | `GC41Transport.no_finite_decision` (see addendum) |
+| GC41 | Decidability of PDE stability | Answered | `GC41.gc41` |
 | GC42 | Complexity of certified wave evolution | Open | — |
 | GC43 | Discrete-wave computational universality | Open | — |
 | GC44 | Sequential-work lower bounds | Open | — |
@@ -287,17 +303,38 @@ There is no restriction on the temporal order, the spatial order or the dimensio
 The later merged PRs provide partial results, not full answers to the original statements. Their own hosted Lean runs passed at their exact PR heads; the capstone audit cited above predates them.
 
 - GC56 ([PR #144](https://github.com/rickyjreyes/math/pull/144)): `ReyesMath.GC56.global_strict_chord`, `global_order`, `countable_exceptional` and `unique_frequency_multiple_orbits` establish strict concavity of the shifted minimum energy, ordered shifted minimizing frequencies, countability of exceptional masses, and a small-mass distinction between frequency and orbit uniqueness. Global branch continuation, excited states, regularity and connected components remain open.
-- GC41 ([PR #145](https://github.com/rickyjreyes/math/pull/145)): `ReyesMath.GC41Transport.stable_iff`, `ambiguous_prefix`, and `no_finite_decision` give an explicit transport-flow stability classification and a finite-observation obstruction for fast rational names. No undecidability result for exact symbolic inputs is asserted.
+- GC41 ([PR #145](https://github.com/rickyjreyes/math/pull/145)): `ReyesMath.GC41Transport.stable_iff`, `ambiguous_prefix`, and `no_finite_decision` give an explicit transport-flow stability classification and a finite-observation obstruction for fast rational names. No undecidability result for exact symbolic inputs is asserted there; `ReyesMath.GC41.gc41` proves one (see section 1).
+
+## Addendum: large-mass minimizers (GC134 and GC90)
+
+These two problems are outside GC01–GC65. They concern the minimizers of GC06 with $\beta=\gamma=1$; the registry takes $k=1$, and the theorems hold for every real $k$. All bounds are uniform over the whole set of minimizers of a given mass. Write $A(m)$ for the largest $\|u\|_\infty$ and $r_{9/10}(u)$ for the smallest radius of a disc with nine tenths of the mass.
+
+| Statement | Theorem (`ReyesMath.`) |
+|:--|:--|
+| Minimizers exist at every mass and $c\sqrt m\le I(m)+\frac3{16}m\le C\sqrt m$ for $m\ge12$ | `GC134.excess_bounds`, `GC16AllMass.minimizer_exists_all` |
+| $\frac34-Cm^{-1/4}\le\|u\|_\infty^2\le C$ | `GC134.amplitude` |
+| The Lagrange multiplier is $-\frac3{16}+O(m^{-1/4})$ | `GC134.multiplier_asymp` |
+| A disc with the fraction $\theta$ of the mass has $r^2\ge\frac{4\theta}{3\pi}m-Cm^{3/4}$ | `GC134.radius_lower` |
+| Up to a fraction $\varepsilon$, the mass lies in at most $N(\varepsilon)$ discs of radius $C\sqrt m$ | `GC134.concentration` |
+| Every interval $[m/\Lambda,m]$ contains a mass at which every minimizer has $r_{9/10}\le C\sqrt m$ | `GC134.confinement` |
+| The same results for $A(m)$, $\inf r_{9/10}$ and $\sup r_{9/10}$ | `GC134.growth` |
+| For every $m>0$: $c\sqrt m\le\inf r_{9/10}\le\sup r_{9/10}<\infty$ | `GC134.radii_finite` |
+
+- **GC134** asks for matching growth bounds for $A(m)$ and $R(m)=\inf r_{9/10}$. *Partial:* $A(m)\asymp1$ and $R(m)\ge c\sqrt m$ hold for all large masses. The matching bound $R(m)\le C\sqrt m$ is proved on a set of masses that meets every interval $[m/\Lambda,m]$, not for every large mass. It would follow for every large mass if $(I(m)+\frac3{16}m)/\sqrt m$ had a limit. The exact limits of $A(m)$ and $R(m)/\sqrt m$ are open.
+- **GC90** asks whether $0<\inf r_{9/10}\le\sup r_{9/10}<\infty$ and for explicit estimates in $m$. *Partial:* the inequalities hold at every mass, and the lower estimate $c\sqrt m$ has an explicit dependence on $m$ (the constant is not computed). An upper estimate of this kind is proved only on the set of masses above.
 
 ## Author-review manuscripts
 
-The [GC manuscript collection](../papers/gc-manuscripts/README.md) records draft expositions of eight results from PR #143. It does not change the acceptance status of any problem or assert independent review or publication.
+The [GC manuscript collection](../papers/gc-manuscripts/README.md) records draft expositions of eight results from PR #143 and of later results. It does not change the acceptance status of any problem or assert independent review or publication.
 
 | GC scope | Manuscript | Source | PDF |
 |---|---|---|---|
 | GC16, GC06, GC37 | Strict binding, attainment and orbital stability at every positive mass | [LaTeX](../papers/gc-manuscripts/all-mass-strict-binding/main.tex) | [Draft PDF](../papers/gc-manuscripts/all-mass-strict-binding/main.pdf) |
+| GC03 (partial) | Generic nonexistence below the critical regularity and classification of global solvability | [LaTeX](../papers/gc-manuscripts/supercritical-generic-nonexistence/main.tex) | [Draft PDF](../papers/gc-manuscripts/supercritical-generic-nonexistence/main.pdf) |
 | GC10 | Dimension-dependent critical mass and endpoint attainment | [LaTeX](../papers/gc-manuscripts/dimensional-existence-classification/main.tex) | [Draft PDF](../papers/gc-manuscripts/dimensional-existence-classification/main.pdf) |
 | GC55 | Exact critical exponents of the binding gap | [LaTeX](../papers/gc-manuscripts/critical-exponents/main.tex) | [Draft PDF](../papers/gc-manuscripts/critical-exponents/main.pdf) |
 | GC22 | Sobolev well-posedness with degenerate leading symbols | [LaTeX](../papers/gc-manuscripts/degenerate-symbol-wellposedness/main.tex) | [Draft PDF](../papers/gc-manuscripts/degenerate-symbol-wellposedness/main.pdf) |
 | GC17 | Small-mass symmetry breaking and nonuniqueness | [LaTeX](../papers/gc-manuscripts/symmetry-breaking/main.tex) | [Draft PDF](../papers/gc-manuscripts/symmetry-breaking/main.pdf) |
+| GC18, GC90, GC134 (partial) | Large-mass growth, concentration and absence of radial minimizers | [LaTeX](../papers/gc-manuscripts/large-mass-minimizers/main.tex) | [Draft PDF](../papers/gc-manuscripts/large-mass-minimizers/main.pdf) |
+| GC41 | Undecidability of orbital stability for polynomial equations on the torus | [LaTeX](../papers/gc-manuscripts/pde-stability-undecidability/main.tex) | [Draft PDF](../papers/gc-manuscripts/pde-stability-undecidability/main.pdf) |
 | GC47 | Lean 4 concentration compactness formalization | [LaTeX](../papers/gc-manuscripts/concentration-compactness/main.tex) | [Draft PDF](../papers/gc-manuscripts/concentration-compactness/main.pdf) |
