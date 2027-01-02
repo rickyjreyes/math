@@ -24,6 +24,8 @@ import MathProofs.GC10Classification
 import MathProofs.GC55Universality
 import MathProofs.GC41Undecidable
 import MathProofs.GC18StrongShell
+import MathProofs.GC18Multiplicity
+import MathProofs.GC05Resonance
 import MathProofs.GC134Asymptotics
 import MathProofs.GC134Confine
 import MathProofs.GC134Growth
@@ -137,6 +139,9 @@ elab "#audit_capstones " roots:ident* : command => do
   ReyesMath.GC55.exponent_injective
   ReyesMath.GC55.exists_optimizer
   ReyesMath.GC41.gc41
+  ReyesMath.GC41.no_stationary_semidecider
+  ReyesMath.GC18.strong_shell_two
+  ReyesMath.GC05.resonance
   ReyesMath.GC41.reduction
   ReyesMath.GC41.stable_iff
   ReyesMath.MRDP.mrdp

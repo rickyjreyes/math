@@ -240,6 +240,8 @@ import MathProofs.GC55Universality
 import MathProofs.GC56FrequencyOrder
 import MathProofs.GC41Undecidable
 import MathProofs.GC18StrongShell
+import MathProofs.GC18Multiplicity
+import MathProofs.GC05Resonance
 import MathProofs.GC134Asymptotics
 import MathProofs.GC134Confine
 import MathProofs.GC134Growth

@@ -203,4 +203,19 @@ theorem gc41 : ∃ d₀ : ℕ, ∀ d ≥ d₀, ∀ s : ℝ, (d : ℝ) / 2 < s �
     not_re_not_halts ((re_comp hre he).of_eq fun c => h s hs c)
   exact ⟨fun hc => h1 hc.to_re, h1⟩
 
+
+/-- No semidecision procedure even with a promise. Its behaviour on codes for
+which zero is not stationary is completely unrestricted. -/
+theorem no_stationary_semidecider : ∃ d₀ : ℕ, ∀ d ≥ d₀, ∀ s : ℝ, (d : ℝ) / 2 < s →
+    ¬ ∃ accepts : PDE → Prop, REPred accepts ∧ ∀ e : PDE,
+      IsSol (d := d) e s (fun _ => 0) → (accepts e ↔ OrbStable (d := d) e s 0) := by
+  obtain ⟨d₀, h₀⟩ := reduction re_halts
+  refine ⟨d₀, fun d hd s hs => ?_⟩
+  obtain ⟨e, he, hz, h⟩ := h₀ d hd
+  rintro ⟨accepts, ha, correct⟩
+  exact not_re_not_halts ((re_comp ha he).of_eq fun c =>
+    (correct (e c) (hz c s)).trans (h s hs c))
+
+#print axioms no_stationary_semidecider
+
 end ReyesMath.GC41
