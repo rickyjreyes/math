@@ -74,14 +74,14 @@ theorem tame_of_bound {s m : ℝ} (hs : 1 < s) {f : L2 d}
     have := mul_le_mul_of_nonneg_left h5 (by positivity : 0 ≤ l ^ (1 - s))
     linarith
 
-/-- **The datum inherits the local bound.** -/
-theorem DistSol.tame {p : ℕ} {δ β γ r s T G : ℝ} (hs : 1 < s) (hT : 0 < T) {u₀ : L2 d} {u : ℝ → L2 d}
+/-- **The datum inherits local bounds**, in `L^q` for every `q > 1`. -/
+theorem DistSol.tame_exp {p : ℕ} {δ β γ r s q T G : ℝ} (hq : 1 < q) (hT : 0 < T) {u₀ : L2 d} {u : ℝ → L2 d}
     (h : DistSol p δ β γ r s T u₀ u) (hG : ∀ᵐ t ∂(volume.restrict (Icc 0 T)),
-      ∫ x in Metric.ball (0 : Rd) 1, ‖u t x‖ ^ s ≤ G) : Tame s G u₀ := by
+      IntegrableOn (fun x => ‖u t x‖ ^ q) (Metric.ball (0 : Rd) 1) ∧
+        ∫ x in Metric.ball (0 : Rd) 1, ‖u t x‖ ^ q ≤ G) : Tame q G u₀ := by
   intro L hL hL1 l hl η h3 h4
   have hcs : HasCompactSupport η := HasCompactSupport.intro (isCompact_closedBall (0 : Rd) L) fun x hx =>
     h4 x (by rw [mem_closedBall_zero_iff] at hx; exact (not_le.1 hx).le)
-  obtain ⟨g, -, hg⟩ := h.loc 1
   have hi := h.int η hcs
   have hlim : Tendsto (fun t => ∫ τ in (0 : ℝ)..t, rhs p δ β γ r s (u τ) (toL2 η)) (𝓝[Icc 0 T] 0) (𝓝 0) := by
     have h5 : ContinuousWithinAt (fun t => ∫ τ in (0 : ℝ)..t, rhs p δ β γ r s (u τ) (toL2 η)) (Icc 0 T) 0 := by
@@ -93,7 +93,7 @@ theorem DistSol.tame {p : ℕ} {δ β γ r s T G : ℝ} (hs : 1 < s) (hT : 0 < T
     rwa [intervalIntegral.integral_same] at h6
   by_contra hc
   rw [not_le] at hc
-  obtain ⟨b, hb⟩ : ∃ b, b = l * (volume.real (Metric.ball (0 : Rd) 1) * L ^ d) + l ^ (1 - s) * G := ⟨_, rfl⟩
+  obtain ⟨b, hb⟩ : ∃ b, b = l * (volume.real (Metric.ball (0 : Rd) 1) * L ^ d) + l ^ (1 - q) * G := ⟨_, rfl⟩
   rw [← hb] at hc
   have hev := hlim.norm.eventually (gt_mem_nhds (show ‖(0 : ℂ)‖ < ‖inner ℂ (toL2 η) u₀‖ - b by
     rw [norm_zero]; linarith))
@@ -102,13 +102,13 @@ theorem DistSol.tame {p : ℕ} {δ β γ r s T G : ℝ} (hs : 1 < s) (hT : 0 < T
   obtain ⟨t₁, ht₁⟩ : ∃ t₁, t₁ = min T (t₀ / 2) := ⟨_, rfl⟩
   have ht1 : 0 < t₁ := by rw [ht₁]; positivity
   have hsub : Icc 0 t₁ ⊆ Icc 0 T := Icc_subset_Icc_right (ht₁ ▸ min_le_left _ _)
-  have hall := ae_restrict_of_ae_restrict_of_subset hsub ((hg.and hG).and (h.weak η hcs))
+  have hall := ae_restrict_of_ae_restrict_of_subset hsub (hG.and (h.weak η hcs))
   have hmem : ∀ᵐ t ∂(volume.restrict (Icc 0 t₁)), t ∈ Icc 0 t₁ := ae_restrict_mem measurableSet_Icc
   have hne : (ae (volume.restrict (Icc 0 t₁))).NeBot := by
     rw [ae_neBot, Ne, Measure.restrict_eq_zero, Real.volume_Icc, ENNReal.ofReal_eq_zero]
     linarith
-  obtain ⟨t, ⟨⟨⟨a1, -⟩, a2⟩, a3⟩, a4⟩ := (hall.and hmem).exists
-  have h7 := tame_of_bound hs a1 a2 L hL hL1 l hl η h3 h4
+  obtain ⟨t, ⟨⟨a1, a2⟩, a3⟩, a4⟩ := (hall.and hmem).exists
+  have h7 := tame_of_bound hq a1 a2 L hL hL1 l hl η h3 h4
   have h8 := hev (y := t) (by
     rw [Real.dist_eq, sub_zero, abs_of_nonneg a4.1]
     have : t₁ ≤ t₀ / 2 := ht₁ ▸ min_le_right _ _
@@ -120,6 +120,15 @@ theorem DistSol.tame {p : ℕ} {δ β γ r s T G : ℝ} (hs : 1 < s) (hT : 0 < T
     rwa [sub_sub_cancel] at this
   rw [← hb] at h7
   linarith
+
+/-- The datum inherits the local `L^s` bound. -/
+theorem DistSol.tame {p : ℕ} {δ β γ r s T G : ℝ} (hs : 1 < s) (hT : 0 < T) {u₀ : L2 d} {u : ℝ → L2 d}
+    (h : DistSol p δ β γ r s T u₀ u) (hG : ∀ᵐ t ∂(volume.restrict (Icc 0 T)),
+      ∫ x in Metric.ball (0 : Rd) 1, ‖u t x‖ ^ s ≤ G) : Tame s G u₀ := by
+  obtain ⟨g, -, hg⟩ := h.loc 1
+  refine h.tame_exp hs hT ?_
+  filter_upwards [hg, hG] with t h1 h2
+  exact ⟨h1.1, h2⟩
 
 theorem tame_closed {σ : ℝ} (hσ : 0 ≤ σ) (s m : ℝ) : IsClosed {w : L2 d | Tame s m (Bes hσ w)} := by
   have hc : Continuous (Bes (d := d) hσ) := by

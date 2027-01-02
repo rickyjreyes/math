@@ -286,3 +286,4 @@ import MathProofs.GC03Stage2
 import MathProofs.GC03Stage3
 import MathProofs.GC03Trace
 import MathProofs.GC03Classify
+import MathProofs.GC03Full

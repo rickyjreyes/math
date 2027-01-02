@@ -4,7 +4,7 @@ F01, GC01, GC03, GC06, GC16 and related energy, binding, evolution and stability
 
 [Back to catalogue](README.md)
 
-**121 source modules.**
+**122 source modules.**
 
 | Module | Direct master import |
 |---|---|
@@ -28,6 +28,7 @@ F01, GC01, GC03, GC06, GC16 and related energy, binding, evolution and stability
 | [`MathProofs.GC03Estimate`](../MathProofs/GC03Estimate.lean) | Yes |
 | [`MathProofs.GC03Exist`](../MathProofs/GC03Exist.lean) | Yes |
 | [`MathProofs.GC03Fixed`](../MathProofs/GC03Fixed.lean) | Yes |
+| [`MathProofs.GC03Full`](../MathProofs/GC03Full.lean) | Yes |
 | [`MathProofs.GC03Generic`](../MathProofs/GC03Generic.lean) | Yes |
 | [`MathProofs.GC03Global`](../MathProofs/GC03Global.lean) | Yes |
 | [`MathProofs.GC03High`](../MathProofs/GC03High.lean) | Yes |

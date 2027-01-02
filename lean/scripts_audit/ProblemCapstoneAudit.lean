@@ -32,6 +32,7 @@ import MathProofs.GC03Global
 import MathProofs.GC03Sobolev
 import MathProofs.GC03Sharp
 import MathProofs.GC03Classify
+import MathProofs.GC03Full
 import MathProofs.FourierLeakageWellPosed
 
 /-!
@@ -157,6 +158,7 @@ elab "#audit_capstones " roots:ident* : command => do
   ReyesMath.GC03.no_energy_space_bound
   ReyesMath.GC03.exists_global
   ReyesMath.GC03.sobolev
+  ReyesMath.GC03.sobolev_real
   ReyesMath.GC03.sharp_classification
   ReyesMath.GC03.supercritical_solutions
   ReyesMath.GC03.apriori_bound
@@ -166,6 +168,10 @@ elab "#audit_capstones " roots:ident* : command => do
   ReyesMath.GC03.generic_Hp
   ReyesMath.GC03.generic_trace
   ReyesMath.GC03.classification
+  ReyesMath.GC03.full_classification
+  ReyesMath.GC03.generic_Lq
+  ReyesMath.GC03.generic_trace_Lq
+  ReyesMath.GC03.every_datum_Lq
   ReyesMath.GC03.classification_bounded
   ReyesMath.GC03.classification_schrodinger
   ReyesMath.GC03.dense_data
