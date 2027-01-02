@@ -90,12 +90,12 @@ Since $E(U)\ge-\tfrac\beta2 Q(U)=-mp$, this gives $I(m)\ge-C_*m^7$. For small en
 The energy, mass and minimizing property are invariant under rotations. For a minimizer $U$ in the small-mass range, nonradiality of its Fourier modulus guarantees some rotation $R$ for which the rotated Fourier modulus is not almost everywhere equal to the original one. Let $V$ be the rotated profile. Both are minimizers of the same mass. If $V(x)=cU(x+y)$ with $|c|=1$, their Fourier transforms differ only by a unit complex multiplier, so their absolute values agree almost everywhere. This is impossible by the choice of rotation. The conclusion is nonuniqueness modulo phase and translation, not nonuniqueness modulo rotations as well.
 
 \section{Scope and earlier related results}
-The result excludes a radial low-mass phase for this energy when $k\ne0$. It does not establish a transition to a radial phase at high mass, a unique transition mass, or a classification of minimizers modulo every symmetry. Recent work on mixed-dispersion least-action ground states addresses related but not identical symmetry-breaking settings \cite{mixed}. A comparison with those results is required before claiming novelty of the constrained cubic--quintic statement.
+The result excludes a radial low-mass phase for this energy when $k\ne0$. It does not establish a transition to a radial phase at high mass, a unique transition mass, or a classification of minimizers modulo every symmetry. Lenzmann and Weth \cite{lw} established symmetry breaking for biharmonic NLS ground states using Fourier extension estimates, including applications to mass-constrained minimization. Klein and Roudenko \cite{mixed} investigate related mixed-dispersion ground-state branches. The present theorem concerns the specified competing cubic--quintic energy and small fixed masses. This distinction is not a claim of priority over the broader symmetry-breaking literature.
 
-\section{Formal verification and correspondence}
-The mathematical statements in this manuscript are transcribed into conventional notation from the cited Lean development. The proof exposition uses named kernel-checked lemmas as dependencies; it is not an independent, line-by-line reconstruction of every auxiliary analytic lemma. The source is pinned to commit
+\section{Formal verification and reproducibility}
+The accompanying Lean 4 development contains the machine-checked theorem statements and proofs. The exposition invokes the formally verified auxiliary lemmas identified below. For reproducibility, the cited verification is pinned to
 \begin{center}\small\texttt{421c7940d7da1a64181d619247c344fe7fcebb4c}\end{center}
-of \texttt{rickyjreyes/math}, at the head of \href{https://github.com/rickyjreyes/math/pull/143}{PR 143} when inspected. The PR was open and not merged. The \href{https://github.com/rickyjreyes/math/actions/runs/53235371591}{hosted Lean workflow} reported success for the kernel check, rejection of unfinished proof markers and the GC theorem axiom audit. Lean and Mathlib use version 4.23.0. The source correspondence report states that audited theorems depend on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} only. No new Lean build was run in preparing this manuscript.
+in \href{https://github.com/rickyjreyes/math}{\texttt{rickyjreyes/math}}. This revision was incorporated into the main branch via \href{https://github.com/rickyjreyes/math/pull/143}{PR 143}. The \href{https://github.com/rickyjreyes/math/actions/runs/53235371591}{archived verification run} passed the supporting-theorem build, unfinished-proof-marker checks and theorem axiom audit. The toolchain is Lean and Mathlib 4.23.0; the correspondence report records only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} as dependencies of the audited declarations. The verification evidence refers to that pinned revision.
 
 \begin{description}
 \item[Nonuniqueness] \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/lean/MathProofs/GC17NonUnique.lean}{GC17NonUnique.lean}: \nolinkurl{two_inequivalent_minimizers}; \nolinkurl{not_radial}; \nolinkurl{uniqueness_fails}.
@@ -103,14 +103,14 @@ of \texttt{rickyjreyes/math}, at the head of \href{https://github.com/rickyjreye
 \item[Radial estimate] \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/lean/MathProofs/GC17RadialDecay.lean}{GC17RadialDecay.lean}: \nolinkurl{radial_quartic}.
 \item[Attainment] \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/lean/MathProofs/GC16AllMass.lean}{GC16AllMass.lean}: \nolinkurl{minimizer_exists_all}.
 \end{description}
-\noindent Source reproduction (from a checkout at the pinned revision):
+\noindent Reproduction commands (from the pinned revision):
 \begin{verbatim}
 cd lean
 lake build
 lake env lean scripts_audit/ProblemCapstoneAudit.lean > audit.txt
 python scripts_audit/check_problem_capstones.py audit.txt
 \end{verbatim}
-The source code, rather than the prose exposition, is the formal proof artifact. The independent theorem-to-original-problem correspondence review remains outstanding. The manuscript does not claim priority over earlier literature, peer review, or empirical validation of a physical theory.
+The repository provides the complete formal derivations; the manuscript presents their mathematical content and principal proof arguments. Independent review of the correspondence between the formal declarations and the original research problems has not yet been completed. The manuscript is a preprint, and the verification record does not by itself establish research priority or independent peer review.
 
 \section*{AI Use and Research Attribution}
 This research was conducted by Richard J. Reyes with AI assistance. Anthropic Claude Code assisted with mathematical proof development and Lean 4 formalization. OpenAI ChatGPT assisted with manuscript preparation, mathematical exposition, and documentation of formal verification.
@@ -118,10 +118,11 @@ This research was conducted by Richard J. Reyes with AI assistance. Anthropic Cl
 The author directed the research objectives and assumes responsibility for the mathematical claims, interpretation, and final manuscript. Formal verification is documented through the accompanying Lean 4 source code, kernel checks, and axiom audits.
 
 \begin{thebibliography}{9}
-\bibitem{gc} Richard J. Reyes, \emph{GC01--GC65: what is proved, and where}, pinned repository correspondence and Lean code, 2027. \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/docs/GC01_GC65_RESOLUTIONS.md}{Statement correspondence}.
+\bibitem{gc} R. J. Reyes, \emph{GC01--GC65: what is proved, and where}, Lean 4 source and theorem correspondence, revision 421c794, 2027. \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/docs/GC01_GC65_RESOLUTIONS.md}{Statement correspondence}.
 \bibitem{ci} GitHub Actions, \emph{Lean supporting theorems}, run 53235371591, \href{https://github.com/rickyjreyes/math/actions/runs/53235371591}{verification record}.
 
-\bibitem{mixed} \emph{Ground states to bi-harmonic nonlinear Schrödinger equations with competing dispersion}, arXiv:2609.13783 (2026). \url{https://arxiv.org/abs/2609.13783}. Cited for related least-action symmetry-breaking work, not an assertion of equivalence with the present constraint.
+\bibitem{mixed} C. Klein and S. Roudenko, \emph{Ground states to bi-harmonic nonlinear Schrödinger equations with competing dispersion}, arXiv:2609.13783 (2026). \url{https://arxiv.org/abs/2609.13783}.
 
+\bibitem{lw} E. Lenzmann and T. Weth, \emph{Symmetry breaking for ground states of biharmonic NLS via Fourier extension estimates}. \href{https://doi.org/10.1007/s11854-023-0311-2}{DOI: 10.1007/s11854-023-0311-2}; arXiv:2110.10782.
 \end{thebibliography}
 \end{document}

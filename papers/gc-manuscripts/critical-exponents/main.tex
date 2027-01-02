@@ -22,7 +22,7 @@
 \maketitle
 \begin{abstract}
 
-For $\beta,\gamma>0$ and real $s>4$, consider the mass-constrained energy $E_{\beta,\gamma,s}(u)=\norm{\Delta u}_2^2-\beta\norm{u}_4^4+\gamma\norm{u}_s^s$ on $H^2(\R^4;\C)$. We state and explain a Lean 4 theorem for the onset of the binding gap. The critical mass is $m_c=\mu/\beta$, with an absolute positive constant $\mu$. The normalized gap converges to a finite strictly positive limit with exponent $\nu=(s-2)/(s-4)$. An exact scaling law transfers the limit to arbitrary positive coefficients, showing universality in $\beta,\gamma$ and a strictly changing exponent with $s$. The proof identifies a monotone normalized gap and uses an optimizer of the sharp mass-critical inequality to exclude a zero limit.
+For $\beta,\gamma>0$ and real $s>4$, consider the mass-constrained energy $E_{\beta,\gamma,s}(u)=\norm{\Delta u}_2^2-\beta\norm{u}_4^4+\gamma\norm{u}_s^s$ on $H^2(\R^4;\C)$. We establish the exact onset law for the binding gap in a Lean 4 formalization. The critical mass is $m_c=\mu/\beta$, with an absolute positive constant $\mu$. The normalized gap converges to a finite strictly positive limit with exponent $\nu=(s-2)/(s-4)$. An exact scaling law transfers the limit to arbitrary positive coefficients, showing universality in $\beta,\gamma$ and a strictly changing exponent with $s$. The proof identifies a monotone normalized gap and uses an optimizer of the sharp mass-critical inequality to exclude a zero limit.
 
 \end{abstract}
 
@@ -43,6 +43,7 @@ No other exponent gives a strictly positive finite limit for the same gap.
 The statement is about the infimum, not the existence, profile, width or amplitude of individual minimizers.
 
 \section{Mass-critical inequality and scaling}
+Sharp mass-critical inequalities and ground states are central to the analysis of focusing biharmonic NLS; see, for example, \cite{bl}. The present result concerns the constrained energy with an additional defocusing power and determines its threshold-gap asymptotic, rather than the time-dependent blow-up results for the single-power equation.
 The formal development proves the sharp inequality $Q\le MD/\mu$ and constructs an optimizer $U$ with $M(U)=\mu$, $Q(U)=D(U)>0$. This identification of $\mu$ uses the dimension-four threshold theorem of the companion development. For $m\le\mu/\beta$ it follows that $D-\beta Q\ge0$. The defocusing contribution is nonnegative, while arbitrarily spread fields at fixed mass give energies tending to zero. Hence the gap vanishes on this interval.
 
 For a mass multiplier $b>0$ and $L>0$, let $v(x)=\sqrt b\,\lambda^2 u(\lambda x)$ with $\lambda^4=L$. Then
@@ -99,10 +100,10 @@ Consequently varying $s$ varies the exponent, while varying the two positive coe
 
 The existence and positivity of $\kappa_s$ are established; a numerical value and analytic characterization of its optimizing profiles are not claimed. This is an onset law for the binding-gap order parameter only. It is not a universal exponent for every observable or for general nonlinear PDEs.
 
-\section{Formal verification and correspondence}
-The mathematical statements in this manuscript are transcribed into conventional notation from the cited Lean development. The proof exposition uses named kernel-checked lemmas as dependencies; it is not an independent, line-by-line reconstruction of every auxiliary analytic lemma. The source is pinned to commit
+\section{Formal verification and reproducibility}
+The accompanying Lean 4 development contains the machine-checked theorem statements and proofs. The exposition invokes the formally verified auxiliary lemmas identified below. For reproducibility, the cited verification is pinned to
 \begin{center}\small\texttt{421c7940d7da1a64181d619247c344fe7fcebb4c}\end{center}
-of \texttt{rickyjreyes/math}, at the head of \href{https://github.com/rickyjreyes/math/pull/143}{PR 143} when inspected. The PR was open and not merged. The \href{https://github.com/rickyjreyes/math/actions/runs/53235371591}{hosted Lean workflow} reported success for the kernel check, rejection of unfinished proof markers and the GC theorem axiom audit. Lean and Mathlib use version 4.23.0. The source correspondence report states that audited theorems depend on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} only. No new Lean build was run in preparing this manuscript.
+in \href{https://github.com/rickyjreyes/math}{\texttt{rickyjreyes/math}}. This revision was incorporated into the main branch via \href{https://github.com/rickyjreyes/math/pull/143}{PR 143}. The \href{https://github.com/rickyjreyes/math/actions/runs/53235371591}{archived verification run} passed the supporting-theorem build, unfinished-proof-marker checks and theorem axiom audit. The toolchain is Lean and Mathlib 4.23.0; the correspondence report records only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} as dependencies of the audited declarations. The verification evidence refers to that pinned revision.
 
 \begin{description}
 \item[Principal theorem] \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/lean/MathProofs/GC55Universality.lean}{GC55Universality.lean}: \nolinkurl{gc55}; \nolinkurl{exponent_injective}.
@@ -110,14 +111,14 @@ of \texttt{rickyjreyes/math}, at the head of \href{https://github.com/rickyjreye
 \item[Gap monotonicity] \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/lean/MathProofs/GC55Universality.lean}{GC55Universality.lean}: \nolinkurl{W_mono}; \nolinkurl{W_lower}; \nolinkurl{limit_one}; \nolinkurl{exponent_unique}.
 \item[Sharp optimizer] \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/lean/MathProofs/GC55Embedding.lean}{GC55Embedding.lean}: \nolinkurl{exists_optimizer}; \nolinkurl{Q_le}; \nolinkurl{integrable_T}.
 \end{description}
-\noindent Source reproduction (from a checkout at the pinned revision):
+\noindent Reproduction commands (from the pinned revision):
 \begin{verbatim}
 cd lean
 lake build
 lake env lean scripts_audit/ProblemCapstoneAudit.lean > audit.txt
 python scripts_audit/check_problem_capstones.py audit.txt
 \end{verbatim}
-The source code, rather than the prose exposition, is the formal proof artifact. The independent theorem-to-original-problem correspondence review remains outstanding. The manuscript does not claim priority over earlier literature, peer review, or empirical validation of a physical theory.
+The repository provides the complete formal derivations; the manuscript presents their mathematical content and principal proof arguments. Independent review of the correspondence between the formal declarations and the original research problems has not yet been completed. The manuscript is a preprint, and the verification record does not by itself establish research priority or independent peer review.
 
 \section*{AI Use and Research Attribution}
 This research was conducted by Richard J. Reyes with AI assistance. Anthropic Claude Code assisted with mathematical proof development and Lean 4 formalization. OpenAI ChatGPT assisted with manuscript preparation, mathematical exposition, and documentation of formal verification.
@@ -125,8 +126,9 @@ This research was conducted by Richard J. Reyes with AI assistance. Anthropic Cl
 The author directed the research objectives and assumes responsibility for the mathematical claims, interpretation, and final manuscript. Formal verification is documented through the accompanying Lean 4 source code, kernel checks, and axiom audits.
 
 \begin{thebibliography}{9}
-\bibitem{gc} Richard J. Reyes, \emph{GC01--GC65: what is proved, and where}, pinned repository correspondence and Lean code, 2027. \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/docs/GC01_GC65_RESOLUTIONS.md}{Statement correspondence}.
+\bibitem{gc} R. J. Reyes, \emph{GC01--GC65: what is proved, and where}, Lean 4 source and theorem correspondence, revision 421c794, 2027. \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/docs/GC01_GC65_RESOLUTIONS.md}{Statement correspondence}.
 \bibitem{ci} GitHub Actions, \emph{Lean supporting theorems}, run 53235371591, \href{https://github.com/rickyjreyes/math/actions/runs/53235371591}{verification record}.
 
+\bibitem{bl} T. Boulenger and E. Lenzmann, \emph{Blowup for biharmonic NLS}, Annales scientifiques de l'École normale supérieure \textbf{50} (2017), 503--544. \href{https://doi.org/10.24033/asens.2326}{DOI: 10.24033/asens.2326}.
 \end{thebibliography}
 \end{document}

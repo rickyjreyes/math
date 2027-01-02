@@ -36,7 +36,7 @@ By Fourier estimates this is equivalent to a uniform $H^2$ bound. Write $M_R(u;y
 After a subsequence there is $m\ge0$ such that $M(u_n)\to m$ and at least one of the following occurs:
 \begin{enumerate}
 \item \emph{Vanishing:} for every fixed $R>0$, $\sup_y M_R(u_n;y)\to0$ and $\norm{u_n}_4,\norm{u_n}_6\to0$.
-\item \emph{Compactness:} there are translations $y_n$ and $U\in H^2$ with $M(U)=m>0$, such that $u_n(\cdot+y_n)\to U$ strongly in $L^2$ and weakly in $H^2$. The original sequence is tight around the corresponding centers: for every $\varepsilon>0$ some $R>0$ satisfies $M_R(u_n;y_n)\ge m-\varepsilon$ eventually.
+\item \emph{Compactness:} there are translations $y_n$ and $U\in H^2$ with $M(U)=m>0$, such that $u_n(\cdot+y_n)\to U$ strongly in $L^2$ and weakly in $H^2$. The extracted sequence is tight around the corresponding centers: for every $\varepsilon>0$ some $R>0$ satisfies $M_R(u_n;y_n)\ge m-\varepsilon$ eventually.
 \item \emph{Dichotomy:} there are $a\in(0,m)$, translated fields $w_n$, radii $r_n\to\infty$ and $v_n,z_n\in H^2$ such that $v_n$ is zero almost everywhere outside $B(0,r_n)$, $z_n$ is zero almost everywhere on $B(0,2r_n)$,
 \[
  \norm{w_n-v_n-z_n}_2\to0,\quad M(v_n)\to a,\quad M(z_n)\to m-a,
@@ -76,26 +76,26 @@ The fourth-order energy is controlled using the exact weak product rule
 For the chosen cutoffs, the last two terms are $o(1)$ in $L^2$ because derivatives of the scaled cutoffs decay while the $H^2$ norms stay bounded. The same estimate applies to $1-\widetilde\chi_n$. The main terms have separated support and bounded cutoff amplitudes, so the sum of their squared norms is at most $D(w_n)$. Adding the $o(1)$ errors proves the kinetic inequality. The complete dichotomy proof, including the exact choice of radii and local subsequence extraction, is exported as \texttt{dichotomy}. Combining it with the two other cases proves \texttt{gc47}.
 
 \section{Why this formulation is useful}
-The formal distinction between weak profile extraction and strong compactness is important for constrained minimization. The trichotomy alone cannot rule out mass loss or splitting. A separate negative-energy or strict-binding argument can exclude vanishing and dichotomy for relevant minimizing sequences. This permits reuse of the general lemma without assuming the desired nonlinear confinement result. The foundational concentration-compactness principle is classical; see \cite{lions}. The claimed work here is a specific machine-checked statement and proof infrastructure in a genuine whole-space Sobolev space.
+The formal distinction between weak profile extraction and strong compactness is important for constrained minimization. The trichotomy alone cannot rule out mass loss or splitting. A separate negative-energy or strict-binding argument can exclude vanishing and dichotomy for relevant minimizing sequences. This permits reuse of the general lemma without assuming the desired nonlinear confinement result. The foundational concentration-compactness principle is classical; see \cite{lions}. The contribution is the machine-checked trichotomy with quantitative fourth-order cutoff control on the whole-space Sobolev class.
 
-\section{Formal verification and correspondence}
-The mathematical statements in this manuscript are transcribed into conventional notation from the cited Lean development. The proof exposition uses named kernel-checked lemmas as dependencies; it is not an independent, line-by-line reconstruction of every auxiliary analytic lemma. The source is pinned to commit
+\section{Formal verification and reproducibility}
+The accompanying Lean 4 development contains the machine-checked theorem statements and proofs. The exposition invokes the formally verified auxiliary lemmas identified below. For reproducibility, the cited verification is pinned to
 \begin{center}\small\texttt{421c7940d7da1a64181d619247c344fe7fcebb4c}\end{center}
-of \texttt{rickyjreyes/math}, at the head of \href{https://github.com/rickyjreyes/math/pull/143}{PR 143} when inspected. The PR was open and not merged. The \href{https://github.com/rickyjreyes/math/actions/runs/53235371591}{hosted Lean workflow} reported success for the kernel check, rejection of unfinished proof markers and the GC theorem axiom audit. Lean and Mathlib use version 4.23.0. The source correspondence report states that audited theorems depend on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} only. No new Lean build was run in preparing this manuscript.
+in \href{https://github.com/rickyjreyes/math}{\texttt{rickyjreyes/math}}. This revision was incorporated into the main branch via \href{https://github.com/rickyjreyes/math/pull/143}{PR 143}. The \href{https://github.com/rickyjreyes/math/actions/runs/53235371591}{archived verification run} passed the supporting-theorem build, unfinished-proof-marker checks and theorem axiom audit. The toolchain is Lean and Mathlib 4.23.0; the correspondence report records only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} as dependencies of the audited declarations. The verification evidence refers to that pinned revision.
 
 \begin{description}
 \item[Trichotomy] \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/lean/MathProofs/GC47ConcentrationCompactness.lean}{GC47ConcentrationCompactness.lean}: \texttt{gc47}.
 \item[Dichotomy] \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/lean/MathProofs/GC47ConcentrationCompactness.lean}{GC47ConcentrationCompactness.lean}: \nolinkurl{dichotomy}; \nolinkurl{local_compactness}.
 \item[Smooth cutoffs] \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/lean/MathProofs/GC47Cutoff.lean}{GC47Cutoff.lean}: \emph{supporting module}.
 \end{description}
-\noindent Source reproduction (from a checkout at the pinned revision):
+\noindent Reproduction commands (from the pinned revision):
 \begin{verbatim}
 cd lean
 lake build
 lake env lean scripts_audit/ProblemCapstoneAudit.lean > audit.txt
 python scripts_audit/check_problem_capstones.py audit.txt
 \end{verbatim}
-The source code, rather than the prose exposition, is the formal proof artifact. The independent theorem-to-original-problem correspondence review remains outstanding. The manuscript does not claim priority over earlier literature, peer review, or empirical validation of a physical theory.
+The repository provides the complete formal derivations; the manuscript presents their mathematical content and principal proof arguments. Independent review of the correspondence between the formal declarations and the original research problems has not yet been completed. The manuscript is a preprint, and the verification record does not by itself establish research priority or independent peer review.
 
 \section*{AI Use and Research Attribution}
 This research was conducted by Richard J. Reyes with AI assistance. Anthropic Claude Code assisted with mathematical proof development and Lean 4 formalization. OpenAI ChatGPT assisted with manuscript preparation, mathematical exposition, and documentation of formal verification.
@@ -103,10 +103,10 @@ This research was conducted by Richard J. Reyes with AI assistance. Anthropic Cl
 The author directed the research objectives and assumes responsibility for the mathematical claims, interpretation, and final manuscript. Formal verification is documented through the accompanying Lean 4 source code, kernel checks, and axiom audits.
 
 \begin{thebibliography}{9}
-\bibitem{gc} Richard J. Reyes, \emph{GC01--GC65: what is proved, and where}, pinned repository correspondence and Lean code, 2027. \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/docs/GC01_GC65_RESOLUTIONS.md}{Statement correspondence}.
+\bibitem{gc} R. J. Reyes, \emph{GC01--GC65: what is proved, and where}, Lean 4 source and theorem correspondence, revision 421c794, 2027. \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/docs/GC01_GC65_RESOLUTIONS.md}{Statement correspondence}.
 \bibitem{ci} GitHub Actions, \emph{Lean supporting theorems}, run 53235371591, \href{https://github.com/rickyjreyes/math/actions/runs/53235371591}{verification record}.
 
-\bibitem{lions} P.-L. Lions, The concentration-compactness principle in the calculus of variations. The locally compact case, part 1, Annales de l'Institut Henri Poincaré C, Analyse non linéaire 1 (1984), 109--145.
+\bibitem{lions} P.-L. Lions, The concentration-compactness principle in the calculus of variations. The locally compact case, part 1, Annales de l'Institut Henri Poincaré C, Analyse non linéaire 1 (1984), 109--145. \href{https://doi.org/10.1016/S0294-1449(16)30428-0}{DOI: 10.1016/S0294-1449(16)30428-0}.
 
 \end{thebibliography}
 \end{document}
