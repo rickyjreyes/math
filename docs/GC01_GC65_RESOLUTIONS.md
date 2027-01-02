@@ -1,0 +1,196 @@
+# GC01–GC65: what is proved, and where
+
+This document matches each original statement in [FORMAL_PROBLEMS.md](../reyes-problem-repository/FORMAL_PROBLEMS.md) with the Lean theorems that bear on it. It does not change the problem statements, the registry or the completion records. The repository's acceptance rule needs an identifiable independent reviewer for each correspondence, and none has signed off yet; "answered" below means that the author of this document found a kernel-checked theorem for every clause of the original statement.
+
+Terms used:
+
+- **Answered**: every clause of the original statement is proved or refuted in Lean.
+- **Partial**: a nontrivial part of the statement is settled; the rest is listed.
+- **Open**: no clause is settled here.
+
+Every theorem named below builds under Lean 4.23.0 with Mathlib v4.23.0 and depends only on `propext`, `Classical.choice` and `Quot.sound`. Reproduce with
+
+```text
+cd lean
+lake build
+lake env lean scripts_audit/ProblemCapstoneAudit.lean > audit.txt
+python scripts_audit/check_problem_capstones.py audit.txt
+```
+
+## 1. Answered problems
+
+The energy of GC06 is $E(u)=\int_{\mathbb R^2}|(\Delta+k^2)u|^2-\frac\beta2|u|^4+\frac\gamma3|u|^6$ on $H^2(\mathbb R^2)$, with $I(m)$ its infimum at mass $m=\|u\|_2^2$. All results about it hold for every $\beta,\gamma>0$ and every real $k$ unless stated otherwise.
+
+### GC16, strict binding
+
+*Asked:* all masses $m>0$ with $I(m)<I(a)+I(m-a)$ for every $0<a<m$.
+
+*Answer:* every $m>0$. `ReyesMath.GC06Classification.strict_binding_masses` states that the set of such masses is $(0,\infty)$.
+
+*Proof idea:* if equality held for one split, both pieces would have minimizers with the same multiplier. That multiplier is negative, so the two profiles decay exponentially, and the decay comes with an explicit oscillating tail. Placing the profiles far apart with a suitable relative phase, and using a second-variation argument when the leading interaction vanishes, lowers the energy below $I(a)+I(m-a)$.
+
+### GC06, self-confinement
+
+*Asked:* which $(k,\beta,\gamma,m)$ admit an attained infimum, and a characterization of loss of compactness.
+
+*Answer:* all of them (`GC06Classification.attained_masses`). Modulo translations nothing is ever lost (`minimizing_precompact`). Without translations, a minimizing sequence has no convergent subsequence exactly when its mass leaves every ball (`no_convergent_subsequence_iff`), and such sequences exist at every mass (`escaping_minimizing_sequence`).
+
+### GC19, critical compactness failures
+
+*Answer:* the set of masses at which every minimizing sequence is precompact modulo translations is $(0,\infty)$ (`GC06Classification.compact_masses`). There are no failures, so there is no dichotomizing sequence to construct.
+
+### GC49, checked counterexample or compactness theorem
+
+*Answer:* the counterexample does not exist. `GC06Classification.minimizing_precompact` is the compactness theorem, for all $\beta,\gamma,m>0$ and real $k$.
+
+### GC53, universal thresholds
+
+*Answer:* for $k,\beta,\gamma,m>0$ the sets in (i) and (ii) are the whole parameter space and the set in (iii) is empty (`GC06Classification.parameter_classification`). `Imin_normal_form` is the dimensionless reduction to $\beta=\gamma=1$. Two tuples with different outcomes cannot exist (`outcomes_constant`), so the separation by a threshold is vacuous. Orbital stability in (ii) is stability of the whole minimizer set, as the question asks.
+
+### GC37, discrete masses or frequencies
+
+*Answer:* not discrete. The masses of minimizers fill $(0,\infty)$ (`GC37.minimizer_masses`). Every minimizer gives a standing wave (`standing_wave`) with negative multiplier (`multiplier_neg_all`), and the frequencies form an infinite set that accumulates at $0$, which is not one of them (`frequencies_infinite`, `frequencies_accumulate`).
+
+### GC17, uniqueness of minimizers
+
+*Answer:* uniqueness up to phase and translation fails. For every $\beta,\gamma>0$ and $k\ne0$ there is $m_0>0$ such that at **every** mass $0<m<m_0$ there are two minimizers that are not related by a phase and a translation (`GC17.two_inequivalent_minimizers`, `uniqueness_fails`). They are rotations of a nonradial minimizer.
+
+### GC46, verified evolution
+
+*Answer:* `GC46.verified_evolution` is one theorem containing global existence and uniqueness in $H^2(\mathbb R^2)$, conservation of mass and energy, and continuous dependence uniformly on compact time intervals, for $\gamma>0$ and all real $\beta,k$.
+
+### GC13, interband transfer
+
+*Answer:* refuted. For every pair of disjoint finite sets $A,B$ of modes with $B\neq\emptyset$ on $\mathbb T^2$ and $\gamma\ne0$, no function $F$ with $F(T,M,0)=0$ bounds the energy in $B$ (`GC13.no_universal_bound_T2`). `no_universal_bound` is the same statement on $\mathbb T^d$.
+
+### GC14, spectral concentration versus localization
+
+*Answer:* the only such function is $0$ (`GC14.annulus_classification`, for $d\ge1$; `eq_zero_of_bounded_spectrum` covers any bounded spectral set). "Exponentially localized" means $e^{a|x|}u\in L^2$ for some $a>0$.
+
+### GC15, finite-mode invariant subspaces
+
+*Answer:* a span of finitely many Fourier modes is invariant exactly when it contains at most one mode (`FourierLeakage.classification`, for $\gamma\neq0$). This theorem was in the repository before.
+
+### GC38, winding
+
+*Answer:* the winding along each fundamental cycle is conserved as long as the solution does not vanish (`GC38.winding_conserved`), and it does change at zeros: for all $\kappa,\beta,\gamma$ and each cycle there is a classical solution whose winding is nonzero at time $0$ and zero at a later time, with a zero in between (`winding_changes`).
+
+### GC26, local versus global identifiability
+
+*Answer, first question:* for the fixed clipped spectral model and every open $\Theta\subset\mathbb R^{31}$ the set of points of local injectivity is empty (`GC26.gc26_model`).
+
+*Answer, second question:* no. For every nonempty open $\Theta$ and $N\ge31$ there is an analytic map with injective Jacobian at every point, locally injective everywhere, and not injective on $\Theta$ (`GC26.gc26_rank`).
+
+*Scope note:* the original statement fixes neither $\Theta$ nor $N$. The first theorem is for all open $\Theta$. Sets that are not open are covered only on the historical rectangle (`V18Forward.historical_complete_classification`, earlier work). The clipped model is not analytic where the clipping switches; both facts are recorded in the [earlier audit](GC26_CORRESPONDENCE_AUDIT_2026-11-24.md).
+
+### GC27, minimal observations
+
+*Answer:* $N=31$ (`GC27.gc27_minimal`). The eleven model outputs never suffice, no $30$ coordinates of the admissible class `GenC1` suffice, and an explicit choice of eleven outputs plus twenty parameters works. `GenC1` is the class of functions that are $C^1$ on some nonempty open part of every nonempty open set of parameters; it contains the clipped outputs.
+
+*Scope note:* without a regularity class the question is trivial, because there are injective maps $\mathbb R^{31}\to\mathbb R$ that are not continuous. The class has to be read off the word "observation coordinates", and a reviewer should confirm this reading. Invariance of domain would give the same bound for continuous coordinates; that version is not formalized.
+
+### GC08, admissible curvature closures
+
+*Answer:* the admissible operators are exactly $C(u)=K_\varepsilon(u)+F(j^2u)$, where $F$ is a smooth phase- and rotation-invariant function of the 2-jet that vanishes on plane-wave jets (`GC08.Classification.classification`); `vanish_iff` gives the equations of that locus. The closure is therefore not unique (`not_unique`, `family_injective`: one closure for every function of $|u|^2$). It becomes unique under two further conditions, the response to a variable phase and vanishing on real fields (`unique_of_phase_response`), and neither condition can be dropped (`phase_response_irredundant`, `real_normalization_irredundant`).
+
+### GC21, ghost-free higher-derivative dynamics
+
+*Answer:* none. If $\partial^2L/\partial\phi_{tt}^2\not\equiv0$, the canonical energy is unbounded below on smooth fields that vanish outside a compact set of positions; if the energy is bounded below, the Euler–Lagrange equation contains no fourth time derivative (`GC21.gc21`, for all smooth $L$; `gc21_polynomial` for degree $\le4$).
+
+*Not in Lean:* that the energy used is the Noether energy conserved on solutions. This is the standard computation and is done by hand.
+
+### GC23, finite-wavenumber selection
+
+*Answer:* order $4$ for a single-valued dispersion relation (`GC23.minimal_order`), and order $2$ if one allows one of the two branches $\pm$ of a theory with mixed time–space terms (`minimal_order_branch`). Order $1$ never works (`order_one`).
+
+### GC24, Dirac analysis
+
+*Answer:* with an auxiliary field there are no constraints, because the Legendre map is a bijection (`GC24.legendre_bijective`). With a velocity variable and a multiplier, the primary constraints are exactly $p_\phi=\lambda$ and $p_\lambda=0$ (`primary_constraints`); they are second class with bracket $-1$ (`bracket_constraints`), and conserving them fixes both multipliers, so nothing secondary arises (`multipliers_unique`). In both formulations the reduced Hamiltonian is unbounded below for **every** function $V$ (`hamiltonian₁_unbounded`, `hamiltonian₂_unbounded`).
+
+### GC25, parent theories
+
+*Answer:* it depends on the state around which the scalar propagates, and both cases are settled.
+
+- Around a Lorentz-invariant state it is impossible. In any finite theory with a Lorentz-covariant local kernel the invariant masses $\omega^2-q^2$ of the modes form a finite set (`GC25.masses_finite`), so $\omega^2=m^2+cq^2+\lambda q^4$ on infinitely many $q$ forces $\lambda=0$ and $c=1$ (`no_quartic`).
+- A Lorentz-invariant Lagrangian with a boost-breaking solution can do it exactly and for all $q$. `parent` is a three-field first-derivative Lagrangian invariant under all Lorentz transformations (`parent_lorentz`); around $\theta=t$ its modes are exactly $\omega^2=q^2$ and $\omega^2=m^2+cq^2+s^2q^4$ (`parent_modes`), with nonnegative energy whenever the relation is nonnegative (`parent_energy`). `unstable_of_negative` shows that nonnegativity is needed.
+
+*Scope note:* the original statement does not say which state is meant. Both halves are in `GC25.gc25`.
+
+## 2. Partial results
+
+| Problem | Settled | Remaining |
+|:--|:--|:--|
+| GC01 | The set of minimizers is stable at every mass, for all $\beta,\gamma>0$ and real $k$ (`GC16AllMass.set_stability_all`). Earlier work gives stability of isolated minimizer orbits and nonminimizing vortex states. | Necessary and sufficient conditions for all standing waves, including excited states |
+| GC03 | Global $H^2$ flow for $p=d=2$, $(r,s)=(3,5)$ (`GC46.verified_evolution`) | The classification in $(d,p,r,s)$, in particular blow-up in the energy-supercritical range |
+| GC18 | For $k\ne0$, minimizers of small mass are never radial (`GC17.not_radial`), so no mass separates a radial phase below from a nonradial phase above (`no_radial_phase_below`) | Whether minimizers are radial at large mass, and any bifurcation |
+| GC28 | Two inequivalent fields and an infinite-dimensional zero fiber, [by hand](GC28_ZERO_FIBER_ANALYTIC_CERTIFICATE_2026-11-04.md) | Classification of all pairs and generic fibers |
+
+## 3. Table
+
+| Problem | Title | State | Main theorem (`ReyesMath.`) |
+|:--|:--|:--|:--|
+| GC01 | Universal orbital stability | Partial | see section 2 |
+| GC02 | Long-time asymptotic stability | Open | — |
+| GC03 | Global existence versus blow-up | Partial | see section 2 |
+| GC04 | Stable multi-wave interactions | Open | — |
+| GC05 | Breather existence and classification | Open | — |
+| GC06 | Self-confinement criteria | Answered | `GC06Classification.attained_masses` |
+| GC07 | Curvature-induced localization | Open | — |
+| GC08 | Admissible curvature closures | Answered | `GC08.Classification.classification` |
+| GC09 | Topological confinement protection | Open | — |
+| GC10 | Dimensional localized-energy classification | Open | — |
+| GC11 | Nonlinear finite-wavelength selection | Open | — |
+| GC12 | Nonlinear spectral-gap persistence | Open | — |
+| GC13 | Interband nonlinear energy transfer | Answered | `GC13.no_universal_bound_T2` |
+| GC14 | Spectral concentration versus localization | Answered | `GC14.annulus_classification` |
+| GC15 | Finite-mode invariant manifolds | Answered | `FourierLeakage.classification` |
+| GC16 | Strict binding across masses | Answered | `GC06Classification.strict_binding_masses` |
+| GC17 | Constrained-minimizer uniqueness | Answered | `GC17.two_inequivalent_minimizers` |
+| GC18 | Symmetry-breaking thresholds | Partial | see section 2 |
+| GC19 | Critical compactness failures | Answered | `GC06Classification.compact_masses` |
+| GC20 | Metastable energy landscapes | Open | — |
+| GC21 | Ghost-free higher-derivative dynamics | Answered | `GC21.gc21_polynomial` |
+| GC22 | UV well-posedness classification | Open | — |
+| GC23 | Physically stable wavelength selection | Answered | `GC23.minimal_order` |
+| GC24 | Hamiltonian constraint classification | Answered | `GC24.hamiltonian₁_unbounded` |
+| GC25 | Consistent parent theories | Answered | `GC25.gc25` |
+| GC26 | Local versus global identifiability | Answered | `GC26.gc26_model` |
+| GC27 | Minimal parameter-recovery observations | Answered | `GC27.gc27_minimal` |
+| GC28 | Curvature-map noninjectivity | Partial | see section 2 |
+| GC29 | Noise-stable reconstruction | Open | — |
+| GC30 | Partial-data spectral uniqueness | Open | — |
+| GC31 | Nonlinear Swift–Hohenberg attractors | Open | — |
+| GC32 | Coarsening versus wavelength locking | Open | — |
+| GC33 | Pattern robustness under disorder | Open | — |
+| GC34 | Defect nucleation and annihilation | Open | — |
+| GC35 | Infinite-domain pattern selection | Open | — |
+| GC36 | Stable knotted wave configurations | Open | — |
+| GC37 | Discrete particle-like solutions | Answered | `GC37.minimizer_masses` |
+| GC38 | Quantized winding conservation | Answered | `GC38.winding_changes` |
+| GC39 | Coherent-state interaction laws | Open | — |
+| GC40 | Topology-changing singularities | Open | — |
+| GC41 | Decidability of PDE stability | Open | — |
+| GC42 | Complexity of certified wave evolution | Open | — |
+| GC43 | Discrete-wave computational universality | Open | — |
+| GC44 | Sequential-work lower bounds | Open | — |
+| GC45 | Precision and noise limits | Open | — |
+| GC46 | Verified infinite-dimensional evolution | Answered | `GC46.verified_evolution` |
+| GC47 | Formal concentration compactness | Open | — |
+| GC48 | Certified spectral semigroups | Open | — |
+| GC49 | Checked PDE counterexamples | Answered | `GC06Classification.minimizing_precompact` |
+| GC50 | Proof-carrying numerical certificates | Open | — |
+| GC51 | Soliton resolution and asymptotic completeness | Open | — |
+| GC52 | Rigorous emergence of effective wave equations | Open | — |
+| GC53 | Universal confinement and stability thresholds | Answered | `GC06Classification.parameter_classification` |
+| GC54 | Nonlinear scattering and threshold resonances | Open | — |
+| GC55 | Scaling universality and critical phenomena | Open | — |
+| GC56 | Global bifurcation of localized states | Open | — |
+| GC57 | Stability under stochastic forcing | Open | — |
+| GC58 | Multicomponent and vector confinement | Open | — |
+| GC59 | Nonlinear observability and control | Open | — |
+| GC60 | Singular limits and multiscale consistency | Open | — |
+| GC61 | Formation and breakdown of coherent structures | Open | — |
+| GC62 | Chaotic dynamics and transport barriers | Open | — |
+| GC63 | Physical information and energy limits of wave computation | Open | — |
+| GC64 | Identifiability of competing physical theories | Open | — |
+| GC65 | Verified mathematical model reduction | Open | — |
