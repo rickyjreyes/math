@@ -239,3 +239,4 @@ import MathProofs.GC10Classification
 import MathProofs.GC55Universality
 import MathProofs.GC56FrequencyOrder
 import MathProofs.GC41Undecidable
+import MathProofs.GC18StrongShell

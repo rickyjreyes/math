@@ -91,6 +91,9 @@ EXPECTED = [
     "ReyesMath.GC41.reduction",
     "ReyesMath.GC41.stable_iff",
     "ReyesMath.MRDP.mrdp",
+    "ReyesMath.GC18.strong_shell",
+    "ReyesMath.GC18.radial_lower",
+    "ReyesMath.GC18.droplet_upper",
     "ReyesMath.FourierLeakage.classification",
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}

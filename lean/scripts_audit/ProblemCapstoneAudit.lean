@@ -23,6 +23,7 @@ import MathProofs.GC22Classification
 import MathProofs.GC10Classification
 import MathProofs.GC55Universality
 import MathProofs.GC41Undecidable
+import MathProofs.GC18StrongShell
 import MathProofs.FourierLeakageWellPosed
 
 /-!
@@ -132,4 +133,7 @@ elab "#audit_capstones " roots:ident* : command => do
   ReyesMath.GC41.reduction
   ReyesMath.GC41.stable_iff
   ReyesMath.MRDP.mrdp
+  ReyesMath.GC18.strong_shell
+  ReyesMath.GC18.radial_lower
+  ReyesMath.GC18.droplet_upper
   ReyesMath.FourierLeakage.classification

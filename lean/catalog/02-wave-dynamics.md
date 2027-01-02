@@ -4,10 +4,11 @@ F01, GC01, GC03, GC06, GC16 and related energy, binding, evolution and stability
 
 [Back to catalogue](README.md)
 
-**58 source modules.**
+**65 source modules.**
 
 | Module | Direct master import |
 |---|---|
+| [`MathProofs.CarrierProfile`](../MathProofs/CarrierProfile.lean) | Not listed directly |
 | [`MathProofs.CubicQuinticFlow`](../MathProofs/CubicQuinticFlow.lean) | Yes |
 | [`MathProofs.D4FrozenWholeSpace`](../MathProofs/D4FrozenWholeSpace.lean) | Yes |
 | [`MathProofs.FreeEvolution`](../MathProofs/FreeEvolution.lean) | Yes |
@@ -51,6 +52,12 @@ F01, GC01, GC03, GC06, GC16 and related energy, binding, evolution and stability
 | [`MathProofs.GC17RadialDecay`](../MathProofs/GC17RadialDecay.lean) | Yes |
 | [`MathProofs.GC17Rotation`](../MathProofs/GC17Rotation.lean) | Yes |
 | [`MathProofs.GC17SmallMass`](../MathProofs/GC17SmallMass.lean) | Yes |
+| [`MathProofs.GC18Average`](../MathProofs/GC18Average.lean) | Not listed directly |
+| [`MathProofs.GC18Droplet`](../MathProofs/GC18Droplet.lean) | Not listed directly |
+| [`MathProofs.GC18RadialBound`](../MathProofs/GC18RadialBound.lean) | Not listed directly |
+| [`MathProofs.GC18RadialEnergy`](../MathProofs/GC18RadialEnergy.lean) | Not listed directly |
+| [`MathProofs.GC18StrongShell`](../MathProofs/GC18StrongShell.lean) | Yes |
+| [`MathProofs.GC18Transition`](../MathProofs/GC18Transition.lean) | Not listed directly |
 | [`MathProofs.GC37Spectrum`](../MathProofs/GC37Spectrum.lean) | Yes |
 | [`MathProofs.GC46VerifiedEvolution`](../MathProofs/GC46VerifiedEvolution.lean) | Yes |
 | [`MathProofs.GC47ConcentrationCompactness`](../MathProofs/GC47ConcentrationCompactness.lean) | Yes |
