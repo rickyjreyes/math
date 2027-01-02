@@ -137,14 +137,15 @@ theorem generic_high {p : ℕ} (hp : 1 ≤ p) {σ β γ r s : ℝ} (h1 : 2 * (p 
     with w hw τ u hτ ⟨h2, m, h3⟩
   exact hw τ u m hτ h2 h3
 
-/-- **Generic nonexistence at an integer order `k ≥ 1` with `(d-2k) s < 2d`.** -/
-theorem generic_low {p k : ℕ} (hk : 1 ≤ k) {β γ r s : ℝ} (hr : 1 < r) (hrs : r < s) (hγ : γ ≠ 0)
-    (hkd : 2 * (k : ℝ) < d) (hsc : 2 * (p : ℝ) < ((d : ℝ) / 2 - k) * (s - 1))
-    (hs2 : ((d : ℝ) - 2 * k) * s < 2 * d) :
-    ∀ᶠ w in residual (L2 d), ∀ (τ : ℝ) (u : ℝ → L2 d), 0 < τ →
-      ¬ BddSol p k β γ r s τ (Bes (Nat.cast_nonneg k) w) u := by
-  have hd : NeZero d := ⟨by rintro rfl; norm_num at hkd; linarith [Nat.cast_nonneg (α := ℝ) k]⟩
-  filter_upwards [generic_of_stage (β := β) (Nat.cast_nonneg k) hkd hr hrs hsc (stage_low hk hkd hγ hr hrs hs2)]
+/-- **Generic nonexistence, `σ ≥ 1` and `(d-2σ)s < 2d`.**  For real `σ` with `1 ≤ σ < d/2 - 2p/(s-1)` and
+`(d-2σ)s < 2d`, and a residual set of data `Bes w` of `H^σ`, no distributional solution is bounded in `H^σ`
+on any interval `[0,τ]`. -/
+theorem generic_low {p : ℕ} {σ : ℝ} (h1 : 1 ≤ σ) {β γ r s : ℝ} (hr : 1 < r) (hrs : r < s) (hγ : γ ≠ 0)
+    (hσd : 2 * σ < d) (hsc : 2 * (p : ℝ) < ((d : ℝ) / 2 - σ) * (s - 1))
+    (hs2 : ((d : ℝ) - 2 * σ) * s < 2 * d) (hσ : 0 ≤ σ) :
+    ∀ᶠ w in residual (L2 d), ∀ (τ : ℝ) (u : ℝ → L2 d), 0 < τ → ¬ BddSol p σ β γ r s τ (Bes hσ w) u := by
+  have hd : NeZero d := ⟨by rintro rfl; norm_num at hσd; linarith⟩
+  filter_upwards [generic_of_stage (β := β) hσ hσd hr hrs hsc (stage_low h1 hσd hγ hr hrs hs2)]
     with w hw τ u hτ ⟨h2, m, h3⟩
   exact hw τ u m hτ h2 h3
 
@@ -157,7 +158,7 @@ theorem generic_Hp {p : ℕ} (hp : 1 ≤ p) {β γ r s : ℝ} (hr : 1 < r) (hrs 
   have hsc : 2 * (p : ℝ) < ((d : ℝ) / 2 - p) * (s - 1) := by linarith
   rcases hc with hc | hc
   · exact generic_high hp (by rw [hc]; norm_num) hr hrs hγ hsc _
-  · refine generic_low hp hr hrs hγ ?_ hsc hc
+  · refine generic_low (by exact_mod_cast hp) hr hrs hγ ?_ hsc hc _
     by_contra hd
     nlinarith [mul_nonneg (by linarith [not_lt.1 hd] : 0 ≤ 2 * (p : ℝ) - d) (by linarith : 0 ≤ s - 1),
       Nat.cast_nonneg (α := ℝ) p]
@@ -266,27 +267,31 @@ theorem dense_data {σ : ℝ} (hσ : 0 ≤ σ) {P : L2 d → Prop} (h : ∀ᶠ w
   calc ‖w - w₀‖ ^ 2 < √ε ^ 2 := pow_lt_pow_left₀ hw (norm_nonneg _) two_ne_zero
     _ = ε := Real.sq_sqrt hε.le
 
-/-- **Instantaneous loss of regularity for a single datum.**  Let `k ≥ 1` be an integer with
-`2p - 1 ≤ k < d/2 - 2p/(s-1)` and `(d-2k)(s-1) ≤ 4k`, `k ≥ p`.  A residual set of data `u₀ ∈ H^k` has finite energy, so
+/-- **Instantaneous loss of regularity for a single datum.**  Let `σ ≥ p` be real with
+`σ < d/2 - 2p/(s-1)` and `(d-2σ)(s-1) ≤ 4σ`.  A residual set of data `u₀ ∈ H^σ` has finite energy, so
 that global weak energy solutions exist; and every weak energy solution issued from `u₀`, on any interval
-`[0,τ]`, fails to be bounded in `H^k` on every `[0,τ']`, `0 < τ' ≤ τ`. -/
-theorem single_datum_loss {p k : ℕ} (hp : 1 ≤ p) (hpk : p ≤ k) (h1 : 2 * (p : ℝ) - 1 ≤ k) {β γ r s : ℝ} (hr : 1 < r)
-    (hrs : r < s) (hγ : 0 < γ) (hsc : 2 * (p : ℝ) < ((d : ℝ) / 2 - k) * (s - 1))
-    (hE : ((d : ℝ) - 2 * k) * (s - 1) ≤ 4 * k) :
-    ∀ᶠ w in residual (L2 d), ∀ u₀, u₀ = Bes (Nat.cast_nonneg k) w → Hs k u₀ < ⊤ ∧ InX p s u₀ ∧
+`[0,τ]`, fails to be bounded in `H^σ` on every `[0,τ']`, `0 < τ' ≤ τ`. -/
+theorem single_datum_loss {p : ℕ} (hp : 1 ≤ p) {σ : ℝ} (hpσ : (p : ℝ) ≤ σ) {β γ r s : ℝ} (hr : 1 < r)
+    (hrs : r < s) (hγ : 0 < γ) (hsc : 2 * (p : ℝ) < ((d : ℝ) / 2 - σ) * (s - 1))
+    (hE : ((d : ℝ) - 2 * σ) * (s - 1) ≤ 4 * σ) (hσ : 0 ≤ σ) :
+    ∀ᶠ w in residual (L2 d), ∀ u₀, u₀ = Bes hσ w → Hs σ u₀ < ⊤ ∧ InX p s u₀ ∧
       (∃ u : ℝ → L2 d, u 0 = u₀ ∧ (∀ T, 0 ≤ T → WeakSol p 1 β γ r s T u) ∧ ∀ t, 0 ≤ t → ‖u t‖ = ‖u₀‖) ∧
       ∀ (τ : ℝ) (u : ℝ → L2 d), 0 < τ → WeakSol p 1 β γ r s τ u → u 0 = u₀ →
-        ∀ τ' ∈ Ioc 0 τ, ∀ m : ℝ, ¬ ∀ᵐ t ∂(volume.restrict (Icc 0 τ')), Hs k (u t) ≤ ENNReal.ofReal m := by
+        ∀ τ' ∈ Ioc 0 τ, ∀ m : ℝ, ¬ ∀ᵐ t ∂(volume.restrict (Icc 0 τ')), Hs σ (u t) ≤ ENNReal.ofReal m := by
   have hs : 1 < s := hr.trans hrs
-  have hk : 1 ≤ k := hp.trans hpk
-  filter_upwards [generic_high (β := β) hp h1 hr hrs hγ.ne' hsc (Nat.cast_nonneg k)] with w hw u₀ hu₀
-  have h2 : Hs k u₀ = ENNReal.ofReal (‖w‖ ^ 2) := by rw [hu₀, Hs_Bes]
-  have h3 : Hs k u₀ < ⊤ := h2 ▸ ENNReal.ofReal_lt_top
+  have hp1 : (1 : ℝ) ≤ p := by exact_mod_cast hp
+  have hσd : 2 * σ < d := by
+    by_contra hc
+    nlinarith [mul_nonneg (by linarith [not_lt.1 hc] : 0 ≤ σ - (d : ℝ) / 2) (by linarith : 0 ≤ s - 1)]
+  filter_upwards [generic_low (p := p) (β := β) (hp1.trans hpσ) hr hrs hγ.ne' hσd hsc (by nlinarith) hσ]
+    with w hw u₀ hu₀
+  have h2 : Hs σ u₀ = ENNReal.ofReal (‖w‖ ^ 2) := by rw [hu₀, Hs_Bes]
+  have h3 : Hs σ u₀ < ⊤ := h2 ▸ ENNReal.ofReal_lt_top
   have hX : InX p s u₀ := by
-    obtain ⟨G, -, hG⟩ := sobolev (d := d) hk hs hE (sq_nonneg ‖w‖)
+    obtain ⟨G, -, hG⟩ := sobolev_real (d := d) (by linarith : 0 < σ) hs hE (sq_nonneg ‖w‖)
     refine ⟨kin_of_Hs (lt_of_le_of_lt (lintegral_mono fun ξ => ENNReal.ofReal_le_ofReal ?_) h3), (hG u₀ h2.le).1⟩
     exact mul_le_mul_of_nonneg_right (Real.rpow_le_rpow_of_exponent_le (by nlinarith [sq_nonneg ‖ξ‖])
-      (by exact_mod_cast hpk)) (sq_nonneg _)
+      hpσ) (sq_nonneg _)
   refine ⟨h3, hX, ?_, fun τ u hτ hu h0 τ' hτ' m hm => ?_⟩
   · obtain ⟨u, a1, a2, a3, -⟩ := exists_global (β := β) hp hr hrs hγ hX
     exact ⟨u, a1, a2, a3⟩

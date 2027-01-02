@@ -1,7 +1,7 @@
 import MathProofs.GC03Loss
 
 /-!
-# The Sobolev embedding `H^p ⊂ L^{s+1}` up to and including the energy-critical exponent
+# The Sobolev embedding `H^σ ⊂ L^{s+1}` for real `σ > 0`, including the critical exponent
 -/
 
 open Filter Topology Complex InnerProductSpace MeasureTheory Set
@@ -30,21 +30,24 @@ theorem Sh_empty {ρ : ℝ} (h : ρ ≤ 1) : Sh d ρ = ∅ := by
   linarith [norm_nonneg ξ]
 
 /-- The Bessel weight. -/
-def bw (p : ℕ) (ξ : Rd) : ℝ := ((1 + ‖ξ‖ ^ 2) ^ p)⁻¹
+def bw (p : ℝ) (ξ : Rd) : ℝ := ((1 + ‖ξ‖ ^ 2) ^ p)⁻¹
 
-theorem continuous_bw (p : ℕ) : Continuous (bw (d := d) p) := by
+theorem continuous_wt (p : ℝ) : Continuous fun ξ : Rd => (1 + ‖ξ‖ ^ 2) ^ p :=
+  (by fun_prop : Continuous fun ξ : Rd => 1 + ‖ξ‖ ^ 2).rpow_const fun ξ => Or.inl (by positivity)
+
+theorem continuous_bw (p : ℝ) : Continuous (bw (d := d) p) := by
   unfold bw
-  exact (by fun_prop : Continuous fun ξ : Rd => (1 + ‖ξ‖ ^ 2) ^ p).inv₀ fun ξ => by positivity
+  exact (continuous_wt p).inv₀ fun ξ => by positivity
 
-theorem bw_pos (p : ℕ) (ξ : Rd) : 0 < bw p ξ := by unfold bw; positivity
+theorem bw_pos (p : ℝ) (ξ : Rd) : 0 < bw p ξ := by unfold bw; positivity
 
-theorem bw_le_one (p : ℕ) (ξ : Rd) : bw p ξ ≤ 1 :=
-  inv_le_one_of_one_le₀ (one_le_pow₀ (by nlinarith [sq_nonneg ‖ξ‖]))
+theorem bw_le_one {p : ℝ} (hp : 0 ≤ p) (ξ : Rd) : bw p ξ ≤ 1 :=
+  inv_le_one_of_one_le₀ (Real.one_le_rpow (by nlinarith [sq_nonneg ‖ξ‖]) hp)
 
-theorem bw_intOn (p : ℕ) (ρ : ℝ) : IntegrableOn (bw (d := d) p) (Sh d ρ) := by
+theorem bw_intOn {p : ℝ} (hp : 0 ≤ p) (ρ : ℝ) : IntegrableOn (bw (d := d) p) (Sh d ρ) := by
   refine (integrableOn_const (Sh_fin ρ) (C := (1 : ℝ)) (by simp)).mono'
     (continuous_bw p).aestronglyMeasurable (Eventually.of_forall fun ξ => ?_)
-  rw [Real.norm_of_nonneg (bw_pos p ξ).le]; exact bw_le_one p ξ
+  rw [Real.norm_of_nonneg (bw_pos p ξ).le]; exact bw_le_one hp ξ
 
 theorem vol_ball (ρ : ℝ) (hρ : 0 < ρ) :
     (volume (Metric.ball (0 : Rd) ρ)).toReal = ρ ^ d * (volume (Metric.ball (0 : Rd) 1)).toReal := by
@@ -52,23 +55,23 @@ theorem vol_ball (ρ : ℝ) (hρ : 0 < ρ) :
     ENNReal.toReal_ofReal (by positivity)]
 
 /-- The dyadic recursion. -/
-theorem bw_step (p n : ℕ) : ∫ ξ in Sh d (2 ^ (n + 1)), bw p ξ ≤ (∫ ξ in Sh d (2 ^ n), bw p ξ) +
-    2 ^ p * ((4 : ℝ) ^ (n * p))⁻¹ * (((2 : ℝ) ^ (n + 1)) ^ d *
+theorem bw_step {p : ℝ} (hp : 0 ≤ p) (n : ℕ) : ∫ ξ in Sh d (2 ^ (n + 1)), bw p ξ ≤ (∫ ξ in Sh d (2 ^ n), bw p ξ) +
+    2 ^ p * (((4 : ℝ) ^ n) ^ p)⁻¹ * (((2 : ℝ) ^ (n + 1)) ^ d *
       (volume (Metric.ball (0 : Rd) 1)).toReal) := by
   have hsub : Sh d (2 ^ n) ⊆ Sh d (2 ^ (n + 1)) := fun ξ (hξ : 1 + ‖ξ‖ < 2 ^ n) =>
     show 1 + ‖ξ‖ < 2 ^ (n + 1) by
       have : (2 : ℝ) ^ n ≤ 2 ^ (n + 1) := pow_le_pow_right₀ (by norm_num) (Nat.le_succ n)
       linarith
-  have h1 := integral_diff (Sh_meas (d := d) (2 ^ n)) (bw_intOn p (2 ^ (n + 1))) hsub
+  have h1 := integral_diff (Sh_meas (d := d) (2 ^ n)) (bw_intOn hp (2 ^ (n + 1))) hsub
   have hfin : volume (Sh d (2 ^ (n + 1)) \ Sh d (2 ^ n)) < ⊤ :=
     (measure_mono diff_subset).trans_lt (Sh_fin _).lt_top
-  have h2 : ‖∫ ξ in Sh d (2 ^ (n + 1)) \ Sh d (2 ^ n), bw p ξ‖ ≤ 2 ^ p * ((4 : ℝ) ^ (n * p))⁻¹ *
+  have h2 : ‖∫ ξ in Sh d (2 ^ (n + 1)) \ Sh d (2 ^ n), bw p ξ‖ ≤ 2 ^ p * (((4 : ℝ) ^ n) ^ p)⁻¹ *
       volume.real (Sh d (2 ^ (n + 1)) \ Sh d (2 ^ n)) := by
     refine norm_setIntegral_le_of_norm_le_const hfin fun ξ hξ => ?_
     have h3 : (2 : ℝ) ^ n ≤ 1 + ‖ξ‖ := not_lt.1 hξ.2
     rw [Real.norm_of_nonneg (bw_pos p ξ).le, bw, ← div_eq_mul_inv, inv_eq_one_div,
-      div_le_div_iff₀ (by positivity) (by positivity), one_mul, pow_mul, ← mul_pow]
-    refine pow_le_pow_left₀ (by positivity) ?_ p
+      div_le_div_iff₀ (by positivity) (by positivity), one_mul, ← Real.mul_rpow (by positivity) (by positivity)]
+    refine Real.rpow_le_rpow (by positivity) ?_ hp
     have h4 : (4 : ℝ) ^ n = (2 ^ n) ^ 2 := by rw [← pow_mul, mul_comm, pow_mul]; norm_num
     rw [h4]
     have h5 : ((2 : ℝ) ^ n) ^ 2 ≤ (1 + ‖ξ‖) ^ 2 := pow_le_pow_left₀ (by positivity) h3 2
@@ -81,24 +84,27 @@ theorem bw_step (p n : ℕ) : ∫ ξ in Sh d (2 ^ (n + 1)), bw p ξ ≤ (∫ ξ 
   linarith
 
 /-- The Bessel weight on `1 + |ξ| < ρ`, including the endpoint `d = 2p + 2α`. -/
-theorem bw_bound (p : ℕ) {α : ℝ} (hα : 0 < α) (hd : (d : ℝ) ≤ 2 * p + 2 * α) :
+theorem bw_bound {p : ℝ} (hp : 0 ≤ p) {α : ℝ} (hα : 0 < α) (hd : (d : ℝ) ≤ 2 * p + 2 * α) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ ρ, 1 ≤ ρ → ∫ ξ in Sh d ρ, bw p ξ ≤ C * ρ ^ (2 * α) := by
   obtain ⟨θ, hθ⟩ : ∃ θ : ℝ, θ = (2 : ℝ) ^ (2 * α) := ⟨_, rfl⟩
   have hθ1 : 1 < θ := by rw [hθ]; exact Real.one_lt_rpow (by norm_num) (by linarith)
   obtain ⟨c, hc⟩ : ∃ c : ℝ, c = 2 ^ p * 2 ^ d * (volume (Metric.ball (0 : Rd) 1)).toReal := ⟨_, rfl⟩
   have hc0 : 0 ≤ c := by rw [hc]; positivity
   have h1 : (2 : ℝ) ^ d ≤ 4 ^ p * θ := by
-    have e1 : (4 : ℝ) ^ p = (2 : ℝ) ^ (2 * (p : ℝ)) := by
-      rw [Real.rpow_mul (by norm_num), Real.rpow_natCast]; norm_num
+    have e1 : (4 : ℝ) ^ p = (2 : ℝ) ^ (2 * p) := by
+      rw [Real.rpow_mul (by norm_num)]; norm_num
     rw [hθ, e1, ← Real.rpow_add (by norm_num), ← Real.rpow_natCast]
     exact Real.rpow_le_rpow_of_exponent_le (by norm_num) hd
-  have h2 : ∀ n : ℕ, 2 ^ p * ((4 : ℝ) ^ (n * p))⁻¹ * (((2 : ℝ) ^ (n + 1)) ^ d *
+  have h2 : ∀ n : ℕ, 2 ^ p * (((4 : ℝ) ^ n) ^ p)⁻¹ * (((2 : ℝ) ^ (n + 1)) ^ d *
       (volume (Metric.ball (0 : Rd) 1)).toReal) ≤ c * θ ^ n := fun n => by
-    have h3 : ((2 : ℝ) ^ n) ^ d ≤ 4 ^ (n * p) * θ ^ n := by
-      rw [← pow_mul, mul_comm n d, pow_mul, mul_comm n p, pow_mul (4 : ℝ), ← mul_pow]
+    have h3 : ((2 : ℝ) ^ n) ^ d ≤ ((4 : ℝ) ^ n) ^ p * θ ^ n := by
+      have e0 : ((4 : ℝ) ^ n) ^ p = ((4 : ℝ) ^ p) ^ n := by
+        rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num), mul_comm, Real.rpow_mul (by norm_num),
+          Real.rpow_natCast]
+      rw [e0, ← pow_mul, mul_comm n d, pow_mul, ← mul_pow]
       exact pow_le_pow_left₀ (by positivity) h1 n
-    have e1 : 2 ^ p * ((4 : ℝ) ^ (n * p))⁻¹ * (((2 : ℝ) ^ (n + 1)) ^ d *
-        (volume (Metric.ball (0 : Rd) 1)).toReal) = c * (((2 : ℝ) ^ n) ^ d * ((4 : ℝ) ^ (n * p))⁻¹) := by
+    have e1 : 2 ^ p * (((4 : ℝ) ^ n) ^ p)⁻¹ * (((2 : ℝ) ^ (n + 1)) ^ d *
+        (volume (Metric.ball (0 : Rd) 1)).toReal) = c * (((2 : ℝ) ^ n) ^ d * (((4 : ℝ) ^ n) ^ p)⁻¹) := by
       rw [hc, pow_succ, mul_pow]; ring
     rw [e1]
     refine mul_le_mul_of_nonneg_left ?_ hc0
@@ -112,14 +118,14 @@ theorem bw_bound (p : ℕ) {α : ℝ} (hα : 0 < α) (hd : (d : ℝ) ≤ 2 * p +
       have : 0 < θ - 1 := by linarith
       positivity
     | succ n ih =>
-      refine (bw_step p n).trans ((add_le_add ih (h2 n)).trans (le_of_eq ?_))
+      refine (bw_step hp n).trans ((add_le_add ih (h2 n)).trans (le_of_eq ?_))
       have : θ - 1 ≠ 0 := by linarith
       field_simp; ring
   have h5 : 0 ≤ c / (θ - 1) := div_nonneg hc0 (by linarith)
   refine ⟨c / (θ - 1) * θ, by positivity, fun ρ hρ => ?_⟩
   obtain ⟨n, hn1, hn2⟩ := exists_nat_pow_near hρ (show (1 : ℝ) < 2 by norm_num)
   have h6 : ∫ ξ in Sh d ρ, bw p ξ ≤ ∫ ξ in Sh d (2 ^ (n + 1)), bw p ξ :=
-    setIntegral_mono_set (bw_intOn p _) (Eventually.of_forall fun ξ => (bw_pos p ξ).le)
+    setIntegral_mono_set (bw_intOn hp _) (Eventually.of_forall fun ξ => (bw_pos p ξ).le)
       (Eventually.of_forall fun ξ (hξ : 1 + ‖ξ‖ < ρ) => show 1 + ‖ξ‖ < 2 ^ (n + 1) from hξ.trans hn2)
   have h7 : θ ^ n ≤ ρ ^ (2 * α) := by
     have e1 : θ ^ n = ((2 : ℝ) ^ n) ^ (2 * α) := by
@@ -150,7 +156,20 @@ theorem Hs_fin {p : ℕ} {M : ℝ} (hM : 0 ≤ M) {u : L2 d} (h : Hs p u ≤ ENN
   rw [← ofReal_integral_eq_lintegral_ofReal h2 (Eventually.of_forall h0)] at h1
   exact (ENNReal.ofReal_le_ofReal_iff hM).1 h1
 
-theorem low_sum {p : ℕ} {α C : ℝ}
+theorem Hs_finr {p M : ℝ} (hM : 0 ≤ M) {u : L2 d} (h : Hs p u ≤ ENNReal.ofReal M) :
+    Integrable (fun ξ => (1 + ‖ξ‖ ^ 2) ^ p * ‖fourierL2 u ξ‖ ^ 2) ∧
+      ∫ ξ, (1 + ‖ξ‖ ^ 2) ^ p * ‖fourierL2 u ξ‖ ^ 2 ≤ M := by
+  have h0 : ∀ ξ : Rd, 0 ≤ (1 + ‖ξ‖ ^ 2) ^ p * ‖fourierL2 u ξ‖ ^ 2 := fun ξ => by positivity
+  have h1 : ∫⁻ ξ, ENNReal.ofReal ((1 + ‖ξ‖ ^ 2) ^ p * ‖fourierL2 u ξ‖ ^ 2) ≤ ENNReal.ofReal M := h
+  have h2 : Integrable fun ξ => (1 + ‖ξ‖ ^ 2) ^ p * ‖fourierL2 u ξ‖ ^ 2 := by
+    refine ⟨(continuous_wt p).aestronglyMeasurable.mul ((Lp.aestronglyMeasurable _).norm.pow 2), ?_⟩
+    rw [hasFiniteIntegral_iff_ofReal (Eventually.of_forall h0)]
+    exact h1.trans_lt ENNReal.ofReal_lt_top
+  refine ⟨h2, ?_⟩
+  rw [← ofReal_integral_eq_lintegral_ofReal h2 (Eventually.of_forall h0)] at h1
+  exact (ENNReal.ofReal_le_ofReal_iff hM).1 h1
+
+theorem low_sum {p : ℝ} (hp : 0 ≤ p) {α C : ℝ}
     (hC : ∀ ρ, 1 ≤ ρ → ∫ ξ in Sh d ρ, bw p ξ ≤ C * ρ ^ (2 * α)) {M : ℝ} (hM : 0 ≤ M) {u : L2 d}
     (h : Hs p u ≤ ENNReal.ofReal M) {ρ : ℝ} (hρ : 0 < ρ) (hC0 : 0 ≤ C) :
     ∫ ξ in Sh d ρ, ‖fourierL2 u ξ‖ ≤ (C + M) * ρ ^ α / 2 := by
@@ -158,12 +177,12 @@ theorem low_sum {p : ℕ} {α C : ℝ}
   · rw [Sh_empty h1, setIntegral_empty]; positivity
   obtain ⟨κ, hκ⟩ : ∃ κ, κ = ρ ^ α := ⟨_, rfl⟩
   have hκ0 : 0 < κ := by rw [hκ]; positivity
-  obtain ⟨i1, i2⟩ := Hs_fin hM h
+  obtain ⟨i1, i2⟩ := Hs_finr hM h
   have e1 : ρ ^ (2 * α) = κ * κ := by rw [hκ, ← Real.rpow_add hρ, two_mul]
   have h2 : ∫ ξ in Sh d ρ, ‖fourierL2 u ξ‖ ≤ ∫ ξ in Sh d ρ,
       (κ⁻¹ / 2 * bw p ξ + κ / 2 * ((1 + ‖ξ‖ ^ 2) ^ p * ‖fourierL2 u ξ‖ ^ 2)) := by
     refine integral_mono_of_nonneg (Eventually.of_forall fun ξ => norm_nonneg _)
-      (((bw_intOn p ρ).const_mul _).add (i1.integrableOn.const_mul _)) (Eventually.of_forall fun ξ => ?_)
+      (((bw_intOn hp ρ).const_mul _).add (i1.integrableOn.const_mul _)) (Eventually.of_forall fun ξ => ?_)
     simp only [Pi.add_apply]
     obtain ⟨w, hw⟩ : ∃ w : ℝ, w = (1 + ‖ξ‖ ^ 2) ^ p := ⟨_, rfl⟩
     have hw0 : 0 < w := by rw [hw]; positivity
@@ -174,7 +193,7 @@ theorem low_sum {p : ℕ} {α C : ℝ}
     have h4 : κ⁻¹ * w⁻¹ / 2 * (1 - κ * w * y) ^ 2 = κ⁻¹ / 2 * w⁻¹ + κ / 2 * (w * y ^ 2) - y := by
       field_simp; ring
     linarith
-  rw [integral_add ((bw_intOn p ρ).const_mul _) (i1.integrableOn.const_mul _), integral_const_mul,
+  rw [integral_add ((bw_intOn hp ρ).const_mul _) (i1.integrableOn.const_mul _), integral_const_mul,
     integral_const_mul] at h2
   have h5 : ∫ ξ in Sh d ρ, (1 + ‖ξ‖ ^ 2) ^ p * ‖fourierL2 u ξ‖ ^ 2 ≤ M :=
     (setIntegral_le_integral i1 (Eventually.of_forall fun ξ => by simp only [Pi.zero_apply]; positivity)).trans i2
@@ -186,12 +205,11 @@ theorem low_sum {p : ℕ} {α C : ℝ}
   rw [← hκ]
   linarith
 
-/-- **Sobolev embedding** `H^p ⊂ L^{s+1}` for `(d - 2p)(s - 1) ≤ 4p`, with the endpoint. -/
-theorem sobolev {p : ℕ} (hp : 1 ≤ p) {s : ℝ} (hs : 1 < s) (h : ((d : ℝ) - 2 * p) * (s - 1) ≤ 4 * p)
+/-- **Sobolev embedding** `H^p ⊂ L^{s+1}` for real `p > 0` and `(d - 2p)(s - 1) ≤ 4p`, with the endpoint. -/
+theorem sobolev_real {p : ℝ} (hp0 : 0 < p) {s : ℝ} (hs : 1 < s) (h : ((d : ℝ) - 2 * p) * (s - 1) ≤ 4 * p)
     {M : ℝ} (hM : 0 ≤ M) : ∃ G : ℝ, 0 ≤ G ∧ ∀ u : L2 d, Hs p u ≤ ENNReal.ofReal M →
       Integrable (fun x => ‖u x‖ ^ (s + 1)) ∧ Pw (s + 1) u ≤ G := by
   have hs1 : 0 < s - 1 := by linarith
-  have hp0 : (0 : ℝ) < p := by exact_mod_cast hp
   obtain ⟨α, hα⟩ : ∃ α : ℝ, α = 2 * p / (s - 1) := ⟨_, rfl⟩
   have hα0 : 0 < α := by rw [hα]; positivity
   have hαs : α * (s - 1) = 2 * p := by rw [hα]; field_simp
@@ -199,7 +217,7 @@ theorem sobolev {p : ℕ} (hp : 1 ≤ p) {s : ℝ} (hs : 1 < s) (h : ((d : ℝ) 
     have h1 : ((d : ℝ) - 2 * p) * (s - 1) ≤ 2 * α * (s - 1) := by nlinarith
     have := le_of_mul_le_mul_right h1 hs1
     linarith
-  obtain ⟨C, hC0, hC⟩ := bw_bound p hα0 hd
+  obtain ⟨C, hC0, hC⟩ := bw_bound hp0.le hα0 hd
   obtain ⟨K, hK⟩ : ∃ K, K = C + M + 1 := ⟨_, rfl⟩
   have hK0 : 0 < K := by rw [hK]; positivity
   obtain ⟨c, hc⟩ : ∃ c, c = K ^ (s - 1) * 2 ^ p / (s - 1) := ⟨_, rfl⟩
@@ -236,7 +254,7 @@ theorem sobolev {p : ℕ} (hp : 1 ≤ p) {s : ℝ} (hs : 1 < s) (h : ((d : ℝ) 
       filter_upwards [ae_restrict_mem measurableSet_Ioc] with x hx using (hsq x hx.1.le).symm)
     (fun t ht _ => by
       rw [hsh t ht]
-      refine ⟨integrableOn_L2 _ (Sh_fin _), (low_sum hC hM hu (by positivity) hC0).trans ?_⟩
+      refine ⟨integrableOn_L2 _ (Sh_fin _), (low_sum hp0.le hC hM hu (by positivity) hC0).trans ?_⟩
       rw [← Real.rpow_mul (by positivity), one_div_mul_cancel hα0.ne', Real.rpow_one]
       have h1 : (C + M) * (t / K) ≤ K * (t / K) := by
         refine mul_le_mul_of_nonneg_right ?_ (by positivity)
@@ -247,19 +265,19 @@ theorem sobolev {p : ℕ} (hp : 1 ≤ p) {s : ℝ} (hs : 1 < s) (h : ((d : ℝ) 
     fun x => hii _ (norm_nonneg _)
   have e2 : ∀ ξ : Rd, ENNReal.ofReal (∫ t in (0 : ℝ)..K * (1 + ‖ξ‖) ^ α, t ^ (s - 2)) *
       ENNReal.ofReal (‖fourierL2 u ξ‖ ^ 2) ≤
-        ENNReal.ofReal c * ENNReal.ofReal ((1 + ‖ξ‖ ^ 2) ^ (p : ℝ) * ‖fourierL2 u ξ‖ ^ 2) := by
+        ENNReal.ofReal c * ENNReal.ofReal ((1 + ‖ξ‖ ^ 2) ^ p * ‖fourierL2 u ξ‖ ^ 2) := by
     intro ξ
     have h0 : 0 ≤ 1 + ‖ξ‖ := by positivity
     rw [integral_rpow (Or.inl (by linarith)), show s - 2 + 1 = s - 1 by ring,
       Real.zero_rpow (by linarith), sub_zero, Real.mul_rpow hK0.le (by positivity),
       ← Real.rpow_mul h0, hαs, ← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul hc0]
     refine ENNReal.ofReal_le_ofReal ?_
-    have h1 : (1 + ‖ξ‖) ^ (2 * (p : ℝ)) ≤ 2 ^ p * (1 + ‖ξ‖ ^ 2) ^ p := by
-      rw [Real.rpow_mul h0, Real.rpow_natCast, Real.rpow_two, ← mul_pow]
-      refine pow_le_pow_left₀ (sq_nonneg _) ?_ p
+    have h1 : (1 + ‖ξ‖) ^ (2 * p) ≤ 2 ^ p * (1 + ‖ξ‖ ^ 2) ^ p := by
+      rw [Real.rpow_mul h0, Real.rpow_two, ← Real.mul_rpow (by norm_num) (by positivity)]
+      refine Real.rpow_le_rpow (sq_nonneg _) ?_ hp0.le
       nlinarith [sq_nonneg (1 - ‖ξ‖)]
-    rw [Real.rpow_natCast, hc]
-    calc K ^ (s - 1) * (1 + ‖ξ‖) ^ (2 * (p : ℝ)) / (s - 1) * ‖fourierL2 u ξ‖ ^ 2 ≤
+    rw [hc]
+    calc K ^ (s - 1) * (1 + ‖ξ‖) ^ (2 * p) / (s - 1) * ‖fourierL2 u ξ‖ ^ 2 ≤
           K ^ (s - 1) * (2 ^ p * (1 + ‖ξ‖ ^ 2) ^ p) / (s - 1) * ‖fourierL2 u ξ‖ ^ 2 := by gcongr
       _ = _ := by ring
   simp only [e1] at hL
@@ -281,5 +299,11 @@ theorem sobolev {p : ℕ} (hp : 1 ≤ p) {s : ℝ} (hs : 1 < s) (h : ((d : ℝ) 
   refine ⟨(i1.mul_const (s + 1)).congr (Eventually.of_forall fun x => ?_), ?_⟩
   · simp only; rw [div_mul_cancel₀ _ (by linarith)]
   · rw [Pw]; linarith
+
+/-- The embedding for integer orders. -/
+theorem sobolev {p : ℕ} (hp : 1 ≤ p) {s : ℝ} (hs : 1 < s) (h : ((d : ℝ) - 2 * p) * (s - 1) ≤ 4 * p)
+    {M : ℝ} (hM : 0 ≤ M) : ∃ G : ℝ, 0 ≤ G ∧ ∀ u : L2 d, Hs p u ≤ ENNReal.ofReal M →
+      Integrable (fun x => ‖u x‖ ^ (s + 1)) ∧ Pw (s + 1) u ≤ G :=
+  sobolev_real (by exact_mod_cast hp) hs h hM
 
 end ReyesMath.GC03

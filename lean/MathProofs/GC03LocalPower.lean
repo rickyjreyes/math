@@ -28,15 +28,15 @@ theorem add_rpow_le' {a b q : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hq : 0 ≤ q) 
       _ ≤ _ := mul_le_mul_of_nonneg_left (by linarith) h3
 
 /-- **Local `L^q` bounds**, uniform on bounded sets of the homogeneous space `Ḣ^k`. -/
-theorem hom_local_power [NeZero d] {k : ℕ} (hk : 1 ≤ k) (hkd : 2 * (k : ℝ) < d) {q : ℝ} (hq2 : 2 < q)
+theorem hom_local_power [NeZero d] {k : ℝ} (hk : 1 ≤ k) (hkd : 2 * k < d) {q : ℝ} (hq2 : 2 < q)
     (hq : ((d : ℝ) - 2 * k) * (q - 2) ≤ 4 * k) {M : ℝ} (hM : 0 ≤ M) (R : ℝ) :
-    ∃ K : ℝ, 0 ≤ K ∧ ∀ f : L2 d, Hom (k : ℝ) M f →
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ f : L2 d, Hom k M f →
       IntegrableOn (fun x => ‖f x‖ ^ q) (Metric.ball (0 : Rd) R) ∧
         ∫ x in Metric.ball (0 : Rd) R, ‖f x‖ ^ q ≤ K := by
   have hfin : IsFiniteMeasure (volume.restrict (Metric.ball (0 : Rd) R)) :=
     ⟨by rw [Measure.restrict_apply_univ]; exact measure_ball_lt_top⟩
   have h2kM : 0 ≤ 2 ^ k * M := by positivity
-  obtain ⟨G, hG0, hG⟩ := sobolev (d := d) hk (s := q - 1) (by linarith)
+  obtain ⟨G, hG0, hG⟩ := sobolev_real (d := d) (show 0 < k by linarith) (s := q - 1) (by linarith)
     (by rw [show q - 1 - 1 = q - 2 by ring]; exact hq) h2kM
   obtain ⟨B, hB⟩ : ∃ B, B = (lowc d 0 k + M) / 2 := ⟨_, rfl⟩
   have hB0 : 0 ≤ B := by rw [hB]; have := lowc_nonneg (d := d) 0 k; positivity
@@ -65,7 +65,7 @@ theorem hom_local_power [NeZero d] {k : ℕ} (hk : 1 ≤ k) (hkd : 2 * (k : ℝ)
     by_cases hξ : ξ ∈ {ξ : Rd | freq ξ ≤ 1} <;> simp [hξ]
   have hHs : Hs k h ≤ ENNReal.ofReal (2 ^ k * M) := by
     have i3 := hf.int.const_mul (2 ^ k)
-    have h1 : Hs k h ≤ ∫⁻ ξ, ENNReal.ofReal (2 ^ k * (freq ξ ^ (2 * (k : ℝ)) * ‖fourierL2 f ξ‖ ^ 2)) := by
+    have h1 : Hs k h ≤ ∫⁻ ξ, ENNReal.ofReal (2 ^ k * (freq ξ ^ (2 * k) * ‖fourierL2 f ξ‖ ^ 2)) := by
       rw [Hs]
       refine lintegral_mono_ae ?_
       filter_upwards [hhF] with ξ hξ
@@ -78,19 +78,19 @@ theorem hom_local_power [NeZero d] {k : ℕ} (hk : 1 ≤ k) (hkd : 2 * (k : ℝ)
         have h2 : 1 < freq ξ := not_le.1 h1
         have h3 : ‖ξ‖ ≤ freq ξ := by
           rw [freq]; nlinarith [norm_nonneg ξ, Real.pi_gt_three]
-        have h4 : (freq ξ) ^ (2 * (k : ℝ)) = (freq ξ ^ 2) ^ k := by
-          rw [← pow_mul, ← Real.rpow_natCast]; push_cast; rfl
-        rw [Real.rpow_natCast, h4, ← mul_pow]
-        refine pow_le_pow_left₀ (by positivity) ?_ k
+        have h4 : (freq ξ) ^ (2 * k) = (freq ξ ^ 2) ^ k := by
+          rw [Real.rpow_mul h0, Real.rpow_two]
+        rw [h4, ← Real.mul_rpow (by norm_num) (by positivity)]
+        refine Real.rpow_le_rpow (by positivity) ?_ (by linarith)
         nlinarith [pow_le_pow_left₀ (norm_nonneg ξ) h3 2]
       · rw [indicator_of_notMem h1]
-        have := Real.rpow_nonneg h0 (2 * (k : ℝ))
+        have := Real.rpow_nonneg h0 (2 * k)
         simp only [norm_zero]
-        have h5 : 0 ≤ 2 ^ k * (freq ξ ^ (2 * (k : ℝ)) * ‖fourierL2 f ξ‖ ^ 2) := by positivity
+        have h5 : 0 ≤ 2 ^ k * (freq ξ ^ (2 * k) * ‖fourierL2 f ξ‖ ^ 2) := by positivity
         simpa using h5
     refine h1.trans ?_
     rw [← ofReal_integral_eq_lintegral_ofReal i3 (Eventually.of_forall fun ξ => by
-      have := Real.rpow_nonneg (freq_nonneg ξ) (2 * (k : ℝ))
+      have := Real.rpow_nonneg (freq_nonneg ξ) (2 * k)
       simp only [Pi.zero_apply]; positivity), integral_const_mul]
     exact ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left hf.le (by positivity))
   obtain ⟨j1, j2⟩ := hG h hHs

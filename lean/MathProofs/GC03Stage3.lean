@@ -160,11 +160,10 @@ theorem final_arith {K₁ T K A VR Cβ η ε δ b V₃ x₂ e S X X' Y Y' Z₁ Z
 
 set_option maxHeartbeats 1000000 in
 /-- **The stage theorem at integer order `k` with `(d - 2k) s < 2d`.** -/
-theorem stage_low [NeZero d] {p k : ℕ} (hk : 1 ≤ k) (hkd : 2 * (k : ℝ) < d) {γ r s : ℝ} (hγ : γ ≠ 0)
+theorem stage_low [NeZero d] {p : ℕ} {k : ℝ} (hk : 1 ≤ k) (hkd : 2 * k < d) {γ r s : ℝ} (hγ : γ ≠ 0)
     (hr : 1 < r) (hrs : r < s) (hs2 : ((d : ℝ) - 2 * k) * s < 2 * d) : StageProp d p k γ r s := by
   intro M hM
   have hs : 1 < s := hr.trans hrs
-  have hk1 : (1 : ℝ) ≤ k := by exact_mod_cast hk
   have hdk : 0 < (d : ℝ) - 2 * k := by linarith
   obtain ⟨q, hq⟩ : ∃ q : ℝ, q = 2 * d / (d - 2 * k) := ⟨_, rfl⟩
   have hqe : ((d : ℝ) - 2 * k) * q = 2 * d := by rw [hq]; field_simp
@@ -173,7 +172,7 @@ theorem stage_low [NeZero d] {p k : ℕ} (hk : 1 ≤ k) (hkd : 2 * (k : ℝ) < d
   have hq2 : 2 < q := by
     rw [hq, lt_div_iff₀ hdk]; linarith
   have hqs : ((d : ℝ) - 2 * k) * (q - 2) ≤ 4 * k := by rw [mul_sub, hqe]; linarith
-  obtain ⟨T, e, W, hT, he, W1, W2, W3, W4, W5⟩ := stage_frame hM hk1 hkd hγ hs
+  obtain ⟨T, e, W, hT, he, W1, W2, W3, W4, W5⟩ := stage_frame hM hk hkd hγ hs
   obtain ⟨K₁, hK₁⟩ := ContDiff.lipschitzWith_of_hasCompactSupport W2 W1 (by simp)
   obtain ⟨K', hK'⟩ := W1.continuous.bounded_above_of_compact_support W2
   have hLip : ∀ P Q, |W P - W Q| ≤ (K₁ : ℝ) * ‖P - Q‖ := fun P Q => by
@@ -183,7 +182,7 @@ theorem stage_low [NeZero d] {p k : ℕ} (hk : 1 ≤ k) (hkd : 2 * (k : ℝ) < d
   obtain ⟨R, hR0, hR⟩ := W_radius W2
   obtain ⟨K, hK0, hKa, -, -, -⟩ := W_const W1 W2 r hr
   obtain ⟨K₀, hK₀0, hK₀⟩ := hom_local_power hk hkd hq2 hqs hM (R + 1)
-  have hloc : ∀ f : L2 d, Hom (k : ℝ) M f → ∀ R : ℝ, IntegrableOn (fun x => ‖f x‖ ^ q) (Metric.ball (0 : Rd) R) :=
+  have hloc : ∀ f : L2 d, Hom k M f → ∀ R : ℝ, IntegrableOn (fun x => ‖f x‖ ^ q) (Metric.ball (0 : Rd) R) :=
     fun f hf R => by
       obtain ⟨_, -, h⟩ := hom_local_power hk hkd hq2 hqs hM R
       exact (h f hf).1

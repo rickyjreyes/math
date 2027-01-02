@@ -131,19 +131,18 @@ theorem Fnl_L1 [NeZero d] {γ r s q : ℝ} (hr : 1 < r) (hs : 1 < s) (hsq : s < 
 
 set_option maxHeartbeats 800000 in
 /-- **The commutator is uniformly small.** -/
-theorem commutator_small [NeZero d] {k : ℕ} (hk : 1 ≤ k) (hkd : 2 * (k : ℝ) < d) {γ r s q : ℝ}
+theorem commutator_small [NeZero d] {k : ℝ} (hk : 1 ≤ k) (hkd : 2 * k < d) {γ r s q : ℝ}
     (hr : 1 < r) (hs : 1 < s) (hsq : s < q) (hq2 : 2 < q) (hq : ((d : ℝ) - 2 * k) * (q - 2) ≤ 4 * k)
     {M : ℝ} (hM : 0 ≤ M) (R : ℝ) {η : ℝ} (hη : 0 < η) :
-    ∃ N : ℕ, ∀ n ≥ N, ∀ f : L2 d, Hom (k : ℝ) M f →
+    ∃ N : ℕ, ∀ n ≥ N, ∀ f : L2 d, Hom k M f →
       (IntegrableOn (fun x => ‖mo n f x - f x‖) (Metric.ball (0 : Rd) R) ∧
         ∫ x in Metric.ball (0 : Rd) R, ‖mo n f x - f x‖ ≤ η) ∧
       (IntegrableOn (fun x => ‖mo n (fun y => Fnl 0 γ r s (f y)) x - Fnl 0 γ r s (mo n f x)‖)
           (Metric.ball (0 : Rd) R) ∧
         ∫ x in Metric.ball (0 : Rd) R, ‖mo n (fun y => Fnl 0 γ r s (f y)) x - Fnl 0 γ r s (mo n f x)‖ ≤ η) := by
-  have hk1 : (1 : ℝ) ≤ k := by exact_mod_cast hk
   have hq1 : 1 ≤ q := by linarith
   obtain ⟨K, hK0, hK⟩ := hom_local_power hk hkd hq2 hq hM (R + 1)
-  obtain ⟨Λ, hΛ0, hΛ⟩ := hom_L1_diff (d := d) (M := M) hk1 hkd R
+  obtain ⟨Λ, hΛ0, hΛ⟩ := hom_L1_diff (d := d) (M := M) hk hkd R
   obtain ⟨e, he0, he⟩ := Fnl_L1 (d := d) (γ := γ) (R := R) hr hs hsq hK0 (half_pos hη)
   obtain ⟨N, hN⟩ := exists_nat_one_div_lt (show 0 < min η e / (Λ + 1) by positivity)
   refine ⟨N, fun n hn f hf => ?_⟩
