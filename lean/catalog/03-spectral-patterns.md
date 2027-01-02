@@ -4,7 +4,7 @@ F03, F04, F06, F10, F11, GC11 and spectral growth, leakage, damping and projecto
 
 [Back to catalogue](README.md)
 
-**48 source modules.**
+**50 source modules.**
 
 | Module | Direct master import |
 |---|---|
@@ -48,6 +48,8 @@ F03, F04, F06, F10, F11, GC11 and spectral growth, leakage, damping and projecto
 | [`MathProofs.FourierLeakageWellPosed`](../MathProofs/FourierLeakageWellPosed.lean) | Yes |
 | [`MathProofs.FourierShellL2`](../MathProofs/FourierShellL2.lean) | Yes |
 | [`MathProofs.FourierSupport`](../MathProofs/FourierSupport.lean) | Yes |
+| [`MathProofs.GC12FloquetGap`](../MathProofs/GC12FloquetGap.lean) | Yes |
+| [`MathProofs.GC48Semigroup`](../MathProofs/GC48Semigroup.lean) | Yes |
 | [`MathProofs.L2FourierShellBridge`](../MathProofs/L2FourierShellBridge.lean) | Yes |
 | [`MathProofs.PhysicalDispersionMinimum`](../MathProofs/PhysicalDispersionMinimum.lean) | Yes |
 | [`MathProofs.QuinticConvolution`](../MathProofs/QuinticConvolution.lean) | Yes |

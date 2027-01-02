@@ -6,6 +6,7 @@ Run all commands from `lean/` with the pinned toolchain.
 |---|---|
 | Full maintained library | `lake build` |
 | General dependency audit | `lake env lean scripts_audit/DependencyAudit.lean` |
+| Theorems answering whole GC problems | `lake env lean scripts_audit/ProblemCapstoneAudit.lean > audit.txt`, then `python scripts_audit/check_problem_capstones.py audit.txt` |
 | F09 / GC26 | `lake env lean F09Audit.lean` |
 | GC01 individual orbit | `lake env lean GC01IndividualOrbitAudit.lean` |
 | GC01 vortex estimates | `lake env lean GC01VortexAudit.lean` |
