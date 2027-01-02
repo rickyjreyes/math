@@ -60,48 +60,72 @@ theorem schwartz_local : ∃ C : ℝ, 1 ≤ C ∧ ∀ (φ : SchwartzMap R2 ℂ) 
       _ = CH * C * Λ * ‖z - x‖ := by ring
       _ ≤ _ := by gcongr; linarith
 
+/-- Within distance `ρ` of a point at the level `3/8` the potential is at least `1/192`. -/
+theorem near_cost {g : ℝ → ℂ} {L ρ c : ℝ} (hcv : ‖g c‖ ^ 2 = 3 / 8) (hL : ∀ t, ‖g t‖ ^ 2 ≤ L) (hρ1 : ρ ≤ 1)
+    (hH : ∀ s t, |s - t| ≤ 1 → ‖g s - g t‖ ^ 2 ≤ L * |s - t|) (hρL : 1024 * L ^ 2 * ρ ≤ 1) {t : ℝ} (h1 : |t - c| ≤ ρ) :
+    1 / 192 ≤ pot (g t) := by
+  have hL0 : 0 ≤ L := (sq_nonneg _).trans (hL 0)
+  have h2 := hH t c (h1.trans hρ1)
+  have h3 : ‖g t - g c‖ ^ 2 ≤ L * ρ := h2.trans (by gcongr)
+  have h4 : |‖g t‖ ^ 2 - ‖g c‖ ^ 2| ≤ 1 / 16 := by
+    refine abs_le_of_sq_le_sq ?_ (by norm_num)
+    have e : ‖g t‖ ^ 2 - ‖g c‖ ^ 2 = (‖g t‖ - ‖g c‖) * (‖g t‖ + ‖g c‖) := by ring
+    have h5 : (‖g t‖ - ‖g c‖) ^ 2 ≤ L * ρ := by
+      refine le_trans ?_ h3
+      rw [← sq_abs]
+      exact pow_le_pow_left₀ (abs_nonneg _) (abs_norm_sub_norm_le _ _) 2
+    have h6 : (‖g t‖ + ‖g c‖) ^ 2 ≤ 4 * L := by nlinarith [sq_nonneg (‖g t‖ - ‖g c‖), hL t, hL c]
+    rw [e, mul_pow]
+    calc (‖g t‖ - ‖g c‖) ^ 2 * (‖g t‖ + ‖g c‖) ^ 2 ≤ (L * ρ) * (4 * L) := by gcongr; exact (sq_nonneg _).trans h5
+      _ ≤ (1 / 16) ^ 2 := by nlinarith
+  rw [hcv] at h4
+  obtain ⟨h5, h6⟩ := abs_le.1 h4
+  obtain ⟨s, hs⟩ : ∃ s, s = ‖g t‖ ^ 2 := ⟨_, rfl⟩
+  unfold pot
+  rw [← hs] at h5 h6 ⊢
+  have h7 : (5 / 16 : ℝ) ^ 2 ≤ (s - 3 / 4) ^ 2 := by nlinarith
+  have h8 : (5 / 16 : ℝ) * (5 / 16) ^ 2 ≤ s * (s - 3 / 4) ^ 2 :=
+    mul_le_mul (by linarith) h7 (by positivity) (by linarith)
+  linarith
+
 /-- On a line that meets `{|φ|² ≥ 3/8}` the potential has integral at least `ρ/96`. -/
 theorem line_cost {g : ℝ → ℂ} (hg : Continuous g) {b L ρ : ℝ} (hb : 3 / 8 ≤ ‖g b‖ ^ 2) (h0 : Tendsto g atTop (𝓝 0))
     (hL : ∀ t, ‖g t‖ ^ 2 ≤ L) (hρ : 0 < ρ) (hρ1 : ρ ≤ 1)
     (hH : ∀ s t, |s - t| ≤ 1 → ‖g s - g t‖ ^ 2 ≤ L * |s - t|) (hρL : 1024 * L ^ 2 * ρ ≤ 1)
     (hi : Integrable fun t => pot (g t)) : ρ / 96 ≤ ∫ t, pot (g t) := by
-  have hL0 : 0 ≤ L := (sq_nonneg _).trans (hL 0)
   have hc : Continuous fun t => ‖g t‖ ^ 2 := by fun_prop
   have hlow : ∃ t, ‖g t‖ ^ 2 ≤ 3 / 8 := by
     have h1 : Tendsto (fun t => ‖g t‖ ^ 2) atTop (𝓝 0) := by simpa using (h0.norm).pow 2
     exact ((h1.eventually (ge_mem_nhds (show (0 : ℝ) < 3 / 8 by norm_num))).exists)
   obtain ⟨t₀, ht₀⟩ := hlow
   obtain ⟨c, hcv⟩ := mem_range_of_exists_le_of_exists_ge hc ⟨t₀, ht₀⟩ ⟨b, hb⟩
-  have hcv' : ‖g c‖ ^ 2 = 3 / 8 := hcv
-  have hnear : ∀ t ∈ Icc (c - ρ) (c + ρ), 1 / 192 ≤ pot (g t) := fun t ht => by
-    have h1 : |t - c| ≤ ρ := abs_le.2 ⟨by linarith [ht.1], by linarith [ht.2]⟩
-    have h2 := hH t c (h1.trans hρ1)
-    have h3 : ‖g t - g c‖ ^ 2 ≤ L * ρ := h2.trans (by gcongr)
-    have h4 : |‖g t‖ ^ 2 - ‖g c‖ ^ 2| ≤ 1 / 16 := by
-      refine abs_le_of_sq_le_sq ?_ (by norm_num)
-      have e : ‖g t‖ ^ 2 - ‖g c‖ ^ 2 = (‖g t‖ - ‖g c‖) * (‖g t‖ + ‖g c‖) := by ring
-      have h5 : (‖g t‖ - ‖g c‖) ^ 2 ≤ L * ρ := by
-        refine le_trans ?_ h3
-        rw [← sq_abs]
-        exact pow_le_pow_left₀ (abs_nonneg _) (abs_norm_sub_norm_le _ _) 2
-      have h6 : (‖g t‖ + ‖g c‖) ^ 2 ≤ 4 * L := by nlinarith [sq_nonneg (‖g t‖ - ‖g c‖), hL t, hL c]
-      rw [e, mul_pow]
-      calc (‖g t‖ - ‖g c‖) ^ 2 * (‖g t‖ + ‖g c‖) ^ 2 ≤ (L * ρ) * (4 * L) := by gcongr
-        _ ≤ (1 / 16) ^ 2 := by nlinarith
-    rw [hcv'] at h4
-    obtain ⟨h5, h6⟩ := abs_le.1 h4
-    obtain ⟨s, hs⟩ : ∃ s, s = ‖g t‖ ^ 2 := ⟨_, rfl⟩
-    unfold pot
-    rw [← hs] at h5 h6 ⊢
-    have h7 : (5 / 16 : ℝ) ^ 2 ≤ (s - 3 / 4) ^ 2 := by nlinarith
-    have h8 : (5 / 16 : ℝ) * (5 / 16) ^ 2 ≤ s * (s - 3 / 4) ^ 2 :=
-      mul_le_mul (by linarith) h7 (by positivity) (by linarith)
-    linarith
+  have hnear : ∀ t ∈ Icc (c - ρ) (c + ρ), 1 / 192 ≤ pot (g t) := fun t ht =>
+    near_cost hcv hL hρ1 hH hρL (abs_le.2 ⟨by linarith [ht.1], by linarith [ht.2]⟩)
   calc ρ / 96 = ∫ t in Icc (c - ρ) (c + ρ), (1 / 192 : ℝ) := by
         rw [setIntegral_const, Measure.real, Real.volume_Icc, ENNReal.toReal_ofReal (by linarith), smul_eq_mul]; ring
     _ ≤ ∫ t in Icc (c - ρ) (c + ρ), pot (g t) :=
         setIntegral_mono_on (integrableOn_const measure_Icc_lt_top.ne) hi.integrableOn measurableSet_Icc hnear
     _ ≤ _ := setIntegral_le_integral hi (Eventually.of_forall fun _ => pot_nonneg _)
+
+/-- A segment of length at least `2ρ` that contains a point of `{|φ|² ≥ 3/8}` and a point outside of it costs at least
+`ρ/192`. -/
+theorem seg_cost {g : ℝ → ℂ} (hg : Continuous g) {p q b t₀ L ρ : ℝ} (hpq : p + 2 * ρ ≤ q) (hb : b ∈ Icc p q)
+    (ht₀ : t₀ ∈ Icc p q) (hbS : 3 / 8 ≤ ‖g b‖ ^ 2) (htS : ‖g t₀‖ ^ 2 < 3 / 8) (hL : ∀ t, ‖g t‖ ^ 2 ≤ L) (hρ : 0 < ρ)
+    (hρ1 : ρ ≤ 1) (hH : ∀ s t, |s - t| ≤ 1 → ‖g s - g t‖ ^ 2 ≤ L * |s - t|) (hρL : 1024 * L ^ 2 * ρ ≤ 1) :
+    ρ / 192 ≤ ∫ t in Icc p q, pot (g t) := by
+  have hc : Continuous fun t => ‖g t‖ ^ 2 := by fun_prop
+  obtain ⟨c, hcI, hcv⟩ := isPreconnected_Icc.intermediate_value ht₀ hb hc.continuousOn ⟨htS.le, hbS⟩
+  have hi : IntegrableOn (fun t => pot (g t)) (Icc p q) := (continuous_pot.comp hg).integrableOn_Icc
+  obtain ⟨d, hd1, hd2, hd3⟩ : ∃ d, Icc d (d + ρ) ⊆ Icc p q ∧ d ≤ c ∧ c ≤ d + ρ := by
+    rcases le_total (c + ρ) q with h | h
+    · exact ⟨c, Icc_subset_Icc hcI.1 h, le_rfl, by linarith⟩
+    · exact ⟨c - ρ, Icc_subset_Icc (by linarith) (by linarith [hcI.2]), by linarith, by linarith⟩
+  calc ρ / 192 = ∫ t in Icc d (d + ρ), (1 / 192 : ℝ) := by
+        rw [setIntegral_const, Measure.real, Real.volume_Icc, ENNReal.toReal_ofReal (by linarith), smul_eq_mul]; ring
+    _ ≤ ∫ t in Icc d (d + ρ), pot (g t) :=
+        setIntegral_mono_on (integrableOn_const measure_Icc_lt_top.ne) (hi.mono_set hd1) measurableSet_Icc fun t ht =>
+          near_cost hcv hL hρ1 hH hρL (abs_le.2 ⟨by linarith [ht.1], by linarith [ht.2]⟩)
+    _ ≤ _ := setIntegral_mono_set hi (Eventually.of_forall fun _ => pot_nonneg _) hd1.eventuallyLE
 
 /-- The same for a function on `ℝ × ℝ`: the first projection of `S` has length at most `96/ρ · ∫ pot`. -/
 theorem proj_cost {G : ℝ × ℝ → ℂ} (hG : Continuous G) (h0 : Tendsto G (cocompact _) (𝓝 0)) {L ρ : ℝ}

@@ -4,7 +4,7 @@ F01, GC01, GC03, GC06, GC16 and related energy, binding, evolution and stability
 
 [Back to catalogue](README.md)
 
-**71 source modules.**
+**77 source modules.**
 
 | Module | Direct master import |
 |---|---|
@@ -27,9 +27,15 @@ F01, GC01, GC03, GC06, GC16 and related energy, binding, evolution and stability
 | [`MathProofs.GC10Fourier`](../MathProofs/GC10Fourier.lean) | Not listed directly |
 | [`MathProofs.GC134Asymptotics`](../MathProofs/GC134Asymptotics.lean) | Yes |
 | [`MathProofs.GC134Bound`](../MathProofs/GC134Bound.lean) | Not listed directly |
+| [`MathProofs.GC134Cells`](../MathProofs/GC134Cells.lean) | Not listed directly |
+| [`MathProofs.GC134Confine`](../MathProofs/GC134Confine.lean) | Yes |
 | [`MathProofs.GC134Cost`](../MathProofs/GC134Cost.lean) | Not listed directly |
+| [`MathProofs.GC134Cut`](../MathProofs/GC134Cut.lean) | Not listed directly |
+| [`MathProofs.GC134Grid`](../MathProofs/GC134Grid.lean) | Not listed directly |
 | [`MathProofs.GC134Local`](../MathProofs/GC134Local.lean) | Not listed directly |
 | [`MathProofs.GC134Lower`](../MathProofs/GC134Lower.lean) | Not listed directly |
+| [`MathProofs.GC134Split`](../MathProofs/GC134Split.lean) | Not listed directly |
+| [`MathProofs.GC134Strip`](../MathProofs/GC134Strip.lean) | Not listed directly |
 | [`MathProofs.GC134Uniform`](../MathProofs/GC134Uniform.lean) | Not listed directly |
 | [`MathProofs.GC13BandTransfer`](../MathProofs/GC13BandTransfer.lean) | Yes |
 | [`MathProofs.GC14Localization`](../MathProofs/GC14Localization.lean) | Yes |

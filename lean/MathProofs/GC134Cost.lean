@@ -182,17 +182,14 @@ theorem exists_approx (U : H2 2) : ∃ φ : ℕ → SchwartzMap R2 ℂ, Tendsto 
   filter_upwards [hKu] with x hx
   exact pot_sub_le (hn x) hx
 
-/-- **Lower bound for the cost of a minimizer**, in any function class with a uniform local bound. -/
-theorem cost_lower (Λ : ℝ) : ∃ C : ℝ, 0 < C ∧ ∀ U : H2 2, (∀ y, F 6 (translate y U) ≤ Λ) → M U ≤ C * (P U ^ 2 + P U) := by
-  obtain ⟨C, hC, h⟩ := schwartz_lower (2 * Λ + 2)
-  refine ⟨C, hC, fun U hU => ?_⟩
-  obtain ⟨φ, h0, h2, h3⟩ := exists_approx U
-  have hM : Tendsto (fun n => ∫ x, ‖φ n x‖ ^ 2) atTop (𝓝 (M U)) := (h0.norm.pow 2).congr fun n => norm_toL2_sq (φ n)
+/-- Approximants eventually inherit a uniform local bound. -/
+theorem approx_local {U : H2 2} {φ : ℕ → SchwartzMap R2 ℂ} (h0 : Tendsto (fun n => toL2 (φ n)) atTop (𝓝 U.val))
+    (h2 : Tendsto (fun n => toL2 (lapS (φ n))) atTop (𝓝 U.lap)) {Λ : ℝ} (hU : ∀ y, F 6 (translate y U) ≤ Λ) :
+    ∀ᶠ n in atTop, ∀ y, F 6 (translate y (ofSchwartz (φ n))) ≤ 2 * Λ + 2 := by
   have hsmall : Tendsto (fun n => 2 * (‖toL2 (lapS (φ n)) - U.lap‖ ^ 2 + ‖toL2 (φ n) - U.val‖ ^ 2)) atTop (𝓝 0) := by
     simpa using (((h2.sub_const U.lap).norm.pow 2).add ((h0.sub_const U.val).norm.pow 2)).const_mul 2
-  refine le_of_tendsto_of_tendsto hM (((h3.pow 2).add h3).const_mul C) ?_
   filter_upwards [hsmall.eventually (gt_mem_nhds (by norm_num : (0 : ℝ) < 2))] with n hn
-  refine h (φ n) fun y => ?_
+  intro y
   have key : ∀ v w : L2 2, BI 6 (transL2 y v) ≤ 2 * BI 6 (transL2 y w) + 2 * ‖v - w‖ ^ 2 := fun v w => by
     have h4 := BI_add_smul_le 6 1 (transL2 y w) (transL2 y (v - w))
     rw [one_smul, map_sub, add_sub_cancel, norm_one, one_pow, mul_one, ← map_sub] at h4
@@ -208,6 +205,16 @@ theorem cost_lower (Λ : ℝ) : ∃ C : ℝ, 0 < C ∧ ∀ U : H2 2, (∀ y, F 6
   rw [e2] at a3
   rw [e1]
   linarith
+
+/-- **Lower bound for the cost of a minimizer**, in any function class with a uniform local bound. -/
+theorem cost_lower (Λ : ℝ) : ∃ C : ℝ, 0 < C ∧ ∀ U : H2 2, (∀ y, F 6 (translate y U) ≤ Λ) → M U ≤ C * (P U ^ 2 + P U) := by
+  obtain ⟨C, hC, h⟩ := schwartz_lower (2 * Λ + 2)
+  refine ⟨C, hC, fun U hU => ?_⟩
+  obtain ⟨φ, h0, h2, h3⟩ := exists_approx U
+  have hM : Tendsto (fun n => ∫ x, ‖φ n x‖ ^ 2) atTop (𝓝 (M U)) := (h0.norm.pow 2).congr fun n => norm_toL2_sq (φ n)
+  refine le_of_tendsto_of_tendsto hM (((h3.pow 2).add h3).const_mul C) ?_
+  filter_upwards [approx_local h0 h2 hU] with n hn
+  exact h (φ n) hn
 
 /-- **The excess energy of every minimizer is at least `c √M`.** -/
 theorem excess_lower (k : ℝ) : ∃ c : ℝ, 0 < c ∧ ∀ U : H2 2, IsMinimizer 1 1 k U → 1 ≤ M U → c * √(M U) ≤ P U := by

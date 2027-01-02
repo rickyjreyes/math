@@ -98,6 +98,8 @@ EXPECTED = [
     "ReyesMath.GC134.amplitude",
     "ReyesMath.GC134.multiplier_asymp",
     "ReyesMath.GC134.radius_lower",
+    "ReyesMath.GC134.concentration",
+    "ReyesMath.GC134.confinement",
     "ReyesMath.FourierLeakage.classification",
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}

@@ -25,6 +25,7 @@ import MathProofs.GC55Universality
 import MathProofs.GC41Undecidable
 import MathProofs.GC18StrongShell
 import MathProofs.GC134Asymptotics
+import MathProofs.GC134Confine
 import MathProofs.FourierLeakageWellPosed
 
 /-!
@@ -141,4 +142,6 @@ elab "#audit_capstones " roots:ident* : command => do
   ReyesMath.GC134.amplitude
   ReyesMath.GC134.multiplier_asymp
   ReyesMath.GC134.radius_lower
+  ReyesMath.GC134.concentration
+  ReyesMath.GC134.confinement
   ReyesMath.FourierLeakage.classification
