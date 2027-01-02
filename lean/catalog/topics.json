@@ -31,7 +31,8 @@
       "GC14",
       "GC17",
       "GC37",
-      "GC46"
+      "GC46",
+      "GC47"
     ],
     "names": [
       "CubicQuinticFlow",
@@ -62,6 +63,7 @@
       "E61",
       "E62",
       "GC11",
+      "GC12",
       "GC48"
     ],
     "names": [
@@ -158,7 +160,8 @@
     "prefixes": [
       "GC36",
       "GC43",
-      "GC38"
+      "GC38",
+      "GC09"
     ],
     "names": []
   }

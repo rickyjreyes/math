@@ -74,6 +74,11 @@ EXPECTED = [
     "ReyesMath.GC29.gc29",
     "ReyesMath.GC30.gc30",
     "ReyesMath.GC48.gc48",
+    "ReyesMath.GC47.gc47",
+    "ReyesMath.GC12.gap_persists",
+    "ReyesMath.GC12.bloch_wave",
+    "ReyesMath.GC12.gc12",
+    "ReyesMath.GC09.gc09",
     "ReyesMath.FourierLeakage.classification",
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}

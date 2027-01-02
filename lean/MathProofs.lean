@@ -230,3 +230,6 @@ import MathProofs.GC24Constraints
 import MathProofs.GC29Holder
 import MathProofs.GC30Isospectral
 import MathProofs.GC48Semigroup
+import MathProofs.GC47ConcentrationCompactness
+import MathProofs.GC12FloquetGap
+import MathProofs.GC09Topology

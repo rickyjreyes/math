@@ -4,7 +4,7 @@ F01, GC01, GC03, GC06, GC16 and related energy, binding, evolution and stability
 
 [Back to catalogue](README.md)
 
-**50 source modules.**
+**52 source modules.**
 
 | Module | Direct master import |
 |---|---|
@@ -50,6 +50,8 @@ F01, GC01, GC03, GC06, GC16 and related energy, binding, evolution and stability
 | [`MathProofs.GC17SmallMass`](../MathProofs/GC17SmallMass.lean) | Yes |
 | [`MathProofs.GC37Spectrum`](../MathProofs/GC37Spectrum.lean) | Yes |
 | [`MathProofs.GC46VerifiedEvolution`](../MathProofs/GC46VerifiedEvolution.lean) | Yes |
+| [`MathProofs.GC47ConcentrationCompactness`](../MathProofs/GC47ConcentrationCompactness.lean) | Yes |
+| [`MathProofs.GC47Cutoff`](../MathProofs/GC47Cutoff.lean) | Not listed directly |
 | [`MathProofs.GaussianTrialAlgebra`](../MathProofs/GaussianTrialAlgebra.lean) | Yes |
 | [`MathProofs.MinimizerNonvanishing`](../MathProofs/MinimizerNonvanishing.lean) | Yes |
 | [`MathProofs.NegativeEnergy`](../MathProofs/NegativeEnergy.lean) | Yes |

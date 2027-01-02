@@ -132,6 +132,32 @@ The energy of GC06 is $E(u)=\int_{\mathbb R^2}|(\Delta+k^2)u|^2-\frac\beta2|u|^4
 
 *Answer:* `GC48.gc48` contains, for $L=\mu-(1+\Delta)^2$ on $L^2(\mathbb R^2)$: the exact Fourier multiplier and the maximal domain, $\sigma(L)=(-\infty,\mu]$, the resolvent norm $\|(z-L)^{-1}\|=1/\mathrm{dist}(z,\sigma(L))$, the strongly continuous semigroup with $\|e^{tL}\|=e^{\mu t}$, the identification of its generator with $L$ on the full domain, and the spectral mapping $\sigma(e^{tL})=\{0\}\cup e^{t\sigma(L)}$ for $t>0$.
 
+### GC47, concentration compactness
+
+*Answer:* `GC47.gc47` is the theorem for every sequence bounded in $H^2(\mathbb R^2)$. A subsequence has masses converging to some $m\ge0$, and one of three alternatives holds:
+
+- **vanishing:** the mass in balls of any fixed radius tends to $0$ uniformly in the centre, and $\|u_n\|_4,\|u_n\|_6\to0$;
+- **compactness modulo translation:** suitable translates converge strongly in $L^2$ and weakly in $H^2$ to some $U$ with $\|U\|_2^2=m>0$, and the sequence is tight;
+- **dichotomy:** for some $0<a<m$, translates split in $L^2$ into $v_n+z_n$ with $v_n$ supported in $B(0,r_n)$, $z_n$ vanishing on $B(0,2r_n)$, $r_n\to\infty$, masses tending to $a$ and $m-a$, and $\|\Delta v_n\|_2^2+\|\Delta z_n\|_2^2\le\|\Delta u_n\|_2^2+o(1)$.
+
+### GC12, persistence of a Floquet gap
+
+*Asked:* when a spectral gap in a fixed Floquet fiber persists under all sufficiently small periodic perturbations of $u_*$.
+
+*Answer:* always. `GC12.gc12` covers every lattice in $\mathbb R^d$, every Bloch momentum and every continuous periodic $u_*$ (stationarity is not needed). If $(\alpha,\beta)$ misses the spectrum of the fiber at $u_*$, then $(\alpha+\delta,\beta-\delta)$ misses the spectrum at $v$ as soon as the two potentials differ by at most $\delta$ in the sup norm. Explicitly, for $\|u_*\|_\infty,\|v\|_\infty\le M$ a nonempty gap remains inside $(\alpha,\beta)$ if $(6M+20M^3)\|v-u_*\|_\infty<(\beta-\alpha)/2$. `bloch_wave` checks that the fiber operator is the one the differential operator induces on Bloch waves. Perturbations keep the period lattice; a change of lattice changes the fiber itself and is not covered.
+
+### GC09, winding as protection
+
+*Asked:* whether winding of $u/|u|$ on loops can enforce a lower bound on a chosen coercive energy and preclude decay.
+
+*Answer:* the bound yes, protection from decay no. The chosen energy is $\mathcal E(u)=\int_{\mathbb R^3}|\Delta u|^2+|u-A|^2$ with $|A|=a$ the far-field value. `GC09.gc09` proves:
+
+- if a continuous $u$ winds along any loop, then $\mathcal E(u)\ge c\,a^2$ with an absolute constant $c>0$, because winding forces a zero and $H^2(\mathbb R^3)\subset L^\infty$;
+- there is a smooth solution of $\partial_tu=i\Delta u$ with $\mathcal E$ finite and conserved and modulus $a$ at infinity that winds at time $0$, yet converges to the constant state uniformly in space; from some time on it winds along no loop;
+- for the first-order Ginzburg–Landau energy $\frac12\int|\nabla u|^2+\frac14\int(a^2-|u|^2)^2$ there is no positive lower bound at all: winding configurations have arbitrarily small energy.
+
+*Scope note:* the original statement leaves the energy and the evolution to be chosen. The second item shows that the energy bound alone never implies persistence; it does not say that every other evolution disperses defects.
+
 ## 2. Partial results
 
 | Problem | Settled | Remaining |
@@ -153,10 +179,10 @@ The energy of GC06 is $E(u)=\int_{\mathbb R^2}|(\Delta+k^2)u|^2-\frac\beta2|u|^4
 | GC06 | Self-confinement criteria | Answered | `GC06Classification.attained_masses` |
 | GC07 | Curvature-induced localization | Open | — |
 | GC08 | Admissible curvature closures | Answered | `GC08.Classification.classification` |
-| GC09 | Topological confinement protection | Open | — |
+| GC09 | Topological confinement protection | Answered | `GC09.gc09` |
 | GC10 | Dimensional localized-energy classification | Open | — |
 | GC11 | Nonlinear finite-wavelength selection | Open | — |
-| GC12 | Nonlinear spectral-gap persistence | Open | — |
+| GC12 | Nonlinear spectral-gap persistence | Answered | `GC12.gc12` |
 | GC13 | Interband nonlinear energy transfer | Answered | `GC13.no_universal_bound_T2` |
 | GC14 | Spectral concentration versus localization | Answered | `GC14.annulus_classification` |
 | GC15 | Finite-mode invariant manifolds | Answered | `FourierLeakage.classification` |
@@ -191,7 +217,7 @@ The energy of GC06 is $E(u)=\int_{\mathbb R^2}|(\Delta+k^2)u|^2-\frac\beta2|u|^4
 | GC44 | Sequential-work lower bounds | Open | — |
 | GC45 | Precision and noise limits | Open | — |
 | GC46 | Verified infinite-dimensional evolution | Answered | `GC46.verified_evolution` |
-| GC47 | Formal concentration compactness | Open | — |
+| GC47 | Formal concentration compactness | Answered | `GC47.gc47` |
 | GC48 | Certified spectral semigroups | Answered | `GC48.gc48` |
 | GC49 | Checked PDE counterexamples | Answered | `GC06Classification.minimizing_precompact` |
 | GC50 | Proof-carrying numerical certificates | Open | — |
