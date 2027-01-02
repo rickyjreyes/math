@@ -4,7 +4,7 @@ F01, GC01, GC03, GC06, GC16 and related energy, binding, evolution and stability
 
 [Back to catalogue](README.md)
 
-**90 source modules.**
+**100 source modules.**
 
 | Module | Direct master import |
 |---|---|
@@ -16,17 +16,27 @@ F01, GC01, GC03, GC06, GC16 and related energy, binding, evolution and stability
 | [`MathProofs.GC01IndividualOrbit`](../MathProofs/GC01IndividualOrbit.lean) | Yes |
 | [`MathProofs.GC01SpectralReduction`](../MathProofs/GC01SpectralReduction.lean) | Yes |
 | [`MathProofs.GC01VortexEstimates`](../MathProofs/GC01VortexEstimates.lean) | Yes |
+| [`MathProofs.GC03Approx`](../MathProofs/GC03Approx.lean) | Yes |
 | [`MathProofs.GC03Close`](../MathProofs/GC03Close.lean) | Yes |
 | [`MathProofs.GC03Commutator`](../MathProofs/GC03Commutator.lean) | Yes |
 | [`MathProofs.GC03Estimate`](../MathProofs/GC03Estimate.lean) | Yes |
+| [`MathProofs.GC03Exist`](../MathProofs/GC03Exist.lean) | Yes |
+| [`MathProofs.GC03Fixed`](../MathProofs/GC03Fixed.lean) | Yes |
+| [`MathProofs.GC03Global`](../MathProofs/GC03Global.lean) | Yes |
 | [`MathProofs.GC03High`](../MathProofs/GC03High.lean) | Yes |
+| [`MathProofs.GC03Limit`](../MathProofs/GC03Limit.lean) | Yes |
 | [`MathProofs.GC03Loss`](../MathProofs/GC03Loss.lean) | Yes |
+| [`MathProofs.GC03Nonlin`](../MathProofs/GC03Nonlin.lean) | Yes |
 | [`MathProofs.GC03Product`](../MathProofs/GC03Product.lean) | Yes |
 | [`MathProofs.GC03Profile`](../MathProofs/GC03Profile.lean) | Yes |
 | [`MathProofs.GC03Relative`](../MathProofs/GC03Relative.lean) | Yes |
 | [`MathProofs.GC03Scalar`](../MathProofs/GC03Scalar.lean) | Yes |
 | [`MathProofs.GC03Scaling`](../MathProofs/GC03Scaling.lean) | Yes |
+| [`MathProofs.GC03Sharp`](../MathProofs/GC03Sharp.lean) | Yes |
+| [`MathProofs.GC03Sobolev`](../MathProofs/GC03Sobolev.lean) | Yes |
 | [`MathProofs.GC03Space`](../MathProofs/GC03Space.lean) | Yes |
+| [`MathProofs.GC03Trunc`](../MathProofs/GC03Trunc.lean) | Yes |
+| [`MathProofs.GC03Trunc2`](../MathProofs/GC03Trunc2.lean) | Yes |
 | [`MathProofs.GC03Weak`](../MathProofs/GC03Weak.lean) | Yes |
 | [`MathProofs.GC06Classification`](../MathProofs/GC06Classification.lean) | Yes |
 | [`MathProofs.GC06NearZeroShell`](../MathProofs/GC06NearZeroShell.lean) | Yes |

@@ -105,6 +105,11 @@ EXPECTED = [
     "ReyesMath.GC03.loss_of_regularity",
     "ReyesMath.GC03.norm_inflation",
     "ReyesMath.GC03.no_energy_space_bound",
+    "ReyesMath.GC03.exists_global",
+    "ReyesMath.GC03.sobolev",
+    "ReyesMath.GC03.sharp_classification",
+    "ReyesMath.GC03.supercritical_solutions",
+    "ReyesMath.GC03.apriori_bound",
     "ReyesMath.FourierLeakage.classification",
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
