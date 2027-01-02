@@ -1,3 +1,4 @@
+import MathProofs.GC54ShellEnvelope
 import MathProofs.GC41Transport
 import MathProofs.Elementary
 import MathProofs.Structural
