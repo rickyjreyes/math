@@ -87,6 +87,10 @@ EXPECTED = [
     "ReyesMath.GC55.gc55",
     "ReyesMath.GC55.exponent_injective",
     "ReyesMath.GC55.exists_optimizer",
+    "ReyesMath.GC41.gc41",
+    "ReyesMath.GC41.reduction",
+    "ReyesMath.GC41.stable_iff",
+    "ReyesMath.MRDP.mrdp",
     "ReyesMath.FourierLeakage.classification",
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}

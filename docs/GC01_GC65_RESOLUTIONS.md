@@ -146,6 +146,22 @@ The energy of GC06 is $E(u)=\int_{\mathbb R^2}|(\Delta+k^2)u|^2-\frac\beta2|u|^4
 
 *Answer:* always. `GC12.gc12` covers every lattice in $\mathbb R^d$, every Bloch momentum and every continuous periodic $u_*$ (stationarity is not needed). If $(\alpha,\beta)$ misses the spectrum of the fiber at $u_*$, then $(\alpha+\delta,\beta-\delta)$ misses the spectrum at $v$ as soon as the two potentials differ by at most $\delta$ in the sup norm. Explicitly, for $\|u_*\|_\infty,\|v\|_\infty\le M$ a nonempty gap remains inside $(\alpha,\beta)$ if $(6M+20M^3)\|v-u_*\|_\infty<(\beta-\alpha)/2$. `bloch_wave` checks that the fiber operator is the one the differential operator induces on Bloch waves. Perturbations keep the period lattice; a change of lattice changes the fiber itself and is not covered.
 
+### GC41, decidability of PDE stability
+
+*Asked:* fix a computable encoding of rational-coefficient semilinear polynomial equations on $\mathbb T^d$; decide whether an algorithm determines orbital stability of a specified stationary solution in $H^s$.
+
+*Answer:* no algorithm exists. `GC41.gc41` states that there is $d_0$ such that, for every dimension $d\ge d_0$ and every real $s>d/2$, the set of codes whose stationary solution $0$ is orbitally stable in $H^s(\mathbb T^d)$ is not computable, and is not even recursively enumerable. Inputs are exact finite codes, not approximations.
+
+- *Encoding* (`GC41.PDE`): a finite list of linear terms $a\,\partial^e$ and a finite list of nonlinear terms $b\,u^p\bar u^q$, with rational $a,b$ given as $(x-y)/(z+1)$, $x,y,z\in\mathbb N$.
+- *Solutions* (`GC41.IsSol`): continuous curves in $H^s$ on $[0,\infty)$ for which every Fourier coefficient satisfies the equation.
+- *Stability* (`GC41.OrbStable`): every datum close to the translation orbit has a global solution, and every such solution stays close to the orbit.
+
+*Proof idea:* every recursively enumerable set of naturals is $\{c:\exists t\in\mathbb N^m,\ P(c,t)=0\}$ for one integer polynomial $P$ (`MRDP.mrdp`; Mathlib contains only the exponentiation part of this theorem). On $\mathbb T^d$, $d\ge4m$, take
+$$\partial_tu=\tfrac12u-P(c,-\Delta_1,\dots,-\Delta_m)^2u-|u|^2u ,$$
+where $\Delta_i$ is the Laplacian in the $i$-th block of four variables. The symbol is $\frac12-P(c,|n_1|^2,\dots,|n_m|^2)^2$. By the four-square theorem it equals $\frac12$ at some frequency if the Diophantine equation is solvable, and it is at most $-\frac12$ everywhere otherwise. `GC41.stable_iff` proves that $0$ is stable in $H^s$ exactly in the second case, including global existence for small data and the bound for all solutions.
+
+*Scope note:* the threshold $d_0$ is not computed, and the order of the equation is $4\deg P$. The theorem covers every class that contains this family. It says nothing about dimensions below $d_0$ or restricted classes such as second-order equations.
+
 ### GC10, dimension and mass
 
 *Asked:* for which $d$ and $m>0$ the energy $E_d(u)=\int_{\mathbb R^d}|\Delta u|^2+|u|^2-|u|^4+|u|^6$ has a nonzero finite-energy minimizer on $\{\|u\|_2^2=m\}$.
@@ -256,7 +272,7 @@ There is no restriction on the temporal order, the spatial order or the dimensio
 | GC38 | Quantized winding conservation | Answered | `GC38.winding_changes` |
 | GC39 | Coherent-state interaction laws | Open | — |
 | GC40 | Topology-changing singularities | Open | — |
-| GC41 | Decidability of PDE stability | Partial | `GC41Transport.no_finite_decision` (see addendum) |
+| GC41 | Decidability of PDE stability | Answered | `GC41.gc41` |
 | GC42 | Complexity of certified wave evolution | Open | — |
 | GC43 | Discrete-wave computational universality | Open | — |
 | GC44 | Sequential-work lower bounds | Open | — |
@@ -287,7 +303,7 @@ There is no restriction on the temporal order, the spatial order or the dimensio
 The later merged PRs provide partial results, not full answers to the original statements. Their own hosted Lean runs passed at their exact PR heads; the capstone audit cited above predates them.
 
 - GC56 ([PR #144](https://github.com/rickyjreyes/math/pull/144)): `ReyesMath.GC56.global_strict_chord`, `global_order`, `countable_exceptional` and `unique_frequency_multiple_orbits` establish strict concavity of the shifted minimum energy, ordered shifted minimizing frequencies, countability of exceptional masses, and a small-mass distinction between frequency and orbit uniqueness. Global branch continuation, excited states, regularity and connected components remain open.
-- GC41 ([PR #145](https://github.com/rickyjreyes/math/pull/145)): `ReyesMath.GC41Transport.stable_iff`, `ambiguous_prefix`, and `no_finite_decision` give an explicit transport-flow stability classification and a finite-observation obstruction for fast rational names. No undecidability result for exact symbolic inputs is asserted.
+- GC41 ([PR #145](https://github.com/rickyjreyes/math/pull/145)): `ReyesMath.GC41Transport.stable_iff`, `ambiguous_prefix`, and `no_finite_decision` give an explicit transport-flow stability classification and a finite-observation obstruction for fast rational names. No undecidability result for exact symbolic inputs is asserted there; `ReyesMath.GC41.gc41` proves one (see section 1).
 
 ## Author-review manuscripts
 

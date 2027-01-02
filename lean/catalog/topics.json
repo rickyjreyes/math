@@ -34,7 +34,8 @@
       "GC46",
       "GC47",
       "GC10",
-      "GC55"
+      "GC55",
+      "GC56"
     ],
     "names": [
       "CubicQuinticFlow",
@@ -159,9 +160,11 @@
   {
     "id": "08-topology-computation",
     "title": "Topology and computational universality",
-    "description": "Reserved for GC36 and GC43 when corresponding modules are integrated.",
+    "description": "GC09, GC38 and GC41: vortex topology and undecidability results. GC36 and GC43 are reserved.",
     "prefixes": [
       "GC36",
+      "GC41",
+      "MRDP",
       "GC43",
       "GC38",
       "GC09"

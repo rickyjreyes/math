@@ -22,6 +22,7 @@ import MathProofs.GC09Topology
 import MathProofs.GC22Classification
 import MathProofs.GC10Classification
 import MathProofs.GC55Universality
+import MathProofs.GC41Undecidable
 import MathProofs.FourierLeakageWellPosed
 
 /-!
@@ -127,4 +128,8 @@ elab "#audit_capstones " roots:ident* : command => do
   ReyesMath.GC55.gc55
   ReyesMath.GC55.exponent_injective
   ReyesMath.GC55.exists_optimizer
+  ReyesMath.GC41.gc41
+  ReyesMath.GC41.reduction
+  ReyesMath.GC41.stable_iff
+  ReyesMath.MRDP.mrdp
   ReyesMath.FourierLeakage.classification
