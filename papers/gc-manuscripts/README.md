@@ -18,7 +18,7 @@ All papers require author review, a full novelty audit, and independent theorem-
 
 Build each paper with pdflatex twice (or latexmk -pdf).
 
-The six manuscripts include the revised AI Use and Research Attribution declaration. The PDFs were rebuilt from the corrected sources. Verify all twelve source/PDF files from this directory using `sha256sum -c SHA256SUMS` (see [SHA256SUMS](SHA256SUMS)). The mathematical statements, proof expositions and pinned Lean provenance are unchanged.
+The six manuscripts have been editorially revised for aiXiv preprint presentation, including the AI Use and Research Attribution declaration, concise verification and reproducibility sections, and expanded academic references. The PDFs were rebuilt from these sources. The collection remains separate from the canonical submission inventory; editorial revision does not establish novelty, independent review or submission status. Verify all twelve source/PDF files from this directory using `sha256sum -c SHA256SUMS` (see [SHA256SUMS](SHA256SUMS)). The mathematical statements and pinned Lean provenance are preserved; GC47 explicitly refers to the extracted subsequence in its tightness statement.
 
 ## Manuscripts
 
