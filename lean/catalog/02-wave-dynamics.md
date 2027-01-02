@@ -4,7 +4,7 @@ F01, GC01, GC03, GC06, GC16 and related energy, binding, evolution and stability
 
 [Back to catalogue](README.md)
 
-**65 source modules.**
+**71 source modules.**
 
 | Module | Direct master import |
 |---|---|
@@ -25,6 +25,12 @@ F01, GC01, GC03, GC06, GC16 and related energy, binding, evolution and stability
 | [`MathProofs.GC10Classification`](../MathProofs/GC10Classification.lean) | Yes |
 | [`MathProofs.GC10Compactness`](../MathProofs/GC10Compactness.lean) | Not listed directly |
 | [`MathProofs.GC10Fourier`](../MathProofs/GC10Fourier.lean) | Not listed directly |
+| [`MathProofs.GC134Asymptotics`](../MathProofs/GC134Asymptotics.lean) | Yes |
+| [`MathProofs.GC134Bound`](../MathProofs/GC134Bound.lean) | Not listed directly |
+| [`MathProofs.GC134Cost`](../MathProofs/GC134Cost.lean) | Not listed directly |
+| [`MathProofs.GC134Local`](../MathProofs/GC134Local.lean) | Not listed directly |
+| [`MathProofs.GC134Lower`](../MathProofs/GC134Lower.lean) | Not listed directly |
+| [`MathProofs.GC134Uniform`](../MathProofs/GC134Uniform.lean) | Not listed directly |
 | [`MathProofs.GC13BandTransfer`](../MathProofs/GC13BandTransfer.lean) | Yes |
 | [`MathProofs.GC14Localization`](../MathProofs/GC14Localization.lean) | Yes |
 | [`MathProofs.GC16AllMass`](../MathProofs/GC16AllMass.lean) | Yes |
