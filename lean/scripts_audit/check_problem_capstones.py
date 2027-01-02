@@ -110,6 +110,16 @@ EXPECTED = [
     "ReyesMath.GC03.sharp_classification",
     "ReyesMath.GC03.supercritical_solutions",
     "ReyesMath.GC03.apriori_bound",
+    "ReyesMath.GC03.every_datum_global",
+    "ReyesMath.GC03.generic_high",
+    "ReyesMath.GC03.generic_low",
+    "ReyesMath.GC03.generic_Hp",
+    "ReyesMath.GC03.generic_trace",
+    "ReyesMath.GC03.classification",
+    "ReyesMath.GC03.classification_bounded",
+    "ReyesMath.GC03.classification_schrodinger",
+    "ReyesMath.GC03.dense_data",
+    "ReyesMath.GC03.single_datum_loss",
     "ReyesMath.FourierLeakage.classification",
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
