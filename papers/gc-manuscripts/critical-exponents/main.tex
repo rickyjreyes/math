@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+% Default Computer Modern encoding supports the portable TeX build.
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\Htwo}{H^2}
+\setlength{\emergencystretch}{3em}
+\title{Exact Critical Exponents of the Binding Gap for Fourth-Order Focusing--Defocusing Energies in Four Dimensions}
+\author{Richard J. Reyes\\Independent Researcher\\\href{https://orcid.org/0009-0005-5975-8718}{ORCID: 0009-0005-5975-8718}}
+\date{January 1, 2027\\\small Author-review manuscript draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+
+For $\beta,\gamma>0$ and real $s>4$, consider the mass-constrained energy $E_{\beta,\gamma,s}(u)=\norm{\Delta u}_2^2-\beta\norm{u}_4^4+\gamma\norm{u}_s^s$ on $H^2(\R^4;\C)$. We state and explain a Lean 4 theorem for the onset of the binding gap. The critical mass is $m_c=\mu/\beta$, with an absolute positive constant $\mu$. The normalized gap converges to a finite strictly positive limit with exponent $\nu=(s-2)/(s-4)$. An exact scaling law transfers the limit to arbitrary positive coefficients, showing universality in $\beta,\gamma$ and a strictly changing exponent with $s$. The proof identifies a monotone normalized gap and uses an optimizer of the sharp mass-critical inequality to exclude a zero limit.
+
+\end{abstract}
+
+\section{Energy and theorem}
+Let $M=\norm{u}_2^2$, $D=\norm{\Delta u}_2^2$, $Q=\norm{u}_4^4$ and $T_s=\norm{u}_s^s$. All these expressions are finite by the certified $H^2(\R^4)$ embedding into each finite $L^s$, $s>2$. Define
+\[
+ I_{\beta,\gamma,s}(m)=\inf_{M(u)=m}(D(u)-\beta Q(u)+\gamma T_s(u)).
+\]
+\begin{theorem}[Exact onset]
+There is an absolute $\mu>0$ such that for every real $s>4$ there exists $\kappa_s>0$ with the following properties for all $\beta,\gamma>0$. Let $m_c=\mu/\beta$, $\nu=(s-2)/(s-4)$. Then $I(m)=0$ for $0<m\le m_c$, and $I(m)<0$ for $m>m_c$. Furthermore
+\begin{align}
+ I_{\beta,\gamma,s}(m)&=(\beta/\gamma)^{2/(s-4)}I_{1,1,s}(\beta m),\
+ \lim_{m\downarrow m_c}\frac{-I_{\beta,\gamma,s}(m)}{(m-m_c)^\nu}
+ &=\kappa_s(\beta/\gamma)^{2/(s-4)}\beta^\nu .
+\end{align}
+No other exponent gives a strictly positive finite limit for the same gap.
+\end{theorem}
+The statement is about the infimum, not the existence, profile, width or amplitude of individual minimizers.
+
+\section{Mass-critical inequality and scaling}
+The formal development proves the sharp inequality $Q\le MD/\mu$ and constructs an optimizer $U$ with $M(U)=\mu$, $Q(U)=D(U)>0$. This identification of $\mu$ uses the dimension-four threshold theorem of the companion development. For $m\le\mu/\beta$ it follows that $D-\beta Q\ge0$. The defocusing contribution is nonnegative, while arbitrarily spread fields at fixed mass give energies tending to zero. Hence the gap vanishes on this interval.
+
+For a mass multiplier $b>0$ and $L>0$, let $v(x)=\sqrt b\,\lambda^2 u(\lambda x)$ with $\lambda^4=L$. Then
+\[
+ M(v)=bM,\quad D(v)=bLD,\quad Q(v)=b^2LQ,\quad T_s(v)=b^{s/2}L^{(s-2)/2}T_s.
+\]
+Choose $b=1/\beta$ and $L=\beta(\beta/\gamma)^{2/(s-4)}$. All three terms in the energy acquire the common factor $(\beta/\gamma)^{2/(s-4)}$. Applying the invertible change of variables to the constraint proves the asserted scaling of the infimum. Thus it suffices to prove the onset law for coefficients equal to one.
+
+\section{A monotone normalized gap}
+Fix $s>4$ and write $r=(s-2)/2>1$ so that $\nu=r/(r-1)$. Set $\theta=m/\mu>1$ and
+\[
+ W_s(\theta)=\frac{-I_{1,1,s}(\theta\mu)\,\theta^{\nu-1}}{(\theta-1)^\nu}.
+\]
+The decisive comparison is the certified lemma \texttt{step}: for $1<\theta_1\le\theta_2$, a field at mass $\theta_1\mu$ can be amplitude/length rescaled to mass $\theta_2\mu$ with energy no greater than $K$ times the original energy, where
+\[
+ K=\left(\frac{\theta_2-1}{\theta_1-1}\right)^\nu
+       \left(\frac{\theta_1}{\theta_2}\right)^{\nu-1}.
+\]
+Here is the calculation. Let $b=\theta_2/\theta_1$ and set
+\[
+ L=\left(\frac{\theta_2-1}{\theta_1-1}\right)^{\nu-1}b^{-\nu}.
+\]
+Then $b^{s/2}L^r=K$, while
+\[
+ bL(D-bQ)\le K(D-Q).
+\]
+Indeed $Q\le\theta_1 D$ and $K/(bL)=(\theta_2-1)/(\theta_1-1)=A\ge b$. Rearranging the required inequality gives $(A-b)Q\le (A-1)D$, which follows from $(A-b)\theta_1=A-1$. This proves the comparison for every admissible field, and taking infima gives $I(\theta_2\mu)\le K I(\theta_1\mu)$. Rearranging yields monotonicity of $W_s$.
+
+\section{Strict positivity of the limit}
+Use a sharp optimizer $U$ above, at mass $\mu$. Rescale with $b=\theta$ and
+\[
+ L=\eta(\theta-1)^{\nu-1}\theta^{-\nu},\qquad
+ \eta=\left(\frac{D(U)}{2T_s(U)}\right)^{2/(s-4)}>0.
+\]
+Then the new field has mass $\theta\mu$. Substitution of $D(U)=Q(U)$ yields
+\[
+ E_{1,1,s}(v)=-\tfrac12\theta L(\theta-1)D(U)
+ =-\frac{\eta D(U)}2(\theta-1)^\nu\theta^{1-\nu}.
+\]
+Hence $W_s(\theta)\ge\eta D(U)/2>0$ for all $\theta>1$. The negative trial also proves the strict sign of the infimum above threshold.
+
+For completeness, the energy is bounded below at each mass by the scalar inequality $-r_0^4+r_0^s\ge-C_s r_0^2$ for all $r_0\ge0$; $C_s$ is finite since $s>4$. Thus $W_s(2)$ is finite. Monotonicity and the strictly positive lower bound imply the right limit
+\[
+ w_s=\lim_{\theta\downarrow1}W_s(\theta)\in(0,\infty).
+\]
+Changing variables to $m=\mu\theta$ produces $\kappa_s=w_s\mu^{-\nu}>0$. The exact scaling established earlier proves the general limit.
+
+\section{Unique exponent and interpretation}
+Suppose $\nu'$ is another exponent with finite positive limit. The ratio of the two normalized gaps equals $(m-m_c)^{\nu-\nu'}$, which tends to zero or infinity unless $\nu'=\nu$. Furthermore
+\[
+ \nu(s)=1+\frac{2}{s-4},\qquad \nu'(s)=-\frac{2}{(s-4)^2}<0 .
+\]
+Consequently varying $s$ varies the exponent, while varying the two positive coefficients does not. For $s=6$ the exponent is exactly $2$; as $s$ increases without bound the exponent tends to $1$. The scaling formula also transfers the normalized convergence uniformly when $(\beta,\gamma)$ ranges over any compact subset of the positive quadrant, since $\beta(m-m_c)$ tends to zero uniformly in the shifted mass coordinate. The latter is an elementary consequence of the formula, not a separately identified audit declaration.
+
+The existence and positivity of $\kappa_s$ are established; a numerical value and analytic characterization of its optimizing profiles are not claimed. This is an onset law for the binding-gap order parameter only. It is not a universal exponent for every observable or for general nonlinear PDEs.
+
+\section{Formal verification and correspondence}
+The mathematical statements in this manuscript are transcribed into conventional notation from the cited Lean development. The proof exposition uses named kernel-checked lemmas as dependencies; it is not an independent, line-by-line reconstruction of every auxiliary analytic lemma. The source is pinned to commit
+\begin{center}\small\texttt{421c7940d7da1a64181d619247c344fe7fcebb4c}\end{center}
+of \texttt{rickyjreyes/math}, at the head of \href{https://github.com/rickyjreyes/math/pull/143}{PR 143} when inspected. The PR was open and not merged. The \href{https://github.com/rickyjreyes/math/actions/runs/53235371591}{hosted Lean workflow} reported success for the kernel check, rejection of unfinished proof markers and the GC theorem axiom audit. Lean and Mathlib use version 4.23.0. The source correspondence report states that audited theorems depend on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} only. No new Lean build was run in preparing this manuscript.
+
+\begin{description}
+\item[Principal theorem] \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/lean/MathProofs/GC55Universality.lean}{GC55Universality.lean}: \nolinkurl{gc55}; \nolinkurl{exponent_injective}.
+\item[Mass rescaling] \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/lean/MathProofs/GC55Universality.lean}{GC55Universality.lean}: \nolinkurl{scale}; \nolinkurl{I_scale}; \nolinkurl{step}.
+\item[Gap monotonicity] \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/lean/MathProofs/GC55Universality.lean}{GC55Universality.lean}: \nolinkurl{W_mono}; \nolinkurl{W_lower}; \nolinkurl{limit_one}; \nolinkurl{exponent_unique}.
+\item[Sharp optimizer] \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/lean/MathProofs/GC55Embedding.lean}{GC55Embedding.lean}: \nolinkurl{exists_optimizer}; \nolinkurl{Q_le}; \nolinkurl{integrable_T}.
+\end{description}
+\noindent Source reproduction (from a checkout at the pinned revision):
+\begin{verbatim}
+cd lean
+lake build
+lake env lean scripts_audit/ProblemCapstoneAudit.lean > audit.txt
+python scripts_audit/check_problem_capstones.py audit.txt
+\end{verbatim}
+The source code, rather than the prose exposition, is the formal proof artifact. The independent theorem-to-original-problem correspondence review remains outstanding. The draft does not claim priority over earlier literature, peer review, or empirical validation of a physical theory.
+
+\section*{AI use and author review}
+This draft was prepared with OpenAI ChatGPT from the existing repository proofs and their recorded CI and correspondence documentation. The PR describes its development as Claude Code-assisted; the precise allocation of mathematical ideas and proof-development contributions across original sessions has not been reconstructed here. The named author should review the final theorem wording, references and AI-use declaration before submission. No publication or license election is implied by this draft.
+
+\begin{thebibliography}{9}
+\bibitem{gc} Richard J. Reyes, \emph{GC01--GC65: what is proved, and where}, pinned repository correspondence and Lean code, 2027. \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/docs/GC01_GC65_RESOLUTIONS.md}{Statement correspondence}.
+\bibitem{ci} GitHub Actions, \emph{Lean supporting theorems}, run 53235371591, \href{https://github.com/rickyjreyes/math/actions/runs/53235371591}{verification record}.
+
+\end{thebibliography}
+\end{document}

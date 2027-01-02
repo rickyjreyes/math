@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+% Default Computer Modern encoding supports the portable TeX build.
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\Htwo}{H^2}
+\setlength{\emergencystretch}{3em}
+\title{Small-Mass Symmetry Breaking and Nonuniqueness of Fourth-Order Cubic--Quintic Constrained Minimizers}
+\author{Richard J. Reyes\\Independent Researcher\\\href{https://orcid.org/0009-0005-5975-8718}{ORCID: 0009-0005-5975-8718}}
+\date{January 1, 2027\\\small Author-review manuscript draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+
+For the shifted-shell fourth-order cubic--quintic energy in two dimensions, with positive focusing and defocusing parameters and a nonzero real shell coordinate $k$, every sufficiently small positive mass admits two minimizers inequivalent under constant phase and translation. In fact every minimizer at such a mass has nonradial Fourier modulus. The argument compares anisotropic wave-packet trials with a radial Fourier-modulus estimate: the former achieve a negative level of order $m^5$, whereas a radial-modulus minimizer could achieve at most a negative level of order $m^7$. Since rotations preserve mass and energy but cannot all preserve a nonradial Fourier modulus, orbit nonuniqueness follows. We present the certified statements and their proof structure, without claiming a complete large-mass bifurcation classification.
+
+\end{abstract}
+
+\section{Setting}
+For $u\in H^2(\R^2;\C)$ let
+\[
+ E(u)=\norm{(\Delta+k^2)u}_2^2-\tfrac\beta2\norm{u}_4^4+\tfrac\gamma3\norm{u}_6^6,
+ \quad I(m)=\inf_{\norm{u}_2^2=m}E(u).
+\]
+Let $m_F(u)(\xi)=|\widehat u(\xi)|$. Say that $u$ has radial Fourier modulus when every planar rotation $R$ satisfies $m_F(u)(R\xi)=m_F(u)(\xi)$ almost everywhere. Phase and translation do not change Fourier modulus. Physical-space radiality up to a phase and translation implies radial Fourier modulus.
+
+\begin{theorem}
+For every $\beta,\gamma>0$ and $k\ne0$ there is $m_0>0$ such that, for every $0<m<m_0$:
+\begin{enumerate}
+\item no fixed-mass minimizing profile has radial Fourier modulus;
+\item no such profile is radial up to phase and translation;
+\item there exist minimizers $U,V$ with mass $m$ which are not related by $V(x)=cU(x+y)$ for any $|c|=1$ and $y\in\R^2$.
+\end{enumerate}
+One may take $V$ to be a rotation of $U$.
+\end{theorem}
+Existence of minimizers at all positive masses is supplied by the all-mass theorem in the companion formal development. This paper uses it as a proved dependency, not a separate conjecture.
+
+\section{Anisotropic trial bound}
+Consider a smooth compactly supported carrier of the form
+\[
+ u(x)=A\,e^{ikx_1}f(x_1/R^2)f(x_2/R)
+\]
+with a fixed nonzero smooth real bump $f$ and $R>1$. Choose $A$ so that $M(u)=m$; then $A^2$ is proportional to $m/R^3$. On the carrier,
+\[
+ (\Delta+k^2)(e^{ikx_1}a)
+ =e^{ikx_1}(\Delta a+2ik\partial_1a).
+\]
+The two dominant terms both scale as $R^{-2}$ in amplitude, and direct differentiation and integration give, with positive constants independent of $m,R$,
+\[
+ T_k(u)\le C_1mR^{-4},\qquad
+ \tfrac\beta2 Q(u)=c_2m^2R^{-3},\qquad
+ \tfrac\gamma3 S(u)=C_3m^3R^{-6}.
+\]
+Choosing $R=L/m$ with a sufficiently large fixed $L$ makes the coefficient of $m^5$ in the sum of the kinetic and quartic contributions strictly negative, and the sextic contribution is order $m^9$. Thus for suitable $c,m_1>0$,
+\begin{equation} I(m)\le -c m^5\quad(0<m<m_1).\label{trial}\end{equation}
+This calculation is the exact trial construction in \nolinkurl{Imin_upper_small}.
+
+\section{Radial Fourier-modulus bound}
+The independent harmonic-analytic estimate is:
+\begin{lemma}
+For each nonzero $k$, there is $C(k)>0$ such that if $u$ has radial Fourier modulus and $T_k(u)\le \eta^6M(u)$ for $0<\eta\le1$, then
+\[
+ Q(u)\le C(k)M(u)^2\eta^5.
+\]
+\end{lemma}
+The precise lemma is \nolinkurl{radial_quartic} in \texttt{GC17RadialDecay}. It is proved using the Fourier multiplier identity for $\Delta+k^2$, rotation averaging, an oscillatory kernel bound, and a radial integral estimate (the preceding quartic and oscillation modules). The Fourier modulus hypothesis is essential: the anisotropic trial above is not constrained by this estimate.
+
+Assume $U$ is a minimizer with radial Fourier modulus at a small mass $m$. As $I(m)<0$ and the sextic term is nonnegative,
+\[
+ T_k(U)\le\tfrac\beta2Q(U),\qquad Q(U)>0.
+\]
+The coercive Fourier supremum bound supplies $Q(U)\le C_0m^2$ for minimizers. Put $p=\beta Q(U)/(2m)$, which satisfies $0<p\le1$ at sufficiently small mass, and $\eta=p^{1/6}$. The hypothesis of the lemma follows from the kinetic bound. Consequently
+\[
+ \frac{2m}{\beta}p=Q(U)\le C(k)m^2p^{5/6},
+ \qquad p\le [\beta C(k)m/2]^6.
+\]
+Since $E(U)\ge-\tfrac\beta2 Q(U)=-mp$, this gives $I(m)\ge-C_*m^7$. For small enough $m>0$, $-C_*m^7>-cm^5$, contradicting \eqref{trial}. Thus no minimizer at these masses has radial Fourier modulus.
+
+\section{Rotations yield inequivalent minimizers}
+The energy, mass and minimizing property are invariant under rotations. For a minimizer $U$ in the small-mass range, nonradiality of its Fourier modulus guarantees some rotation $R$ for which the rotated Fourier modulus is not almost everywhere equal to the original one. Let $V$ be the rotated profile. Both are minimizers of the same mass. If $V(x)=cU(x+y)$ with $|c|=1$, their Fourier transforms differ only by a unit complex multiplier, so their absolute values agree almost everywhere. This is impossible by the choice of rotation. The conclusion is nonuniqueness modulo phase and translation, not nonuniqueness modulo rotations as well.
+
+\section{Scope and earlier related results}
+The result excludes a radial low-mass phase for this energy when $k\ne0$. It does not establish a transition to a radial phase at high mass, a unique transition mass, or a classification of minimizers modulo every symmetry. Recent work on mixed-dispersion least-action ground states addresses related but not identical symmetry-breaking settings \cite{mixed}. A comparison with those results is required before claiming novelty of the constrained cubic--quintic statement.
+
+\section{Formal verification and correspondence}
+The mathematical statements in this manuscript are transcribed into conventional notation from the cited Lean development. The proof exposition uses named kernel-checked lemmas as dependencies; it is not an independent, line-by-line reconstruction of every auxiliary analytic lemma. The source is pinned to commit
+\begin{center}\small\texttt{421c7940d7da1a64181d619247c344fe7fcebb4c}\end{center}
+of \texttt{rickyjreyes/math}, at the head of \href{https://github.com/rickyjreyes/math/pull/143}{PR 143} when inspected. The PR was open and not merged. The \href{https://github.com/rickyjreyes/math/actions/runs/53235371591}{hosted Lean workflow} reported success for the kernel check, rejection of unfinished proof markers and the GC theorem axiom audit. Lean and Mathlib use version 4.23.0. The source correspondence report states that audited theorems depend on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} only. No new Lean build was run in preparing this manuscript.
+
+\begin{description}
+\item[Nonuniqueness] \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/lean/MathProofs/GC17NonUnique.lean}{GC17NonUnique.lean}: \nolinkurl{two_inequivalent_minimizers}; \nolinkurl{not_radial}; \nolinkurl{uniqueness_fails}.
+\item[Trial and comparison] \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/lean/MathProofs/GC17SmallMass.lean}{GC17SmallMass.lean}: \nolinkurl{Imin_upper_small}; \nolinkurl{Q_le_mass}; \nolinkurl{small_mass_not_radial}.
+\item[Radial estimate] \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/lean/MathProofs/GC17RadialDecay.lean}{GC17RadialDecay.lean}: \nolinkurl{radial_quartic}.
+\item[Attainment] \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/lean/MathProofs/GC16AllMass.lean}{GC16AllMass.lean}: \nolinkurl{minimizer_exists_all}.
+\end{description}
+\noindent Source reproduction (from a checkout at the pinned revision):
+\begin{verbatim}
+cd lean
+lake build
+lake env lean scripts_audit/ProblemCapstoneAudit.lean > audit.txt
+python scripts_audit/check_problem_capstones.py audit.txt
+\end{verbatim}
+The source code, rather than the prose exposition, is the formal proof artifact. The independent theorem-to-original-problem correspondence review remains outstanding. The draft does not claim priority over earlier literature, peer review, or empirical validation of a physical theory.
+
+\section*{AI use and author review}
+This draft was prepared with OpenAI ChatGPT from the existing repository proofs and their recorded CI and correspondence documentation. The PR describes its development as Claude Code-assisted; the precise allocation of mathematical ideas and proof-development contributions across original sessions has not been reconstructed here. The named author should review the final theorem wording, references and AI-use declaration before submission. No publication or license election is implied by this draft.
+
+\begin{thebibliography}{9}
+\bibitem{gc} Richard J. Reyes, \emph{GC01--GC65: what is proved, and where}, pinned repository correspondence and Lean code, 2027. \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/docs/GC01_GC65_RESOLUTIONS.md}{Statement correspondence}.
+\bibitem{ci} GitHub Actions, \emph{Lean supporting theorems}, run 53235371591, \href{https://github.com/rickyjreyes/math/actions/runs/53235371591}{verification record}.
+
+\bibitem{mixed} \emph{Ground states to bi-harmonic nonlinear Schrödinger equations with competing dispersion}, arXiv:2609.13783 (2026). \url{https://arxiv.org/abs/2609.13783}. Cited for related least-action symmetry-breaking work, not an assertion of equivalence with the present constraint.
+
+\end{thebibliography}
+\end{document}

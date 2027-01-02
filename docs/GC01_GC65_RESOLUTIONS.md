@@ -256,7 +256,7 @@ There is no restriction on the temporal order, the spatial order or the dimensio
 | GC38 | Quantized winding conservation | Answered | `GC38.winding_changes` |
 | GC39 | Coherent-state interaction laws | Open | — |
 | GC40 | Topology-changing singularities | Open | — |
-| GC41 | Decidability of PDE stability | Open | — |
+| GC41 | Decidability of PDE stability | Partial | `GC41Transport.no_finite_decision` (see addendum) |
 | GC42 | Complexity of certified wave evolution | Open | — |
 | GC43 | Discrete-wave computational universality | Open | — |
 | GC44 | Sequential-work lower bounds | Open | — |
@@ -271,7 +271,7 @@ There is no restriction on the temporal order, the spatial order or the dimensio
 | GC53 | Universal confinement and stability thresholds | Answered | `GC06Classification.parameter_classification` |
 | GC54 | Nonlinear scattering and threshold resonances | Open | — |
 | GC55 | Scaling universality and critical phenomena | Answered | `GC55.gc55` |
-| GC56 | Global bifurcation of localized states | Open | — |
+| GC56 | Global bifurcation of localized states | Partial | `GC56.global_order`, `countable_exceptional` (see addendum) |
 | GC57 | Stability under stochastic forcing | Open | — |
 | GC58 | Multicomponent and vector confinement | Open | — |
 | GC59 | Nonlinear observability and control | Open | — |
@@ -281,3 +281,23 @@ There is no restriction on the temporal order, the spatial order or the dimensio
 | GC63 | Physical information and energy limits of wave computation | Open | — |
 | GC64 | Identifiability of competing physical theories | Open | — |
 | GC65 | Verified mathematical model reduction | Open | — |
+
+## Addendum: independently scoped PR #144 and #145 results
+
+The later merged PRs provide partial results, not full answers to the original statements. Their own hosted Lean runs passed at their exact PR heads; the capstone audit cited above predates them.
+
+- GC56 ([PR #144](https://github.com/rickyjreyes/math/pull/144)): `ReyesMath.GC56.global_strict_chord`, `global_order`, `countable_exceptional` and `unique_frequency_multiple_orbits` establish strict concavity of the shifted minimum energy, ordered shifted minimizing frequencies, countability of exceptional masses, and a small-mass distinction between frequency and orbit uniqueness. Global branch continuation, excited states, regularity and connected components remain open.
+- GC41 ([PR #145](https://github.com/rickyjreyes/math/pull/145)): `ReyesMath.GC41Transport.stable_iff`, `ambiguous_prefix`, and `no_finite_decision` give an explicit transport-flow stability classification and a finite-observation obstruction for fast rational names. No undecidability result for exact symbolic inputs is asserted.
+
+## Author-review manuscripts
+
+The [GC manuscript collection](../papers/gc-manuscripts/README.md) records draft expositions of eight results from PR #143. It does not change the acceptance status of any problem or assert independent review or publication.
+
+| GC scope | Manuscript | Source | PDF |
+|---|---|---|---|
+| GC16, GC06, GC37 | Strict binding, attainment and orbital stability at every positive mass | [LaTeX](../papers/gc-manuscripts/all-mass-strict-binding/main.tex) | [Draft PDF](../papers/gc-manuscripts/all-mass-strict-binding/main.pdf) |
+| GC10 | Dimension-dependent critical mass and endpoint attainment | [LaTeX](../papers/gc-manuscripts/dimensional-existence-classification/main.tex) | [Draft PDF](../papers/gc-manuscripts/dimensional-existence-classification/main.pdf) |
+| GC55 | Exact critical exponents of the binding gap | [LaTeX](../papers/gc-manuscripts/critical-exponents/main.tex) | [Draft PDF](../papers/gc-manuscripts/critical-exponents/main.pdf) |
+| GC22 | Sobolev well-posedness with degenerate leading symbols | [LaTeX](../papers/gc-manuscripts/degenerate-symbol-wellposedness/main.tex) | [Draft PDF](../papers/gc-manuscripts/degenerate-symbol-wellposedness/main.pdf) |
+| GC17 | Small-mass symmetry breaking and nonuniqueness | [LaTeX](../papers/gc-manuscripts/symmetry-breaking/main.tex) | [Draft PDF](../papers/gc-manuscripts/symmetry-breaking/main.pdf) |
+| GC47 | Lean 4 concentration compactness formalization | [LaTeX](../papers/gc-manuscripts/concentration-compactness/main.tex) | [Draft PDF](../papers/gc-manuscripts/concentration-compactness/main.pdf) |

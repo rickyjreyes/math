@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+% Default Computer Modern encoding supports the portable TeX build.
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\Htwo}{H^2}
+\setlength{\emergencystretch}{3em}
+\title{Strict Binding, Attainment and Orbital Stability at Every Positive Mass for a Fourth-Order Cubic--Quintic Schrödinger Flow}
+\author{Richard J. Reyes\\Independent Researcher\\\href{https://orcid.org/0009-0005-5975-8718}{ORCID: 0009-0005-5975-8718}}
+\date{January 1, 2027\\\small Author-review manuscript draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+
+We consider the energy $E(u)=\norm{(\Delta+k^2)u}_2^2-\frac{\beta}{2}\norm{u}_4^4+\frac{\gamma}{3}\norm{u}_6^6$ on $H^2(\R^2;\C)$ with $\beta,\gamma>0$ and $k\in\R$. Its constrained infimum satisfies strict subadditivity at every positive mass, without an a priori upper bound on mass. Consequently the infimum is attained, every minimizing sequence is strongly precompact after translation and subsequence extraction, and the complete minimizing set is orbitally stable for the associated Hamiltonian flow. For $k=0$ the argument uses a fixed-amplitude stretch; for $k\ne0$ it excludes an attained equality pair using the negative common multiplier and a tail-interaction argument. Every minimizer generates a standing wave; the allowed minimizing masses are all positive real numbers and the corresponding frequencies form an uncountable, nondiscrete set. We give a conventional statement and dependency-based proof exposition of the pinned Lean 4 results.
+
+\end{abstract}
+
+\section{Setting and statements}
+Write $M=\norm{u}_2^2$, $T_k=\norm{(\Delta+k^2)u}_2^2$, $D=\norm{\Delta u}_2^2$,
+$Q=\norm{u}_4^4$, $S=\norm{u}_6^6$. Set
+\[
+ E_{\beta,\gamma,k}=T_k-\frac{\beta}{2}Q+\frac{\gamma}{3}S,\quad
+ I(m)=\inf_{M(u)=m}E(u),\quad G_m=\{u:M(u)=m,E(u)=I(m)\}.
+\]
+All functions belong to $H^2(\R^2;\C)$; the natural distance is equivalent to the sum of the $L^2$ distances of the field, gradient, and Laplacian. The associated flow is
+\begin{equation} i\partial_t u=(\Delta+k^2)^2u-\beta|u|^2u+\gamma|u|^4u.\label{flow}\end{equation}
+\begin{theorem}[All-mass confinement]\label{main}
+For every $\beta,\gamma>0$, $k\in\R$, $m>0$ and $0<a<m$,
+\[
+ -\frac{3\beta^2}{16\gamma}m\le I(m)<0,\qquad I(m)<I(a)+I(m-a).
+\]
+The set $G_m$ is nonempty. Every sequence with $M(u_n)=m$ and $E(u_n)\to I(m)$ has a subsequence and translations converging strongly in $H^2$ to an element of $G_m$.
+\end{theorem}
+\begin{theorem}[Global flow and set stability]
+Every initial datum in $H^2$ generates a unique global solution of \eqref{flow}, continuous in $H^2$, with mass and energy conservation and continuous dependence on bounded time intervals. For each $m>0$ and $\varepsilon>0$ there is $\delta>0$ such that
+\[
+ \dist_{H^2}(u(0),G_m)<\delta\quad\Longrightarrow\quad
+ \sup_{t\in\R}\dist_{H^2}(u(t),G_m)<\varepsilon .
+\]
+Here the metric in the certified statement is the above equivalent Sobolev distance. No restriction on the mass of the perturbed datum is imposed.
+\end{theorem}
+
+\section{The variational reduction}
+The pointwise completion
+\[
+ -\tfrac{\beta}{2}r^4+\tfrac{\gamma}{3}r^6
+ =\tfrac{\gamma}{3}r^2(r^2-3\beta/(4\gamma))^2
+   -\tfrac{3\beta^2}{16\gamma}r^2
+\]
+gives the lower bound. The negative trial construction uses a compactly supported anisotropic carrier, and gives $I(m)<0$ for all $m>0$. For ordinary subadditivity, widely separated translates of two nearly minimizing profiles have asymptotically additive mass and energy, with a final mass correction. This is the theorem \nolinkurl{ordinary_subadditive} in the pair-extraction module.
+
+The principal reduction is the following certified equivalence. An equality pair means two positive-mass attained minimizers $U,V$ with
+\[
+ I(M(U)+M(V))=I(M(U))+I(M(V)).
+\]
+\begin{lemma}[Pair extraction]
+Strict binding at every positive mass is equivalent to nonexistence of any attained equality pair. If such a pair is impossible, minimizers exist and all minimizing sequences are precompact modulo translations.
+\end{lemma}
+\begin{proof}[Proof exposition]
+The substantive reverse direction is \nolinkurl{all_binding_iff_no_equality_pair}. Its supporting lemmas extract attained subprofiles from weak translation limits and use ordinary subadditivity and splitting of the mass and energy to obtain exact equality for a pair whenever a strict split fails. This argument does not presuppose attainment at all masses. The corresponding compactness and confinement consequences are exported by \nolinkurl{all_mass_compactness_of_no_equality_pair} and \nolinkurl{all_mass_confinement_of_no_equality_pair}. These are the formal analytic dependencies for the reduction.
+\end{proof}
+
+\section{Excluding equality: zero and nonzero shell}
+At $k=0$, take a fixed-amplitude stretch $v(x)=u(x/\sqrt t)$ for $t>1$. Direct change of variables gives
+\[
+ M(v)=tM(u),\qquad E(v)=tE(u)-(t-t^{-1})D(u).
+\]
+For a minimizing sequence at positive mass $a$, negativity and the sharp Fourier supremum estimate imply a uniform strictly positive lower bound on $D$ once $E(u_n)<I(a)/2$. Thus $I(ta)<tI(a)$. The energy per unit mass is strictly decreasing, so for $m=a+b$,
+\[
+ I(m)=a\frac{I(m)}m+b\frac{I(m)}m
+ <I(a)+I(b).
+\]
+No minimizer was used in this argument.
+
+For $k\ne0$, suppose an attained equality pair exists. The Euler--Lagrange multiplier is
+\[
+ \omega(U)=\frac{T_k(U)-\beta Q(U)+\gamma S(U)}{M(U)} .
+\]
+Mass exchange at an equality pair forces the two multipliers to agree (the formal result \nolinkurl{common_multiplier_of_equality}). The negative-multiplier theorem uses the constrained second variation: zero multiplier would imply a nonnegative phase-averaged variation on shell-wave superpositions; the density and analytic continuation argument constructs a negative variation. The certified conclusion is $\omega(U)<0$.
+
+Write $\nu=\sqrt{-\omega(U)}>0$. The profiles solve the Euler--Lagrange relation
+\[
+ ((\Delta+k^2)^2+\nu^2)U=\beta|U|^2U-\gamma|U|^4U .
+\]
+The exact proof in the pair-exclusion module uses exponential decay below the positive characteristic rate, an interaction estimate for a relative phase and a translate, and the corresponding estimate for the conjugated partner. The analytic tail result \nolinkurl{pair_zero} then forces one profile to vanish if both estimates hold. In particular, the common negative multiplier and equality hypotheses imply a contradiction with the two positive masses. This is the exported theorem \nolinkurl{no_pair_of_negative}; the proof includes the cancellation case, not just a heuristic leading-order negative interaction. Combining the two cases gives \nolinkurl{no_equality_pair} and hence Theorem~\ref{main}.
+
+\section{Dynamics and translation compactness}
+Global well-posedness follows from the established cubic--quintic $H^2$ evolution theorem, using the fourth-order unitary linear group, local Lipschitz nonlinearity in the two-dimensional Sobolev algebra, and conservation of mass and energy to prevent norm blow-up. The all-mass variational argument extends the earlier bounded-mass orbital stability theorem \cite{prior}. If stability failed, choose initial data approaching $G_m$ and times at which distance from $G_m$ stays bounded below. Conservation gives asymptotically fixed mass and minimal energy. Normalize the masses to $m$; boundedness and mass continuity make normalization an $o(1)$ perturbation in $H^2$. Compactness now brings a subsequence to $G_m$ after translations. Since $G_m$ is translation invariant, this contradicts the stipulated distance. The exact statement is \nolinkurl{set_stability_all}.
+
+For a minimizing sequence, the absence of any strongly convergent subsequence without translations is equivalent to
+\[
+ \forall R>0,\qquad \int_{B(0,R)}|u_n(x)|^2\,dx\longrightarrow0.
+\]
+Indeed, modulo-translation compactness reduces the question to the centers: a bounded subsequence of centers yields ordinary convergence; if mass leaves every fixed ball, a strongly convergent subsequence would have zero mass there and hence zero total mass. Translates of a minimizer escaping to infinity give witnesses at every mass.
+
+\section{Standing waves and the nondiscrete frequency set}
+\begin{corollary}
+The minimizing masses form $(0,\infty)$. Every minimizer gives a standing wave $e^{-i\omega(U)t}U$ with $\omega(U)<0$. The set of these frequencies is uncountable, is not discrete in its subspace topology and accumulates at zero, which is not itself a frequency.
+\end{corollary}
+The standing-wave relation follows from the constrained Euler--Lagrange equation. The multiplier admits a lower bound $\omega(U)\ge -C M(U)$ for a positive constant depending only on $\beta,\gamma,k$, so arbitrarily small masses provide negative frequencies arbitrarily close to zero. To strengthen infinitude to uncountability, use amplitude scaling of two comparable small masses. For $t>0$,
+\[
+ E(\sqrt t U)=E(U)+(t-1)M(U)\omega(U)
+ +(t-1)^2\left[-\frac\beta2Q(U)+\frac\gamma3(t+2)S(U)\right].
+\]
+At sufficiently small masses and $t\le2$, the bracket is negative, by the certified supremum estimate. Comparing tangent inequalities in both directions yields strict decrease of the multipliers between different masses within a sufficiently small interval of mass ratio at most two. Choosing one minimizer per mass gives an injection from that interval into the frequency set. An uncountable subspace of the real line cannot be discrete.
+
+\section{Scope and relation to earlier work}
+The theorem applies to a specified continuum Hamiltonian, not to every fourth-order PDE or all standing waves. In particular, stability of the complete set does not imply stability of each excited wave, asymptotic stability or soliton resolution. No measured particle masses or physical mass quantization follow. Existing work on mixed-dispersion minimizers, including \cite{mixed}, is relevant to priority; the exact focusing--defocusing all-mass extension and its proof require a dedicated literature comparison.
+
+\section{Formal verification and correspondence}
+The mathematical statements in this manuscript are transcribed into conventional notation from the cited Lean development. The proof exposition uses named kernel-checked lemmas as dependencies; it is not an independent, line-by-line reconstruction of every auxiliary analytic lemma. The source is pinned to commit
+\begin{center}\small\texttt{421c7940d7da1a64181d619247c344fe7fcebb4c}\end{center}
+of \texttt{rickyjreyes/math}, at the head of \href{https://github.com/rickyjreyes/math/pull/143}{PR 143} when inspected. The PR was open and not merged. The \href{https://github.com/rickyjreyes/math/actions/runs/53235371591}{hosted Lean workflow} reported success for the kernel check, rejection of unfinished proof markers and the GC theorem axiom audit. Lean and Mathlib use version 4.23.0. The source correspondence report states that audited theorems depend on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} only. No new Lean build was run in preparing this manuscript.
+
+\begin{description}
+\item[All-mass theorem] \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/lean/MathProofs/GC16AllMass.lean}{GC16AllMass.lean}: \nolinkurl{strict_binding_all}; \nolinkurl{minimizer_exists_all}; \nolinkurl{compactness_all}; \nolinkurl{set_stability_all}.
+\item[Zero shell] \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/lean/MathProofs/GC16ZeroShell.lean}{GC16ZeroShell.lean}: \nolinkurl{strict_binding_all_mass}.
+\item[Extraction] \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/lean/MathProofs/GC06PairExtraction.lean}{GC06PairExtraction.lean}: \nolinkurl{all_binding_iff_no_equality_pair}.
+\item[Negative multiplier] \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/lean/MathProofs/GC16NegativeMultiplier.lean}{GC16NegativeMultiplier.lean}: \nolinkurl{multiplier_neg}.
+\item[Pair exclusion] \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/lean/MathProofs/GC16PairExclusion.lean}{GC16PairExclusion.lean}: \nolinkurl{no_pair_of_negative}.
+\item[Translation loss] \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/lean/MathProofs/GC06Classification.lean}{GC06Classification.lean}: \nolinkurl{no_convergent_subsequence_iff}.
+\item[Frequencies] \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/lean/MathProofs/GC37Spectrum.lean}{GC37Spectrum.lean}: \nolinkurl{standing_wave}; \nolinkurl{frequencies_not_discrete}; \nolinkurl{frequencies_accumulate}.
+\item[Evolution] \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/lean/MathProofs/GC46VerifiedEvolution.lean}{GC46VerifiedEvolution.lean}: \nolinkurl{verified_evolution}.
+\end{description}
+\noindent Source reproduction (from a checkout at the pinned revision):
+\begin{verbatim}
+cd lean
+lake build
+lake env lean scripts_audit/ProblemCapstoneAudit.lean > audit.txt
+python scripts_audit/check_problem_capstones.py audit.txt
+\end{verbatim}
+The source code, rather than the prose exposition, is the formal proof artifact. The independent theorem-to-original-problem correspondence review remains outstanding. The draft does not claim priority over earlier literature, peer review, or empirical validation of a physical theory.
+
+\section*{AI use and author review}
+This draft was prepared with OpenAI ChatGPT from the existing repository proofs and their recorded CI and correspondence documentation. The PR describes its development as Claude Code-assisted; the precise allocation of mathematical ideas and proof-development contributions across original sessions has not been reconstructed here. The named author should review the final theorem wording, references and AI-use declaration before submission. No publication or license election is implied by this draft.
+
+\begin{thebibliography}{9}
+\bibitem{gc} Richard J. Reyes, \emph{GC01--GC65: what is proved, and where}, pinned repository correspondence and Lean code, 2027. \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/docs/GC01_GC65_RESOLUTIONS.md}{Statement correspondence}.
+\bibitem{ci} GitHub Actions, \emph{Lean supporting theorems}, run 53235371591, \href{https://github.com/rickyjreyes/math/actions/runs/53235371591}{verification record}.
+
+\bibitem{prior} R. J. Reyes, \emph{Orbital Stability of the Complete Minimizing Set for a Fourth-Order Cubic--Quintic Schrödinger Equation}, aiXiv:2612.13233, \url{https://aixiv.online/abs/2612.13233}.
+\bibitem{mixed} \emph{Non-homogeneous Gagliardo--Nirenberg inequalities in $\R^N$ and application to a biharmonic non-linear Schrödinger equation}, Journal of Differential Equations 330 (2022), 1--65. \href{https://doi.org/10.1016/j.jde.2022.04.037}{DOI}.
+
+\end{thebibliography}
+\end{document}

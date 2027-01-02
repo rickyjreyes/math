@@ -1,0 +1,110 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+% Default Computer Modern encoding supports the portable TeX build.
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\Htwo}{H^2}
+\setlength{\emergencystretch}{3em}
+\title{A Lean 4 Formalization of Concentration Compactness in the Whole-Space Biharmonic Sobolev Setting}
+\author{Richard J. Reyes\\Independent Researcher\\\href{https://orcid.org/0009-0005-5975-8718}{ORCID: 0009-0005-5975-8718}}
+\date{January 1, 2027\\\small Author-review manuscript draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+
+We describe a kernel-checked realization of the concentration-compactness trichotomy for bounded sequences in $H^2(\R^2;\C)$. After extraction, total masses converge and the sequence exhibits vanishing, compactness modulo translations, or dichotomy with spatially separated pieces and an asymptotic upper bound for the sum of squared Laplacian norms. The formalization combines nonvanishing estimates, extraction of weak translated profiles, local strong $L^2$ convergence, and smooth cutoffs with quantitative product-rule errors. The contribution is the precise formalization and its fourth-order cutoff control; the classical concentration-compactness principle is not claimed as a new analytical discovery.
+
+\end{abstract}
+
+\section{Setting and exact statement}
+Let $u_n\in H^2(\R^2;\C)$ satisfy
+\[
+ D(u_n)+M(u_n)\le B,\qquad D(u)=\norm{\Delta u}_2^2,\quad M(u)=\norm{u}_2^2.
+\]
+By Fourier estimates this is equivalent to a uniform $H^2$ bound. Write $M_R(u;y)=\int_{B(y,R)}|u|^2$.
+\begin{theorem}[Certified trichotomy]
+After a subsequence there is $m\ge0$ such that $M(u_n)\to m$ and at least one of the following occurs:
+\begin{enumerate}
+\item \emph{Vanishing:} for every fixed $R>0$, $\sup_y M_R(u_n;y)\to0$ and $\norm{u_n}_4,\norm{u_n}_6\to0$.
+\item \emph{Compactness:} there are translations $y_n$ and $U\in H^2$ with $M(U)=m>0$, such that $u_n(\cdot+y_n)\to U$ strongly in $L^2$ and weakly in $H^2$. The original sequence is tight around the corresponding centers: for every $\varepsilon>0$ some $R>0$ satisfies $M_R(u_n;y_n)\ge m-\varepsilon$ eventually.
+\item \emph{Dichotomy:} there are $a\in(0,m)$, translated fields $w_n$, radii $r_n\to\infty$ and $v_n,z_n\in H^2$ such that $v_n$ is zero almost everywhere outside $B(0,r_n)$, $z_n$ is zero almost everywhere on $B(0,2r_n)$,
+\[
+ \norm{w_n-v_n-z_n}_2\to0,\quad M(v_n)\to a,\quad M(z_n)\to m-a,
+\]
+and
+\[
+ \limsup_{n\to\infty}\big(D(v_n)+D(z_n)-D(w_n)\big)\le0 .
+\]
+\end{enumerate}
+\end{theorem}
+Strong $H^2$ convergence is not asserted for general bounded sequences. In the original application to energy minimization, stronger compactness follows separately from strict binding and energy convergence.
+
+\section{Extraction and local compactness}
+The bounded masses have a convergent subsequence. If the quartic integral tends to zero, the ball-mass inequality
+\[
+ M_R(u;y)^2\le |B(0,R)|\int_{B(y,R)}|u|^4
+\]
+gives uniform vanishing. In dimension two the $H^2$ bound also supplies a uniform $L^\infty$ bound, so the sextic integral vanishes with the quartic integral.
+
+Otherwise choose a subsequence on which $\norm{u}_4^4$ is bounded below by a positive constant. The nonvanishing argument produces translated fields $w_n$ with a nontrivial weak limit $U$ in $H^2$. The supporting formal lemmas prove local strong convergence by low-frequency compactness and uniform control of high-frequency tails. The squared-norm splitting, using weak convergence, gives
+\[
+ M(w_n-U)=M(w_n)-M(U)+o(1).
+\]
+Thus $0<M(U)\le m$. If $M(U)=m$, the residual converges strongly to zero in $L^2$. Tightness is then obtained by choosing a ball containing nearly all the mass of $U$ and estimating the difference to $w_n$. This proves the compactness case including weak convergence of the gradient and Laplacian components.
+
+\section{Dichotomy with fourth-order control}
+Suppose $a=M(U)<m$. Choose a diagonal subsequence on which the local $L^2$ difference $w_n-U$ is small on an increasing family of balls. A smooth cutoff $\chi_n$ equal to one on a growing inner ball and zero outside a larger ball, and a second cutoff $\widetilde\chi_n$ with substantially larger radius, define
+\[
+ v_n=\chi_n w_n,\qquad z_n=(1-\widetilde\chi_n)w_n .
+\]
+The radii are chosen so the supports are separated by the ratio in the theorem. The cutoff fields satisfy $\chi_nw_n\to U$ and $\widetilde\chi_nw_n\to U$ in $L^2$, so the difference $\widetilde\chi_nw_n-\chi_nw_n$ tends to zero and the two limiting masses are $a$ and $m-a$.
+
+The fourth-order energy is controlled using the exact weak product rule
+\[
+ \Delta(\chi w)=\chi\Delta w+2\nabla\chi\cdot\nabla w+(\Delta\chi)w .
+\]
+For the chosen cutoffs, the last two terms are $o(1)$ in $L^2$ because derivatives of the scaled cutoffs decay while the $H^2$ norms stay bounded. The same estimate applies to $1-\widetilde\chi_n$. The main terms have separated support and bounded cutoff amplitudes, so the sum of their squared norms is at most $D(w_n)$. Adding the $o(1)$ errors proves the kinetic inequality. The complete dichotomy proof, including the exact choice of radii and local subsequence extraction, is exported as \texttt{dichotomy}. Combining it with the two other cases proves \texttt{gc47}.
+
+\section{Why this formulation is useful}
+The formal distinction between weak profile extraction and strong compactness is important for constrained minimization. The trichotomy alone cannot rule out mass loss or splitting. A separate negative-energy or strict-binding argument can exclude vanishing and dichotomy for relevant minimizing sequences. This permits reuse of the general lemma without assuming the desired nonlinear confinement result. The foundational concentration-compactness principle is classical; see \cite{lions}. The claimed work here is a specific machine-checked statement and proof infrastructure in a genuine whole-space Sobolev space.
+
+\section{Formal verification and correspondence}
+The mathematical statements in this manuscript are transcribed into conventional notation from the cited Lean development. The proof exposition uses named kernel-checked lemmas as dependencies; it is not an independent, line-by-line reconstruction of every auxiliary analytic lemma. The source is pinned to commit
+\begin{center}\small\texttt{421c7940d7da1a64181d619247c344fe7fcebb4c}\end{center}
+of \texttt{rickyjreyes/math}, at the head of \href{https://github.com/rickyjreyes/math/pull/143}{PR 143} when inspected. The PR was open and not merged. The \href{https://github.com/rickyjreyes/math/actions/runs/53235371591}{hosted Lean workflow} reported success for the kernel check, rejection of unfinished proof markers and the GC theorem axiom audit. Lean and Mathlib use version 4.23.0. The source correspondence report states that audited theorems depend on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} only. No new Lean build was run in preparing this manuscript.
+
+\begin{description}
+\item[Trichotomy] \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/lean/MathProofs/GC47ConcentrationCompactness.lean}{GC47ConcentrationCompactness.lean}: \texttt{gc47}.
+\item[Dichotomy] \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/lean/MathProofs/GC47ConcentrationCompactness.lean}{GC47ConcentrationCompactness.lean}: \nolinkurl{dichotomy}; \nolinkurl{local_compactness}.
+\item[Smooth cutoffs] \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/lean/MathProofs/GC47Cutoff.lean}{GC47Cutoff.lean}: \emph{supporting module}.
+\end{description}
+\noindent Source reproduction (from a checkout at the pinned revision):
+\begin{verbatim}
+cd lean
+lake build
+lake env lean scripts_audit/ProblemCapstoneAudit.lean > audit.txt
+python scripts_audit/check_problem_capstones.py audit.txt
+\end{verbatim}
+The source code, rather than the prose exposition, is the formal proof artifact. The independent theorem-to-original-problem correspondence review remains outstanding. The draft does not claim priority over earlier literature, peer review, or empirical validation of a physical theory.
+
+\section*{AI use and author review}
+This draft was prepared with OpenAI ChatGPT from the existing repository proofs and their recorded CI and correspondence documentation. The PR describes its development as Claude Code-assisted; the precise allocation of mathematical ideas and proof-development contributions across original sessions has not been reconstructed here. The named author should review the final theorem wording, references and AI-use declaration before submission. No publication or license election is implied by this draft.
+
+\begin{thebibliography}{9}
+\bibitem{gc} Richard J. Reyes, \emph{GC01--GC65: what is proved, and where}, pinned repository correspondence and Lean code, 2027. \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/docs/GC01_GC65_RESOLUTIONS.md}{Statement correspondence}.
+\bibitem{ci} GitHub Actions, \emph{Lean supporting theorems}, run 53235371591, \href{https://github.com/rickyjreyes/math/actions/runs/53235371591}{verification record}.
+
+\bibitem{lions} P.-L. Lions, The concentration-compactness principle in the calculus of variations. The locally compact case, part 1, Annales de l'Institut Henri Poincaré C, Analyse non linéaire 1 (1984), 109--145.
+
+\end{thebibliography}
+\end{document}

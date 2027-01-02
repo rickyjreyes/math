@@ -1,0 +1,119 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+% Default Computer Modern encoding supports the portable TeX build.
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\Htwo}{H^2}
+\setlength{\emergencystretch}{3em}
+\title{Dimension-Dependent Critical Mass and Endpoint Attainment for a Fourth-Order Cubic--Quintic Energy}
+\author{Richard J. Reyes\\Independent Researcher\\\href{https://orcid.org/0009-0005-5975-8718}{ORCID: 0009-0005-5975-8718}}
+\date{January 1, 2027\\\small Author-review manuscript draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+
+For $d\ge1$, consider $E_d(u)=\int_{\R^d}(|\Delta u|^2+|u|^2-|u|^4+|u|^6)$ subject to $\norm{u}_2^2=m>0$ in the finite-energy class $H^2\cap L^6$. We present the Lean-certified classification: in dimensions one through three every positive mass admits a minimizer; dimension four has a positive threshold and no minimizer at the endpoint; in dimensions five and higher the threshold is positive and attained. The threshold is characterized by a sharp feasibility inequality rather than an asserted numerical value. A frequency-splitting and weak-profile argument permits the same finite-energy formulation even above the Sobolev critical dimension.
+
+\end{abstract}
+
+\section{The minimization problem}
+For $X_d=H^2(\R^d;\C)\cap L^6(\R^d)$ let
+\[
+ M=\norm{u}_2^2,\quad D=\norm{\Delta u}_2^2,\quad Q=\norm{u}_4^4,\quad S=\norm{u}_6^6,\quad J=D-Q+S.
+\]
+The quartic integral is finite by $2|u|^4\le |u|^2+|u|^6$. At fixed mass, $E=J+m$; the minimizers are therefore identical. In particular,
+\begin{equation} J\ge D+S/2-m/2.\label{coerce}\end{equation}
+\begin{theorem}
+For each integer $d\ge1$ there is $m_c(d)\ge0$ such that:
+\begin{enumerate}
+\item If $d\le3$, then $m_c=0$, and every $m>0$ admits a minimizer.
+\item If $d=4$, then $m_c>0$, and a minimizer exists exactly when $m>m_c$.
+\item If $d\ge5$, then $m_c>0$, and a minimizer exists exactly when $m\ge m_c$.
+\end{enumerate}
+For all $u\in X_d$ with $M(u)\le m_c$ one has $Q(u)\le D(u)+S(u)$. At each $m>m_c$ there is $u$ with $M(u)=m$ and $Q(u)>D(u)+S(u)$.
+\end{theorem}
+
+\section{Mass and scale transformations}
+For $a,\lambda>0$ put $v(x)=a\lambda^{d/2}u(\lambda x)$. The identities are
+\[
+ M(v)=a^2M,\quad D(v)=a^2\lambda^4D,\quad
+ Q(v)=a^4\lambda^dQ,\quad S(v)=a^6\lambda^{2d}S .
+\]
+At each fixed positive mass, spreading ($a=1$, $\lambda\downarrow0$) shows $\inf J\le0$. If $d<4$, the negative term $-\lambda^dQ$ dominates both positive terms for sufficiently small $\lambda$ and any nonzero smooth compactly supported trial field. Thus negative trial energies occur at every positive mass.
+
+For arbitrary $d$, define $\mathcal B=\{m>0:\exists u\in X_d,\ M(u)=m,\ J(u)<0\}$. The set is nonempty: choose a field with $|u|^2<1$ approximately constant on a large ball and smooth cutoff, or equivalently use the certified scale construction, for which the negative volume contribution dominates the derivative contribution. At fixed amplitude the stretch $v(x)=u(x/t^{1/d})$ has $M(v)=tM(u)$ and
+\[
+ J(v)=tJ(u)-(t-t^{1-4/d})D(u).
+\]
+Hence $\mathcal B$ is upward closed. Amplitude continuity makes it open among positive masses. With $m_c=\inf\mathcal B$, the certified threshold equivalence gives $\mathcal B=(m_c,\infty)$. The endpoint has infimum zero, because there is no negative trial and spreading achieves the limiting value zero.
+
+\section{Frequency estimates in all dimensions}
+The central analytic lemmas use a low/high-frequency split, not the embedding $H^2\hookrightarrow L^6$ (which would be inadequate for arbitrary $d$). Write the positive low-amplitude contribution $Q-S$ in terms of the distribution of $|u|$. A bounded truncated weight on amplitudes supplies a layer integral. Splitting the Fourier transform at a radius adapted to the amplitude, the low part is bounded by Cauchy--Schwarz over a frequency ball and the high part by the squared Laplacian norm. The exact cutoff and integration bounds are in \texttt{GC10Fourier} and \texttt{GC10Classification}. Two resulting statements are:
+\begin{lemma}
+For $d\ge4$ there is a positive number $b_d$ such that $M(u)\le b_d$ implies $Q-S\le D/2$.
+For $d\ge5$ and every mass bound $B>0$, there exists $\delta>0$ such that $M(u)\le B$ and $D(u)\le\delta$ imply the same inequality.
+\end{lemma}
+These are the theorems \nolinkurl{small_mass} (with $b_d=1/(4\,\texttt{om}(d))$ in Lean) and \nolinkurl{small_D}. In particular, negative energy is impossible at sufficiently small mass for $d\ge4$, so $m_c>0$. Moreover, in $d\ge5$, any sequence of negative-energy fields with uniformly bounded positive masses has Laplacian norm squared bounded below away from zero.
+
+\section{Compactness above and at the threshold}
+The compactness lemma in \texttt{GC10Compactness} is formulated in $X_d$, with uniformly bounded $M,D,S$ and a nonvanishing quartic term. It uses frequency splitting to find a translate with a nonzero weak profile, pointwise convergence along a subsequence, and the splittings of mass, derivative and nonlinear energies; the scale comparison then yields an attained infimum for the proposed minimizing mass. This is not an assumed compact embedding on all of $\R^d$.
+
+For $m>m_c$, choose a minimizing sequence at the strictly negative level. Equation \eqref{coerce} bounds its derivative and sextic terms; negativity bounds $Q$ below. The compactness lemma applies, giving a minimizer.
+
+For $d\ge5$, choose masses $m_j\downarrow m_c$ from above with negative-energy fields near their infima. The preceding small-$D$ estimate prevents their derivative energy from tending to zero. The same coercivity and negativity control all needed terms. After correcting masses to $m_c$ the energy tends to zero and a nonzero quartic lower bound persists. The endpoint compactness argument, exported as \nolinkurl{exists_min_at}, therefore gives a nonzero minimizer at $m_c$.
+
+\section{Why the dimension-four endpoint is different}
+At $m<m_c$, a minimizer would have $J=0$. Since $D>0$ for any nonzero $L^2$ field with finite derivative energy, the fixed-amplitude stretch with $t>1$ gives $J(v)<0$ at mass $tm<m_c$ for sufficiently small $t-1$, a contradiction.
+
+At the positive critical mass in $d=4$, if $J=0$, the mass-preserving dilation gives
+\[
+ J(u_\lambda)=\lambda^4(D-Q)+\lambda^8S
+ =S(\lambda^8-\lambda^4)<0\qquad(0<\lambda<1)
+\]
+because $S>0$. This contradicts the definition of the threshold. For $d<4$ the threshold is zero and is outside the positive-mass question. These arguments prove the claimed endpoint distinctions, with the nontrivial compactness supplied by the named formal lemmas.
+
+\section{Interpretation}
+This is a classification for the specified biharmonic focusing--defocusing energy and $H^2\cap L^6$ admissible class. It does not assert a value of $m_c$ in arbitrary dimension, nonlinear dynamical stability, or a classification of every positive curvature energy. In dimensions above six the integrability requirement is important. Mixed-dispersion work such as \cite{mixed} motivates a systematic prior-art comparison, but no priority assertion is made.
+
+\section{Formal verification and correspondence}
+The mathematical statements in this manuscript are transcribed into conventional notation from the cited Lean development. The proof exposition uses named kernel-checked lemmas as dependencies; it is not an independent, line-by-line reconstruction of every auxiliary analytic lemma. The source is pinned to commit
+\begin{center}\small\texttt{421c7940d7da1a64181d619247c344fe7fcebb4c}\end{center}
+of \texttt{rickyjreyes/math}, at the head of \href{https://github.com/rickyjreyes/math/pull/143}{PR 143} when inspected. The PR was open and not merged. The \href{https://github.com/rickyjreyes/math/actions/runs/53235371591}{hosted Lean workflow} reported success for the kernel check, rejection of unfinished proof markers and the GC theorem axiom audit. Lean and Mathlib use version 4.23.0. The source correspondence report states that audited theorems depend on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} only. No new Lean build was run in preparing this manuscript.
+
+\begin{description}
+\item[Classification] \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/lean/MathProofs/GC10Classification.lean}{GC10Classification.lean}: \texttt{gc10}.
+\item[Threshold estimates] \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/lean/MathProofs/GC10Classification.lean}{GC10Classification.lean}: \nolinkurl{small_mass}; \nolinkurl{small_D}; \nolinkurl{mc_pos}; \nolinkurl{mc_zero}.
+\item[Attainment and failure] \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/lean/MathProofs/GC10Classification.lean}{GC10Classification.lean}: \nolinkurl{exists_min_above}; \nolinkurl{exists_min_at}; \nolinkurl{no_min_below}; \nolinkurl{no_min_at}.
+\item[Compactness] \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/lean/MathProofs/GC10Compactness.lean}{GC10Compactness.lean}: \nolinkurl{compactness}; \nolinkurl{nonvanishing}; \nolinkurl{weak_profile}.
+\item[Fourier estimates] \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/lean/MathProofs/GC10Fourier.lean}{GC10Fourier.lean}: \emph{supporting module}.
+\end{description}
+\noindent Source reproduction (from a checkout at the pinned revision):
+\begin{verbatim}
+cd lean
+lake build
+lake env lean scripts_audit/ProblemCapstoneAudit.lean > audit.txt
+python scripts_audit/check_problem_capstones.py audit.txt
+\end{verbatim}
+The source code, rather than the prose exposition, is the formal proof artifact. The independent theorem-to-original-problem correspondence review remains outstanding. The draft does not claim priority over earlier literature, peer review, or empirical validation of a physical theory.
+
+\section*{AI use and author review}
+This draft was prepared with OpenAI ChatGPT from the existing repository proofs and their recorded CI and correspondence documentation. The PR describes its development as Claude Code-assisted; the precise allocation of mathematical ideas and proof-development contributions across original sessions has not been reconstructed here. The named author should review the final theorem wording, references and AI-use declaration before submission. No publication or license election is implied by this draft.
+
+\begin{thebibliography}{9}
+\bibitem{gc} Richard J. Reyes, \emph{GC01--GC65: what is proved, and where}, pinned repository correspondence and Lean code, 2027. \href{https://github.com/rickyjreyes/math/blob/421c7940d7da1a64181d619247c344fe7fcebb4c/docs/GC01_GC65_RESOLUTIONS.md}{Statement correspondence}.
+\bibitem{ci} GitHub Actions, \emph{Lean supporting theorems}, run 53235371591, \href{https://github.com/rickyjreyes/math/actions/runs/53235371591}{verification record}.
+
+\bibitem{mixed} \emph{Non-homogeneous Gagliardo--Nirenberg inequalities in $\R^N$ and application to a biharmonic non-linear Schrödinger equation}, Journal of Differential Equations 330 (2022), 1--65. \href{https://doi.org/10.1016/j.jde.2022.04.037}{DOI}.
+
+\end{thebibliography}
+\end{document}
