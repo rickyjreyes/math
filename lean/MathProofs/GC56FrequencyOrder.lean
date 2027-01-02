@@ -90,10 +90,85 @@ theorem strict_chord (hβ : 0 < β) (hγ : 0 < γ) {a b m : ℝ}
   nlinarith only [mul_lt_mul_of_pos_left h1 (sub_pos.mpr hmb),
     mul_lt_mul_of_pos_left h2 (sub_pos.mpr ham)]
 
+/-- Subtracting a universal cubic gives a strict supporting line at every
+positive mass, for every minimizer. No differentiability of I is used. -/
+noncomputable def corrected (β γ k m : ℝ) := Imin β γ k m - β ^ 2 / 64 * m ^ 3
+
+noncomputable def slope (β γ k : ℝ) (U : H2 2) :=
+  multiplier β γ k U - 3 * (β ^ 2 / 64) * (M U) ^ 2
+
+theorem global_tangent (hβ : 0 < β) (hγ : 0 < γ) {U : H2 2}
+    (hU : IsMinimizer β γ k U) {m : ℝ} (hm : 0 < m) (hne : m ≠ M U) :
+    corrected β γ k m < corrected β γ k (M U) + slope β γ k U * (m - M U) := by
+  obtain ⟨hM, hE⟩ := hU
+  have hneg := (NegativeEnergy.negative_constrained_energy (k := k) hβ hγ hM).2
+  rw [← hE] at hneg
+  have hQ := Q_le_of_ae_bound U (ae_bound_of_negative hβ hγ U hneg)
+  have hs := sigmaShell_pos hβ hγ
+  have hS := (S_le_of_negative hβ hγ U hneg).trans
+    (mul_le_mul_of_nonneg_left hQ (by positivity))
+  have hsig : γ / 3 * (sigmaShell β γ / 4) ^ 2 = β ^ 2 / 64 := by
+    unfold sigmaShell
+    rw [div_pow, mul_pow, Real.sq_sqrt (bulk_pos hβ hγ).le]
+    unfold bulk
+    field_simp <;> ring
+  have hsext : γ / 3 * S U ≤ β ^ 2 / 64 * M U ^ 3 := by
+    rw [← hsig]
+    nlinarith only [mul_le_mul_of_nonneg_left hS (show 0 ≤ γ / 3 by positivity)]
+  obtain ⟨t, ht⟩ : ∃ t, t = m / M U := ⟨_, rfl⟩
+  have ht0 : 0 < t := by rw [ht]; positivity
+  have hmt : m = t * M U := by rw [ht]; field_simp
+  have ht1 : t ≠ 1 := fun h => hne (by rw [hmt, h, one_mul])
+  obtain ⟨V, hVm, hVe⟩ := exists_scaled (β := β) (γ := γ) (k := k) U ht0.le
+  change energy β γ k V = amp β γ k U t at hVe
+  have hi := Imin_le_energy (β := β) (k := k) hγ hVm
+  rw [hVe, ← hmt] at hi
+  have hlam : multiplier β γ k U * (m - M U) = (t - 1) * (T k U - β * Q U + γ * S U) := by
+    unfold multiplier
+    rw [hmt]
+    field_simp
+  have key : amp β γ k U t = energy β γ k U + (t - 1) * (T k U - β * Q U + γ * S U) +
+      (t - 1) ^ 2 * (-(β / 2) * Q U + γ / 3 * (t + 2) * S U) := by
+    rw [← amp_one]
+    unfold amp
+    ring
+  have ht1sq := sq_pos_of_ne_zero (sub_ne_zero.mpr ht1)
+  have hgap : (t - 1) ^ 2 * (-(β / 2) * Q U + γ / 3 * (t + 2) * S U) <
+      (t - 1) ^ 2 * ((t + 2) * (β ^ 2 / 64 * M U ^ 3)) := by
+    apply mul_lt_mul_of_pos_left _ ht1sq
+    nlinarith only [mul_le_mul_of_nonneg_left hsext (show 0 ≤ t + 2 by positivity),
+      mul_pos hβ (Q_pos U hM)]
+  have hid : (t - 1) ^ 2 * ((t + 2) * (β ^ 2 / 64 * M U ^ 3)) =
+      β ^ 2 / 64 * (m ^ 3 - M U ^ 3 - 3 * M U ^ 2 * (m - M U)) := by
+    rw [hmt]
+    ring
+  unfold corrected slope
+  nlinarith only [hi, key, hE, hlam, hid, hgap]
+
+theorem global_order (hβ : 0 < β) (hγ : 0 < γ) {U V : H2 2}
+    (hU : IsMinimizer β γ k U) (hV : IsMinimizer β γ k V) (hlt : M U < M V) :
+    slope β γ k V < slope β γ k U := by
+  have h1 := global_tangent hβ hγ hU hV.1 hlt.ne'
+  have h2 := global_tangent hβ hγ hV hU.1 hlt.ne
+  nlinarith
+
+theorem global_strict_chord (hβ : 0 < β) (hγ : 0 < γ) {a b m : ℝ}
+    (ha : 0 < a) (ham : a < m) (hmb : m < b) :
+    (b - m) * corrected β γ k a + (m - a) * corrected β γ k b <
+      (b - a) * corrected β γ k m := by
+  have hm := ha.trans ham
+  obtain ⟨U, hM, hE⟩ := minimizer_exists_all hβ hγ k hm
+  have hU : IsMinimizer β γ k U := ⟨by rwa [hM], by rw [hM]; exact hE⟩
+  have h1 := global_tangent hβ hγ hU ha (by rw [hM]; exact ham.ne)
+  have h2 := global_tangent hβ hγ hU (hm.trans hmb) (by rw [hM]; exact hmb.ne')
+  rw [hM] at h1 h2
+  nlinarith only [mul_lt_mul_of_pos_left h1 (sub_pos.mpr hmb),
+    mul_lt_mul_of_pos_left h2 (sub_pos.mpr ham)]
+
 /-- A mass is exceptional if two of its minimizing profiles have
 different frequencies. This concerns the scalar frequency, not the profile. -/
 def exceptional (β γ k : ℝ) : Set ℝ :=
-  {m | m ≤ ceilingMass β γ ∧ ∃ U V : H2 2,
+  {m | ∃ U V : H2 2,
     IsMinimizer β γ k U ∧ IsMinimizer β γ k V ∧ M U = m ∧ M V = m ∧
     multiplier β γ k U < multiplier β γ k V}
 
@@ -101,17 +176,18 @@ theorem countable_exceptional (hβ : 0 < β) (hγ : 0 < γ) (k : ℝ) :
     (exceptional β γ k).Countable := by
   have pick : ∀ m : exceptional β γ k, ∃ q : ℚ, ∃ U V : H2 2,
       IsMinimizer β γ k U ∧ IsMinimizer β γ k V ∧ M U = m.val ∧ M V = m.val ∧
-      multiplier β γ k U < (q : ℝ) ∧ (q : ℝ) < multiplier β γ k V := by
+      slope β γ k U < (q : ℝ) ∧ (q : ℝ) < slope β γ k V := by
     intro m
-    obtain ⟨U,V,hu,hv,hm,hn,hlt⟩ := m.property.2
-    obtain ⟨q,h1,h2⟩ := exists_rat_btwn hlt
+    obtain ⟨U,V,hu,hv,hm,hn,hlt⟩ := m.property
+    obtain ⟨q,h1,h2⟩ := exists_rat_btwn (show slope β γ k U < slope β γ k V by
+      unfold slope; rw [hm, hn]; exact sub_lt_sub_right hlt _)
     exact ⟨q,U,V,hu,hv,hm,hn,h1,h2⟩
   choose q hq using pick
   have anti : ∀ a b : exceptional β γ k, a.val < b.val → (q b : ℝ) < (q a : ℝ) := by
     intro a b hab
     obtain ⟨U,_,hu,_,hm,_,hl,_⟩ := hq a
     obtain ⟨_,V,_,hv,_,hn,_,hr⟩ := hq b
-    exact hr.trans ((ordered hβ hγ hu hv (by rwa [hm, hn]) (hn.le.trans b.property.1)).trans hl)
+    exact hr.trans ((global_order hβ hγ hu hv (by rwa [hm, hn])).trans hl)
   apply Set.countable_coe_iff.mp
   apply Function.Injective.countable (f := q)
   intro a b he
@@ -162,17 +238,16 @@ theorem unique_frequency_multiple_orbits (hβ : 0 < β) (hγ : 0 < γ) (hk : k �
         ∃ U V : H2 2, IsMinimizer β γ k U ∧ IsMinimizer β γ k V ∧
           M U = m ∧ M V = m ∧ ¬ PhaseTranslationEquiv U V := by
   obtain ⟨b,hb,hpair⟩ := partner_at_frequency hβ hγ hk
-  refine ⟨min b (ceilingMass β γ), lt_min hb (ceilingMass_pos hβ hγ),
+  refine ⟨b, hb,
     exceptional β γ k, countable_exceptional hβ hγ k, ?_⟩
   intro m hm hlt hout
   obtain ⟨U,hM,hE⟩ := minimizer_exists_all hβ hγ k hm
   have hU : IsMinimizer β γ k U := ⟨by rwa [hM], by rw [hM]; exact hE⟩
-  obtain ⟨V,hV,hMV,_,hne⟩ := hpair U hU (hM.trans_lt (lt_min_iff.mp hlt).1)
+  obtain ⟨V,hV,hMV,_,hne⟩ := hpair U hU (hM.trans_lt hlt)
   refine ⟨_, multiplier_neg_all hβ hγ hU, ?_, U,V,hU,hV,hM,hMV.trans hM,hne⟩
   intro W hW hMW
   by_contra hn
   apply hout
-  refine ⟨(lt_min_iff.mp hlt).2.le, ?_⟩
   rcases lt_or_gt_of_ne hn with h | h
   · exact ⟨W,U,hW,hU,hMW,hM,h⟩
   · exact ⟨U,W,hU,hW,hM,hMW,h⟩
@@ -183,6 +258,9 @@ end ReyesMath.GC56
 #print axioms ReyesMath.GC56.shell_tangent
 #print axioms ReyesMath.GC56.ordered
 #print axioms ReyesMath.GC56.strict_chord
+#print axioms ReyesMath.GC56.global_tangent
+#print axioms ReyesMath.GC56.global_order
+#print axioms ReyesMath.GC56.global_strict_chord
 #print axioms ReyesMath.GC56.countable_exceptional
 #print axioms ReyesMath.GC56.rotation_frequency
 #print axioms ReyesMath.GC56.partner_at_frequency
