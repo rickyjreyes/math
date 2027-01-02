@@ -146,6 +146,23 @@ The energy of GC06 is $E(u)=\int_{\mathbb R^2}|(\Delta+k^2)u|^2-\frac\beta2|u|^4
 
 *Answer:* always. `GC12.gc12` covers every lattice in $\mathbb R^d$, every Bloch momentum and every continuous periodic $u_*$ (stationarity is not needed). If $(\alpha,\beta)$ misses the spectrum of the fiber at $u_*$, then $(\alpha+\delta,\beta-\delta)$ misses the spectrum at $v$ as soon as the two potentials differ by at most $\delta$ in the sup norm. Explicitly, for $\|u_*\|_\infty,\|v\|_\infty\le M$ a nonempty gap remains inside $(\alpha,\beta)$ if $(6M+20M^3)\|v-u_*\|_\infty<(\beta-\alpha)/2$. `bloch_wave` checks that the fiber operator is the one the differential operator induces on Bloch waves. Perturbations keep the period lattice; a change of lattice changes the fiber itself and is not covered.
 
+### GC22, which constant-coefficient equations are well posed
+
+*Asked:* for $P(\partial_t,\nabla)u=0$ of temporal and spatial order at most 4, an algebraic necessary and sufficient condition on the symbol for Hadamard well-posedness in a specified Sobolev space.
+
+*Answer:* write the equation as $\sum_{j=0}^{m}P_j(\nabla)\partial_t^ju=0$ with arbitrary complex polynomials $P_j$, $P_m\ne0$, and solve it weakly in $L^2(\mathbb R^d)$ with Cauchy data $\partial_t^ju(0)$, $j<m$, in some $H^{2k}$. `GC22.gc22` proves that existence, uniqueness and the bound $\|\partial_t^ju(t)\|_{L^2}\le Ce^{\omega t}\sum_i\|\partial_t^iu(0)\|_{H^{2k}}$ on $[0,\infty)$ hold if and only if
+
+1. there is $\omega$ with $\operatorname{Re}\tau\le\omega$ for every $\xi$ with $P_m(i\xi)\ne0$ and every root $\tau$ of $\sum_jP_j(i\xi)\tau^j=0$;
+2. there are $C,k$ with $|P_j(i\xi)|\le C(1+|\xi|^2)^k\big(|P_m(i\xi)|+|P_{m-1}(i\xi)|\big)$ for all $\xi$ and all $j\le m-2$.
+
+There is no restriction on the temporal order, the spatial order or the dimension, so order at most 4 is a special case. Three further theorems complete the picture:
+
+- `GC22.gc22_on`: on a bounded interval $[0,T]$ the same holds with $\operatorname{Re}\tau\le C(1+\log(1+|\xi|^2))$ in condition 1;
+- `GC22.gc22_petrowsky`: if $P_m=1$, condition 2 is automatic and condition 1 alone decides, which is the classical Petrowsky criterion;
+- `GC22.gc22_degenerate`: condition 2 cannot be dropped. All characteristic roots of $\partial_x^4\partial_t^2u+u=0$ are purely imaginary, and the problem is ill posed in every $H^{2k}$ and on every time interval.
+
+*Scope note:* both conditions are first-order statements about the coefficients over the reals once the power $(1+|\xi|^2)^k$ is replaced by a bound on each ball, which is equivalent for polynomials because semialgebraic functions of one variable grow at most polynomially. By Tarski–Seidenberg they then reduce to polynomial equalities and inequalities in the coefficients. That remark is classical and is not part of the Lean proof.
+
 ### GC09, winding as protection
 
 *Asked:* whether winding of $u/|u|$ on loops can enforce a lower bound on a chosen coercive energy and preclude decay.
@@ -192,7 +209,7 @@ The energy of GC06 is $E(u)=\int_{\mathbb R^2}|(\Delta+k^2)u|^2-\frac\beta2|u|^4
 | GC19 | Critical compactness failures | Answered | `GC06Classification.compact_masses` |
 | GC20 | Metastable energy landscapes | Open | — |
 | GC21 | Ghost-free higher-derivative dynamics | Answered | `GC21.gc21_polynomial` |
-| GC22 | UV well-posedness classification | Open | — |
+| GC22 | UV well-posedness classification | Answered | `GC22.gc22` |
 | GC23 | Physically stable wavelength selection | Answered | `GC23.minimal_order` |
 | GC24 | Hamiltonian constraint classification | Answered | `GC24.hamiltonian₁_unbounded` |
 | GC25 | Consistent parent theories | Answered | `GC25.gc25` |

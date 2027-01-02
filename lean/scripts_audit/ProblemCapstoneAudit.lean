@@ -19,6 +19,7 @@ import MathProofs.GC48Semigroup
 import MathProofs.GC47ConcentrationCompactness
 import MathProofs.GC12FloquetGap
 import MathProofs.GC09Topology
+import MathProofs.GC22Classification
 import MathProofs.FourierLeakageWellPosed
 
 /-!
@@ -116,4 +117,8 @@ elab "#audit_capstones " roots:ident* : command => do
   ReyesMath.GC12.bloch_wave
   ReyesMath.GC12.gc12
   ReyesMath.GC09.gc09
+  ReyesMath.GC22.gc22
+  ReyesMath.GC22.gc22_on
+  ReyesMath.GC22.gc22_petrowsky
+  ReyesMath.GC22.gc22_degenerate
   ReyesMath.FourierLeakage.classification

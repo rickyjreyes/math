@@ -233,3 +233,4 @@ import MathProofs.GC48Semigroup
 import MathProofs.GC47ConcentrationCompactness
 import MathProofs.GC12FloquetGap
 import MathProofs.GC09Topology
+import MathProofs.GC22Classification
