@@ -25,11 +25,13 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We consider evolution equations $\partial_tu=\mathcal L u+\mathcal N(u,\bar u)$ on the torus $\T^d$, where $\mathcal L$ is a constant-coefficient differential operator and $\mathcal N$ a polynomial, both with rational coefficients. Such an equation is a finite exact input for an algorithm. We prove that for all sufficiently large $d$ and all $s>d/2$ no algorithm decides whether the zero solution is orbitally stable in $H^s(\T^d)$; the stable equations are not even recursively enumerable. The undecidability persists when the spectrum of the linearization is at distance at least $\frac12$ from the imaginary axis, and it already occurs in a one-parameter family with the fixed nonlinearity $-\abs u^2u$. The proof is a reduction from the halting problem through the theorem of Davis, Putnam, Robinson and Matiyasevich and Lagrange's four-square theorem, combined with a stability dichotomy for the resulting parabolic-type equations. The whole argument, including the Diophantine theorem, is formalized in Lean~4.
+We consider evolution equations $\partial_tu=\mathcal L u+\mathcal N(u,\bar u)$ on the torus $\T^d$, where $\mathcal L$ is a constant-coefficient differential operator and $\mathcal N$ a polynomial, both with rational coefficients. Such an equation is a finite exact input for an algorithm. We prove that for all sufficiently large $d$ and all $s>d/2$ no algorithm decides whether the zero solution is orbitally stable in $H^s(\T^d)$; the stable equations are not even recursively enumerable. The undecidability persists when the spectrum of the linearization is at distance at least $\frac12$ from the imaginary axis, and it already occurs in a one-parameter family with the fixed nonlinearity $-\abs u^2u$. The proof is a reduction from the halting problem through the theorem of Davis, Putnam, Robinson and Matiyasevich and Lagrange's four-square theorem, combined with a stability dichotomy for the resulting parabolic-type equations. The reduction above, including the Diophantine theorem, is formalized in Lean~4. A separate analytical construction gives the same obstruction with a fixed fourth-order principal part.
 \end{abstract}
 
 \section{Introduction}
 Is there an algorithm that reads an evolution equation and decides whether a given equilibrium is stable? For ordinary differential equations with polynomial right-hand side this is a question of Arnold \cite{arnold}. Lyapunov's linearization theorem answers it when no eigenvalue has zero real part, and the difficulty lies in the degenerate cases. Ahmadi \cite{ahmadi} reported in 2011 that the question had no formal resolution. Da Costa and Doria proved undecidability for systems whose right-hand sides contain elementary functions such as sines and exponentials \cite{dacostaarnold}; see also \cite{dacostadoria}. Undecidable properties of trajectories are known for several classes of dynamical systems, for example finite-time blow-up of smooth ordinary differential equations \cite{huynh}.
+
+Korda \cite{korda} subsequently reported undecidability for homogeneous polynomial vector fields of fixed degree and dimension. A further preprint \cite{four} reports a dimension-four construction. These are finite-dimensional equilibrium problems. In particular, homogeneous fields of degree greater than one have zero linearization at the origin.
 
 Here we study partial differential equations with constant rational coefficients. The inputs contain no transcendental functions, no variable coefficients and no infinite data. The mechanism differs from the one in Arnold's question, because no degenerate eigenvalues are needed: in our family the spectrum of the linearization always has distance at least $\frac12$ from the imaginary axis. In finite dimension such equilibria are decidable. On a torus the symbol of the linear part is a polynomial evaluated at all integer points, and asking whether it takes a certain value is a Diophantine problem. To obtain a theorem about the nonlinear equation in $H^s$ we need more than this remark. In the unsolvable case every small datum must have a global solution that stays small, and in the solvable case there must be arbitrarily small data whose solutions leave a fixed neighbourhood.
 
@@ -127,12 +129,32 @@ The truncation to finite sets avoids any use of $\mathcal Lu\in H^s$, which fail
 Lemma~\ref{gap} and Propositions~\ref{unstable} and~\ref{stable} prove Theorem~\ref{reduction} with $d_0=4m$. Let $p$ be the set of $c$ such that the $c$-th program halts on input $0$. It is recursively enumerable and its complement is not. If the set of stable codes were recursively enumerable, so would be its preimage under the computable map $c\mapsto e_c$, which is the complement of $p$. This proves Theorem~\ref{main}.
 \end{proof}
 
+\section{A fixed fourth-order principal part}
+\begin{corollary}
+For some $D$ and every $d\ge D$, $s>d/2$, stability of zero is not recursively enumerable even on a computable family with fixed fourth-order principal part, fixed cubic term and only one second-order coefficient and the constant coefficient varying. The parameter set of stable instances is complete among complements of recursively enumerable sets under computable many-one reductions.
+\end{corollary}
+\begin{proof}
+Take a polynomial for the halting set in Theorem~\ref{dprm}. Replace each natural witness by four integer squares summed together. Write the resulting polynomial as a finite arithmetic circuit with input $x$ in place of $c$. Assign an integer coordinate to each wire, including the input. Impose the output constraint $z_{\rm out}=0$, the input constraint $x=c$, and one constraint per gate. For example, $z=uv$ and $z=u+v$ express multiplication and addition. Integer constants are allowed. Thus all constraints have degree at most two, and only the input constraint mentions $c$.
+
+Introduce one more integer frequency $h$. Homogenize each constraint to degree two, replacing the two examples by $zh-uv=0$ and $(z-u-v)h=0$, and $z=a$ by $zh-ah^2=0$. Denote the resulting forms other than the input constraint by $Q_j$. Take $D$ to be the number of coordinates including $h$, ignore any extra coordinates, and set
+\[
+ B_c(n)=(h^2-1)^2+(xh-c)^2+\sum_j Q_j(n)^2,\qquad
+ L_c(n)=\tfrac12-B_c(n).
+\]
+A zero forces $h=\pm1$. Dividing all wire values by $h$ then gives integer wire values satisfying the original circuit with input $c$. Conversely take $h=1$ and the evaluated circuit at any witness. Thus a zero exists precisely for halting inputs.
+
+All monomials have even total degree. A term $a n^\alpha$ is realized by $(-1)^{|\alpha|/2}a\partial^\alpha$. The quartic part is fixed and nonzero because of the $h^4$ term in the sum of squares. The only changes to $L_0$ are $2cxh-c^2$. Expanding this fixed finite expression gives a computable list of rational terms. The integer $B_c$ is either zero or at least one, so Propositions~\ref{unstable} and~\ref{stable} apply with the same cubic. The stable parameters are exactly the complement of the halting set, proving the claim. This argument makes no ellipticity assumption.
+\end{proof}
+
+\paragraph{Local flow and promise.}
+In both families $L_c\le1/2$. Dominated convergence gives strong continuity of the multiplier semigroup with norm at most $e^{t/2}$. On a ball of radius $R>2\norm a_s$ in $C([0,T];H^s)$, the Duhamel map sends the ball into itself for small $T$ since its norm is bounded by $e^{T/2}(\norm a_s+TC^2R^3)$. Its Lipschitz constant is at most $3Te^{T/2}C^2R^2<1$ after decreasing $T$. Solving each scalar coefficient equation recovers the mild formula for any solution. Subdivision gives uniqueness and continuous dependence on common bounded intervals. Global existence for arbitrary large data is unnecessary. Any semidecider correct only on codes with zero stationary would still semidecide nonhalting by composition, since all constructed equations have that equilibrium. It is rational smooth data.
+
 \section{Remarks}
 \begin{remark}[Dimension]
 The proof gives $d_0=4m$, where $m$ is the number of unknowns in a Diophantine representation of the halting set. Jones \cite{jones} gives the details of Matiyasevich's theorem that nine unknowns in $\N$ suffice, which yields $d_0=36$. This improvement is not part of the formal development. We do not know whether stability is decidable for small $d$.
 \end{remark}
 \begin{remark}[What is not claimed]
-The order of \eqref{family} is $4\deg P$. The theorem says nothing about equations of bounded order, for example reaction--diffusion equations with a fixed elliptic part, nor about conservative equations. It applies to every class of inputs that contains the family \eqref{family}, with $0$ as the specified stationary solution.
+For fixed $P$, the order of \eqref{family} is bounded by four times its degree in the witness variables. Neither construction establishes undecidability for a fixed elliptic principal part or for conservative equations. It applies to every class of inputs that contains the family \eqref{family}, with $0$ as the specified stationary solution.
 \end{remark}
 \begin{remark}[Instability]
 The set of $c$ for which $0$ is unstable in the family is recursively enumerable, since it equals $p$. So the two directions are not symmetric: instability in this family can be certified by a frequency.
@@ -142,7 +164,7 @@ Searches of the literature in January 2027 found undecidability theorems for sta
 \end{remark}
 
 \section{Formal verification}\label{lean}
-Theorems \ref{main}, \ref{reduction}, \ref{dprm} and Propositions \ref{unstable}, \ref{stable} are formalized in Lean~4.23.0 with Mathlib v4.23.0 in the repository \href{https://github.com/rickyjreyes/math}{\texttt{rickyjreyes/math}}, commit
+The fourth-order circuit construction and the local uniqueness argument are analytical additions outside the Lean claim. Theorems \ref{main}, \ref{reduction}, \ref{dprm} and Propositions \ref{unstable}, \ref{stable} are formalized in Lean~4.23.0 with Mathlib v4.23.0 in the repository \href{https://github.com/rickyjreyes/math}{\texttt{rickyjreyes/math}}, commit
 \begin{center}\small\texttt{1fd62b2d6dba2fde0927ceb63ce901d28ad424c5}.\end{center}
 \begin{description}
 \item[Theorem~\ref{main}] \nolinkurl{ReyesMath.GC41.gc41} in \nolinkurl{GC41Undecidable.lean}.
@@ -164,7 +186,7 @@ python scripts_audit/check_problem_capstones.py audit.txt
 The correspondence between the formal statements and the original research problem has not been independently reviewed.
 
 \section*{AI Use and Research Attribution}
-This research was conducted by Richard J. Reyes with AI assistance. Anthropic Claude Code assisted with the mathematical proof, the Lean 4 formalization and the preparation of this manuscript. The author directed the research objectives and assumes responsibility for the mathematical claims, interpretation and final manuscript.
+This research was conducted by Richard J. Reyes with AI assistance. Anthropic Claude Code assisted with the mathematical proof, the Lean 4 formalization and the preparation of this manuscript. OpenAI Codex assisted with the literature comparison, the stationary-input promise, the fourth-order construction and manuscript revisions. The author directed the research objectives and assumes responsibility for the mathematical claims, interpretation and final manuscript.
 
 \begin{thebibliography}{9}
 \bibitem{ahmadi} A. A. Ahmadi, \emph{On the difficulty of deciding asymptotic stability of cubic homogeneous vector fields}, arXiv:1112.0741 (2011). \url{https://arxiv.org/abs/1112.0741}.
@@ -175,6 +197,8 @@ This research was conducted by Richard J. Reyes with AI assistance. Anthropic Cl
 \bibitem{dacostadoria} N. C. A. da Costa and F. A. Doria, \emph{Undecidable Hopf bifurcation with undecidable fixed point}, International Journal of Theoretical Physics \textbf{33} (1994), 1885--1903.
 \bibitem{davis} M. Davis, \emph{Hilbert's tenth problem is unsolvable}, American Mathematical Monthly \textbf{80} (1973), 233--269.
 \bibitem{huynh} M. K. Huynh, \emph{A simple geometric construction of an ODE with undecidable blow-ups}, arXiv:2410.01455 (2024). \url{https://arxiv.org/abs/2410.01455}.
+\bibitem{korda} M. Korda, \emph{Lyapunov stability of polynomial vector fields is undecidable}, \url{https://aixiv.online/abs/2609.02656} (2026).
+\bibitem{four} \emph{Lyapunov stability is undecidable for homogeneous polynomial vector fields in dimension four}, \url{https://aixiv.online/abs/2612.11190} (2026).
 \bibitem{jones} J. P. Jones, \emph{Universal Diophantine equation}, Journal of Symbolic Logic \textbf{47} (1982), 549--571.
 \bibitem{larchey} D. Larchey-Wendling and Y. Forster, \emph{Hilbert's tenth problem in Coq}, FSCD 2019, LIPIcs \textbf{131}, 27:1--27:20. \href{https://doi.org/10.4230/LIPIcs.FSCD.2019.27}{DOI: 10.4230/LIPIcs.FSCD.2019.27}.
 \bibitem{matiyasevich} Y. V. Matiyasevich, \emph{Hilbert's Tenth Problem}, MIT Press, 1993.
