@@ -242,3 +242,4 @@ import MathProofs.GC41Undecidable
 import MathProofs.GC18StrongShell
 import MathProofs.GC134Asymptotics
 import MathProofs.GC134Confine
+import MathProofs.GC134Growth

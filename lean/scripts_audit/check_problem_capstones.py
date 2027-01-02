@@ -100,6 +100,8 @@ EXPECTED = [
     "ReyesMath.GC134.radius_lower",
     "ReyesMath.GC134.concentration",
     "ReyesMath.GC134.confinement",
+    "ReyesMath.GC134.radii_finite",
+    "ReyesMath.GC134.growth",
     "ReyesMath.FourierLeakage.classification",
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
