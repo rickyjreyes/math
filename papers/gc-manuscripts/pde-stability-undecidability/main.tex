@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\setlength{\emergencystretch}{3em}
+\title{Orbital Stability of Semilinear Polynomial Partial Differential Equations on the Torus Is Undecidable}
+\author{Richard J. Reyes\\Independent Researcher\\\href{https://orcid.org/0009-0005-5975-8718}{ORCID: 0009-0005-5975-8718}}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We consider evolution equations $\partial_tu=\mathcal L u+\mathcal N(u,\bar u)$ on the torus $\T^d$, where $\mathcal L$ is a constant-coefficient differential operator and $\mathcal N$ a polynomial, both with rational coefficients. Such an equation is a finite exact input for an algorithm. We prove that for all sufficiently large $d$ and all $s>d/2$ no algorithm decides whether the zero solution is orbitally stable in $H^s(\T^d)$; the stable equations are not even recursively enumerable. The undecidability persists when the spectrum of the linearization is at distance at least $\frac12$ from the imaginary axis, and it already occurs in a one-parameter family with the fixed nonlinearity $-\abs u^2u$. The proof is a reduction from the halting problem through the theorem of Davis, Putnam, Robinson and Matiyasevich and Lagrange's four-square theorem, combined with a stability dichotomy for the resulting parabolic-type equations. The whole argument, including the Diophantine theorem, is formalized in Lean~4.
+\end{abstract}
+
+\section{Introduction}
+Is there an algorithm that reads an evolution equation and decides whether a given equilibrium is stable? For ordinary differential equations with polynomial right-hand side this is a question of Arnold \cite{arnold}. Lyapunov's linearization theorem answers it when no eigenvalue has zero real part, and the difficulty lies in the degenerate cases. Ahmadi \cite{ahmadi} reported in 2011 that the question had no formal resolution. Da Costa and Doria proved undecidability for systems whose right-hand sides contain elementary functions such as sines and exponentials \cite{dacostaarnold}; see also \cite{dacostadoria}. Undecidable properties of trajectories are known for several classes of dynamical systems, for example finite-time blow-up of smooth ordinary differential equations \cite{huynh}.
+
+Here we study partial differential equations with constant rational coefficients. The inputs contain no transcendental functions, no variable coefficients and no infinite data. The mechanism differs from the one in Arnold's question, because no degenerate eigenvalues are needed: in our family the spectrum of the linearization always has distance at least $\frac12$ from the imaginary axis. In finite dimension such equilibria are decidable. On a torus the symbol of the linear part is a polynomial evaluated at all integer points, and asking whether it takes a certain value is a Diophantine problem. To obtain a theorem about the nonlinear equation in $H^s$ we need more than this remark. In the unsolvable case every small datum must have a global solution that stays small, and in the solvable case there must be arbitrarily small data whose solutions leave a fixed neighbourhood.
+
+\begin{theorem}\label{main}
+There is $d_0\in\N$ such that for every $d\ge d_0$ and every real $s>d/2$ the following holds. The set of codes $e$ of semilinear polynomial equations on $\T^d$ with rational coefficients for which the stationary solution $0$ is orbitally stable in $H^s(\T^d)$ is not computable. It is not recursively enumerable.
+\end{theorem}
+
+The theorem follows from a stronger statement about one family.
+
+\begin{theorem}\label{reduction}
+Let $p\subset\N$ be recursively enumerable. There is $d_0$ such that for every $d\ge d_0$ there is a computable map $c\mapsto e_c$ into the set of codes with these properties: $0$ is a stationary solution of every $e_c$, and for every $s>d/2$
+\[
+ 0\text{ is orbitally stable in }H^s(\T^d)\text{ for }e_c\iff c\notin p .
+\]
+The equations have the form
+\begin{equation}\label{family}
+ \partial_tu=\tfrac12u-P(c,-\Delta_1,\dots,-\Delta_m)^2u-\abs u^2u ,
+\end{equation}
+where $P\in\Z[c,t_1,\dots,t_m]$ depends only on $p$ and $\Delta_i$ is the Laplacian in the $i$-th of $m$ disjoint blocks of four variables.
+\end{theorem}
+
+This concerns exact symbolic inputs. It is different from the fact that no finite number of digits of a real parameter determines stability near a threshold.
+
+\section{Codes, solutions and stability}
+A rational number is coded by $((a,b),c)\in\N^3$ with value $(a-b)/(c+1)$. A \emph{code} $e$ consists of a finite list of pairs (coefficient $a$, list of exponents $(e_1,\dots,e_d)$) and a finite list of triples (coefficient $b$, exponents $p,q\in\N$). It represents
+\[
+ \partial_tu=\sum a\,\partial_1^{e_1}\cdots\partial_d^{e_d}u+\sum b\,u^p\bar u^q .
+\]
+Missing exponents count as $0$ and surplus exponents are ignored. The set of codes is a set of finite lists of natural numbers, so computability has its usual meaning.
+
+We write functions on $\T^d=\R^d/2\pi\Z^d$ through their Fourier coefficients $(u_n)_{n\in\Z^d}$. The symbol of the linear part is $L(n)=\sum a\prod_j(in_j)^{e_j}$. The norm is $\norm u_s^2=\sum_n(1+\abs n^2)^s\abs{u_n}^2$.
+
+\begin{definition}
+A solution in $H^s$ is a continuous curve $u:[0,\infty)\to H^s(\T^d)$ such that for every $n$ the function $u_n$ is differentiable, one-sidedly at $t=0$, and satisfies $u_n'=L(n)u_n+\mathcal N(u,\bar u)_n$.
+
+Let $\phi\in H^s$ be stationary, and let $\operatorname{dist}_s(a,\mathcal O_\phi)=\inf_y\norm{a-\phi(\cdot-y)}_s$ be the distance to its translation orbit. Then $\phi$ is \emph{orbitally stable} if for every $\varepsilon>0$ there is $\delta>0$ such that every $a\in H^s$ with $\operatorname{dist}_s(a,\mathcal O_\phi)<\delta$ has a solution with $u(0)=a$, and every such solution satisfies $\operatorname{dist}_s(u(t),\mathcal O_\phi)<\varepsilon$ for all $t\ge0$.
+\end{definition}
+For $\phi=0$ the orbit is a point and the distance is the norm. For $s>d/2$ the space $H^s(\T^d)$ is an algebra: there is $C=C(d,s)$ with $\norm{uv}_s\le C\norm u_s\norm v_s$. Hence
+\begin{equation}\label{cubic}
+ \norm{\abs u^2u}_s\le C^2\norm u_s^3,\qquad \norm{\abs u^2u-\abs v^2v}_s\le3C^2R^2\norm{u-v}_s\quad(\norm u_s,\norm v_s\le R).
+\end{equation}
+
+\section{The family of equations}
+\begin{theorem}[Davis, Putnam, Robinson, Matiyasevich]\label{dprm}
+For every recursively enumerable $p\subset\N$ there are $m$ and $P\in\Z[c,t_1,\dots,t_m]$ with $c\in p\iff\exists t\in\N^m:\ P(c,t)=0$.
+\end{theorem}
+For a proof see \cite{davis,matiyasevich}. Section~\ref{lean} describes the version that we formalized.
+
+Fix $p$ and $P$ and let $d\ge4m$. Number $4m$ of the variables as $x_{ij}$ with $1\le i\le m$, $1\le j\le4$, and put $\Delta_i=\sum_j\partial_{ij}^2$. Since $-\Delta_i$ has the symbol $\abs{n_i}^2=\sum_jn_{ij}^2$, the symbol of the linear part of \eqref{family} is
+\begin{equation}\label{symbol}
+ L_c(n)=\tfrac12-P\bigl(c,\abs{n_1}^2,\dots,\abs{n_m}^2\bigr)^2 .
+\end{equation}
+It is real. Expanding $-P(c,-Y_1,\dots,-Y_m)^2$ with $Y_i=\sum_jY_{ij}$ gives a fixed polynomial in $c$ and the $Y_{ij}$ with integer coefficients. Each of its monomials $z\,c^k\prod Y_{ij}^{\alpha_{ij}}$ contributes the term $z\,c^k\prod\partial_{ij}^{2\alpha_{ij}}$ to the code. The list of monomials does not depend on $c$ and the coefficients $z\,c^k$ are computable in $c$. So $c\mapsto e_c$ is computable, in fact primitive recursive.
+
+\begin{lemma}\label{gap}
+If $c\in p$, then $L_c(n)=\frac12$ for some $n\in\Z^d$. If $c\notin p$, then $L_c(n)\le-\frac12$ for all $n\in\Z^d$. In both cases $L_c(n)\in(-\infty,-\frac12]\cup\{\frac12\}$ for all $n$.
+\end{lemma}
+\begin{proof}
+If $c\in p$, choose $t\in\N^m$ with $P(c,t)=0$. By Lagrange's theorem each $t_i$ is a sum of four squares, so there is $n$ with $\abs{n_i}^2=t_i$ for all $i$. The number $P(c,\abs{n_1}^2,\dots)$ is an integer, so its square is $0$ or at least $1$. If $c\notin p$, it is never $0$.
+\end{proof}
+
+\section{The stability dichotomy}
+\begin{proposition}\label{unstable}
+If $L(n_0)=\frac12$ for some $n_0$, then $0$ is not orbitally stable in $H^s$ for $\partial_tu=\mathcal Lu-\abs u^2u$, for any $s\ge0$.
+\end{proposition}
+\begin{proof}
+The function $u(t,x)=a(t)e^{in_0\cdot x}$ with real $a$ is a solution when $a'=\frac12a-a^3$, because $\abs u^2u=a^3e^{in_0\cdot x}$. For $a(0)=a_0\in(0,\frac12)$ this equation has the solution
+\[
+ a(t)=\Bigl(2+(a_0^{-2}-2)e^{-t}\Bigr)^{-1/2},
+\]
+which tends to $1/\sqrt2$. Its $H^s$ norm is $(1+\abs{n_0}^2)^{s/2}a(t)\ge a(t)$. So data of arbitrarily small norm have solutions whose norm exceeds $\frac12$ at some time.
+\end{proof}
+
+\begin{proposition}\label{stable}
+Let $s>d/2$ and suppose $L(n)$ is real and $L(n)\le-\frac12$ for all $n\in\Z^d$. Then $0$ is orbitally stable in $H^s$ for $\partial_tu=\mathcal Lu-\abs u^2u$.
+\end{proposition}
+\begin{proof}
+\emph{Existence.} Let $S(t)$ be the multiplier $e^{tL(n)}$, $t\ge0$. It is a strongly continuous semigroup on $H^s$ with norm at most $e^{-t/2}$, even if $L$ is unbounded below. Let $12C^2r^2\le1$ and $\norm a_s\le r/2$. On the closed ball of radius $r$ of $C_b([0,\infty);H^s)$ define
+\[
+ \Phi(u)(t)=S(t)a-\int_0^tS(t-\tau)\bigl(\abs u^2u\bigr)(\tau)\,d\tau .
+\]
+Since $\int_0^te^{-(t-\tau)/2}d\tau\le2$, \eqref{cubic} gives $\norm{\Phi(u)}\le r/2+2C^2r^3\le r$ and $\norm{\Phi(u)-\Phi(v)}\le6C^2r^2\norm{u-v}\le\frac12\norm{u-v}$. The fixed point is a continuous curve in $H^s$. Its $n$-th coefficient is $e^{tL(n)}\bigl(a_n-\int_0^te^{-\tau L(n)}(\abs u^2u)_n(\tau)\,d\tau\bigr)$, which is differentiable and satisfies the required equation.
+
+\emph{Bound for every solution.} Let $u$ be any solution with $\norm{u(0)}_s\le\eta$, where $128(C^2\eta^2)^2\le1$. Write $w_n=(1+\abs n^2)^s$ and $N=-\abs u^2u$. Suppose $\norm{u(t)}_s\le2\eta$ on $[0,T]$. By \eqref{cubic}, $\norm{N(t)}_s^2\le64C^4\eta^6\le\eta^2/2$ there. For a finite set $A\subset\Z^d$ put $\varphi_A=\sum_{n\in A}w_n\abs{u_n}^2$. Only finitely many coefficients enter, so $\varphi_A$ is differentiable and
+\[
+ \varphi_A'=\sum_{n\in A}w_n\bigl(2L(n)\abs{u_n}^2+2\operatorname{Re}\bar u_nN_n\bigr)
+ \le\sum_{n\in A}w_n\bigl(-\tfrac12\abs{u_n}^2+2\abs{N_n}^2\bigr)\le-\tfrac12\varphi_A+\eta^2 ,
+\]
+where we used $2ab\le\frac12a^2+2b^2$. So $e^{t/2}(\varphi_A-2\eta^2)$ is nonincreasing. It is negative at $t=0$, hence $\varphi_A(T)\le2\eta^2$. Taking the supremum over $A$ gives $\norm{u(T)}_s^2\le2\eta^2<(2\eta)^2$. By continuity of $t\mapsto\norm{u(t)}_s$ the set of $T$ with $\norm{u}_s\le2\eta$ on $[0,T]$ is closed and open in $[0,\infty)$, and it contains $0$. Hence $\norm{u(t)}_s\le2\eta$ for all $t$. Given $\varepsilon$, choose $\eta\le\varepsilon/4$ small enough for both parts, with $r=2\eta$.
+\end{proof}
+
+The truncation to finite sets avoids any use of $\mathcal Lu\in H^s$, which fails for general solutions.
+
+\begin{proof}[Proof of Theorems~\ref{reduction} and~\ref{main}]
+Lemma~\ref{gap} and Propositions~\ref{unstable} and~\ref{stable} prove Theorem~\ref{reduction} with $d_0=4m$. Let $p$ be the set of $c$ such that the $c$-th program halts on input $0$. It is recursively enumerable and its complement is not. If the set of stable codes were recursively enumerable, so would be its preimage under the computable map $c\mapsto e_c$, which is the complement of $p$. This proves Theorem~\ref{main}.
+\end{proof}
+
+\section{Remarks}
+\begin{remark}[Dimension]
+The proof gives $d_0=4m$, where $m$ is the number of unknowns in a Diophantine representation of the halting set. Jones \cite{jones} gives the details of Matiyasevich's theorem that nine unknowns in $\N$ suffice, which yields $d_0=36$. This improvement is not part of the formal development. We do not know whether stability is decidable for small $d$.
+\end{remark}
+\begin{remark}[What is not claimed]
+The order of \eqref{family} is $4\deg P$. The theorem says nothing about equations of bounded order, for example reaction--diffusion equations with a fixed elliptic part, nor about conservative equations. It applies to every class of inputs that contains the family \eqref{family}, with $0$ as the specified stationary solution.
+\end{remark}
+\begin{remark}[Instability]
+The set of $c$ for which $0$ is unstable in the family is recursively enumerable, since it equals $p$. So the two directions are not symmetric: instability in this family can be certified by a frequency.
+\end{remark}
+\begin{remark}[Related work]
+Searches of the literature in January 2027 found undecidability theorems for stability with elementary functions \cite{dacostaarnold}, complexity results for polynomial vector fields \cite{ahmadi} and undecidable trajectory properties \cite{huynh}, but no such statement for polynomial partial differential equations with constant rational coefficients. This is a report of a search and not a claim of priority.
+\end{remark}
+
+\section{Formal verification}\label{lean}
+Theorems \ref{main}, \ref{reduction}, \ref{dprm} and Propositions \ref{unstable}, \ref{stable} are formalized in Lean~4.23.0 with Mathlib v4.23.0 in the repository \href{https://github.com/rickyjreyes/math}{\texttt{rickyjreyes/math}}, commit
+\begin{center}\small\texttt{1fd62b2d6dba2fde0927ceb63ce901d28ad424c5}.\end{center}
+\begin{description}
+\item[Theorem~\ref{main}] \nolinkurl{ReyesMath.GC41.gc41} in \nolinkurl{GC41Undecidable.lean}.
+\item[Theorem~\ref{reduction}] \nolinkurl{ReyesMath.GC41.reduction}; the equivalence for a given polynomial is \nolinkurl{stable_iff}.
+\item[Theorem~\ref{dprm}] \nolinkurl{ReyesMath.MRDP.mrdp} in \nolinkurl{MRDP.lean}.
+\item[Proposition~\ref{unstable}] \nolinkurl{ReyesMath.GC41.unstable} in \nolinkurl{GC41Flow.lean}.
+\item[Proposition~\ref{stable}] \nolinkurl{ReyesMath.GC41.stable} in \nolinkurl{GC41Stability.lean}; existence is \nolinkurl{exists_sol} and the bound is \nolinkurl{apriori}.
+\item[Algebra property] \nolinkurl{GC41Lattice.lean}.
+\end{description}
+Mathlib contains Carneiro's formalization \cite{carneiro} of the Diophantine nature of exponentiation. We add the remaining steps: binomial coefficients and factorials are Diophantine, bounded universal quantifiers preserve Diophantine sets, and every partial recursive function has a Diophantine graph. For a bounded quantifier $\forall k<n\ \exists x\ F(k,x,y)=0$ the formal proof encodes the witnesses by the Chinese remainder theorem with moduli $1+a/(k+1)$ for a highly divisible $a$. The product of these moduli is a binomial coefficient, which makes the condition Diophantine. Complete formalizations of the theorem exist in Coq \cite{larchey}, Isabelle \cite{bayer} and Mizar \cite{pak}.
+
+The axiom audit reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. To reproduce:
+\begin{verbatim}
+cd lean
+lake build
+lake env lean scripts_audit/ProblemCapstoneAudit.lean > audit.txt
+python scripts_audit/check_problem_capstones.py audit.txt
+\end{verbatim}
+The correspondence between the formal statements and the original research problem has not been independently reviewed.
+
+\section*{AI Use and Research Attribution}
+This research was conducted by Richard J. Reyes with AI assistance. Anthropic Claude Code assisted with the mathematical proof, the Lean 4 formalization and the preparation of this manuscript. The author directed the research objectives and assumes responsibility for the mathematical claims, interpretation and final manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{ahmadi} A. A. Ahmadi, \emph{On the difficulty of deciding asymptotic stability of cubic homogeneous vector fields}, arXiv:1112.0741 (2011). \url{https://arxiv.org/abs/1112.0741}.
+\bibitem{arnold} V. I. Arnold, \emph{Problems of present day mathematics, XVII (Dynamical systems and differential equations)}, Proceedings of Symposia in Pure Mathematics \textbf{28} (1976).
+\bibitem{bayer} J. Bayer, M. David, A. Pal, B. Stock and D. Schleicher, \emph{The DPRM theorem in Isabelle}, ITP 2019, LIPIcs \textbf{141}, 33:1--33:7. \href{https://doi.org/10.4230/LIPIcs.ITP.2019.33}{DOI: 10.4230/LIPIcs.ITP.2019.33}.
+\bibitem{carneiro} M. Carneiro, \emph{A Lean formalization of Matiyasevi\v{c}'s theorem}, arXiv:1802.01795 (2018). \url{https://arxiv.org/abs/1802.01795}.
+\bibitem{dacostaarnold} N. C. A. da Costa and F. A. Doria, \emph{On Arnold's Hilbert symposium problems}, Lecture Notes in Computer Science, Springer, 1993. \href{https://doi.org/10.1007/BFb0022563}{DOI: 10.1007/BFb0022563}.
+\bibitem{dacostadoria} N. C. A. da Costa and F. A. Doria, \emph{Undecidable Hopf bifurcation with undecidable fixed point}, International Journal of Theoretical Physics \textbf{33} (1994), 1885--1903.
+\bibitem{davis} M. Davis, \emph{Hilbert's tenth problem is unsolvable}, American Mathematical Monthly \textbf{80} (1973), 233--269.
+\bibitem{huynh} M. K. Huynh, \emph{A simple geometric construction of an ODE with undecidable blow-ups}, arXiv:2410.01455 (2024). \url{https://arxiv.org/abs/2410.01455}.
+\bibitem{jones} J. P. Jones, \emph{Universal Diophantine equation}, Journal of Symbolic Logic \textbf{47} (1982), 549--571.
+\bibitem{larchey} D. Larchey-Wendling and Y. Forster, \emph{Hilbert's tenth problem in Coq}, FSCD 2019, LIPIcs \textbf{131}, 27:1--27:20. \href{https://doi.org/10.4230/LIPIcs.FSCD.2019.27}{DOI: 10.4230/LIPIcs.FSCD.2019.27}.
+\bibitem{matiyasevich} Y. V. Matiyasevich, \emph{Hilbert's Tenth Problem}, MIT Press, 1993.
+\bibitem{pak} K. Pak, \emph{Formalization of the MRDP theorem in the Mizar system}, Formalized Mathematics \textbf{27} (2019), 209--221. \href{https://doi.org/10.2478/forma-2019-0020}{DOI: 10.2478/forma-2019-0020}.
+\end{thebibliography}
+\end{document}

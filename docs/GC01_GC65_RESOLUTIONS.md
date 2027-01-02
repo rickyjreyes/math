@@ -316,4 +316,5 @@ The [GC manuscript collection](../papers/gc-manuscripts/README.md) records draft
 | GC55 | Exact critical exponents of the binding gap | [LaTeX](../papers/gc-manuscripts/critical-exponents/main.tex) | [Draft PDF](../papers/gc-manuscripts/critical-exponents/main.pdf) |
 | GC22 | Sobolev well-posedness with degenerate leading symbols | [LaTeX](../papers/gc-manuscripts/degenerate-symbol-wellposedness/main.tex) | [Draft PDF](../papers/gc-manuscripts/degenerate-symbol-wellposedness/main.pdf) |
 | GC17 | Small-mass symmetry breaking and nonuniqueness | [LaTeX](../papers/gc-manuscripts/symmetry-breaking/main.tex) | [Draft PDF](../papers/gc-manuscripts/symmetry-breaking/main.pdf) |
+| GC41 | Undecidability of orbital stability for polynomial equations on the torus | [LaTeX](../papers/gc-manuscripts/pde-stability-undecidability/main.tex) | [Draft PDF](../papers/gc-manuscripts/pde-stability-undecidability/main.pdf) |
 | GC47 | Lean 4 concentration compactness formalization | [LaTeX](../papers/gc-manuscripts/concentration-compactness/main.tex) | [Draft PDF](../papers/gc-manuscripts/concentration-compactness/main.pdf) |

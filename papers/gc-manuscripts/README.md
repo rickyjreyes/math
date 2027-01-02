@@ -18,7 +18,11 @@ All papers require author review, a full novelty audit, and independent theorem-
 
 Build each paper with pdflatex twice (or latexmk -pdf).
 
-The six manuscripts have been editorially revised for aiXiv preprint presentation, including the AI Use and Research Attribution declaration, concise verification and reproducibility sections, and expanded academic references. The PDFs were rebuilt from these sources. The collection remains separate from the canonical submission inventory; editorial revision does not establish novelty, independent review or submission status. Verify all twelve source/PDF files from this directory using `sha256sum -c SHA256SUMS` (see [SHA256SUMS](SHA256SUMS)). The mathematical statements and pinned Lean provenance are preserved; GC47 explicitly refers to the extracted subsequence in its tightness statement.
+The six manuscripts have been editorially revised for aiXiv preprint presentation, including the AI Use and Research Attribution declaration, concise verification and reproducibility sections, and expanded academic references. The PDFs were rebuilt from these sources. The collection remains separate from the canonical submission inventory; editorial revision does not establish novelty, independent review or submission status. Verify all source/PDF files from this directory using `sha256sum -c SHA256SUMS` (see [SHA256SUMS](SHA256SUMS)). The mathematical statements and pinned Lean provenance are preserved; GC47 explicitly refers to the extracted subsequence in its tightness statement.
+
+## Later addition
+
+- pde-stability-undecidability/main.tex — Orbital Stability of Semilinear Polynomial Partial Differential Equations on the Torus Is Undecidable (GC41). Its Lean provenance is commit 1fd62b2d6dba2fde0927ceb63ce901d28ad424c5 and [PR #150](https://github.com/rickyjreyes/math/pull/150), not the pinned commit above. The same conditions apply: author review, a full novelty audit and independent correspondence review are required before submission.
 
 ## Manuscripts
 
@@ -29,6 +33,7 @@ The six manuscripts have been editorially revised for aiXiv preprint presentatio
 | GC55 | Exact critical exponents of the binding gap | [LaTeX](critical-exponents/main.tex) | [PDF](critical-exponents/main.pdf) |
 | GC22 | Sobolev well-posedness with degenerate leading symbols | [LaTeX](degenerate-symbol-wellposedness/main.tex) | [PDF](degenerate-symbol-wellposedness/main.pdf) |
 | GC17 | Small-mass symmetry breaking and nonuniqueness | [LaTeX](symmetry-breaking/main.tex) | [PDF](symmetry-breaking/main.pdf) |
+| GC41 | Undecidability of orbital stability for polynomial equations on the torus | [LaTeX](pde-stability-undecidability/main.tex) | [PDF](pde-stability-undecidability/main.pdf) |
 | GC47 | Lean 4 concentration compactness formalization | [LaTeX](concentration-compactness/main.tex) | [PDF](concentration-compactness/main.pdf) |
 
 The pinned Lean PR #143 is now merged into main. The paper PDFs were locally compiled and their exact bytes are preserved here. The repository-wide deterministic PDF build does not treat these review drafts as canonical submission PDFs.
